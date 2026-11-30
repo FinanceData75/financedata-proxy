@@ -31,17 +31,17 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="74.5" data-width="1080" data-height="1920">
-      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="74.5" data-track-index="1"></audio>
-      <div id="stage" class="clip" data-start="0" data-duration="74.5" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="82.3" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="82.3" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="82.3" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
       <video id="v-paris" class="clip" src="assets/video/paris.mp4" data-start="11.5" data-duration="3.09" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-methanier" class="clip" src="assets/video/methanier.mp4" data-start="31.41" data-duration="5.57" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:560px; width:960px; height:718px; border-radius:24px; object-fit:cover"></video>
-      <video id="v-chantier" class="clip" src="assets/video/chantier.mp4" data-start="39.5" data-duration="2.75" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <div id="top" class="clip" data-start="0" data-duration="74.5" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+      <video id="v-methanier" class="clip" src="assets/video/methanier.mp4" data-start="39.17" data-duration="5.57" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:560px; width:960px; height:718px; border-radius:24px; object-fit:cover"></video>
+      <video id="v-chantier" class="clip" src="assets/video/chantier.mp4" data-start="47.26" data-duration="2.75" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="82.3" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
       (function () {
-        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 74.5;
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 82.3;
         var st = document.getElementById("stage"), top = document.getElementById("top");
         var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", OR2 = "#ffab00", GRIS = "#c5cad3";
         var NAVY = "radial-gradient(ellipse 80% 55% at 50% 42%, #0d2a63 0%, #071634 60%, #030b1d 100%)";
@@ -134,7 +134,7 @@
           source(s, "Source : Yahoo Finance · depuis le 31 décembre 2025"); })();
 
         // ===== 5. « vous n'achetez pas l'économie française. Moins d'un quart de leurs ventes en France » (23,62 → 30,24) =====
-        (function () { var s = sc(23.62, 30.24); s.style.background = "#f4f5f8";
+        (function () { var s = sc(23.62, 30.18); s.style.background = "#f4f5f8";
           rise(div(s, "CAC 40", "left:0; right:0; top:560px; text-align:center; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1"), 23.65, .35);
           rise(div(s, "≠ économie française", "left:0; right:0; top:670px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.035em; color:" + SOFT + "; opacity:0"), 25.3, .35);
           var bar = div(s, "", "left:100px; top:930px; width:880px; height:96px; border-radius:12px; background:" + GRIS + "; overflow:hidden; opacity:0"); fade(bar, 27.4, .3);
@@ -212,12 +212,23 @@
           var cm = div(s, "<img src='assets/img/logo-financedata.png' style='position:absolute; left:0; top:0; width:84px; height:84px; border-radius:50%'><div style='position:absolute; left:110px; top:4px; font-size:30px; font-weight:700; color:#fff'>vous <span style='font-weight:400; color:rgba(255,255,255,.5)'>· à l'instant</span></div><div style='position:absolute; left:110px; top:44px; font-size:44px; font-weight:800; color:#fff'>GO</div><div style='position:absolute; right:0; top:22px; font-size:40px; color:#ff1744'>♥</div>", "left:120px; top:1060px; width:840px; height:100px; opacity:0");
           tl.fromTo(cm, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out", immediateRender: false }, 72.35); })();
 
+        // ===== insertion de la transition (30,19 → 37,95) : tout ce qui suit est décalé de 7,76 s =====
+        var SH_T = 30.19, SH_D = 7.76;
+        tl.getChildren(false, true, true).forEach(function (c) { if (c.startTime() >= SH_T - .001) c.startTime(c.startTime() + SH_D); });
+        // « Résultat, la récession ne touche pas toutes les entreprises de la même façon. Celles qui vendent au monde entier s'en sortent, celles qui dépendent des Français souffrent »
+        (function () { var s = sc(30.18, 38.0); s.style.background = NAVY;
+          rise(div(s, "La récession ne touche pas<br>toutes les entreprises", "left:0; right:0; top:560px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; line-height:1.08", "a w"), 30.25, .4);
+          [["Vendent au monde entier", "s'en sortent", VERT, 34.2, 35.3, 800], ["Dépendent des Français", "souffrent", ROUGE, 36.2, 37.3, 960]].forEach(function (r) {
+            var c = div(s, "", "left:100px; top:" + r[5] + "px; width:880px; height:130px; border-radius:20px; background:rgba(255,255,255,.07); opacity:0"); fade(c, r[3], .3);
+            div(c, r[0], "left:40px; top:0; line-height:130px; font-size:44px; font-weight:700; color:#fff");
+            fade(div(c, r[1], "right:40px; top:0; line-height:130px; font-size:48px; font-weight:800; opacity:0; color:" + r[2]), r[4], .25); }); })();
+
         // ===== sous-titres : 3 mots max, « % » rétabli, masqués quand le texte est déjà à l'écran =====
-        var PCT = [10.1, 38.0, 49.8, 56.2];
+        var PCT = [10.1, 45.78, 57.58, 63.95];
         var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
         W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
           if (/[,.?:!…]$/.test(t.w) || cur.length >= 3 || !W0[k + 1] || /^[A-ZÉ]/.test(W0[k + 1].w)) { groups.push(cur); cur = []; } });
-        var SKIP = [[14.5, 17.7], [62.6, 69.2], [69.2, 999]];
+        var SKIP = [[14.5, 17.7], [70.36, 76.96], [76.96, 999]];
         groups.forEach(function (gp, k) {
           var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
           if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
