@@ -14,6 +14,6 @@ Et ce n'est pas un cas isolé. La construction, la distribution et beaucoup de p
 
 Attention, vendre à l'étranger ne suffit pas. LVMH et Hermès ont perdu près de 40 % cette année, à cause du ralentissement en Chine.
 
-Pour nous, tant que l'économie française reste à l'arrêt, mieux vaut regarder les entreprises qui vendent au monde entier, et rester très prudent avec celles qui dépendent uniquement des Français.
+Nous, tant que l'économie française reste à l'arrêt, on reste prudents. On privilégie les entreprises qui vendent au monde entier, et on évite celles qui dépendent uniquement des Français.
 
-Et justement, chaque mardi à 7 heures, on vous envoie une analyse des marchés dans laquelle on décrypte l'économie et les entreprises qu'on surveille. Pour recevoir la prochaine, commentez « GO » et on vous enverra le lien.
+Commentez « GO » pour recevoir notre analyse de mardi et les entreprises qu'on surveille.
