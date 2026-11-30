@@ -8,6 +8,8 @@ L'économie française recule. Et pourtant, le CAC 40, lui, tient bon. Il n'a pr
 
 Car quand vous achetez le CAC 40, vous n'achetez pas l'économie française. Ses grandes entreprises réalisent moins d'un quart de leurs ventes en France.
 
+Résultat, la récession ne touche pas toutes les entreprises de la même façon. Celles qui vendent au monde entier s'en sortent, celles qui dépendent des Français souffrent.
+
 Regardez la différence. GTT conçoit les cuves des navires qui transportent le gaz, et vend sa technologie aux chantiers navals d'Asie. Son action a pris 21 % depuis janvier. Nexity, elle, construit des logements en France, et son action a perdu près de la moitié de sa valeur.
 
 Même chose pour Eiffage, qui réalise près des deux tiers de son activité en France. Son action a perdu 11 % depuis janvier.
