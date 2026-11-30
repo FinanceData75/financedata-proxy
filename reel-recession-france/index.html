@@ -90,15 +90,21 @@
           var band = el(g, "rect", { x: X(11.5), y: 560, width: X(L) + 30 - X(11.5), height: 640, fill: ROUGE, "fill-opacity": .07, opacity: 0 }); fade(band, 8.5, .3);
           var bt = div(s, "2026", "left:" + (X(11.5) + 14) + "px; top:574px; font-size:32px; font-weight:800; color:" + ROUGE + "; opacity:0"); fade(bt, 8.5, .3);
           var d1 = "", d2 = ""; P.forEach(function (r, i) { if (i <= 11) d1 += (d1 ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); if (i >= 11) d2 += (d2 ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
-          draw(el(g, "path", { d: d1, fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }), 0, 2.6, "power1.out");
+          draw(el(g, "path", { d: d1, fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }), 2.9, 2.4, "power1.out");
           draw(el(g, "path", { d: d2, fill: "none", stroke: ROUGE, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 7.0, 1.8, "power1.inOut");
           // chiffre qui suit la courbe, en haut à droite
           var num = div(s, "", "right:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap");
           var o = { k: 0 }; function upd() { var i = Math.round(o.k), v = P[i][1]; num.textContent = (v > 0 ? "+" : "") + fr(v, 1) + " %"; num.style.color = v < 0 ? ROUGE : v === 0 ? SOFT : INK; }
-          tl.fromTo(o, { k: 0 }, { k: 11, duration: 2.6, ease: "power1.out", immediateRender: false }, 0); tl.fromTo(o, { k: 11 }, { k: L, duration: 1.8, ease: "power1.inOut", immediateRender: false }, 7.0); tl.eventCallback("onUpdate", upd);
+          tl.fromTo(o, { k: 0 }, { k: 11, duration: 2.4, ease: "power1.out", immediateRender: false }, 2.9); tl.fromTo(o, { k: 11 }, { k: L, duration: 1.8, ease: "power1.inOut", immediateRender: false }, 7.0); tl.eventCallback("onUpdate", upd);
           tl.set(num, { opacity: 0 }, 0); tl.set(num, { opacity: 1 }, .05); o.k = 0; upd();
           // « et vient de reculer de 0,2 % » : annotation FT sur le dernier point
           source(s, "Source : Insee, PIB en volume, variation trimestrielle"); })();
+
+        // « C'est officiel, la France est entrée en récession » : deux photos fixes avant la courbe (Emmanuel Macron, puis Bercy)
+        (function () { [["macron.jpg", 0, 1.25], ["bercy.jpg", 1.25, 2.89]].forEach(function (m) { var s = sc(m[1], m[2]);
+            div(s, "<img src='assets/img/" + m[0] + "' style='width:1080px; height:1920px; display:block'>", "inset:0");
+            div(s, "", "inset:0; background:linear-gradient(180deg, rgba(0,10,30,0) 55%, rgba(0,10,30,.45) 100%)"); });
+          var cr = div(top, "Photos : Wikimedia Commons", "left:0; right:40px; top:1860px; text-align:right; font-size:20px; color:rgba(255,255,255,.7)"); tl.set(cr, { opacity: 1 }, 0); tl.set(cr, { opacity: 0 }, 2.89); })();
 
         // ===== 2. Générique « épisode 13 » (14,59 → 17,7) =====
         (function () { var t0 = 14.59, s = sc(t0, 17.7); s.style.background = "#f2f2f4";
