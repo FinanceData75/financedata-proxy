@@ -1,6 +1,6 @@
 # La France en récession : le CAC 40 n'est pas la France (script du 30/11/2026, v4)
 
-La France est officiellement en récession. Regardez bien cette courbe, c'est la croissance de l'économie française. Elle n'a pas progressé un seul trimestre cette année, et vient de reculer de 0,2 %. Et pour votre argent, les conséquences ne sont pas celles que vous croyez.
+C'est officiel, la France est entrée en récession. Regardez bien cette courbe, c'est la croissance de l'économie française. Elle n'a pas progressé un seul trimestre cette année, et vient de reculer de 0,2 %. Et pour votre argent, les conséquences ne sont pas celles que vous croyez.
 
 Bienvenue dans le guide de la culture financière, épisode 13.
 
