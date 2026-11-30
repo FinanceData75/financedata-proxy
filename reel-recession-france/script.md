@@ -8,9 +8,9 @@ L'économie française recule. Et pourtant, le CAC 40, lui, tient bon. Il n'a pr
 
 Car quand vous achetez le CAC 40, vous n'achetez pas l'économie française. Ses grandes entreprises réalisent moins d'un quart de leurs ventes en France.
 
-Regardez la différence. GTT conçoit les cuves des navires qui transportent le gaz, et vend sa technologie aux chantiers navals d'Asie. Son action a pris 21 % depuis janvier. Nexity, elle, construit des logements en France, et son action a perdu 44 %.
+Regardez la différence. GTT conçoit les cuves des navires qui transportent le gaz, et vend sa technologie aux chantiers navals d'Asie. Son action a pris 21 % depuis janvier. Nexity, elle, construit des logements en France, et son action a perdu près de la moitié de sa valeur.
 
-Même chose pour Eiffage, qui réalise près des deux tiers de son activité en France. Son action a perdu 15 % depuis janvier.
+Même chose pour Eiffage, qui réalise près des deux tiers de son activité en France. Son action a perdu 11 % depuis janvier.
 
 Mais attention, vendre à l'étranger ne protège pas de tout. LVMH et Hermès ont perdu près de 40 % cette année, à cause du ralentissement en Chine.
 

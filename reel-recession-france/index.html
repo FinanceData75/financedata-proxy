@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/vo-words.js"></script>
+    <script src="assets/series.js"></script>
+    <script src="assets/data.js"></script>
+    <style>
+      /* Reel « Le guide de la culture financière, épisode 13 » : la France en récession, le CAC 40 n'est pas la France (74,5 s).
+         Hook : la courbe de croissance du PIB se dessine, 2026 passe en rouge. Annotations style FT (trait fin + texte, ensemble). */
+      @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Plex"; src: url("assets/fonts/IBMPlexMono-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #0b1f44; background: #fff; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      .a { position: absolute; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { position: absolute; overflow: visible; }
+      svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+      .src { position: absolute; left: 100px; right: 100px; font-size: 28px; font-weight: 600; color: #6b7280; }
+      .w { color: #fff; }
+      #avatar { position: absolute; left: 380px; top: 380px; width: 320px; height: 320px; opacity: 0; }
+      #avatar .pic { position: absolute; left: 20px; top: 20px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 8px solid #000a1f; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; }
+      .cap-line { position: absolute; left: 100px; right: 100px; top: 1400px; text-align: center; opacity: 0; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 4px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="74.5" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="74.5" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="74.5" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
+      <video id="v-paris" class="clip" src="assets/video/paris.mp4" data-start="11.5" data-duration="3.09" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-methanier" class="clip" src="assets/video/methanier.mp4" data-start="31.41" data-duration="5.57" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:560px; width:960px; height:718px; border-radius:24px; object-fit:cover"></video>
+      <video id="v-chantier" class="clip" src="assets/video/chantier.mp4" data-start="39.5" data-duration="2.75" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="74.5" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 74.5;
+        var st = document.getElementById("stage"), top = document.getElementById("top");
+        var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", OR2 = "#ffab00", GRIS = "#c5cad3";
+        var NAVY = "radial-gradient(ellipse 80% 55% at 50% 42%, #0d2a63 0%, #071634 60%, #030b1d 100%)";
+        var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement.";
+        function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
+        function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+        function svg(p, x, y, w, h) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", w); g.setAttribute("height", h); g.style.left = x + "px"; g.style.top = y + "px"; p.appendChild(g); return g; }
+        function fade(n, t, d) { tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .3, ease: "power1.out", immediateRender: false }, t); return n; }
+        function out(n, t, d) { tl.to(n, { opacity: 0, duration: d || .2 }, t); return n; }
+        function rise(n, t, d) { tl.fromTo(n, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || .4, ease: "power3.out", immediateRender: false }, t); return n; }
+        function pop(n, t) { tl.fromTo(n, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, t); return n; }
+        function sc(t0, t1, p) { var s = div(p || st, "", "", "scene"); tl.set(s, { opacity: 1 }, t0); tl.set(s, { opacity: 0 }, t1); return s; }
+        function draw(p, t, d, ease) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: ease || "power1.inOut", immediateRender: false }, t); tl.set(p, { strokeDasharray: "none" }, t + d + .02); return p; }
+        function fr(v, dec) { var s = Math.abs(v).toFixed(dec || 0).split("."); return (v < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (s[1] ? "," + s[1] : ""); }
+        function source(s, txt) { div(s, txt, "top:1320px", "src"); }
+        // annotation FT : trait fin + texte, qui apparaissent et disparaissent ensemble
+        function note(p, g, x, yFrom, yTo, html, align, topY, tIn, tOut) {
+          var l = el(g, "line", { x1: x, x2: x, y1: yFrom, y2: yFrom, stroke: INK, "stroke-width": 2, "stroke-opacity": .6, opacity: 0 });
+          var d = div(p, html, (align === "right" ? "left:" + (x - 616) + "px; width:600px; text-align:right" : "left:" + (x + 16) + "px") + "; top:" + topY + "px; opacity:0");
+          tl.set(l, { opacity: 1 }, tIn); tl.fromTo(l, { attr: { y2: yFrom } }, { attr: { y2: yTo }, duration: .3, ease: "power2.out", immediateRender: false }, tIn);
+          tl.fromTo(d, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3, ease: "power2.out", immediateRender: false }, tIn);
+          if (tOut != null) tl.to([l, d], { opacity: 0, duration: .2 }, tOut);
+          return { l: l, d: d }; }
+        // en-tête éditorial : grand titre, sous-titre gris, un seul chiffre à droite
+        function head(s, name, sub, num, col, tNum) {
+          div(s, name, "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
+          if (sub) div(s, sub, "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+          if (num) { var n = div(s, num, "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + (col || INK) + "; opacity:0"); fade(n, tNum, .25); return n; } }
+        // axe et grille d'un graphique (zone 100 → 980 × 560 → 1200)
+        function frame(s, lo, hi, ticks, tf) { var g = svg(s, 0, 0, 1080, 1920), Y = function (v) { return 560 + 640 - (v - lo) / (hi - lo) * 640; };
+          ticks.forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, tf(v)); });
+          el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 }); return { g: g, Y: Y }; }
+        function months(g, R, X) { var M = { "01": "janv.", "04": "avr.", "07": "juil.", "10": "oct." }; R.forEach(function (r, i) { var m = r[0].slice(5, 7); if (i && m !== R[i - 1][0].slice(5, 7) && M[m]) el(g, "text", { x: X(i), y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, M[m]); }); }
+        function pth(R, X, Y, a, b) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(R[i][1]).toFixed(1); return d; }
+
+        // ================= 1. HOOK (0 → 14,59) : la courbe de croissance du PIB =================
+        (function () { var s = sc(0, 11.5), P = window.RF.pib, L = P.length - 1, lo = -0.4, hi = 1.0;
+          var X = function (i) { return 100 + i / (L + 1.2) * 760; }, f = frame(s, lo, hi, [-0.2, 0.5, 1.0], function (v) { return (v > 0 ? "+" : "") + fr(v, 1) + " %"; }), Y = f.Y, g = f.g;
+          div(s, "PIB français", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
+          div(s, "Croissance d'un trimestre à l'autre", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+          // ligne du zéro, plus marquée
+          var z = el(g, "line", { x1: 100, x2: 980, y1: Y(0), y2: Y(0), stroke: INK, "stroke-width": 3 });
+          var z0 = el(g, "text", { x: 980, y: Y(0) - 12, "font-size": 28, fill: INK, "font-weight": 800, "text-anchor": "end" }, "0 %");
+          P.forEach(function (r, i) { if (r[0].slice(0, 2) === "T1") el(g, "text", { x: X(i), y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, r[0].slice(3)); });
+          // bande 2026 (période) avec son nom en haut
+          var band = el(g, "rect", { x: X(11.5), y: 560, width: X(L) + 30 - X(11.5), height: 640, fill: ROUGE, "fill-opacity": .07, opacity: 0 }); fade(band, 8.5, .3);
+          var bt = div(s, "2026", "left:" + (X(11.5) + 14) + "px; top:574px; font-size:32px; font-weight:800; color:" + ROUGE + "; opacity:0"); fade(bt, 8.5, .3);
+          var d1 = "", d2 = ""; P.forEach(function (r, i) { if (i <= 11) d1 += (d1 ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); if (i >= 11) d2 += (d2 ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
+          draw(el(g, "path", { d: d1, fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }), 0, 2.6, "power1.out");
+          draw(el(g, "path", { d: d2, fill: "none", stroke: ROUGE, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 7.0, 1.8, "power1.inOut");
+          // chiffre qui suit la courbe, en haut à droite
+          var num = div(s, "", "right:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap");
+          var o = { k: 0 }; function upd() { var i = Math.round(o.k), v = P[i][1]; num.textContent = (v > 0 ? "+" : "") + fr(v, 1) + " %"; num.style.color = v < 0 ? ROUGE : v === 0 ? SOFT : INK; }
+          tl.fromTo(o, { k: 0 }, { k: 11, duration: 2.6, ease: "power1.out", immediateRender: false }, 0); tl.fromTo(o, { k: 11 }, { k: L, duration: 1.8, ease: "power1.inOut", immediateRender: false }, 7.0); tl.eventCallback("onUpdate", upd);
+          tl.set(num, { opacity: 0 }, 0); tl.set(num, { opacity: 1 }, .05); o.k = 0; upd();
+          // « et vient de reculer de 0,2 % » : annotation FT sur le dernier point
+          source(s, "Source : Insee, PIB en volume, variation trimestrielle"); })();
+
+        // ===== 2. Générique « épisode 13 » (14,59 → 17,7) =====
+        (function () { var t0 = 14.59, s = sc(t0, 17.7); s.style.background = "#f2f2f4";
+          div(s, "<svg width='1080' height='1920' style='position:absolute; inset:0'><filter id='gr2'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='1080' height='1920' filter='url(#gr2)'/></svg>", "inset:0");
+          div(s, "", "inset:0; background:radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.1) 100%)");
+          var gg = svg(s, 0, 0, 1080, 1920), SE = window.SER;
+          function line(v, y0, y1, op, w, t, dur) { var lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), d = "";
+            v.forEach(function (x, i) { var XX = -20 + i / (v.length - 1) * 1120, YY = y1 - (Math.log(x) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (y1 - y0); d += (i ? "L" : "M") + XX.toFixed(1) + " " + YY.toFixed(1); });
+            draw(el(gg, "path", { d: d, fill: "none", stroke: "#7c96e6", "stroke-width": w, "stroke-opacity": op, "stroke-linejoin": "round" }), t, dur, "power1.out"); }
+          line(SE.vix, 60, 640, .75, 3.5, t0, 2.4); line(SE.ndx, 1180, 1880, .35, 3, t0 + .1, 2.6); line(SE.spx, 1250, 1860, .75, 3.5, t0, 2.6);
+          var blk = div(s, "", "left:0; right:0; margin:auto; width:max-content; top:720px");
+          var row = div(blk, "", "position:relative; font-family:Helv, Helvetica, sans-serif; font-size:78px; font-weight:700; letter-spacing:-.035em; line-height:1.15; color:#00194B; white-space:nowrap; text-align:left");
+          ["le", "guide", "de", "la", "culture"].forEach(function (w, k) { var sp = document.createElement("span"); sp.textContent = w + (k < 4 ? " " : ""); sp.style.display = "inline-block"; sp.style.whiteSpace = "pre"; sp.style.opacity = 0; row.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + [.4, .52, .72, .84, .95][k]); });
+          var box = div(blk, "", "position:relative; margin-top:10px; background:#00194B; text-align:center; padding:10px 0 22px; font-family:Plex; font-size:116px; font-weight:700; line-height:1; color:#fff");
+          "financière".split("").forEach(function (c, k) { var sp = document.createElement("span"); sp.textContent = c; sp.style.opacity = 0; box.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: .18, ease: "power1.out", immediateRender: false }, t0 + 1.35 + k * .035); });
+          box.style.clipPath = "inset(0 100% 0 0)";
+          tl.fromTo(box, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .5, ease: "power3.inOut", immediateRender: false }, t0 + 1.15);
+          var ep = div(blk, "épisode 13", "position:relative; margin-top:14px; text-align:right; font-family:Lora, serif; font-size:56px; font-weight:400; letter-spacing:.01em; color:#00194B; opacity:0");
+          tl.fromTo(ep, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + 2.1); })();
+
+        // ===== 3. « L'économie française recule » (17,7 → 19,49), fond bleu sombre =====
+        (function () { var s = sc(17.7, 19.49); s.style.background = NAVY;
+          rise(div(s, "Économie française", "left:0; right:0; top:700px; text-align:center; font-size:72px; font-weight:800; letter-spacing:-.04em", "a w"), 17.72, .35);
+          pop(div(s, "−0,2 %", "left:0; right:0; top:800px; text-align:center; font-size:200px; font-weight:800; letter-spacing:-.05em; line-height:1; opacity:0; color:" + ROUGE), 18.6); })();
+
+        // ===== 4. « Et pourtant, le CAC 40, lui, tient bon. Il n'a presque pas bougé depuis janvier » (19,49 → 23,62) =====
+        (function () { var s = sc(19.49, 23.62), R = window.RF.cac, L = R.length - 1, X = function (i) { return 100 + i / (L + 12) * 760; };
+          head(s, "CAC 40", "Bourse de Paris, en points", "+0,3 %", INK, 22.6);
+          var f = frame(s, 7400, 8900, [7500, 8000, 8500], function (v) { return fr(v); }); months(f.g, R, X);
+          draw(el(f.g, "path", { d: pth(R, X, f.Y, 0, L), fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }), 19.6, 1.8, "power1.inOut");
+          source(s, "Source : Yahoo Finance · depuis le 31 décembre 2025"); })();
+
+        // ===== 5. « vous n'achetez pas l'économie française. Moins d'un quart de leurs ventes en France » (23,62 → 30,24) =====
+        (function () { var s = sc(23.62, 30.24); s.style.background = "#f4f5f8";
+          rise(div(s, "CAC 40", "left:0; right:0; top:560px; text-align:center; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1"), 23.65, .35);
+          rise(div(s, "≠ économie française", "left:0; right:0; top:670px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.035em; color:" + SOFT + "; opacity:0"), 25.3, .35);
+          var bar = div(s, "", "left:100px; top:930px; width:880px; height:96px; border-radius:12px; background:" + GRIS + "; overflow:hidden; opacity:0"); fade(bar, 27.4, .3);
+          var fp = div(bar, "", "left:0; top:0; height:96px; width:211px; background:" + INK + "; transform-origin:0 50%; transform:scaleX(0)"); tl.fromTo(fp, { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out", immediateRender: false }, 28.4);
+          fade(div(s, "<div style='font-size:44px; font-weight:800'>France</div><div style='font-size:30px; font-weight:600; color:" + SOFT + "'>moins d'un quart</div>", "left:100px; top:1050px; opacity:0"), 28.9, .3);
+          fade(div(s, "<div style='font-size:44px; font-weight:800; color:" + SOFT + "'>Reste du monde</div>", "right:100px; top:1050px; text-align:right; opacity:0"), 29.4, .3);
+          source(s, "Ventes des entreprises du CAC 40, par zone"); })();
+
+        // ===== 6. Le duel GTT / Nexity (30,24 → 44,72), cours rebasés à 100 au 31 décembre =====
+        var RG = window.RF.gtt, RN = window.RF.nxi, LD = Math.min(RG.length, RN.length) - 1, XD = function (i) { return 100 + i / (LD + 75) * 760; };
+        var dz = sc(30.24, 44.72), fD = frame(dz, 40, 160, [100], function (v) { return "Base 100"; }); months(fD.g, RG, XD);
+        div(dz, "GTT et Nexity", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
+        div(dz, "Cours en base 100 au 31 décembre", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+        function reb(R, b) { return R.map(function (r) { return [r[0], r[1] / b * 100]; }); }
+        var G = reb(RG, 156.6), Nx = reb(RN, 8.975);
+        var pG0 = el(fD.g, "path", { d: pth(G, XD, fD.Y, 0, LD), fill: "none", stroke: GRIS, "stroke-width": 6, "stroke-linejoin": "round" }), pN0 = el(fD.g, "path", { d: pth(Nx, XD, fD.Y, 0, LD), fill: "none", stroke: GRIS, "stroke-width": 6, "stroke-linejoin": "round" });
+        // « Regardez la différence » : les deux courbes en gris, puis la vidéo du méthanier (31,41 → 36,98)
+        (function () { var s = sc(31.41, 36.98); s.style.background = NAVY;
+          rise(div(s, "GTT", "left:60px; top:320px; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1", "a w"), 31.45, .35);
+          fade(div(s, "Les cuves des navires qui transportent le gaz", "left:60px; top:440px; font-size:36px; font-weight:600; color:rgba(255,255,255,.7); opacity:0"), 32.6, .3);
+          fade(div(s, "Clients : les chantiers navals d'Asie", "left:60px; top:1330px; font-size:40px; font-weight:800; color:#fff; opacity:0"), 35.6, .3); })();
+        // « Son action a pris 21 % depuis janvier » : GTT en vert
+        draw(el(fD.g, "path", { d: pth(G, XD, fD.Y, 0, LD), fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 37.0, 1.0);
+        fade(div(dz, "<div style='font-size:44px; font-weight:800; color:" + VERTT + "'>GTT</div><div style='font-size:44px; font-weight:800; color:" + VERTT + "'>+21 %</div>", "left:" + (XD(LD) + 18) + "px; top:" + (fD.Y(G[LD][1]) - 50) + "px; line-height:1.05; opacity:0"), 38.0, .3);
+        // « Nexity, elle, construit des logements en France » : la vidéo du chantier (39,5 → 42,25), puis Nexity en rouge
+        (function () { var s = sc(39.5, 42.25, top); div(s, "", "inset:0; background:linear-gradient(180deg, rgba(0,10,30,.55) 0%, rgba(0,10,30,0) 45%)");
+          rise(div(s, "Nexity", "left:100px; top:300px; font-size:110px; font-weight:800; letter-spacing:-.045em", "a w"), 39.55, .35);
+          fade(div(s, "Promoteur immobilier, en France", "left:100px; top:440px; font-size:40px; font-weight:700; color:#fff; opacity:0"), 40.6, .3); })();
+        draw(el(fD.g, "path", { d: pth(Nx, XD, fD.Y, 0, LD), fill: "none", stroke: ROUGE, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 42.3, 1.0);
+        fade(div(dz, "<div style='font-size:44px; font-weight:800; color:" + ROUGE + "'>Nexity</div><div style='font-size:44px; font-weight:800; color:" + ROUGE + "'>−48 %</div>", "left:" + (XD(LD) + 18) + "px; top:" + (fD.Y(Nx[LD][1]) - 50) + "px; line-height:1.05; opacity:0"), 43.3, .3);
+        source(dz, "Source : Yahoo Finance · clôtures quotidiennes");
+        tl.set(dz, { opacity: 0 }, 31.41); tl.set(dz, { opacity: 1 }, 36.98); tl.set(dz, { opacity: 0 }, 39.5); tl.set(dz, { opacity: 1 }, 42.25);
+
+        // ===== 7. Eiffage (44,72 → 51,16) =====
+        (function () { var s = sc(44.72, 51.16), R = window.RF.fgr, L = R.length - 1, X = function (i) { return 100 + i / (L + 12) * 760; };
+          head(s, "Eiffage", "Près des deux tiers de l'activité en France", "−11 %", ROUGE, 49.8);
+          var f = frame(s, 95, 155, [100, 120, 140], function (v) { return v + " €"; }); months(f.g, R, X);
+          el(f.g, "path", { d: pth(R, X, f.Y, 0, L), fill: "none", stroke: GRIS, "stroke-width": 6, "stroke-linejoin": "round" });
+          draw(el(f.g, "path", { d: pth(R, X, f.Y, 0, L), fill: "none", stroke: ROUGE, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 48.7, 1.1);
+          source(s, "Source : Yahoo Finance · depuis le 31 décembre 2025"); })();
+
+        // ===== 8. LVMH et Hermès (51,16 → 59,07) =====
+        (function () { var s = sc(51.16, 59.07); s.style.background = "#f4f5f8";
+          div(s, "Le luxe aussi", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
+          div(s, "Variation de l'action depuis janvier", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+          [["LVMH", -38.5, 55.4, 600], ["Hermès", -40.8, 56.1, 820]].forEach(function (r) { var K = 18;
+            div(s, r[0], "left:100px; top:" + r[3] + "px; font-size:52px; font-weight:800; letter-spacing:-.03em");
+            div(s, "", "left:100px; top:" + (r[3] + 80) + "px; width:" + 50 * K + "px; height:84px; background:#e6e8ee");
+            var b = div(s, "", "left:100px; top:" + (r[3] + 80) + "px; width:" + (-r[1]) * K + "px; height:84px; background:" + ROUGE + "; transform-origin:0 50%; transform:scaleX(0)"); tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power2.out", immediateRender: false }, r[2]);
+            fade(div(s, fr(r[1], 0) + " %", "left:" + (100 + (-r[1]) * K + 22) + "px; top:" + (r[3] + 86) + "px; font-size:60px; font-weight:800; letter-spacing:-.04em; color:" + ROUGE + "; opacity:0"), r[2] + .3, .2); });
+          fade(div(s, "Ralentissement en Chine", "left:100px; top:1080px; font-size:40px; font-weight:700; color:" + SOFT + "; opacity:0"), 57.9, .3);
+          source(s, "Source : Yahoo Finance · depuis le 31 décembre 2025"); })();
+
+        // ===== 9. L'avis de la rédaction (59,07 → 69,2), fond bleu sombre =====
+        (function () { var s = sc(59.07, 69.2); s.style.background = NAVY;
+          rise(div(s, "Très sélectifs", "left:0; right:0; top:560px; text-align:center; font-size:120px; font-weight:800; letter-spacing:-.05em; line-height:1; opacity:0", "a w"), 63.0);
+          rise(div(s, "<span style='color:" + VERT + "'>On privilégie</span> l'international", "left:0; right:0; top:780px; text-align:center; font-size:60px; font-weight:800; letter-spacing:-.035em; opacity:0", "a w"), 64.1);
+          rise(div(s, "<span style='color:" + ROUGE + "'>On évite</span> le tout-France", "left:0; right:0; top:880px; text-align:center; font-size:60px; font-weight:800; letter-spacing:-.035em; opacity:0", "a w"), 67.0);
+          div(s, AMF, "top:1270px; text-align:center; color:rgba(255,255,255,.7); line-height:1.3", "src"); })();
+
+        // ===== 10. CTA (69,2 → fin) : commentez « GO » =====
+        (function () { var t0 = 69.2, s = sc(t0, 999); s.style.background = NAVY;
+          var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-financedata.png'></div>", "", "");
+          avt.id = "avatar";
+          tl.fromTo(avt, { opacity: 0, scale: .6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, t0 + .05);
+          var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
+          tl.fromTo(ring, { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut", immediateRender: false }, t0 + .1);
+          fade(div(s, "financedatafr", "left:0; right:0; top:730px; text-align:center; font-size:56px; font-weight:700; letter-spacing:-.04em; color:#fff; opacity:0"), t0 + .25);
+          var bar = div(s, "", "left:110px; top:880px; width:860px; height:110px; border-radius:55px; background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.18); opacity:0"); fade(bar, t0 + .4, .3); bar.setAttribute("data-layout-allow-overlap", "");
+          var ph = div(bar, "Ajouter un commentaire…", "left:48px; top:0; line-height:106px; font-size:36px; color:rgba(255,255,255,.45)");
+          var ty = div(bar, "", "left:48px; top:0; line-height:106px; font-size:44px; font-weight:700; color:#fff");
+          var pub = div(bar, "Publier", "right:44px; top:0; line-height:106px; font-size:36px; font-weight:700; color:#0095f6; opacity:.35");
+          tl.set(ph, { opacity: 0 }, 71.5); tl.set(ty, { textContent: "G" }, 71.5); tl.set(ty, { textContent: "GO" }, 71.62); tl.to(pub, { opacity: 1, duration: .1 }, 71.7);
+          tl.to(pub, { scale: .9, duration: .08 }, 72.2); tl.to(pub, { scale: 1, duration: .15 }, 72.28); tl.set(ty, { textContent: "" }, 72.3); tl.set(ph, { opacity: 1 }, 72.3); tl.to(pub, { opacity: .35, duration: .1 }, 72.3);
+          var cm = div(s, "<img src='assets/img/logo-financedata.png' style='position:absolute; left:0; top:0; width:84px; height:84px; border-radius:50%'><div style='position:absolute; left:110px; top:4px; font-size:30px; font-weight:700; color:#fff'>vous <span style='font-weight:400; color:rgba(255,255,255,.5)'>· à l'instant</span></div><div style='position:absolute; left:110px; top:44px; font-size:44px; font-weight:800; color:#fff'>GO</div><div style='position:absolute; right:0; top:22px; font-size:40px; color:#ff1744'>♥</div>", "left:120px; top:1060px; width:840px; height:100px; opacity:0");
+          tl.fromTo(cm, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out", immediateRender: false }, 72.35); })();
+
+        // ===== sous-titres : 3 mots max, « % » rétabli, masqués quand le texte est déjà à l'écran =====
+        var PCT = [10.1, 38.0, 49.8, 56.2];
+        var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
+        W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
+          if (/[,.?:!…]$/.test(t.w) || cur.length >= 3 || !W0[k + 1] || /^[A-ZÉ]/.test(W0[k + 1].w)) { groups.push(cur); cur = []; } });
+        var SKIP = [[14.5, 17.7], [62.6, 69.2], [69.2, 999]];
+        groups.forEach(function (gp, k) {
+          var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
+          if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
+          var d = div(top, "<span class='cap-box'>" + gp.map(function (t) { return t.w; }).join(" ") + "</span>", "", "cap-line");
+          tl.fromTo(d, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .1, ease: "power2.out", immediateRender: false }, Math.max(0, t0 - .06));
+          tl.set(d, { opacity: 0 }, Math.min(t1 - .07, gp[gp.length - 1].e + .6, END - .035));
+        });
+
+        tl.set({}, {}, END);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0); var cb = tl.eventCallback("onUpdate"); if (cb) cb();
+      })();
+    </script>
+  </body>
+</html>
