@@ -99,10 +99,6 @@
           tl.fromTo(o, { a: a0 }, { a: 60, duration: .7, ease: "none", immediateRender: false, onUpdate: upd }, 0);
           tl.to(o, { a: a1, duration: 2.3, ease: "power1.out", onUpdate: upd }, .7);
           o.a = a0 + .5; upd();
-          // « Et plus de 90 % de cette fortune » : le chiffre dans le vide à gauche de la courbe
-          var big = div(s, "90 %", "left:110px; top:660px; font-size:180px; font-weight:800; letter-spacing:-.06em; line-height:1; opacity:0; color:" + VERTT);
-          var cap = div(s, "de sa fortune", "left:120px; top:845px; font-size:44px; font-weight:700; opacity:0; color:" + INK);
-          tl.fromTo(big, { opacity: 0, scale: .8, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, 5.15); fade(cap, 5.9, .3);
           // « après ses 65 ans » : trait, texte et zone apparaissent ensemble
           var lb = div(s, "65 ans", "left:" + (zx + 16) + "px; top:" + (top0 + 30) + "px; font-size:40px; font-weight:800; letter-spacing:-.03em; opacity:0");
           tl.to([ln, lb], { opacity: 1, duration: .25 }, 8.2); tl.to(zone, { opacity: .12, duration: .35 }, 8.2);

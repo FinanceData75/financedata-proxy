@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "498d5e22-008d-413e-8241-b038508ab6cb",
-  "currentRevision": "b16be40b-a92c-42ea-aea5-684464f3965b",
+  "currentRevision": "5d28294b-54ea-4681-b244-248dcf77a12e",
   "pendingChanges": false,
   "files": {
     "assets/data.js": {
@@ -81,8 +81,8 @@
       "content": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/d7/d753eb8845e6e05621d8eb4f7e83c37b3e7066e5bae01629a340a4199ad0969b"
     },
     "index.html": {
-      "hash": "aad0ff35ec401665c64290d4ede1d7addb452b8768506cb38cdcd67c665a7f20",
-      "content": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/aa/aad0ff35ec401665c64290d4ede1d7addb452b8768506cb38cdcd67c665a7f20"
+      "hash": "cb07e1b0c5c7d84790a16b4419e827e85e8a116a383c9a78442c023f0bcabe41",
+      "content": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/cb/cb07e1b0c5c7d84790a16b4419e827e85e8a116a383c9a78442c023f0bcabe41"
     },
     "script.md": {
       "hash": "980cd121ff2d9a210a1ffd8b4e1a3e411eb101b99cbc71526f132508f00c0e0d",
@@ -173,8 +173,8 @@
       "content": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/c6/c611bfa083d4ed2484d979c3d73b843b2aa1ac6666e92eebd88abd89c132d346"
     },
     "apercu-hook-fortune.png": {
-      "hash": "efbfd558775a91a3398e74be56c65151cc5357a1e44e2d4cfc13414dee3a80af",
-      "content": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/ef/efbfd558775a91a3398e74be56c65151cc5357a1e44e2d4cfc13414dee3a80af"
+      "hash": "06ac5d88a78a0b4880bbe1eaec51ce4c7adde3d9ba22237488cd9a1ed6b4fd51",
+      "content": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/06/06ac5d88a78a0b4880bbe1eaec51ce4c7adde3d9ba22237488cd9a1ed6b4fd51"
     }
   },
   "revisions": {
@@ -599,12 +599,31 @@
           "after": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/aa/aad0ff35ec401665c64290d4ede1d7addb452b8768506cb38cdcd67c665a7f20"
         }
       }
+    },
+    "5d28294b-54ea-4681-b244-248dcf77a12e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796231227305,
+      "endedAt": 1796231227310,
+      "files": {
+        "apercu-hook-fortune.png": {
+          "before": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/ef/efbfd558775a91a3398e74be56c65151cc5357a1e44e2d4cfc13414dee3a80af",
+          "after": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/06/06ac5d88a78a0b4880bbe1eaec51ce4c7adde3d9ba22237488cd9a1ed6b4fd51"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/aa/aad0ff35ec401665c64290d4ede1d7addb452b8768506cb38cdcd67c665a7f20",
+          "after": "/root/.cache/hyperframes/history/498d5e22-008d-413e-8241-b038508ab6cb/blobs/cb/cb07e1b0c5c7d84790a16b4419e827e85e8a116a383c9a78442c023f0bcabe41"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "44989b4f-4659-4e5b-8cd9-06bcd13a8029",
-      "id": "54835bc2-0b1c-473c-9439-c88e7a684c66"
+      "revision": "5d28294b-54ea-4681-b244-248dcf77a12e",
+      "id": "9b6d3e8c-31b7-475e-baa0-6140bd88c60a"
     },
     "revisions": {
       "230c70f1-b7be-46fb-a9fe-7ff2ee639148": [
@@ -990,7 +1009,6 @@
         {
           "id": "c3f29351-38d5-447d-9451-df2eb193004c",
           "scope": "project",
-          "report": "/home/user/financedata-proxy/reel-buffett/.hyperframes/artifacts/checks/c3f29351-38d5-447d-9451-df2eb193004c.json",
           "metadata": {
             "ok": false,
             "browserSkipped": false,
@@ -1020,12 +1038,13 @@
           "revision": "0ff24a7a-cc8c-4d15-a1b9-eff0022d0b0f",
           "inputFingerprint": "dd8990f3256c4c6ba11582cd1b22c9bd18d71d9aeed8640efe92d6038d2bdf03",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "0f09fd43-916d-4db9-88b2-4032080ad7eb"
         },
         {
           "id": "520051d1-0226-4438-b453-531508ca5477",
           "scope": "project",
-          "report": "/home/user/financedata-proxy/reel-buffett/.hyperframes/artifacts/checks/520051d1-0226-4438-b453-531508ca5477.json",
           "metadata": {
             "ok": false,
             "browserSkipped": false,
@@ -1055,14 +1074,15 @@
           "revision": "0ff24a7a-cc8c-4d15-a1b9-eff0022d0b0f",
           "inputFingerprint": "dd8990f3256c4c6ba11582cd1b22c9bd18d71d9aeed8640efe92d6038d2bdf03",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "0f09fd43-916d-4db9-88b2-4032080ad7eb"
         }
       ],
       "44989b4f-4659-4e5b-8cd9-06bcd13a8029": [
         {
           "id": "54835bc2-0b1c-473c-9439-c88e7a684c66",
           "scope": "project",
-          "report": "/home/user/financedata-proxy/reel-buffett/.hyperframes/artifacts/checks/54835bc2-0b1c-473c-9439-c88e7a684c66.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -1091,6 +1111,45 @@
           "contentHash": "a9673218134c5314705b7a3751f642c4a752511dd085414a4e839f58783324cf",
           "revision": "44989b4f-4659-4e5b-8cd9-06bcd13a8029",
           "inputFingerprint": "e420ddb3818e99a238f89dcb2e96825a4fe777e9a316714ee7a8d09185f8817e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "0f09fd43-916d-4db9-88b2-4032080ad7eb"
+        }
+      ],
+      "5d28294b-54ea-4681-b244-248dcf77a12e": [
+        {
+          "id": "9b6d3e8c-31b7-475e-baa0-6140bd88c60a",
+          "scope": "project",
+          "report": "/home/user/financedata-proxy/reel-buffett/.hyperframes/artifacts/checks/9b6d3e8c-31b7-475e-baa0-6140bd88c60a.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796231239293,
+          "contentHash": "b6def893272e9c65a6187454ec138b89bfa3e53c058c911d12a0de02f055d625",
+          "revision": "5d28294b-54ea-4681-b244-248dcf77a12e",
+          "inputFingerprint": "d5ee69eaf7c8d00dd381880f5ce299072fc408d03c38790a7ca88305613ea770",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -3406,15 +3465,15 @@
   },
   "renders": {
     "latest": {
-      "id": "23a5b2bd-0ad8-48c9-ae9c-69661e9f231a",
-      "completedAt": 1796230025864,
+      "id": "0f09fd43-916d-4db9-88b2-4032080ad7eb",
+      "completedAt": 1796231427994,
       "output": "/tmp/claude-0/-home-user-financedata-proxy/683251fa-d72d-587a-a53e-44421a2ba4c7/scratchpad/ep14/full.mp4",
       "status": "completed",
-      "revision": "1bf825aa-7563-44e2-8a57-258dc0d9a20b"
+      "revision": "5d28294b-54ea-4681-b244-248dcf77a12e"
     },
     "retainedRevisions": [
-      "1bf825aa-7563-44e2-8a57-258dc0d9a20b",
-      "2c90c724-ef85-4d09-a307-05b76623dc1b"
+      "5d28294b-54ea-4681-b244-248dcf77a12e",
+      "1bf825aa-7563-44e2-8a57-258dc0d9a20b"
     ]
   },
   "pendingArtifactCleanup": []
