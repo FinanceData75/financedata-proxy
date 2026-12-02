@@ -32,6 +32,7 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="73.5" data-width="1080" data-height="1920">
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="73.5" data-track-index="1"></audio>
       <div id="stage" class="clip" data-start="0" data-duration="73.5" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
+      <video id="v-assemblee" class="clip" src="assets/video/assemblee.mp4" data-start="4.9" data-duration="2.35" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:653px; width:960px; height:614px; border-radius:20px; object-fit:cover"></video>
       <div id="top" class="clip" data-start="0" data-duration="73.5" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -59,29 +60,34 @@
           if (small) fade(div(s, small, "left:100px; top:405px; font-size:44px; font-weight:700; letter-spacing:-.02em; color:rgba(255,255,255,.85); opacity:0"), t2 || t + .2, .3); }
 
         // ================= HOOK =================
-        // « Warren Buffett s'en est allé hier, à 96 ans » : son portrait, fixe
-        (function () { var s = photo(0, 2.96, "buffett.jpg", "linear-gradient(180deg, rgba(0,10,30,.55) 0%, rgba(0,10,30,0) 35%, rgba(0,10,30,0) 70%, rgba(0,10,30,.4) 100%)");
-          div(s, "Warren Buffett", "left:100px; top:290px; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1", "a w");
-          rise(div(s, "1930 – 2026", "left:100px; top:405px; font-size:52px; font-weight:600; letter-spacing:-.02em; color:rgba(255,255,255,.85); opacity:0; font-family:Lora, serif"), 1.9, .4);
-          div(s, "Photo : Mark Hirschey, CC BY-SA 2.0", "left:0; right:40px; top:1860px; text-align:right; font-size:20px; color:rgba(255,255,255,.7)"); })();
+        // « Warren Buffett s'en est allé hier, à 96 ans » : deux portraits fixes, sans texte
+        sc(0, 1.3).appendChild(div(st, "<img src='assets/img/buffett-portrait.jpg' style='width:1080px; height:1920px; display:block'>", "inset:0"));
+        sc(1.3, 2.96).appendChild(div(st, "<img src='assets/img/buffett-portrait2.jpg' style='width:1080px; height:1920px; display:block'>", "inset:0"));
 
-        // « Et regardez bien cette courbe […] 1 000 dollars confiés à Buffett en 1965 valent aujourd'hui plus de 50 millions » : Berkshire depuis 1965 (échelle logarithmique)
+        // « Et regardez bien cette courbe » : Berkshire depuis 1965 (échelle logarithmique), qui se dessine en deux temps
         (function () { var s = sc(2.96, 12.2), R = window.BRK, L = R.length - 1, LG = Math.log10, lo = LG(8), hi = LG(2000000);
           var yr = function (d) { return +d.slice(0, 4) + (+d.slice(5, 7) - 1) / 12; }, x0 = 1965.9, x1 = 2031;
           var X = function (i) { return 100 + (yr(R[i][0]) - x0) / (x1 - x0) * 760; }, Y = function (v) { return 560 + 640 - (LG(v) - lo) / (hi - lo) * 640; }, g = svg(s, 0, 0, 1080, 1920);
           div(s, "Berkshire Hathaway", "left:100px; top:290px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1");
-          div(s, "Valeur de 1 000 $ placés en 1965", "left:100px; top:380px; font-size:34px; font-weight:500; color:" + SOFT);
+          div(s, "1 000 $ placés en 1965", "left:100px; top:380px; font-size:34px; font-weight:500; color:" + SOFT);
           [10, 1000, 100000].forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v) + " $"); });
           el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
           [1970, 1980, 1990, 2000, 2010, 2020].forEach(function (y) { var x = 100 + (y - x0) / (x1 - x0) * 760; el(g, "text", { x: x, y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, String(y)); });
           var d = ""; R.forEach(function (r, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
-          draw(el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 3.1, 4.0, "power1.in");
-          // le chiffre qui suit la courbe : valeur de 1 000 $ placés à 12 $ l'action fin 1965
-          var num = div(s, "", "right:100px; top:470px; font-size:64px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + VERTT);
-          var o = { k: 0 }; function upd() { var i = Math.min(L, Math.max(0, Math.round(o.k))), v = 1000 / 12 * R[i][1];
-            num.textContent = v >= 1e6 ? fr(v / 1e6, 1) + " millions $" : fr(v) + " $"; }
-          tl.fromTo(o, { k: 0 }, { k: L, duration: 4.0, ease: "power1.in", immediateRender: false }, 3.1); tl.eventCallback("onUpdate", upd); o.k = 0; upd();
-          source(s, "Source : Berkshire Hathaway (1965-1980, prix de fin d'année), Yahoo Finance depuis 1985"); })();
+          var cid = "rv", cp = el(el(g, "defs", {}), "clipPath", { id: cid }), rc = el(cp, "rect", { x: 0, y: 0, width: 100, height: 1920 });
+          el(el(g, "g", { "clip-path": "url(#" + cid + ")" }), "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" });
+          // le chiffre qui suit le bout de la courbe : valeur de 1 000 $ placés à 12 $ l'action fin 1965
+          var num = div(s, "", "right:100px; top:460px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + VERTT);
+          var o = { x: 100 }; function upd() { rc.setAttribute("width", o.x + 6); var i = 0; for (var k = 0; k <= L; k++) if (X(k) <= o.x) i = k; var v = 1000 / 12 * R[i][1];
+            num.textContent = v >= 1e6 ? fr(v / 1e6, 1) + " M$" : fr(v) + " $"; }
+          var xMid = 100 + (1992 - x0) / (x1 - x0) * 760, xEnd = X(L);
+          tl.fromTo(o, { x: 100 }, { x: xMid, duration: 1.9, ease: "power1.inOut", immediateRender: false }, 3.0);
+          tl.fromTo(o, { x: xMid }, { x: xEnd, duration: 4.2, ease: "power1.in", immediateRender: false }, 7.25);
+          tl.eventCallback("onUpdate", upd); o.x = 100; upd();
+          source(s, "Source : Berkshire Hathaway, Yahoo Finance"); })();
+
+        // « C'est pour elle qu'on l'appelle le meilleur investisseur de tous les temps » : l'assemblée générale de Berkshire, salle comble
+        (function () { var s = sc(4.9, 7.25); s.style.background = NAVY; })();
 
         // ===== « Pendant soixante ans, il a fait près de 20 % par an. C'est deux fois mieux que la Bourse américaine » =====
         (function () { var s = sc(12.2, 17.97); s.style.background = "#f4f5f8";
