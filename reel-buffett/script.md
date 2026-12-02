@@ -18,4 +18,4 @@ Le problème, c'est que la plupart des investisseurs font l'inverse. Ils achète
 
 Pour nous, c'est la plus grande leçon qu'il nous laisse. La patience bat presque toujours l'intelligence.
 
-Commentez « GO » pour recevoir notre analyse de mardi et les entreprises qu'on surveille.
+Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
