@@ -75,7 +75,7 @@
 
         // ================= HOOK (voix v4) : la fortune de Buffett selon son âge, qui se trace dès la première image (0 → 12,01) =================
         // estimations en dollars courants : biographies avant 1982, puis classements Forbes (voir script.md)
-        (function () { var s = sc(0, 12.01);
+        (function () { var s = sc(0, 9.42);
           var F = [[19, 1e4], [21, 2e4], [26, 1.4e5], [30, 1e6], [35, 7e6], [39, 2.5e7], [47, 6.7e7], [56, 1.4e9], [60, 3.8e9], [65, 12e9], [66, 17e9], [70, 25.6e9], [72, 36e9], [78, 62e9], [80, 47e9], [85, 72.7e9], [88, 84e9], [90, 67.5e9], [92, 118e9], [94, 133e9], [95, 150e9], [96, 150e9]];
           var a0 = 19, a1 = 96, top0 = 560, base = 1200, hi = 160e9;
           var X = function (a) { return 100 + (a - a0) / (a1 - a0) * 760; }, Y = function (v) { return base - v / hi * (base - top0); };
@@ -84,7 +84,7 @@
           T(s, "Warren Buffett"); ST(s, "Sa fortune selon son âge");
           [50e9, 100e9, 150e9].forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v / 1e9) + " Md$"); });
           // zone « après 65 ans » + trait FT, posés avant la courbe pour rester dessous
-          var zx = X(65), zone = el(g, "rect", { x: zx, y: top0 + 20, width: X(a1) + 10 - zx, height: base - top0 - 20, fill: VERT, opacity: 0 });
+          var zx = X(65), zone = el(g, "rect", { x: zx, y: top0 + 20, width: X(a1) + 10 - zx, height: base - top0 - 20, fill: GRIS, opacity: 0 });
           var ln = el(g, "line", { x1: zx, x2: zx, y1: top0 + 20, y2: base, stroke: INK, "stroke-width": 2.5, opacity: 0 });
           el(g, "line", { x1: 100, x2: 980, y1: base, y2: base, stroke: INK, "stroke-width": 2.5 });
           [20, 40, 60, 80].forEach(function (a) { el(g, "text", { x: X(a), y: base + 50, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, a + " ans"); });
@@ -101,8 +101,11 @@
           o.a = a0 + .5; upd();
           // « après ses 65 ans » : trait, texte et zone apparaissent ensemble
           var lb = div(s, "65 ans", "left:" + (zx + 16) + "px; top:" + (top0 + 30) + "px; font-size:40px; font-weight:800; letter-spacing:-.03em; opacity:0");
-          tl.to([ln, lb], { opacity: 1, duration: .25 }, 8.2); tl.to(zone, { opacity: .12, duration: .35 }, 8.2);
+          tl.to(zone, { opacity: .45, duration: .35 }, 5.15); tl.to([ln, lb], { opacity: 1, duration: .25 }, 8.2);
           source(s, "Sources : Forbes, biographies de Warren Buffett (estimations)"); })();
+        // « grâce à une méthode très simple que vous pouvez appliquer vous aussi » (9,42 → 12,01) : deux portraits fixes
+        img(sc(9.42, 10.7), "buffett-portrait.jpg");
+        img(sc(10.7, 12.01), "buffett-portrait2.jpg");
 
         // « Pendant soixante ans, près de 20 % par an en Bourse. C'est deux fois mieux que l'indice de la Bourse américaine » (12,01 → 18,94)
         (function () { var s = sc(12.01, 18.94); s.style.background = "#f4f5f8";
