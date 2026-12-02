@@ -8,7 +8,7 @@
     <script src="assets/data.js"></script>
     <style>
       /* Reel Warren Buffett (73,5 s) : photo de Buffett, puis la courbe de Berkshire Hathaway depuis 1965, ses meilleurs coups et sa méthode.
-         Photos réelles (Wikimedia Commons), graphiques éditoriaux, annotations style FT. */
+         Photos et vidéos réelles, graphiques éditoriaux, annotations style FT. */
       @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
       @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf"); font-weight: 400 700; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,7 +32,9 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="73.5" data-width="1080" data-height="1920">
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="73.5" data-track-index="1"></audio>
       <div id="stage" class="clip" data-start="0" data-duration="73.5" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
-      <video id="v-assemblee" class="clip" src="assets/video/assemblee.mp4" data-start="4.9" data-duration="2.35" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:653px; width:960px; height:614px; border-radius:20px; object-fit:cover"></video>
+      <video id="v-coca" class="clip" src="assets/video/coca.mp4" data-start="23.46" data-duration="6.25" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-byd" class="clip" src="assets/video/byd.mp4" data-start="35.45" data-duration="5.66" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:520px; width:960px; height:760px; object-fit:cover"></video>
+      <video id="v-foule" class="clip" src="assets/video/assemblee.mp4" data-start="57.55" data-duration="2.5" data-track-index="3" muted playsinline style="position:absolute; left:60px; top:560px; width:960px; height:614px; object-fit:cover"></video>
       <div id="top" class="clip" data-start="0" data-duration="73.5" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -64,40 +66,38 @@
         sc(0, 1.3).appendChild(div(st, "<img src='assets/img/buffett-portrait.jpg' style='width:1080px; height:1920px; display:block'>", "inset:0"));
         sc(1.3, 2.96).appendChild(div(st, "<img src='assets/img/buffett-portrait2.jpg' style='width:1080px; height:1920px; display:block'>", "inset:0"));
 
-        // « Et regardez bien cette courbe » : Berkshire depuis 1965 (échelle logarithmique), qui se dessine en deux temps
-        (function () { var s = sc(2.96, 12.2), R = window.BRK, L = R.length - 1, LG = Math.log10, lo = LG(8), hi = LG(2000000);
+        // « Et regardez bien cette courbe » : Berkshire depuis 1965 (échelle linéaire), qui se dessine d'un trait
+        (function () { var s = sc(2.96, 12.2), R = window.BRK, L = R.length - 1, K = 1000 / 12, hi = 80e6;
           var yr = function (d) { return +d.slice(0, 4) + (+d.slice(5, 7) - 1) / 12; }, x0 = 1965.9, x1 = 2031;
-          var X = function (i) { return 100 + (yr(R[i][0]) - x0) / (x1 - x0) * 760; }, Y = function (v) { return 560 + 640 - (LG(v) - lo) / (hi - lo) * 640; }, g = svg(s, 0, 0, 1080, 1920);
+          var X = function (i) { return 100 + (yr(R[i][0]) - x0) / (x1 - x0) * 760; }, Y = function (v) { return 560 + 640 - v / hi * 640; }, g = svg(s, 0, 0, 1080, 1920);
           div(s, "Berkshire Hathaway", "left:100px; top:290px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1");
           div(s, "1 000 $ placés en 1965", "left:100px; top:380px; font-size:34px; font-weight:500; color:" + SOFT);
-          [10, 1000, 100000].forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v) + " $"); });
+          [20e6, 40e6, 60e6].forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v / 1e6) + " M$"); });
           el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
           [1970, 1980, 1990, 2000, 2010, 2020].forEach(function (y) { var x = 100 + (y - x0) / (x1 - x0) * 760; el(g, "text", { x: x, y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, String(y)); });
-          var d = ""; R.forEach(function (r, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
+          var d = ""; R.forEach(function (r, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(K * r[1]).toFixed(1); });
           var cid = "rv", cp = el(el(g, "defs", {}), "clipPath", { id: cid }), rc = el(cp, "rect", { x: 0, y: 0, width: 100, height: 1920 });
           el(el(g, "g", { "clip-path": "url(#" + cid + ")" }), "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" });
           // le chiffre qui suit le bout de la courbe : valeur de 1 000 $ placés à 12 $ l'action fin 1965
           var num = div(s, "", "right:100px; top:460px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + VERTT);
           var o = { x: 100 }; function upd() { rc.setAttribute("width", o.x + 6); var i = 0; for (var k = 0; k <= L; k++) if (X(k) <= o.x) i = k; var v = 1000 / 12 * R[i][1];
             num.textContent = v >= 1e6 ? fr(v / 1e6, 1) + " M$" : fr(v) + " $"; }
-          var xMid = 100 + (1992 - x0) / (x1 - x0) * 760, xEnd = X(L);
-          tl.fromTo(o, { x: 100 }, { x: xMid, duration: 1.9, ease: "power1.inOut", immediateRender: false }, 3.0);
-          tl.fromTo(o, { x: xMid }, { x: xEnd, duration: 4.2, ease: "power1.in", immediateRender: false }, 7.25);
+          tl.fromTo(o, { x: 100 }, { x: X(L), duration: 8.3, ease: "power1.inOut", immediateRender: false }, 3.1);
           tl.eventCallback("onUpdate", upd); o.x = 100; upd();
           source(s, "Source : Berkshire Hathaway, Yahoo Finance"); })();
 
         // « C'est pour elle qu'on l'appelle le meilleur investisseur de tous les temps » : l'assemblée générale de Berkshire, salle comble
-        (function () { var s = sc(4.9, 7.25); s.style.background = NAVY; })();
 
         // ===== « Pendant soixante ans, il a fait près de 20 % par an. C'est deux fois mieux que la Bourse américaine » =====
         (function () { var s = sc(12.2, 17.97); s.style.background = "#f4f5f8";
           div(s, "Rendement par an", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
           div(s, "Moyenne de 1965 à 2024", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
-          [["Warren Buffett", "Berkshire Hathaway", 19.9, VERT, 13.8, 600], ["Bourse américaine", "S&P 500, dividendes inclus", 10.4, INK, 15.4, 860]].forEach(function (r) { var K = 34;
-            div(s, r[0], "left:100px; top:" + r[5] + "px; font-size:48px; font-weight:800; letter-spacing:-.03em");
-            div(s, r[1], "left:100px; top:" + (r[5] + 60) + "px; font-size:28px; font-weight:600; color:" + SOFT);
-            var b = div(s, "", "left:100px; top:" + (r[5] + 110) + "px; width:" + r[2] * K + "px; height:84px; background:" + r[3] + "; transform-origin:0 50%; transform:scaleX(0)"); tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out", immediateRender: false }, r[4]);
-            fade(div(s, fr(r[2], 1) + " %", "left:" + (100 + r[2] * K + 22) + "px; top:" + (r[5] + 114) + "px; font-size:60px; font-weight:800; letter-spacing:-.04em; color:" + (r[3] === VERT ? VERTT : INK) + "; opacity:0"), r[4] + .35, .2); });
+          var base = 1180, K = 26;
+          [["Warren Buffett", 19.9, VERT, 13.8, 200], ["Bourse américaine", 10.4, INK, 15.4, 600]].forEach(function (r) { var h = r[1] * K;
+            var b = div(s, "", "left:" + r[4] + "px; top:" + (base - h) + "px; width:280px; height:" + h + "px; background:" + r[2] + "; transform-origin:50% 100%; transform:scaleY(0)"); tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power2.out", immediateRender: false }, r[3]);
+            fade(div(s, fr(r[1], 1) + " %", "left:" + r[4] + "px; width:280px; text-align:center; top:" + (base - h - 86) + "px; font-size:64px; font-weight:800; letter-spacing:-.04em; color:" + (r[2] === VERT ? VERTT : INK) + "; opacity:0"), r[3] + .4, .2);
+            div(s, r[0], "left:" + (r[4] - 40) + "px; width:360px; text-align:center; top:" + (base + 24) + "px; font-size:38px; font-weight:800; letter-spacing:-.03em"); });
+          div(s, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
           source(s, "Source : lettre aux actionnaires de Berkshire Hathaway, 2024"); })();
 
         // ===== « Et ses meilleurs coups reposent sur une méthode très simple. Acheter de grandes entreprises au moment où tout le monde a peur » =====
@@ -106,53 +106,68 @@
           rise(div(s, "Acheter de grandes entreprises", "left:0; right:0; top:730px; text-align:center; font-size:66px; font-weight:800; letter-spacing:-.04em; opacity:0", "a w"), 20.4);
           rise(div(s, "quand tout le monde<br>a <span style='color:" + ROUGE + "'>peur</span>", "left:0; right:0; top:830px; text-align:center; font-size:104px; font-weight:800; letter-spacing:-.05em; line-height:1.02; opacity:0", "a w"), 22.5); })();
 
-        // ===== Coca-Cola, 1988 (23,46 → 32,26) =====
-        (function () { var s = photo(23.46, 32.26, "coca.jpg");
-          title(s, "Coca-Cola", "1988, juste après un krach", 23.5, 24.6);
-          pop(div(s, "<span class='pill' style='background:#fff; color:" + INK + "; font-size:56px'>1,3 milliard $</span>", "left:94px; top:500px; opacity:0; transform-origin:0 50%"), 27.8);
-          pop(div(s, "<span class='pill' style='background:" + VERT + "; color:#fff; font-size:56px'>≈ ×30 aujourd'hui</span>", "left:94px; top:600px; opacity:0; transform-origin:0 50%"), 31.1); })();
+        // barres verticales sur fond blanc : rows = [libellé, valeur, couleur, t, x, texte]
+        function bars(s, rows, base, K) { rows.forEach(function (r) { var h = Math.max(r[1] * K, 6);
+            var b = div(s, "", "left:" + r[4] + "px; top:" + (base - h) + "px; width:280px; height:" + h + "px; background:" + r[2] + "; transform-origin:50% 100%; transform:scaleY(0)"); tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power2.out", immediateRender: false }, r[3]);
+            fade(div(s, r[5], "left:" + (r[4] - 40) + "px; width:360px; text-align:center; top:" + (base - h - 86) + "px; font-size:64px; font-weight:800; letter-spacing:-.04em; color:" + (r[2] === VERT ? VERTT : INK) + "; opacity:0"), r[3] + .4, .2);
+            div(s, r[0], "left:" + (r[4] - 40) + "px; width:360px; text-align:center; top:" + (base + 24) + "px; font-size:38px; font-weight:800; letter-spacing:-.03em"); });
+          div(s, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK); }
+        var SHADOW = "text-shadow:0 2px 24px rgba(0,0,0,.45)";
+
+        // ===== Coca-Cola, 1988 (23,46 → 29,71) : chaîne d'embouteillage plein écran (vidéo piste 3), texte au-dessus =====
+        (function () { var s = sc(23.46, 29.71, top);
+          div(s, "", "left:0; right:0; top:0; height:760px; background:linear-gradient(180deg, rgba(0,10,30,.6), rgba(0,10,30,0))");
+          rise(div(s, "Coca-Cola, 1988", "left:100px; top:290px; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; opacity:0; " + SHADOW, "a w"), 26.85, .35);
+          rise(div(s, "1,3 milliard $", "left:100px; top:410px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1; opacity:0; " + SHADOW, "a w"), 27.75, .35); })();
+        // « Sa part vaut aujourd'hui près de 30 fois sa mise » (29,71 → 32,26) : le multiple qui compte
+        (function () { var s = sc(29.71, 32.26);
+          div(s, "Coca-Cola", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
+          div(s, "Valeur de sa part aujourd'hui", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+          var n = div(s, "×1", "left:0; right:0; top:640px; text-align:center; font-size:300px; font-weight:800; letter-spacing:-.06em; line-height:1; color:" + VERTT);
+          var o = { v: 1 }; tl.fromTo(o, { v: 1 }, { v: 30, duration: 1.2, ease: "power2.out", immediateRender: false, onUpdate: function () { n.textContent = "×" + Math.round(o.v); } }, 29.8);
+          div(s, "sa mise de 1988", "left:0; right:0; top:960px; text-align:center; font-size:48px; font-weight:700; color:" + SOFT);
+          source(s, "Sources : Berkshire Hathaway, Yahoo Finance"); })();
 
         // ===== Septembre 2008, Lehman Brothers s'effondre (32,26 → 35,45) =====
         (function () { var s = photo(32.26, 35.45, "lehman.jpg", "linear-gradient(180deg, rgba(0,10,30,.55) 0%, rgba(0,10,30,.1) 45%)");
-          title(s, "Septembre 2008", "Lehman Brothers s'effondre", 32.3, 34.2); })();
+          title(s, "Septembre 2008", null, 32.3); })();
 
-        // ===== BYD (35,45 → 43,47) =====
-        (function () { var s = photo(35.45, 43.47, "byd.jpg");
-          title(s, "BYD", "Batteries et voitures, Chine", 35.5, 38.8);
-          pop(div(s, "<span class='pill' style='background:#fff; color:" + INK + "; font-size:56px'>230 millions $</span>", "left:94px; top:500px; opacity:0; transform-origin:0 50%"), 36.1);
-          pop(div(s, "<span class='pill' style='background:" + VERT + "; color:#fff; font-size:56px'>plus de 8 milliards $</span>", "left:94px; top:600px; opacity:0; transform-origin:0 50%"), 42.6); })();
+        // ===== BYD (35,45 → 41,11) : fond bleu, vidéo du parc de voitures en carte =====
+        (function () { var s = sc(35.45, 41.11); s.style.background = NAVY;
+          rise(div(s, "BYD", "left:100px; top:290px; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; opacity:0", "a w"), 37.5, .35);
+          fade(div(s, "Batteries et voitures électriques", "left:100px; top:405px; font-size:44px; font-weight:700; color:rgba(255,255,255,.8); opacity:0"), 38.6, .3); })();
+        // « Sa part a valu jusqu'à plus de 8 milliards » (41,11 → 43,47)
+        (function () { var s = sc(41.11, 43.47);
+          div(s, "BYD", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
+          div(s, "Participation de Berkshire", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+          bars(s, [["Investi en 2008", .23, INK, 41.2, 200, "0,23 Md$"], ["Au plus haut", 8, VERT, 42.5, 600, "8 Md$"]], 1180, 70);
+          source(s, "Sources : Berkshire Hathaway, Reuters"); })();
 
         // ===== Apple, 2016 (43,47 → 47,7) =====
         (function () { var s = photo(43.47, 47.7, "apple.jpg", "linear-gradient(180deg, rgba(0,10,30,.75) 0%, rgba(0,10,30,.35) 35%, rgba(0,10,30,0) 55%)");
-          title(s, "Apple, 2016", "Les ventes d'iPhone reculent", 43.6, 44.9); })();
+          title(s, "Apple, 2016", null, 43.6); })();
         // « Environ 30 milliards investis, qui ont valu jusqu'à plus de 170 milliards » (47,7 → 52,1)
-        (function () { var s = sc(47.7, 52.1); s.style.background = "#f4f5f8";
+        (function () { var s = sc(47.7, 52.1);
           div(s, "Apple", "left:100px; top:290px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1");
-          div(s, "Participation de Berkshire, en milliards de dollars", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
-          [["Investi", 31, INK, 48.0, 600], ["Valeur au plus haut", 174, VERT, 50.6, 860]].forEach(function (r) { var K = 3.9;
-            div(s, r[0], "left:100px; top:" + r[4] + "px; font-size:48px; font-weight:800; letter-spacing:-.03em");
-            var b = div(s, "", "left:100px; top:" + (r[4] + 70) + "px; width:" + r[1] * K + "px; height:84px; background:" + r[2] + "; transform-origin:0 50%; transform:scaleX(0)"); tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out", immediateRender: false }, r[3]);
-            fade(div(s, "≈ " + r[1], "left:" + (100 + r[1] * K + 22) + "px; top:" + (r[4] + 74) + "px; font-size:60px; font-weight:800; letter-spacing:-.04em; color:" + (r[2] === VERT ? VERTT : INK) + "; opacity:0"), r[3] + .35, .2); });
-          source(s, "Sources : rapports de Berkshire Hathaway, coût d'achat et valeur fin 2023"); })();
+          div(s, "Participation de Berkshire", "left:100px; top:390px; font-size:34px; font-weight:500; color:" + SOFT);
+          bars(s, [["Investi", 31, INK, 48.0, 200, "31 Md$"], ["Au plus haut", 174, VERT, 50.6, 600, "174 Md$"]], 1180, 3.9);
+          source(s, "Sources : rapports de Berkshire Hathaway, valeur fin 2023"); })();
 
         // ===== La citation (52,1 → 57,55), fond bleu sombre =====
         (function () { var s = sc(52.1, 57.55); s.style.background = NAVY;
-          fade(div(s, "Sa règle d'or", "left:100px; top:560px; font-size:44px; font-weight:700; color:" + OR2), 52.15, .3);
           rise(div(s, "« Soyez craintif quand les autres sont avides,", "left:100px; right:100px; top:650px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1.08; opacity:0", "a w"), 53.5);
           rise(div(s, "et avide quand les autres ont peur. »", "left:100px; right:100px; top:890px; font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1.08; opacity:0; color:" + OR2), 55.9);
           fade(div(s, "Warren Buffett", "left:100px; top:1110px; font-size:36px; font-weight:600; color:rgba(255,255,255,.7); opacity:0"), 56.6, .3); })();
 
-        // ===== « la plupart des investisseurs font l'inverse » (57,55 → 62,98) =====
-        (function () { var s = sc(57.55, 62.98); s.style.background = "#f4f5f8";
-          rise(div(s, "La plupart des investisseurs", "left:0; right:0; top:600px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em"), 57.6, .35);
-          rise(div(s, "achètent dans <span style='color:" + VERTT + "'>l'euphorie</span>", "left:0; right:0; top:740px; text-align:center; font-size:76px; font-weight:800; letter-spacing:-.045em; opacity:0"), 60.7);
-          rise(div(s, "vendent dans <span style='color:" + ROUGE + "'>la panique</span>", "left:0; right:0; top:850px; text-align:center; font-size:76px; font-weight:800; letter-spacing:-.045em; opacity:0"), 61.9); })();
+        // ===== « la plupart des investisseurs font l'inverse » (57,55 → 62,98) : la foule, puis deux lignes =====
+        (function () { var s = sc(57.55, 62.98); s.style.background = NAVY;
+          rise(div(s, "Ils achètent dans <span style='color:" + VERT + "'>l'euphorie</span>", "left:0; right:0; top:700px; text-align:center; font-size:76px; font-weight:800; letter-spacing:-.045em; opacity:0", "a w"), 60.43);
+          rise(div(s, "et vendent dans <span style='color:" + ROUGE + "'>la panique</span>", "left:0; right:0; top:810px; text-align:center; font-size:76px; font-weight:800; letter-spacing:-.045em; opacity:0", "a w"), 61.9); })();
 
         // ===== L'avis (62,98 → 67,92) : portrait de Buffett, fixe, assombri =====
-        (function () { var s = photo(62.98, 67.92, "buffett2.jpg", "linear-gradient(180deg, rgba(3,11,29,.82) 0%, rgba(3,11,29,.55) 50%, rgba(3,11,29,.85) 100%)");
+        (function () { var s = photo(62.98, 67.92, "buffett-portrait.jpg", "linear-gradient(180deg, rgba(3,11,29,.8) 0%, rgba(3,11,29,.6) 50%, rgba(3,11,29,.88) 100%)");
           rise(div(s, "La patience bat presque<br>toujours l'intelligence.", "left:0; right:0; top:700px; text-align:center; font-size:84px; font-weight:800; letter-spacing:-.045em; line-height:1.05; opacity:0", "a w"), 65.3);
-          div(s, AMF, "top:1270px; text-align:center; color:rgba(255,255,255,.75); line-height:1.3", "src");
-          div(s, "Photo : USA International Trade Administration, domaine public", "left:0; right:40px; top:1860px; text-align:right; font-size:20px; color:rgba(255,255,255,.6)"); })();
+          div(s, AMF, "top:1270px; text-align:center; color:rgba(255,255,255,.75); line-height:1.3", "src"); })();
 
         // ===== CTA (67,92 → fin) : abonnez-vous =====
         (function () { var t0 = 67.92, s = sc(t0, 999); s.style.background = NAVY;
@@ -171,7 +186,7 @@
         var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
         W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
           if (/[,.?:!…]$/.test(t.w) || cur.length >= 3 || !W0[k + 1] || /^[A-ZÉ]/.test(W0[k + 1].w)) { groups.push(cur); cur = []; } });
-        var SKIP = [[53.4, 57.55], [65.2, 67.92], [67.92, 999]];
+        var SKIP = [[60.3, 62.98], [53.4, 57.55], [65.2, 67.92], [67.92, 999]];
         groups.forEach(function (gp, k) {
           var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
           if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
