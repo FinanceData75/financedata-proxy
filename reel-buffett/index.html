@@ -73,42 +73,40 @@
             div(s, r[0], "left:" + (r[4] - 40) + "px; width:360px; text-align:center; top:" + (base + 24) + "px; font-size:38px; font-weight:800; letter-spacing:-.03em"); });
           div(s, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK); }
 
-        // ================= HOOK (voix v4) : « Warren Buffett est mort hier, avec une fortune de 150 milliards de dollars » =================
-        // deux portraits fixes (coupe à « avec ») ; le compteur de la fortune, sur la piste du dessus, tourne dès la première image
-        img(sc(0, 1.82), "buffett-portrait.jpg");
-        img(sc(1.82, 4.72), "buffett-portrait2.jpg");
-        (function () { var s = sc(0, 4.72, top);
-          div(s, "", "left:0; right:0; bottom:0; height:1000px; background:linear-gradient(180deg, rgba(0,10,30,0), rgba(0,10,30,.75) 55%, rgba(0,10,30,.85))");
-          div(s, "Sa fortune", "left:100px; top:1010px; font-size:40px; font-weight:700; color:rgba(255,255,255,.85); " + SHADOW);
-          var n = div(s, "0 milliard $", "left:100px; top:1065px; font-size:124px; font-weight:800; letter-spacing:-.05em; line-height:1; white-space:nowrap; " + SHADOW, "a w");
-          var o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 150, duration: 3.0, ease: "power2.out", immediateRender: false, onUpdate: function () { var v = Math.round(o.v); n.textContent = v + (v > 1 ? " milliards $" : " milliard $"); } }, 0.05); })();
-
-        // « Et plus de 90 % de cette fortune » (4,72 → 7,8) : le chiffre seul, qui compte
-        (function () { var s = sc(4.72, 7.8);
-          T(s, "Warren Buffett"); ST(s, "Fortune de 150 milliards de dollars");
-          var n = div(s, "0 %", "left:100px; top:640px; font-size:300px; font-weight:800; letter-spacing:-.06em; line-height:1; white-space:nowrap; color:" + VERTT);
-          var o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 90, duration: 1.0, ease: "power2.out", immediateRender: false, onUpdate: function () { n.textContent = Math.round(o.v) + " %"; } }, 5.1);
-          fade(div(s, "de sa fortune", "left:110px; top:960px; font-size:48px; font-weight:700; opacity:0; color:" + SOFT), 6.1, .3);
-          source(s, "Sources : Forbes, Barron's, Wall Street Journal"); })();
-
-        // « il l'a gagnée après ses 65 ans, grâce à une méthode très simple » (7,8 → 12,01) : Berkshire, trait vertical « 65 ans » (FT), puis l'envolée
-        (function () { var s = sc(7.8, 12.01), R = window.BRK, L = R.length - 1, hi = 1e6;
-          var yr = function (d) { return +d.slice(0, 4) + (+d.slice(5, 7) - 1) / 12; }, x0 = 1965.9, x1 = 2031;
-          var X = function (i) { return 100 + (yr(R[i][0]) - x0) / (x1 - x0) * 760; }, Y = function (v) { return 1200 - v / hi * 600; }, g = svg(s, 0, 0, 1080, 1920);
-          var i95 = R.findIndex(function (r) { return r[0] === "1995-08"; });
-          T(s, "Berkshire Hathaway"); ST(s, "Cours de l'action, en dollars");
-          [250e3, 500e3, 750e3].forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v)); });
-          el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
-          [1970, 1980, 1990, 2000, 2010, 2020].forEach(function (y) { var x = 100 + (y - x0) / (x1 - x0) * 760; el(g, "text", { x: x, y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, String(y)); });
-          var d = ""; R.forEach(function (r, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
-          var cp = el(el(g, "defs", {}), "clipPath", { id: "rv65" }), rc = el(cp, "rect", { x: 0, y: 0, width: X(i95) + 4, height: 1920 });
-          el(el(g, "g", { "clip-path": "url(#rv65)" }), "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" });
-          // annotation FT : trait et texte apparaissent ensemble, sur « 65 ans »
-          var ax = X(i95), ln = el(g, "line", { x1: ax, x2: ax, y1: 600, y2: 1200, stroke: INK, "stroke-width": 2.5, opacity: 0 });
-          var lb = div(s, "65 ans", "left:" + (ax + 14) + "px; top:592px; font-size:44px; font-weight:800; letter-spacing:-.03em; opacity:0");
-          tl.to([ln, lb], { opacity: 1, duration: .25 }, 8.2);
-          var o = { x: X(i95) + 4 }; tl.fromTo(o, { x: X(i95) + 4 }, { x: X(L) + 6, duration: 2.6, ease: "power1.in", immediateRender: false, onUpdate: function () { rc.setAttribute("width", o.x); } }, 8.5);
-          source(s, "Source : Yahoo Finance, action Berkshire Hathaway A"); })();
+        // ================= HOOK (voix v4) : la fortune de Buffett selon son âge, qui se trace dès la première image (0 → 12,01) =================
+        // estimations en dollars courants : biographies avant 1982, puis classements Forbes (voir script.md)
+        (function () { var s = sc(0, 12.01);
+          var F = [[19, 1e4], [21, 2e4], [26, 1.4e5], [30, 1e6], [35, 7e6], [39, 2.5e7], [47, 6.7e7], [56, 1.4e9], [60, 3.8e9], [65, 12e9], [66, 17e9], [70, 25.6e9], [72, 36e9], [78, 62e9], [80, 47e9], [85, 72.7e9], [88, 84e9], [90, 67.5e9], [92, 118e9], [94, 133e9], [95, 150e9], [96, 150e9]];
+          var a0 = 19, a1 = 96, top0 = 560, base = 1200, hi = 160e9;
+          var X = function (a) { return 100 + (a - a0) / (a1 - a0) * 760; }, Y = function (v) { return base - v / hi * (base - top0); };
+          function f(a) { for (var k = 1; k < F.length; k++) if (a <= F[k][0]) { var p = F[k - 1], q = F[k], t = (a - p[0]) / (q[0] - p[0]); return p[1] * Math.pow(q[1] / p[1], t); } return F[F.length - 1][1]; }
+          var g = svg(s, 0, 0, 1080, 1920);
+          T(s, "Warren Buffett"); ST(s, "Sa fortune selon son âge");
+          [50e9, 100e9, 150e9].forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v / 1e9) + " Md$"); });
+          // zone « après 65 ans » + trait FT, posés avant la courbe pour rester dessous
+          var zx = X(65), zone = el(g, "rect", { x: zx, y: top0 + 20, width: X(a1) + 10 - zx, height: base - top0 - 20, fill: VERT, opacity: 0 });
+          var ln = el(g, "line", { x1: zx, x2: zx, y1: top0 + 20, y2: base, stroke: INK, "stroke-width": 2.5, opacity: 0 });
+          el(g, "line", { x1: 100, x2: 980, y1: base, y2: base, stroke: INK, "stroke-width": 2.5 });
+          [20, 40, 60, 80].forEach(function (a) { el(g, "text", { x: X(a), y: base + 50, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, a + " ans"); });
+          var d = ""; for (var a = a0; a <= a1 + 1e-9; a += .25) d += (a === a0 ? "M" : "L") + X(a).toFixed(1) + " " + Y(f(a)).toFixed(1);
+          var cp = el(el(g, "defs", {}), "clipPath", { id: "rvf" }), rc = el(cp, "rect", { x: 0, y: 0, width: X(a0), height: 1920 });
+          el(el(g, "g", { "clip-path": "url(#rvf)" }), "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 9, "stroke-linejoin": "round", "stroke-linecap": "round" });
+          var dot = el(g, "circle", { r: 0 });
+          var num = div(s, "", "right:100px; top:470px; font-size:80px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap; color:" + VERTT);
+          function money(v) { return v >= 1e9 ? fr(v / 1e9, v < 10e9 ? 1 : 0) + " milliards $" : v >= 1e6 ? fr(v / 1e6, v < 10e6 ? 1 : 0) + " millions $" : fr(Math.round(v / 1000) * 1000) + " $"; }
+          var o = { a: a0 }; function upd() { rc.setAttribute("width", X(o.a) + 6); num.textContent = money(f(o.a)); }
+          // l'âge défile : la partie plate passe en 0,7 s, l'envolée arrive sur « 150 milliards »
+          tl.fromTo(o, { a: a0 }, { a: 60, duration: .7, ease: "none", immediateRender: false, onUpdate: upd }, 0);
+          tl.to(o, { a: a1, duration: 2.3, ease: "power1.out", onUpdate: upd }, .7);
+          o.a = a0 + .5; upd();
+          // « Et plus de 90 % de cette fortune » : le chiffre dans le vide à gauche de la courbe
+          var big = div(s, "90 %", "left:110px; top:660px; font-size:180px; font-weight:800; letter-spacing:-.06em; line-height:1; opacity:0; color:" + VERTT);
+          var cap = div(s, "de sa fortune", "left:120px; top:845px; font-size:44px; font-weight:700; opacity:0; color:" + INK);
+          tl.fromTo(big, { opacity: 0, scale: .8, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, 5.15); fade(cap, 5.9, .3);
+          // « après ses 65 ans » : trait, texte et zone apparaissent ensemble
+          var lb = div(s, "65 ans", "left:" + (zx + 16) + "px; top:" + (top0 + 30) + "px; font-size:40px; font-weight:800; letter-spacing:-.03em; opacity:0");
+          tl.to([ln, lb], { opacity: 1, duration: .25 }, 8.2); tl.to(zone, { opacity: .12, duration: .35 }, 8.2);
+          source(s, "Sources : Forbes, biographies de Warren Buffett (estimations)"); })();
 
         // « Pendant soixante ans, près de 20 % par an en Bourse. C'est deux fois mieux que l'indice de la Bourse américaine » (12,01 → 18,94)
         (function () { var s = sc(12.01, 18.94); s.style.background = "#f4f5f8";
