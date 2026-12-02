@@ -8,7 +8,7 @@ Et ses meilleurs coups reposent sur une méthode très simple. Acheter de grande
 
 Regardez, en 1988, juste après un krach, il achète Coca-Cola pour 1,3 milliard de dollars. Sa part vaut aujourd'hui près de 30 fois sa mise.
 
-Pareil en 2008, en pleine crise financière. Pendant que tout le monde fuit les banques, il prête 5 milliards à Goldman Sachs, à 10 % d'intérêts par an.
+Pareil en septembre 2008, au moment où Lehman Brothers s'effondre. Il investit 230 millions de dollars dans BYD, un petit constructeur chinois de batteries et de voitures. Sa part a valu jusqu'à plus de 8 milliards.
 
 Et en 2016, quand les ventes d'iPhone reculent pour la première fois, il mise sur Apple. Environ 30 milliards investis, qui ont valu jusqu'à plus de 170 milliards.
 
