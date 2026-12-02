@@ -44,6 +44,8 @@ Le hook combine quatre éléments, en deux ou trois phrases, sans question :
 3. **La rareté, chiffrée** : « Il vient juste de passer dessous, et c'est seulement la quatrième fois en huit ans. » « Juste » donne l'urgence, le chiffre précis fait de la situation un événement.
 4. **Le dernier précédent, chiffré** : « Et la dernière fois que c'est arrivé, le prix a triplé dans les deux ans qui ont suivi. » On cite **un seul** précédent : c'est vérifiable, donc crédible. « À chaque fois, ils ont gagné » sonne comme une promesse et attire les contradicteurs.
 
+**La grille de l'utilisateur (décembre 2026), prioritaire sur le modèle ci-dessus :** un bon hook est **super clair**, touche un **sujet que le grand public connaît** (une fortune, une marque, une personne célèbre), déclenche **une émotion**, apporte **un fait intrigant ou un bénéfice** pour le viewer, et finit par **un teasing qui donne absolument envie de connaître la suite**. « Vous devez absolument regarder cette ligne » n'est **pas** obligatoire : on ne l'utilise que si un vrai élément visuel mystérieux existe. Mesuré sur le reel Buffett : ouvrir sur une actualité déjà connue de tous (« X est mort hier ») suivie d'une phrase longue fait perdre 75 % des viewers en 5 s.
+
 Les règles du hook :
 - On passe de la peur à l'envie : la phrase 1 inquiète, la dernière fait espérer. C'est ce retournement qui retient le viewer.
 - Le hook dure au maximum 12 s à la lecture (environ 35 mots).
