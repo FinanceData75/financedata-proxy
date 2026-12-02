@@ -1,10 +1,10 @@
-# Warren Buffett est mort : sa performance et la méthode derrière ses meilleurs coups (script du 02/12/2026, v3)
+# Warren Buffett est mort : sa performance et la méthode derrière ses meilleurs coups (script du 02/12/2026, v4, nouveau hook)
 
-Warren Buffett est mort hier, à 96 ans. Et s'il était surnommé « le meilleur investisseur de tous les temps », c'est grâce à cette courbe : 1 000 dollars confiés à Buffett en 1965 valent aujourd'hui plus de 71 millions.
+Warren Buffett est mort hier, avec une fortune de 150 milliards de dollars. Et plus de 90 % de cette fortune, il l'a gagnée après ses 65 ans, grâce à une méthode très simple que vous pouvez appliquer vous aussi.
 
-Pendant soixante ans, il a réalisé une performance de près de 20 % par an. C'est deux fois mieux que la Bourse américaine, sur toute une vie.
+Pendant soixante ans, il a réalisé une performance de près de 20 % par an en Bourse. C'est deux fois mieux que l'indice de la Bourse américaine.
 
-Et ses meilleurs coups reposent sur une méthode très simple. Acheter de grandes entreprises au moment où tout le monde a peur, et patienter.
+Et son secret, c'est d'acheter des entreprises exceptionnelles au moment où tout le monde a peur, et patienter.
 
 Regardez, en 1988, juste après un krach, il achète Coca-Cola pour 1,3 milliard de dollars. Sa part vaut aujourd'hui près de 30 fois sa mise.
 
