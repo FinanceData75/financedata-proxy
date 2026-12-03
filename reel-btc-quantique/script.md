@@ -1,17 +1,21 @@
-# Bitcoin : la chute liée à l'alerte quantique (script du 03/12/2026, v1)
+# Bitcoin : la chute liée à l'alerte quantique (script du 03/12/2026, v2, /script-viral)
 
-Le Bitcoin vient de perdre plus de 10 % en une seule journée, et il est tombé à son plus bas niveau depuis plus de deux ans. Ce qui fait peur, ce sont les ordinateurs quantiques. Mais il y a un niveau que nous surveillons de très près, et c'est là que tout va se jouer.
+Le Bitcoin vient de perdre plus de 10 % en une journée, et il est tombé au plus bas depuis plus de deux ans. La cause, c'est la peur des ordinateurs quantiques. Mais un niveau pourrait tout changer, et il n'est plus très loin.
 
-Hier, les services de renseignement américains ont demandé d'adopter en urgence un chiffrement capable de résister aux ordinateurs quantiques. Et Google, Microsoft, OpenAI et Anthropic ont lancé la même alerte.
+Hier, les services de renseignement américains ont demandé d'adopter en urgence un chiffrement résistant au quantique. Google, Microsoft, OpenAI et Anthropic ont lancé la même alerte. Le problème, c'est que le Bitcoin repose sur ce type de chiffrement.
 
-Le problème, c'est que le Bitcoin repose sur ce type de chiffrement. Sauf qu'aucune attaque n'a jamais été démontrée. C'est donc d'abord la peur qui fait chuter le prix.
+Sauf qu'aucune attaque n'a jamais été démontrée. Ce qui fait chuter le prix, c'est d'abord la peur.
 
-Depuis son record de 126 000 dollars, en octobre 2025, il a déjà perdu plus de la moitié de sa valeur.
+Et ce niveau, c'est la zone des 45 000 dollars. Regardez, en 2022, le Bitcoin s'y est cassé les dents deux fois. Pareil en janvier 2024, au lancement des ETF Bitcoin américains.
 
-Et le niveau que nous surveillons, c'est la zone des 45 000 dollars. C'est là qu'il évoluait au lancement des ETF Bitcoin américains, en janvier 2024.
+Quand il l'a enfin franchie, en février 2024, il a pris 50 % en un mois. Et un ancien plafond devient souvent un plancher.
 
-Regardez, en mars 2020, la peur du Covid lui avait fait perdre près de la moitié de sa valeur en deux jours. Un an plus tard, il valait dix fois plus.
+Ce n'est pas le seul signal. Le Fear and Greed Index, qui mesure l'humeur des investisseurs, est en peur extrême.
 
-Pour nous, on reste prudents. Tant que la zone des 45 000 dollars tient, notre lecture de long terme ne change pas.
+On était dans la même situation en mars 2020 et en juin 2022. Un an après mars 2020, le Bitcoin valait dix fois plus. Deux ans après juin 2022, il avait triplé.
+
+Historiquement, ces moments de peur extrême ont souvent été des zones d'opportunité.
+
+Pour nous, la zone des 45 000 dollars pourrait servir de support. On reste prudents, et c'est ce niveau qu'on surveille.
 
 Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
