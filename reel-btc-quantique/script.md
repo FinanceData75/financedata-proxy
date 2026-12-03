@@ -1,6 +1,6 @@
 # Bitcoin : la chute liée à l'alerte quantique (script du 03/12/2026, v1)
 
-Le Bitcoin vient de perdre plus de 10 % en une seule journée, et ce qui fait peur, ce sont les ordinateurs quantiques. Mais il y a un niveau que nous surveillons de très près, et c'est là que tout va se jouer.
+Le Bitcoin vient de perdre plus de 10 % en une seule journée, et il est tombé à son plus bas niveau depuis plus de deux ans. Ce qui fait peur, ce sont les ordinateurs quantiques. Mais il y a un niveau que nous surveillons de très près, et c'est là que tout va se jouer.
 
 Hier, les services de renseignement américains ont demandé d'adopter en urgence un chiffrement capable de résister aux ordinateurs quantiques. Et Google, Microsoft, OpenAI et Anthropic ont lancé la même alerte.
 
