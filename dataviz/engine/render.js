@@ -21,6 +21,17 @@ const path = require('path');
   const info = await page.evaluate(c => window.setup(c), cfg);
   if (info.overflow.length) { console.error('Texte trop large :', info.overflow); process.exit(1); }
 
+  // Mode capture : node render.js cfg.json sortie.png --at 0.5  (rend une seule image)
+  if (out.endsWith('.png')) {
+    const at = parseFloat(stillsDir ?? '1');
+    const target = Math.round(at * (cfg.totalFrames - 1));
+    for (let f = 0; f < target; f++) await page.evaluate(i => window.frame(i), f);
+    const r = await page.evaluate(i => window.frame(i), target);
+    await page.screenshot({ path: out, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
+    await browser.close();
+    console.log(`OK ${out} (image ${target}) bas du logo y=${Math.round(r.logoBottom)}, bord droit x=${Math.round(r.maxRight)}`);
+    return;
+  }
   const stills = flag === '--stills' ? new Set([0.0, 0.25, 0.5, 0.75, 1.0].map(p => Math.min(cfg.totalFrames - 1, Math.round(p * (cfg.totalFrames - 1))))) : new Set();
   if (stills.size) fs.mkdirSync(stillsDir, { recursive: true });
 

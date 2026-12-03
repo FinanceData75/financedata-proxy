@@ -1,145 +1,121 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<style>
-  html,body{margin:0;background:#000}
-  canvas{display:block}
-</style></head>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
-// Moteur de courbes animées Zonebourse / MarketScreener.
+// Moteur de courbes animées Zonebourse / MarketScreener, style minimaliste.
 // window.setup(cfg) puis window.frame(i) pour chaque image, dans l'ordre.
-const W = 1080, H = 1920, FPS = 30;
-const C = { bg:'#000000', grid:'#5C5C5C', text:'#FFFFFF' };
+const W = 1080, H = 1920;
+const GRID = '#5C5C5C', AXIS_TXT = 'rgba(255,255,255,0.55)';
 const ctx = document.getElementById('c').getContext('2d');
 let cfg, imgLogo, state;
 
 const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const easeOut = t=>1-Math.pow(1-clamp(t),3);
 const smooth = t=>{t=clamp(t);return t*t*(3-2*t);};
+const easeOut = t=>1-Math.pow(1-clamp(t),3);
+const MONTHS = {
+  fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+  en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] };
 
 function fmtNum(v, lang){
-  const r = Math.round(v);
-  const s = r.toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang==='fr' ? ' ' : ',');
-  return s;
+  return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang==='fr' ? ' ' : ',');
 }
-function fmtMoney(v, cur, lang){
-  const n = fmtNum(Math.round(v/cfg.round)*cfg.round, lang);
-  return lang==='fr' ? n + ' ' + cur : cur + n;
+function fmtMoney(v){
+  const n = fmtNum(Math.round(v/cfg.round)*cfg.round, cfg.lang);
+  return cfg.lang==='fr' ? n + ' ' + cfg.currency : cfg.currency + n;
 }
+function niceOpacity(px, lo, hi){ return smooth((px-lo)/(hi-lo)); }
 
 window.setup = async function(c){
   cfg = c;
-  await document.fonts.load('800 62px Inter');
-  await document.fonts.load('700 28px Inter');
-  await document.fonts.load('500 24px Inter');
+  for (const f of ['800 62px Inter','700 28px Inter','500 24px Inter']) await document.fonts.load(f);
   imgLogo = await new Promise((res,rej)=>{const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=cfg.logo;});
   cfg.t = cfg.dates.map(d=>{const [y,m,dd]=d.split('-').map(Number); return y + (Date.UTC(y,m-1,dd)-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1));});
   state = { yMax:null };
-  // vérification de la largeur du titre
   ctx.font = '800 62px Inter';
   const over = cfg.title.filter(l=>ctx.measureText(l).width > 920);
-  ctx.font = '500 28px Inter';
-  if (ctx.measureText(cfg.subtitle).width > 920) over.push(cfg.subtitle);
-  return { overflow: over, frames: cfg.totalFrames };
+  return { overflow: over };
 };
 
-function niceOpacity(px, lo, hi){ return smooth((px-lo)/(hi-lo)); }
-
 window.frame = function(f){
-  const L = cfg.layout;
-  const n = cfg.dates.length;
-  // progression des données
+  const L = cfg.layout, n = cfg.dates.length;
   const p = clamp((f - cfg.introFrames) / cfg.drawFrames);
-  const idxF = p*(n-1);
-  const i1 = Math.floor(idxF), fr = idxF - i1;
+  const idxF = p*(n-1), i1 = Math.floor(idxF), fr = idxF - i1;
   const tNow = i1 < n-1 ? cfg.t[i1] + (cfg.t[i1+1]-cfg.t[i1])*fr : cfg.t[n-1];
-  const valAt = (s)=> i1 < n-1 ? s.values[i1] + (s.values[i1+1]-s.values[i1])*fr : s.values[n-1];
+  const valAt = s => i1 < n-1 ? s.values[i1] + (s.values[i1+1]-s.values[i1])*fr : s.values[n-1];
+  const dNow = cfg.dates[Math.min(n-1, Math.round(idxF))];
 
-  // domaine x : se dilate avec le temps (au moins minYears)
-  const t0 = cfg.t[0];
-  const xMax = Math.max(tNow, t0 + cfg.minYears);
+  // domaine x : se dilate avec le temps
+  const t0 = cfg.t[0], xMax = Math.max(tNow, t0 + cfg.minYears);
   const X = t => L.px0 + (t - t0)/(xMax - t0)*(L.px1 - L.px0);
-
-  // domaine y : de 0 à max vu * marge, lissé
+  // domaine y : 0 → max vu × marge, lissé
   let seen = cfg.yFloor;
-  for (const s of cfg.series) for (let k=0;k<=i1;k++) seen = Math.max(seen, s.values[k]*cfg.yPad);
-  for (const s of cfg.series) seen = Math.max(seen, valAt(s)*cfg.yPad);
+  for (const s of cfg.series){ for (let k=0;k<=i1;k++) seen = Math.max(seen, s.values[k]*cfg.yPad); seen = Math.max(seen, valAt(s)*cfg.yPad); }
   state.yMax = state.yMax===null ? seen : state.yMax + (seen - state.yMax)*0.12;
   if (state.yMax < seen*0.97) state.yMax = seen*0.97;
-  const yMax = state.yMax;
-  const Y = v => L.py1 - v/yMax*(L.py1 - L.py0);
+  const yMax = state.yMax, plotH = L.py1 - L.py0;
+  const Y = v => L.py1 - v/yMax*plotH;
 
-  // fond
-  ctx.fillStyle = C.bg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
 
   // titre
-  ctx.fillStyle = C.text; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle = '#fff'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
   ctx.font = '800 62px Inter';
   cfg.title.forEach((l,k)=> ctx.fillText(l, W/2, L.titleTop + 52 + k*67));
-  const tb = L.titleTop + 52 + (cfg.title.length-1)*67;
-  ctx.font = '500 28px Inter';
-  ctx.fillText(cfg.subtitle, W/2, tb + 14 + 34);
 
-  // grille y
+  // ligne d'en-tête du graphique : unité à gauche, mois en cours à droite
+  ctx.textBaseline='alphabetic';
+  ctx.font = '500 24px Inter'; ctx.textAlign='left'; ctx.fillStyle = '#fff';
+  ctx.fillText(cfg.unit, L.px0 - 60, L.headerY);
+  const [yy, mm] = dNow.split('-').map(Number);
+  ctx.font = '700 32px Inter'; ctx.textAlign='right';
+  ctx.fillText(MONTHS[cfg.lang][mm-1] + ' ' + yy, L.px1, L.headerY);
+
+  // grille horizontale (pointillés) + étiquettes y
   ctx.font = '500 24px Inter'; ctx.textAlign='right'; ctx.textBaseline='middle';
-  const plotH = L.py1 - L.py0;
   const steps = [1000,2000,5000,10000,20000,50000,100000];
-  const op = {}; for (const s of steps) op[s] = niceOpacity(s/yMax*plotH, 90, 135);
+  const op = {}; for (const s of steps) op[s] = niceOpacity(s/yMax*plotH, 120, 170);
   for (let v = 1000; v <= yMax; v += 1000){
     let a = 0; for (const s of steps) if (v % s === 0) a = Math.max(a, op[s]);
     if (a < 0.01) continue;
-    const y = Y(v); if (y < L.py0 - 2) continue;
+    const y = Y(v); if (y < L.py0) continue;
     ctx.globalAlpha = a;
-    ctx.strokeStyle = C.grid; ctx.lineWidth = 2; ctx.setLineDash([6,8]);
+    ctx.strokeStyle = GRID; ctx.lineWidth = 1.5; ctx.setLineDash([4,8]);
     ctx.beginPath(); ctx.moveTo(L.px0, y); ctx.lineTo(L.px1, y); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.fillText(fmtNum(v, cfg.lang), L.px0 - 16, y);
+    ctx.fillStyle = AXIS_TXT; ctx.fillText(fmtNum(v, cfg.lang), L.px0 - 14, y);
     ctx.globalAlpha = 1;
   }
-  // axe du zéro et axe vertical
-  ctx.strokeStyle = C.grid; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(L.px0, L.py1); ctx.lineTo(L.px1, L.py1); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillText('0', L.px0 - 16, L.py1);
+  // axes
+  ctx.strokeStyle = GRID; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(L.px0, L.py0); ctx.lineTo(L.px0, L.py1); ctx.lineTo(L.px1, L.py1); ctx.stroke();
 
-  // repères x (années)
+  // années sur l'axe x
   ctx.textAlign='center'; ctx.textBaseline='top';
   const yrPx = (L.px1-L.px0)/(xMax-t0);
-  const ysteps = [1,2,5,10];
-  const yop = {}; for (const s of ysteps) yop[s] = niceOpacity(s*yrPx, 150, 200);
+  const ysteps = [1,2,5,10,20], yop = {};
+  for (const s of ysteps) yop[s] = niceOpacity(s*yrPx, 150, 200);
   for (let yr = Math.ceil(t0); yr <= Math.floor(xMax); yr++){
     let a = 0; for (const s of ysteps) if (yr % s === 0) a = Math.max(a, yop[s]);
     if (a < 0.01) continue;
     const x = X(yr); if (x > L.px1 + 1) continue;
-    ctx.globalAlpha = a;
-    ctx.strokeStyle = C.grid; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(x, L.py1); ctx.lineTo(x, L.py1+12); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillText(String(yr), x, L.py1 + 22);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = a; ctx.fillStyle = AXIS_TXT; ctx.fillText(String(yr), x, L.py1 + 14); ctx.globalAlpha = 1;
   }
 
   // courbes
   ctx.lineJoin='round'; ctx.lineCap='round';
   const tips = [];
-  // ordre : série mise en avant dessinée en dernier
   for (const s of cfg.series){
-    ctx.strokeStyle = s.color; ctx.lineWidth = 6;
+    ctx.strokeStyle = s.color; ctx.lineWidth = 5;
     ctx.beginPath();
     for (let k=0;k<=i1;k++){ const x=X(cfg.t[k]), y=Y(s.values[k]); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
     const v = valAt(s); ctx.lineTo(X(tNow), Y(v)); ctx.stroke();
     tips.push({s, v, x:X(tNow), y:Y(v)});
   }
-  // points
-  for (const tp of tips){
-    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(tp.x, tp.y, 8, 0, Math.PI*2); ctx.fill();
-  }
+  for (const tp of tips){ ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tp.x, tp.y, 7, 0, Math.PI*2); ctx.fill(); }
 
-  // année courante, en grand gris discret, coin inférieur droit (zone toujours vide : les valeurs ne descendent pas sous 45 % de l'axe)
-  ctx.textAlign='right'; ctx.textBaseline='alphabetic';
-  ctx.font = '800 96px Inter'; ctx.fillStyle = '#3A3A3A';
-  ctx.fillText(String(Math.floor(tNow)), L.px1 - 12, L.py1 - 18);
-
-  // étiquettes : nom + valeur, écartées verticalement si besoin
-  const blockH = 84, gap = 14;
+  // étiquettes au bout des courbes : nom (petit) + valeur (gras), écartées si besoin
+  const multi = cfg.series.length > 1;
+  const blockH = multi ? 74 : 44, gap = 16;
   const lab = tips.map(tp=>({...tp, cy: tp.y})).sort((a,b)=>a.cy-b.cy);
   for (let it=0; it<50; it++){
     let moved=false;
@@ -147,52 +123,37 @@ window.frame = function(f){
       const d = lab[k+1].cy - lab[k].cy, need = blockH + gap;
       if (d < need){ const m=(need-d)/2; lab[k].cy-=m; lab[k+1].cy+=m; moved=true; }
     }
-    for (const l of lab){ l.cy = clamp(l.cy, L.py0 - 40 + blockH/2, L.py1 - blockH/2 + 30); }
     if(!moved) break;
   }
   let maxRight = 0;
   for (const l of lab){
-    const lx = l.x + 30;
+    const lx = l.x + 24;
     ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-    ctx.fillStyle = l.s.color;
-    ctx.font = '700 28px Inter'; ctx.fillText(l.s.name, lx, l.cy - blockH/2 + 28);
-    maxRight = Math.max(maxRight, lx + ctx.measureText(l.s.name).width);
-    ctx.font = '800 38px Inter'; const txt = fmtMoney(l.v, cfg.currency, cfg.lang);
-    ctx.fillText(txt, lx, l.cy - blockH/2 + 28 + 48);
-    maxRight = Math.max(maxRight, lx + ctx.measureText(txt).width);
-    if (Math.abs(l.cy - l.y) > 6){
-      ctx.strokeStyle = l.s.color; ctx.globalAlpha = 0.6; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(l.x + 12, l.y); ctx.lineTo(lx - 8, l.cy); ctx.stroke(); ctx.globalAlpha = 1;
+    let top = l.cy - blockH/2;
+    if (multi){
+      ctx.fillStyle = l.s.color; ctx.font = '600 24px Inter';
+      ctx.fillText(l.s.name, lx, top + 22);
+      maxRight = Math.max(maxRight, lx + ctx.measureText(l.s.name).width);
+      top += 30;
     }
-    l.lx = lx;
+    ctx.fillStyle = multi ? l.s.color : '#fff'; ctx.font = '800 38px Inter';
+    const txt = fmtMoney(l.v); ctx.fillText(txt, lx, top + 38);
+    maxRight = Math.max(maxRight, lx + ctx.measureText(txt).width);
   }
 
-  // annotation finale : sous l'étiquette de la série (au-dessus si la place manque), en fondu
-  const aT = easeOut((f - cfg.introFrames - cfg.drawFrames - cfg.annotDelay) / cfg.annotFade);
+  // annotation finale facultative, en fondu, sous l'étiquette de la série
+  const aT = easeOut((f - cfg.introFrames - cfg.drawFrames - (cfg.annotDelay||0)) / (cfg.annotFade||18));
   if (aT > 0 && cfg.annotation){
-    const a = cfg.annotation;
-    const l = lab.find(x=>x.s.key===a.series);
-    const others = lab.filter(x=>x!==l);
-    const h = 96;
-    let top = l.cy + blockH/2 + 18;
-    if (others.some(o=> o.cy - blockH/2 < top + h && o.cy + blockH/2 > top)) top = l.cy - blockH/2 - 18 - h;
-    ctx.globalAlpha = aT; ctx.fillStyle = l.s.color; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-    ctx.font = '800 56px Inter'; ctx.fillText(a.big, l.lx, top + 52);
-    maxRight = Math.max(maxRight, l.lx + ctx.measureText(a.big).width);
-    ctx.font = '700 28px Inter'; ctx.fillText(a.small, l.lx, top + 90);
-    maxRight = Math.max(maxRight, l.lx + ctx.measureText(a.small).width);
+    const a = cfg.annotation, l = lab.find(x=>x.s.key===a.series);
+    ctx.globalAlpha = aT; ctx.fillStyle = l.s.color; ctx.textAlign='left'; ctx.font = '700 28px Inter';
+    ctx.fillText(a.text, l.x + 24, l.cy + blockH/2 + 34);
+    maxRight = Math.max(maxRight, l.x + 24 + ctx.measureText(a.text).width);
     ctx.globalAlpha = 1;
   }
 
-  // source et logo
-  ctx.textAlign='center'; ctx.textBaseline='top';
-  ctx.font = '500 20px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  cfg.source.forEach((l,k)=> ctx.fillText(l, W/2, L.sourceTop + k*28));
+  // logo
   const lw = 380, lh = lw * imgLogo.height / imgLogo.width;
-  const ly = L.sourceTop + cfg.source.length*28 + 36;
-  ctx.drawImage(imgLogo, (W-lw)/2, ly, lw, lh);
-  return { logoBottom: ly + lh, maxRight };
+  ctx.drawImage(imgLogo, (W-lw)/2, L.logoTop, lw, lh);
+  return { logoBottom: L.logoTop + lh, maxRight };
 };
-
-function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 </script></body></html>

@@ -11,11 +11,12 @@
  "round": 100,
  "layout": {
   "titleTop": 230,
+  "headerY": 432,
   "px0": 170,
   "px1": 770,
-  "py0": 480,
-  "py1": 1160,
-  "sourceTop": 1250
+  "py0": 470,
+  "py1": 1290,
+  "logoTop": 1385
  },
  "lang": "fr",
  "currency": "€",
@@ -24,7 +25,6 @@
   "Air Liquide a battu",
   "le CAC 40 sur 10 ans"
  ],
- "subtitle": "Valeur de 10 000 € investis, dividendes réinvestis",
  "series": [
   {
    "key": "cac",
@@ -37,13 +37,5 @@
    "color": "#16A8EC"
   }
  ],
- "annotation": {
-  "series": "al",
-  "big": "x4",
-  "small": "en 10 ans"
- },
- "source": [
-  "Source : Yahoo Finance, du 1er déc. 2016 au 1er déc. 2026",
-  "CAC 40 dividendes réinvestis : ETF Amundi CAC 40"
- ]
+ "unit": "10 000 € investis, dividendes réinvestis"
 }
