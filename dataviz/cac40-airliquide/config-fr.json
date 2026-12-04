@@ -11,19 +11,19 @@
  "round": 100,
  "layout": {
   "titleTop": 230,
-  "headerY": 432,
+  "headerY": 420,
   "px0": 170,
   "px1": 770,
-  "py0": 470,
-  "py1": 1290,
-  "logoTop": 1385
+  "py0": 455,
+  "py1": 1265,
+  "logoTop": 1345
  },
  "lang": "fr",
  "currency": "€",
  "logoFile": "../assets/logo-zonebourse.png",
  "title": [
-  "Air Liquide a battu",
-  "le CAC 40 sur 10 ans"
+  "Air Liquide a écrasé",
+  "le CAC 40 en 10 ans"
  ],
  "series": [
   {
@@ -37,5 +37,6 @@
    "color": "#16A8EC"
   }
  ],
- "unit": "10 000 € investis, dividendes réinvestis"
+ "unit": "Valeur en €",
+ "note": "10 000 € investis le 1er déc. 2016, dividendes réinvestis"
 }

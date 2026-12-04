@@ -45,6 +45,8 @@ window.setup = async function(c){
   state = { yMax:null, yOp:{}, xOp:{} };
   ctx.font = '800 62px Inter';
   const over = cfg.title.filter(l=>ctx.measureText(l).width > 920);
+  ctx.font = '500 22px Inter';
+  if (cfg.note) for (const t of [].concat(cfg.note)) if (ctx.measureText(t).width > 920) over.push(t);
   // l'unité (à gauche) ne doit pas toucher le mois le plus large (à droite)
   ctx.font = '500 24px Inter';
   const uw = Math.max(...[].concat(cfg.unit).map(u=>ctx.measureText(u).width));
@@ -172,6 +174,13 @@ window.frame = function(f){
   // logo
   const lw = 380, lh = lw * imgLogo.height / imgLogo.width;
   ctx.drawImage(imgLogo, (W-lw)/2, L.logoTop, lw, lh);
-  return { logoBottom: L.logoTop + lh, maxRight };
+  // note sous le logo : date de début, dividendes réinvestis
+  let bottom = L.logoTop + lh;
+  if (cfg.note){
+    ctx.font = '500 22px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.textAlign='center'; ctx.textBaseline='top';
+    [].concat(cfg.note).forEach((t,k)=>{ ctx.fillText(t, W/2, bottom + 20 + k*30); });
+    bottom += 20 + [].concat(cfg.note).length*30;
+  }
+  return { logoBottom: bottom, maxRight };
 };
 </script></body></html>
