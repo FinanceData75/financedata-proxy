@@ -82,6 +82,21 @@ window.frame = function(f){
   ctx.font = '800 62px Inter';
   cfg.title.forEach((l,k)=> ctx.fillText(l, W/2, L.titleTop + 52 + k*67));
 
+  // légende sous le titre : trait de couleur + nom de chaque série, centrée
+  if (cfg.legend){
+    ctx.font = '700 30px Inter'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const items = cfg.series.map(s=>({s, w: 44 + 12 + ctx.measureText(s.name).width}));
+    const total = items.reduce((a,b)=>a+b.w,0) + 40*(items.length-1);
+    let x = (W - total)/2; const y = L.legendY;
+    for (const it of items){
+      ctx.strokeStyle = it.s.color; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x + 3, y); ctx.lineTo(x + 41, y); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillText(it.s.name, x + 56, y + 1);
+      x += it.w + 40;
+    }
+    ctx.textBaseline = 'alphabetic';
+  }
+
   // ligne d'en-tête du graphique : unité à gauche, mois en cours à droite
   ctx.textBaseline='alphabetic';
   ctx.font = '500 24px Inter'; ctx.textAlign='left'; ctx.fillStyle = '#fff';

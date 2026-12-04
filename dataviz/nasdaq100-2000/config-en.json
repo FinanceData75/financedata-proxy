@@ -10,13 +10,14 @@
  "yPad": 1.12,
  "round": 100,
  "layout": {
-  "titleTop": 230,
-  "headerY": 420,
+  "titleTop": 205,
+  "headerY": 455,
   "px0": 170,
   "px1": 770,
-  "py0": 455,
+  "py0": 485,
   "py1": 1265,
-  "logoTop": 1345
+  "logoTop": 1345,
+  "legendY": 378
  },
  "lang": "en",
  "currency": "$",
@@ -33,5 +34,6 @@
   }
  ],
  "unit": "Value in $",
- "note": "Bought on March 27, 2000, dividends reinvested"
+ "note": "Bought on March 27, 2000, dividends reinvested",
+ "legend": true
 }
