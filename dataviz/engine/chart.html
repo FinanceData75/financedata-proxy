@@ -26,6 +26,7 @@ function fmtMillions(m, dec){
 }
 // au-delà d'un million : « 2,74 M$ » / « $2.74M »
 function fmtMoney(v){
+  if (isPct()) return fmtPct(v, cfg.decimals ?? 2);
   if (v >= 1e6){
     const m = fmtMillions(v/1e6, 2);
     return cfg.lang==='fr' ? m + '\u202FM' + cfg.currency : cfg.currency + m + 'M';
@@ -33,9 +34,16 @@ function fmtMoney(v){
   const n = fmtNum(Math.round(v/cfg.round)*cfg.round, cfg.lang);
   return cfg.lang==='fr' ? n + ' ' + cfg.currency : cfg.currency + n;
 }
-function fmtAxis(v){
+function fmtAxis(v, step){
+  if (isPct()){ const dec = step < 1 ? 1 : 0; return Math.abs(v) < 1e-9 ? fmtPct(0, 0) : fmtPct(v, dec); }
   if (v >= 1e6) return fmtMillions(v/1e6, 2) + (cfg.lang==='fr' ? '\u202FM' : 'M');
   return fmtNum(v, cfg.lang);
+}
+// pourcentages : « 4,82 % » / « 4.82% » ; axe : « 5 % », « 0,5 % »
+const isPct = () => cfg.format === 'pct';
+function fmtPct(v, dec){
+  const t = v.toFixed(dec).replace('-', '\u2212');
+  return cfg.lang==='fr' ? t.replace('.', ',') + '\u202F%' : t + '%';
 }
 function niceOpacity(px, lo, hi){ return smooth((px-lo)/(hi-lo)); }
 // Un seul pas de graduation actif (le plus fin assez espacé) ; fondu enchaîné quand il change.
@@ -55,7 +63,7 @@ window.setup = async function(c){
   for (const f of ['800 62px Inter','700 28px Inter','500 24px Inter']) await document.fonts.load(f);
   imgLogo = await new Promise((res,rej)=>{const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=cfg.logo;});
   cfg.t = cfg.dates.map(d=>{const [y,m,dd]=d.split('-').map(Number); return y + (Date.UTC(y,m-1,dd)-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1));});
-  state = { yMax:null, yOp:{}, xOp:{} };
+  state = { yMax:null, yMin:null, yOp:{}, xOp:{} };
   ctx.font = '800 62px Inter';
   const over = cfg.title.filter(l=>ctx.measureText(l).width > 920);
   ctx.font = '500 22px Inter';
@@ -85,8 +93,14 @@ window.frame = function(f){
   for (const s of cfg.series){ for (let k=0;k<=i1;k++) seen = Math.max(seen, s.values[k]*cfg.yPad); seen = Math.max(seen, valAt(s)*cfg.yPad); }
   state.yMax = state.yMax===null ? seen : state.yMax + (seen - state.yMax)*0.12;
   if (state.yMax < seen*0.97) state.yMax = seen*0.97;
-  const yMax = state.yMax, plotH = L.py1 - L.py0;
-  const Y = v => L.py1 - v/yMax*plotH;
+  // minimum : 0, ou sous 0 si une série passe en négatif (taux)
+  let low = 0;
+  for (const s of cfg.series){ for (let k=0;k<=i1;k++) low = Math.min(low, s.values[k]); low = Math.min(low, valAt(s)); }
+  const lowT = low < 0 ? low - 0.06*state.yMax : 0;
+  state.yMin = state.yMin===null ? lowT : state.yMin + (lowT - state.yMin)*0.12;
+  if (state.yMin > lowT + 0.03*state.yMax) state.yMin = lowT + 0.03*state.yMax;
+  const yMax = state.yMax, yMin = state.yMin, plotH = L.py1 - L.py0;
+  const Y = v => L.py1 - (v - yMin)/(yMax - yMin)*plotH;
 
   ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
 
@@ -133,16 +147,17 @@ window.frame = function(f){
 
   // grille horizontale (pointillés) + étiquettes y
   ctx.font = '500 24px Inter'; ctx.textAlign='right'; ctx.textBaseline='middle';
-  const steps = [1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7];
-  const op = tickFade(state.yOp, steps, s => s/yMax*plotH, 130);
+  const steps = isPct() ? [0.5,1,2,5,10] : [1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7];
+  const op = tickFade(state.yOp, steps, s => s/(yMax-yMin)*plotH, isPct() ? 110 : 130);
   const tickA = new Map();
-  for (const s of steps){ if (op[s] < 0.01) continue; for (let v = s; v <= yMax; v += s) tickA.set(v, Math.max(tickA.get(v)||0, op[s])); }
-  for (const [v, a] of tickA){
-    const y = Y(v); if (y < L.py0) continue;
+  for (const s of steps){ if (op[s] < 0.01) continue;
+    for (let k = isPct() ? Math.ceil(yMin/s) : 1; k*s <= yMax; k++){ const v = +(k*s).toFixed(6); const prev = tickA.get(v); if (!prev || prev.a < op[s]) tickA.set(v, {a:op[s], s}); } }
+  for (const [v, {a, s:st}] of tickA){
+    const y = Y(v); if (y < L.py0 || y > L.py1 - 4) continue;
     ctx.globalAlpha = a;
     ctx.strokeStyle = GRID; ctx.lineWidth = 1.5; ctx.setLineDash([4,8]);
     ctx.beginPath(); ctx.moveTo(L.px0, y); ctx.lineTo(L.px1, y); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = AXIS_TXT; ctx.fillText(fmtAxis(v), L.px0 - 14, y);
+    ctx.fillStyle = AXIS_TXT; ctx.fillText(fmtAxis(v, st), L.px0 - 14, y);
     ctx.globalAlpha = 1;
   }
   // axes
@@ -165,7 +180,7 @@ window.frame = function(f){
   ctx.lineJoin='round'; ctx.lineCap='round';
   const tips = [];
   for (const s of cfg.series){
-    ctx.strokeStyle = s.color; ctx.lineWidth = 5;
+    ctx.strokeStyle = s.color; ctx.lineWidth = cfg.lineWidth || 5;
     ctx.beginPath();
     for (let k=0;k<=i1;k++){ const x=X(cfg.t[k]), y=Y(s.values[k]); k?ctx.lineTo(x,y):ctx.moveTo(x,y); }
     const v = valAt(s); ctx.lineTo(X(tNow), Y(v)); ctx.stroke();

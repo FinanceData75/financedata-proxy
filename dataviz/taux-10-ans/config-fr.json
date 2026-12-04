@@ -1,0 +1,51 @@
+{
+ "data": "data.json",
+ "format": "pct",
+ "decimals": 2,
+ "introFrames": 15,
+ "drawFrames": 1815,
+ "holdFrames": 15,
+ "skipFrames": 45,
+ "minYears": 1,
+ "yFloor": 6,
+ "yPad": 1.12,
+ "round": 1,
+ "currency": "",
+ "legend": true,
+ "layout": {
+  "titleTop": 205,
+  "headerY": 455,
+  "px0": 200,
+  "px1": 770,
+  "py0": 485,
+  "py1": 1265,
+  "logoTop": 1345,
+  "legendY": 378
+ },
+ "lang": "fr",
+ "logoFile": "../assets/logo-zonebourse.png",
+ "series": [
+  {
+   "key": "us",
+   "name": "États-Unis",
+   "color": "#FF3000"
+  },
+  {
+   "key": "de",
+   "name": "Allemagne",
+   "color": "#FFAE00"
+  },
+  {
+   "key": "fr",
+   "name": "France",
+   "color": "#16A8EC"
+  }
+ ],
+ "title": [
+  "Taux à 10 ans : 66 ans",
+  "de montagnes russes"
+ ],
+ "unit": "Taux à 10 ans, en %",
+ "note": "Moyennes mensuelles, janv. 1960 – nov. 2026",
+ "lineWidth": 4
+}
