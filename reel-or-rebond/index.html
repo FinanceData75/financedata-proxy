@@ -260,13 +260,13 @@
         // ===== phrase ajoutée « Et maintenant, il y a deux chiffres qui vont décider si ce rebond va durer » (6,98 → 10,89) =====
         // tout ce qui suit la phrase recule de 3,91 s ; les deux photos d'or sont posées sur les nouveaux temps
         tl.getChildren(false, true, true).forEach(function (c) { if (c.startTime() >= 6.98 - 1e-6) c.startTime(c.startTime() + 3.91); });
-        tl.set(st.children[0], { opacity: 0 }, 6.98);   // le hook s'arrête là où la phrase commence
-        (function () { var s = sc(6.98, 8.9, top), p = img(s, "or-pile.jpg");
-          tl.fromTo(p, { scale: 1.02 }, { scale: 1.14, duration: 1.92, ease: "none", immediateRender: false }, 6.98); veil(s);
+        tl.set(st.children[0], { opacity: 0 }, 6.80);   // le hook s'arrête là où la phrase commence
+        (function () { var s = sc(6.80, 8.72, top), p = img(s, "or-pile.jpg");
+          tl.fromTo(p, { scale: 1.02 }, { scale: 1.14, duration: 1.92, ease: "none", immediateRender: false }, 6.80); veil(s);
           })();
-        (function () { var s = sc(8.9, 10.89, top), p = img(s, "or-dollars.jpg");
-          tl.fromTo(p, { scale: 1.02 }, { scale: 1.12, duration: 1.99, ease: "none", immediateRender: false }, 8.9); veil(s);
-          T(s, "Deux chiffres", 8.92, true);
+        (function () { var s = sc(8.72, 10.95, top), p = img(s, "or-dollars.jpg");
+          tl.fromTo(p, { scale: 1.02 }, { scale: 1.12, duration: 2.23, ease: "none", immediateRender: false }, 8.72); veil(s);
+          T(s, "Deux chiffres", 8.0, true);
           })();
 
         // ===== sous-titres : 3 mots max, « % » rétabli, masqués pendant le générique et le CTA =====
