@@ -4,7 +4,7 @@
  "introFrames": 15,
  "drawFrames": 1320,
  "holdFrames": 15,
- "minBars": 5,
+ "minBars": 3,
  "yFloor": 0.008,
  "yPad": 1.15,
  "currency": "$",

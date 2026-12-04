@@ -55,7 +55,8 @@ window.frame = function(f){
   const p = clamp((f - cfg.introFrames) / cfg.drawFrames);
   const b = p * N;                                  // nombre de barres « écoulées » (continu)
   const shown = Math.min(N, Math.max(1, Math.ceil(b)));
-  const grow = i => easeOut(clamp(b - i));          // chaque barre pousse pendant son créneau
+  const span = cfg.growSpan || 1;
+  const grow = i => easeOut(clamp((b - i) / span));   // une barre pousse sur « span » créneaux (chevauchement = mouvement continu)
   // domaine x : nombre de créneaux visibles, se dilate avec le temps
   const slots = Math.max(cfg.minBars, b);
   const slotW = (L.px1 - L.px0) / slots;
