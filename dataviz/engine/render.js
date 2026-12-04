@@ -10,14 +10,17 @@ const path = require('path');
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   const base = path.dirname(path.resolve(cfgPath));
   const data = JSON.parse(fs.readFileSync(path.resolve(base, cfg.data), 'utf8'));
-  cfg.dates = data.dates;
-  cfg.series = cfg.series.map(s => ({ ...s, values: data.series.find(d => d.key === s.key).values }));
+  if (cfg.type === 'bars') { cfg.labels = data.labels; cfg.values = data.values; }
+  else {
+    cfg.dates = data.dates;
+    cfg.series = cfg.series.map(s => ({ ...s, values: data.series.find(d => d.key === s.key).values }));
+  }
   cfg.logo = 'data:image/png;base64,' + fs.readFileSync(path.resolve(base, cfg.logoFile)).toString('base64');
   cfg.totalFrames = cfg.introFrames + cfg.drawFrames + cfg.holdFrames;
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'chart.html'));
+  await page.goto('file://' + path.join(__dirname, cfg.type === 'bars' ? 'bars.html' : 'chart.html'));
   const info = await page.evaluate(c => window.setup(c), cfg);
   if (info.overflow.length) { console.error('Texte trop large :', info.overflow); process.exit(1); }
 

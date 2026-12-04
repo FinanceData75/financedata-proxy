@@ -1,0 +1,30 @@
+{
+ "type": "bars",
+ "data": "data.json",
+ "introFrames": 15,
+ "drawFrames": 1320,
+ "holdFrames": 15,
+ "minBars": 5,
+ "yFloor": 0.008,
+ "yPad": 1.15,
+ "currency": "$",
+ "color": "#FF3000",
+ "layout": {
+  "titleTop": 230,
+  "headerY": 455,
+  "px0": 200,
+  "px1": 770,
+  "py0": 490,
+  "py1": 1265,
+  "logoTop": 1345,
+  "legendY": 378
+ },
+ "lang": "en",
+ "logoFile": "../assets/logo-marketscreener.png",
+ "title": [
+  "Coca-Cola has raised its",
+  "dividend for 64 years"
+ ],
+ "unit": "Annual dividend per share, in $",
+ "note": "Dividends paid per calendar year, split-adjusted"
+}
