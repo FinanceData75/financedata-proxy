@@ -1,0 +1,57 @@
+{
+ "data": "data-weekly.json",
+ "introFrames": 15,
+ "drawFrames": 1770,
+ "holdFrames": 15,
+ "minYears": 1,
+ "yFloor": 12000,
+ "yPad": 1.12,
+ "round": 100,
+ "layout": {
+  "titleTop": 205,
+  "headerY": 495,
+  "px0": 200,
+  "px1": 770,
+  "py0": 525,
+  "py1": 1265,
+  "logoTop": 1345,
+  "legendY": 375
+ },
+ "legend": true,
+ "currency": "$",
+ "series": [
+  {
+   "key": "bp",
+   "name": "BP",
+   "color": "#33D251"
+  },
+  {
+   "key": "shel",
+   "name": "Shell",
+   "color": "#FFAE00"
+  },
+  {
+   "key": "xom",
+   "name": "ExxonMobil",
+   "color": "#9644C5"
+  },
+  {
+   "key": "tte",
+   "name": "TotalEnergies",
+   "color": "#FF3000"
+  },
+  {
+   "key": "cvx",
+   "name": "Chevron",
+   "color": "#16A8EC"
+  }
+ ],
+ "lang": "en",
+ "logoFile": "../assets/logo-marketscreener.png",
+ "title": [
+  "$10,000 invested in",
+  "Big Oil in 2000"
+ ],
+ "unit": "Value in $",
+ "note": "Bought on Jan. 3, 2000, dividends reinvested, New York listings"
+}
