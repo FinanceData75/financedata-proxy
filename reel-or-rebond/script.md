@@ -2,6 +2,8 @@
 
 L'or a chuté de près de 35 % depuis son sommet, mais il vient de rebondir pile sur la ligne qu'on vous avait montrée il y a deux semaines.
 
+Et maintenant, il y a deux chiffres qui vont décider si ce rebond va durer.
+
 Bienvenue dans le guide de la culture financière, épisode 15.
 
 Si l'or a chuté, c'est en partie à cause du taux d'intérêt de la dette américaine. Aujourd'hui, si vous prêtez de l'argent aux États-Unis pour 10 ans, ils vous versent plus de 5 % par an, du jamais vu depuis 2007.

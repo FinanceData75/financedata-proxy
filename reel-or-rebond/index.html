@@ -31,17 +31,17 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="58.6" data-width="1080" data-height="1920">
-      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="58.6" data-track-index="1"></audio>
-      <div id="stage" class="clip" data-start="0" data-duration="58.6" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
-      <video id="v-salle" class="clip" src="assets/video/nyse-salle.mp4" data-start="22.97" data-duration="2.32" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-ws" class="clip" src="assets/video/wall-street.mp4" data-start="42.88" data-duration="1.89" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-wsn" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="49.96" data-duration="2.82" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <div id="top" class="clip" data-start="0" data-duration="58.6" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.6" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="62.6" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="62.6" data-track-index="2" style="position:absolute; inset:0; background:#fff"></div>
+      <video id="v-salle" class="clip" src="assets/video/nyse-salle.mp4" data-start="26.88" data-duration="2.32" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-ws" class="clip" src="assets/video/wall-street.mp4" data-start="46.79" data-duration="1.89" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-wsn" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="53.87" data-duration="2.82" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="62.6" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
       (function () {
-        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 58.6;
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 62.6;
         var st = document.getElementById("stage"), top = document.getElementById("top");
         var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", OR2 = "#ffab00", GRIS = "#c5cad3";
         var NAVY = "radial-gradient(ellipse 80% 55% at 50% 42%, #0d2a63 0%, #071634 60%, #030b1d 100%)";
@@ -257,12 +257,24 @@
           tl.to(btn, { backgroundColor: "#363636", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: .15 }, tA);
           tl.set(btn.querySelector(".b1"), { opacity: 0 }, tA); tl.set(btn.querySelector(".b2"), { opacity: 1 }, tA); })();
 
+        // ===== phrase ajoutée « Et maintenant, il y a deux chiffres qui vont décider si ce rebond va durer » (6,98 → 10,89) =====
+        // tout ce qui suit la phrase recule de 3,91 s ; les deux photos d'or sont posées sur les nouveaux temps
+        tl.getChildren(false, true, true).forEach(function (c) { if (c.startTime() >= 6.98 - 1e-6) c.startTime(c.startTime() + 3.91); });
+        tl.set(st.children[0], { opacity: 0 }, 6.98);   // le hook s'arrête là où la phrase commence
+        (function () { var s = sc(6.98, 8.9, top), p = img(s, "or-pile.jpg");
+          tl.fromTo(p, { scale: 1.02 }, { scale: 1.14, duration: 1.92, ease: "none", immediateRender: false }, 6.98); veil(s);
+          })();
+        (function () { var s = sc(8.9, 10.89, top), p = img(s, "or-dollars.jpg");
+          tl.fromTo(p, { scale: 1.02 }, { scale: 1.12, duration: 1.99, ease: "none", immediateRender: false }, 8.9); veil(s);
+          T(s, "Deux chiffres", 8.92, true);
+          })();
+
         // ===== sous-titres : 3 mots max, « % » rétabli, masqués pendant le générique et le CTA =====
-        var PCT = [1.28, 18.11, 30.46, 42.14, 47.13];
+        var PCT = [1.28, 22.02, 34.37, 46.05, 51.04];
         var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
         W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
           var nx = W0[k + 1]; if (/[,.?:!…]$/.test(t.w) || (cur.length >= 3 && !(nx && /^\d{3}[,.]?$/.test(nx.w))) || !nx || /^[A-ZÉ]/.test(nx.w)) { groups.push(cur); cur = []; } });
-        var SKIP = [[7.0, 10.15], [30.4, 31.52]];
+        var SKIP = [[10.91, 14.06], [34.31, 35.43]];
         groups.forEach(function (gp, k) {
           var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
           if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
