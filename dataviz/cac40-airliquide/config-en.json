@@ -1,8 +1,8 @@
 {
  "data": "data-weekly.json",
  "introFrames": 15,
- "drawFrames": 780,
- "holdFrames": 135,
+ "drawFrames": 870,
+ "holdFrames": 15,
  "annotDelay": 10,
  "annotFade": 18,
  "minYears": 1,
