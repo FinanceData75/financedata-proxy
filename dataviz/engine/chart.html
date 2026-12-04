@@ -25,15 +25,32 @@ function fmtMoney(v){
   return cfg.lang==='fr' ? n + ' ' + cfg.currency : cfg.currency + n;
 }
 function niceOpacity(px, lo, hi){ return smooth((px-lo)/(hi-lo)); }
+// Un seul pas de graduation actif (le plus fin assez espacé) ; fondu enchaîné quand il change.
+function tickFade(mem, steps, pxOf, minPx){
+  const target = steps.find(s => pxOf(s) >= minPx) ?? steps[steps.length-1];
+  const out = {};
+  for (const s of steps){
+    const cur = mem[s] ?? (s===target ? 1 : 0);
+    mem[s] = s===target ? Math.min(1, cur + 1/12) : Math.max(0, cur - 1/12);
+    out[s] = smooth(mem[s]);
+  }
+  return out;
+}
 
 window.setup = async function(c){
   cfg = c;
   for (const f of ['800 62px Inter','700 28px Inter','500 24px Inter']) await document.fonts.load(f);
   imgLogo = await new Promise((res,rej)=>{const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=cfg.logo;});
   cfg.t = cfg.dates.map(d=>{const [y,m,dd]=d.split('-').map(Number); return y + (Date.UTC(y,m-1,dd)-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1));});
-  state = { yMax:null };
+  state = { yMax:null, yOp:{}, xOp:{} };
   ctx.font = '800 62px Inter';
   const over = cfg.title.filter(l=>ctx.measureText(l).width > 920);
+  // l'unité (à gauche) ne doit pas toucher le mois le plus large (à droite)
+  ctx.font = '500 24px Inter';
+  const uw = Math.max(...[].concat(cfg.unit).map(u=>ctx.measureText(u).width));
+  ctx.font = '700 32px Inter';
+  const mw = Math.max(...MONTHS[cfg.lang].map(m=>ctx.measureText(m + ' 2026').width));
+  if ((cfg.layout.px0 - 60) + uw + 24 > cfg.layout.px1 - mw) over.push('unité trop longue : ' + [].concat(cfg.unit).join(' / '));
   return { overflow: over };
 };
 
@@ -66,7 +83,8 @@ window.frame = function(f){
   // ligne d'en-tête du graphique : unité à gauche, mois en cours à droite
   ctx.textBaseline='alphabetic';
   ctx.font = '500 24px Inter'; ctx.textAlign='left'; ctx.fillStyle = '#fff';
-  ctx.fillText(cfg.unit, L.px0 - 60, L.headerY);
+  const units = [].concat(cfg.unit);
+  units.forEach((u,k)=> ctx.fillText(u, L.px0 - 60, L.headerY - (units.length-1-k)*30));
   const [yy, mm] = dNow.split('-').map(Number);
   ctx.font = '700 32px Inter'; ctx.textAlign='right';
   ctx.fillText(MONTHS[cfg.lang][mm-1] + ' ' + yy, L.px1, L.headerY);
@@ -74,7 +92,7 @@ window.frame = function(f){
   // grille horizontale (pointillés) + étiquettes y
   ctx.font = '500 24px Inter'; ctx.textAlign='right'; ctx.textBaseline='middle';
   const steps = [1000,2000,5000,10000,20000,50000,100000];
-  const op = {}; for (const s of steps) op[s] = niceOpacity(s/yMax*plotH, 120, 170);
+  const op = tickFade(state.yOp, steps, s => s/yMax*plotH, 130);
   for (let v = 1000; v <= yMax; v += 1000){
     let a = 0; for (const s of steps) if (v % s === 0) a = Math.max(a, op[s]);
     if (a < 0.01) continue;
@@ -92,8 +110,8 @@ window.frame = function(f){
   // années sur l'axe x
   ctx.textAlign='center'; ctx.textBaseline='top';
   const yrPx = (L.px1-L.px0)/(xMax-t0);
-  const ysteps = [1,2,5,10,20], yop = {};
-  for (const s of ysteps) yop[s] = niceOpacity(s*yrPx, 150, 200);
+  const ysteps = [1,2,5,10,20];
+  const yop = tickFade(state.xOp, ysteps, s => s*yrPx, 150);
   for (let yr = Math.ceil(t0); yr <= Math.floor(xMax); yr++){
     let a = 0; for (const s of ysteps) if (yr % s === 0) a = Math.max(a, yop[s]);
     if (a < 0.01) continue;
