@@ -35,7 +35,8 @@ const path = require('path');
     console.log(`OK ${out} (image ${target}) bas du logo y=${Math.round(r.logoBottom)}, bord droit x=${Math.round(r.maxRight)}`);
     return;
   }
-  const stills = flag === '--stills' ? new Set([0.0, 0.25, 0.5, 0.75, 1.0].map(p => Math.min(cfg.totalFrames - 1, Math.round(p * (cfg.totalFrames - 1))))) : new Set();
+  const s0 = cfg.skipFrames || 0, span = cfg.totalFrames - 1 - s0;
+  const stills = flag === '--stills' ? new Set([0.0, 0.25, 0.5, 0.75, 1.0].map(p => s0 + Math.round(p * span))) : new Set();
   if (stills.size) fs.mkdirSync(stillsDir, { recursive: true });
 
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-',
@@ -43,7 +44,10 @@ const path = require('path');
     { stdio: ['pipe', 'inherit', 'inherit'] });
 
   let maxLogo = 0, maxRight = 0;
-  for (let f = 0; f < cfg.totalFrames; f++) {
+  // skipFrames : images calculées (pour l'état des axes) mais pas écrites, la vidéo démarre en mouvement
+  const skip = cfg.skipFrames || 0;
+  for (let f = 0; f < skip; f++) await page.evaluate(i => window.frame(i), f);
+  for (let f = skip; f < cfg.totalFrames; f++) {
     const r = await page.evaluate(i => window.frame(i), f);
     maxLogo = Math.max(maxLogo, r.logoBottom); maxRight = Math.max(maxRight, r.maxRight);
     const buf = await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width: 1080, height: 1920 } });
@@ -53,6 +57,6 @@ const path = require('path');
   ff.stdin.end();
   await new Promise(res => ff.on('close', res));
   await browser.close();
-  console.log(`OK ${out} — ${cfg.totalFrames} images, bas du logo à y=${Math.round(maxLogo)}, bord droit max x=${Math.round(maxRight)}`);
+  console.log(`OK ${out} — ${cfg.totalFrames - (cfg.skipFrames || 0)} images, bas du logo à y=${Math.round(maxLogo)}, bord droit max x=${Math.round(maxRight)}`);
   if (maxRight > 1000 || maxLogo > 1450) { console.error('Hors zone sûre !'); process.exit(2); }
 })();

@@ -26,5 +26,6 @@
   "dividende depuis 64 ans"
  ],
  "unit": "Dividende annuel par action, en $",
- "note": "Dividendes versés par année civile, ajustés des divisions d'actions"
+ "note": "Dividendes versés par année civile, ajustés des divisions d'actions",
+ "skipFrames": 90
 }

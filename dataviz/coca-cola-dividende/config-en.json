@@ -26,5 +26,6 @@
   "dividend for 64 years"
  ],
  "unit": "Annual dividend per share, in $",
- "note": "Dividends paid per calendar year, split-adjusted"
+ "note": "Dividends paid per calendar year, split-adjusted",
+ "skipFrames": 90
 }
