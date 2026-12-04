@@ -1,0 +1,46 @@
+{
+ "data": "data.json",
+ "format": "pct",
+ "decimals": 1,
+ "introFrames": 15,
+ "drawFrames": 1815,
+ "holdFrames": 15,
+ "skipFrames": 45,
+ "minYears": 1,
+ "yFloor": 5,
+ "yPad": 1.12,
+ "round": 1,
+ "currency": "",
+ "legend": true,
+ "lineWidth": 4,
+ "layout": {
+  "titleTop": 205,
+  "headerY": 455,
+  "px0": 200,
+  "px1": 770,
+  "py0": 485,
+  "py1": 1265,
+  "logoTop": 1345,
+  "legendY": 378
+ },
+ "lang": "fr",
+ "logoFile": "../assets/logo-zonebourse.png",
+ "series": [
+  {
+   "key": "us",
+   "name": "États-Unis",
+   "color": "#FF3000"
+  },
+  {
+   "key": "fr",
+   "name": "France",
+   "color": "#16A8EC"
+  }
+ ],
+ "title": [
+  "L’inflation de 2022 n’était",
+  "rien face aux années 70"
+ ],
+ "unit": "Inflation sur un an, en %",
+ "note": "Prix à la consommation, sur un an glissant, janv. 1960 – déc. 2025"
+}

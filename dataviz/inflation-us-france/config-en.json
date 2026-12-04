@@ -1,0 +1,46 @@
+{
+ "data": "data.json",
+ "format": "pct",
+ "decimals": 1,
+ "introFrames": 15,
+ "drawFrames": 1815,
+ "holdFrames": 15,
+ "skipFrames": 45,
+ "minYears": 1,
+ "yFloor": 5,
+ "yPad": 1.12,
+ "round": 1,
+ "currency": "",
+ "legend": true,
+ "lineWidth": 4,
+ "layout": {
+  "titleTop": 205,
+  "headerY": 455,
+  "px0": 200,
+  "px1": 770,
+  "py0": 485,
+  "py1": 1265,
+  "logoTop": 1345,
+  "legendY": 378
+ },
+ "lang": "en",
+ "logoFile": "../assets/logo-marketscreener.png",
+ "series": [
+  {
+   "key": "us",
+   "name": "United States",
+   "color": "#FF3000"
+  },
+  {
+   "key": "fr",
+   "name": "France",
+   "color": "#16A8EC"
+  }
+ ],
+ "title": [
+  "2022 inflation was nothing",
+  "compared with the 1970s"
+ ],
+ "unit": "Year-over-year inflation, in %",
+ "note": "Consumer prices, year over year, Jan 1960 – Dec 2025"
+}
