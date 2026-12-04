@@ -116,7 +116,7 @@
           var dot = el(c.g, "circle", { cx: c.X(LOW), cy: c.Y(B[LOW][1]), r: 13, fill: VERT, opacity: 0 }); pop(dot, 4.36);
           tl.to([sub, pct], { opacity: 0, duration: .15 }, 5.5);
           var sub2 = div(s, "Le support montré le 20 novembre", "left:100px; top:395px; font-size:40px; font-weight:700; color:" + VERTT + "; opacity:0"); fade(sub2, 5.68, .3);
-          source(s, "Or, contrat à terme · Clôtures quotidiennes · Source : Yahoo Finance"); })();
+          source(s, "Or · Clôtures et plus bas du 25 nov. · Source : Yahoo Finance"); })();
 
         // ===== 2. Générique « épisode 15 » (7,04 → 10,15) =====
         (function () { var t0 = 7.04, s = sc(t0, 10.15); s.style.background = "#f2f2f4";
@@ -194,7 +194,7 @@
           pop(div(s, "3 425 $", "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + ROUGE + "; opacity:0; transform-origin:100% 50%"), 33.88);
           tl.to(c.zone, { opacity: 1, duration: .4 }, 35.61);
           tl.fromTo(c.sl, { attr: { "stroke-width": 3.5 } }, { attr: { "stroke-width": 7 }, duration: .3, yoyo: true, repeat: 1, immediateRender: false }, 35.61);
-          source(s, "Or, contrat à terme · Clôtures quotidiennes · Source : Yahoo Finance"); })();
+          source(s, "Or · Clôtures et plus bas du 25 nov. · Source : Yahoo Finance"); })();
 
         // ===== 10. « qu'on avait indiquée comme prochain support dans notre précédente vidéo » (37,57 → 40,25) =====
         (function () { var s = sc(37.57, 40.25); s.style.background = NAVY;
@@ -209,16 +209,36 @@
           pop(el(c.g, "circle", { cx: c.X(LOW), cy: c.Y(B[LOW][1]), r: 13, fill: VERT, opacity: 0 }), 40.3);
           draw(c.up, 40.82, .9, "power2.out");
           pop(div(s, "+10 %", "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + VERTT + "; opacity:0; transform-origin:100% 50%"), 42.14);
-          source(s, "Or, contrat à terme · Clôtures quotidiennes · Source : Yahoo Finance"); })();
+          source(s, "Or · Clôtures et plus bas du 25 nov. · Source : Yahoo Finance"); })();
 
-        // ===== 12. L'avis (42,88 → 52,78) : images et vidéos qui s'enchaînent, peu de texte =====
-        (function () { var s = sc(42.88, 52.78, top);
-          div(s, AMF, "left:100px; top:1640px; font-size:30px; color:rgba(255,255,255,.85); line-height:1.3; " + SHADOW, "src");
-          var a = sc(42.88, 44.77, top); veil(a); T(a, "Notre avis", 42.92, true); })();
-        (function () { var s = photo(44.77, 47.9, "capitole-nuit.jpg"); T(s, "Taux à 10 ans", 44.8, true);
-          pop(div(s, "5,08 %", "left:100px; top:395px; font-size:96px; font-weight:800; letter-spacing:-.05em; line-height:1; opacity:0; transform-origin:0 50%; " + SHADOW, "a w"), 47.13); })();
-        (function () { var s = photo(47.9, 49.96, "dollars.jpg", 1.08); T(s, "Le dollar grimpe", 47.93, true); ST(s, "Au plus haut depuis un mois", 48.6, true); })();
-        (function () { var s = sc(49.96, 52.78, top); veil(s); T(s, "Du plomb dans l'aile", 50.0, true); })();
+        // ===== 12. L'avis (42,88 → 52,78) : vidéo, photo, puis les deux graphiques qui pèsent sur l'or, puis vidéo =====
+        function amf(s, dark) { div(s, AMF, "left:100px; top:1640px; font-size:30px; line-height:1.3; color:" + (dark ? "rgba(255,255,255,.85); " + SHADOW : SOFT), "src"); }
+        // petit graphique quotidien sur trois mois (zone 100 → 980 × 560 → 1200)
+        function mini(s, R, lo, hi, ticks, tf, col, t0, dur) { var L = R.length - 1, X = function (i) { return 100 + i / (L + 3) * 760; }, Y = function (v) { return 1200 - (v - lo) / (hi - lo) * 640; }, g = svg(s, 0, 0, 1080, 1920);
+          ticks.forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, tf(v)); });
+          el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
+          R.forEach(function (r, i) { if (i && r[0].slice(5, 7) !== R[i - 1][0].slice(5, 7)) el(g, "text", { x: X(i), y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, MO[+r[0].slice(5, 7) - 1]); });
+          var d = ""; R.forEach(function (r, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
+          draw(el(g, "path", { d: d, fill: "none", stroke: col, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }), t0, dur, "power1.inOut");
+          pop(el(g, "circle", { cx: X(L), cy: Y(R[L][1]), r: 13, fill: col, opacity: 0 }), t0 + dur);
+          return { g: g, X: X, Y: Y }; }
+        (function () { var s = sc(42.88, 44.77, top); veil(s); T(s, "Notre avis", 42.92, true); amf(s, true); })();
+        (function () { var s = photo(44.77, 46.25, "capitole-nuit.jpg", 1.06); T(s, "Dette américaine", 44.8, true); amf(s, true); })();
+        // « toujours au-dessus de 5 % » : le taux à 10 ans repasse la barre
+        (function () { var s = sc(46.25, 47.9), R = window.TNXD;
+          T(s, "Taux à 10 ans"); ST(s, "Trois derniers mois");
+          var c = mini(s, R, 4.6, 5.4, [4.8, 5.0, 5.2], function (v) { return fr(v, 1) + " %"; }, INK, 46.27, 1.0);
+          var l5 = el(c.g, "line", { x1: 100, x2: 100, y1: c.Y(5), y2: c.Y(5), stroke: ROUGE, "stroke-width": 3.5, "stroke-dasharray": "12 9" });
+          tl.fromTo(l5, { attr: { x2: 100 } }, { attr: { x2: 980 }, duration: .5, ease: "power2.inOut", immediateRender: false }, 46.6);
+          pop(div(s, "5,08 %", "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + ROUGE + "; opacity:0; transform-origin:100% 50%"), 47.13);
+          source(s, "Source : Yahoo Finance, taux américain à 10 ans"); amf(s); })();
+        // « un dollar au plus haut » : l'indice dollar grimpe
+        (function () { var s = sc(47.9, 49.96), R = window.DXY;
+          T(s, "Dollar"); ST(s, "Indice dollar, trois derniers mois");
+          mini(s, R, 98, 106, [100, 102, 104, 106], function (v) { return fr(v); }, VERT, 47.92, 1.1);
+          pop(div(s, fr(R[R.length - 1][1], 1), "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + VERTT + "; opacity:0; transform-origin:100% 50%"), 48.62);
+          source(s, "Source : Yahoo Finance, indice dollar (DXY)"); amf(s); })();
+        (function () { var s = sc(49.96, 52.78, top); veil(s); T(s, "Du plomb dans l'aile", 50.0, true); amf(s, true); })();
 
         // ===== 13. CTA (52,78 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
         (function () { var t0 = 52.78, tA = 56.55, s = sc(t0, 999); s.style.background = "#030b1d";
