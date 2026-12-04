@@ -22,8 +22,8 @@
  "currency": "$",
  "logoFile": "../assets/logo-zonebourse.png",
  "title": [
-  "15 ans pour se refaire",
-  "après la bulle internet"
+  "10 000 $ investis au sommet",
+  "de la bulle internet"
  ],
  "series": [
   {
@@ -33,5 +33,5 @@
   }
  ],
  "unit": "Valeur en $",
- "note": "10 000 $ investis le 27 mars 2000, dividendes réinvestis"
+ "note": "Achat le 27 mars 2000, dividendes réinvestis"
 }
