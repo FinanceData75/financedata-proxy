@@ -1,7 +1,7 @@
 {
  "data": "data-weekly.json",
  "introFrames": 15,
- "drawFrames": 1170,
+ "drawFrames": 1770,
  "holdFrames": 15,
  "minYears": 1,
  "yFloor": 12000,
