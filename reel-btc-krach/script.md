@@ -1,4 +1,4 @@
-# Reel BTC krach · épisode 16 (v2, à valider)
+# Reel BTC krach · épisode 16 (v3, à valider)
 
 Le Bitcoin vient de perdre 23 % en seulement deux jours, sa pire chute depuis la faillite de FTX. Mais une ligne a marqué chaque moment de panique de son histoire. Et elle dit beaucoup sur ce qui se passe en ce moment.
 
@@ -8,7 +8,7 @@ Tout part d'une alerte. Le 3 décembre, les autorités américaines demandent de
 
 Sauf que pour le Bitcoin, ce scénario est presque une habitude. En 2015, il avait perdu 85 % depuis son sommet. En 2018, 84 %. En 2022, 77 %. Aujourd'hui, il recule de 67 %.
 
-Et maintenant, regardez cette ligne. C'est la moyenne mobile 200 semaines, le prix moyen du Bitcoin sur quatre ans. En 2018, il est venu la toucher. En 2020, il est passé 26 % en dessous. En 2022, 35 %. Cette semaine, 39 %.
+Et maintenant, regardez cette ligne. C'est le Realized Price, le prix moyen auquel chaque bitcoin a changé de main pour la dernière fois. Il est autour de 53 000 dollars. Et à chaque krach, le Bitcoin est passé dessous. 44 % en dessous en 2015. 31 % en 2018. 25 % en 2022. Cette semaine, 21 %.
 
 Cette chute est spectaculaire, mais elle est loin d'être anormale pour le Bitcoin. Elle ressemble trait pour trait à ses crises passées.
 
