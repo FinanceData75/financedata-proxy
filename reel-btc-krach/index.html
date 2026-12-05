@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/vo-words.js"></script>
+    <script src="assets/series.js"></script>
+    <script src="assets/data.js"></script>
+    <style>
+      /* Reel « Le guide de la culture financière, épisode 16 » : le krach du Bitcoin et le Delta Realized Price (72,1 s).
+         Hook dans le style du reel or du 20 novembre : fond clair quadrillé, cours en direct, aire rouge. */
+      @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Plex"; src: url("assets/fonts/IBMPlexMono-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f8fc; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #0b1f44; background: #f6f8fc; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      .bg { position: absolute; inset: 0; background: #f6f8fc; }
+      .bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,25,75,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,25,75,.05) 1px, transparent 1px); background-size: 48px 48px; background-position: 12px 0;
+        -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); }
+      .a { position: absolute; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { position: absolute; overflow: visible; }
+      svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+      .src { position: absolute; left: 100px; right: 100px; font-size: 28px; font-weight: 600; color: #6b7280; }
+      .w { color: #fff; }
+      #avatar { position: absolute; opacity: 0; }
+      #avatar .pic { position: absolute; border-radius: 50%; overflow: hidden; border: 10px solid #000a1f; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; }
+      .cap-line { position: absolute; left: 100px; right: 100px; top: 1400px; text-align: center; opacity: 0; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 4px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="72.8" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="72.8" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="72.8" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
+      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="64.85" data-duration="1.55" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-wsn" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="66.4" data-duration="1.52" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="72.8" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 72.8;
+        var st = document.getElementById("stage"), top = document.getElementById("top");
+        var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00", BTCO = "#f7931a";
+        var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les cryptoactifs sont très volatils.";
+        var SHADOW = "text-shadow:0 2px 24px rgba(0,0,0,.45)";
+        function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
+        function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+        function svg(p, x, y, w, h) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", w); g.setAttribute("height", h); g.style.left = x + "px"; g.style.top = y + "px"; p.appendChild(g); return g; }
+        function fade(n, t, d) { tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .3, ease: "power1.out", immediateRender: false }, t); return n; }
+        function rise(n, t, d) { tl.fromTo(n, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || .4, ease: "power3.out", immediateRender: false }, t); return n; }
+        function pop(n, t) { tl.fromTo(n, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, t); return n; }
+        function out(n, t, d) { tl.to(n, { opacity: 0, duration: d || .15 }, t); return n; }
+        function sc(t0, t1, p) { var s = div(p || st, "", "", "scene"); tl.set(s, { opacity: 1 }, t0); tl.set(s, { opacity: 0 }, t1); return s; }
+        function bg(s) { div(s, "<div class='grid'></div>", "", "bg"); }
+        function fr(v, dec) { var s = Math.abs(v).toFixed(dec || 0).split("."); return (v < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (s[1] ? "," + s[1] : ""); }
+        function source(s, txt) { div(s, txt, "top:1320px", "src"); }
+        function T(s, txt, t, white, col) { var d = div(s, txt, "left:100px; top:290px; font-size:88px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap" + (white ? "; " + SHADOW : "") + (col ? "; color:" + col : "") + (t != null ? "; opacity:0" : ""), white ? "a w" : "a"); if (t != null) rise(d, t, .35); return d; }
+        function ST(s, txt, t, white, col) { var d = div(s, txt, "left:100px; top:395px; font-size:40px; font-weight:" + (white || col ? 700 : 500) + "; color:" + (white ? "rgba(255,255,255,.9); " + SHADOW : col || SOFT) + (t != null ? "; opacity:0" : "")); if (t != null) fade(d, t, .3); return d; }
+        function BIG(s, txt, t, col) { return pop(div(s, txt, "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + col + "; opacity:0; transform-origin:100% 50%"), t); }
+        function veil(s) { div(s, "", "left:0; right:0; top:0; height:760px; background:linear-gradient(180deg, rgba(0,10,30,.6), rgba(0,10,30,0))"); }
+        function img(s, src, pos) { return div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; display:block; object-fit:cover; object-position:" + (pos || "50% 50%") + "'>", "inset:0"); }
+        function photo(t0, t1, src, z, pos, p) { var s = sc(t0, t1, p), q = img(s, src, pos); tl.fromTo(q, { scale: 1.02 }, { scale: z || 1.1, duration: t1 - t0, ease: "none", immediateRender: false }, t0); veil(s); return s; }
+        function amf(s, dark) { div(s, AMF, "left:100px; top:1640px; font-size:30px; line-height:1.3; color:" + (dark ? "rgba(255,255,255,.85); " + SHADOW : SOFT), "src"); }
+
+        // ================= le graphique du Bitcoin, avec une « caméra » (échelle log) =================
+        var B = window.BTC, LAST = B.length - 1, LG = Math.log10;
+        function idx(d) { for (var i = 0; i < B.length; i++) if (B[i][0] >= d) return i; return LAST; }
+        var ATH = 0; B.forEach(function (r, i) { if (r[1] > B[ATH][1]) ATH = i; });
+        var MO = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+        var YT = [100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000, 15000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 100000, 150000];
+        var PX = 100, PW = 760, PY = 560, PH = 640, charts = [];
+        function chart(s, id, init) {
+          var g = svg(s, 0, 0, 1080, 1920), defs = el(g, "defs", {});
+          el(el(defs, "clipPath", { id: "pl" + id }), "rect", { x: PX - 6, y: PY - 10, width: PW + 12, height: PH + 10 });
+          var gr = el(defs, "linearGradient", { id: "fa" + id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(gr, "stop", { offset: 0, "stop-color": ROUGE, "stop-opacity": .26 }); el(gr, "stop", { offset: 1, "stop-color": ROUGE, "stop-opacity": 0 });
+          var axis = el(g, "g", {}), plot = el(g, "g", { "clip-path": "url(#pl" + id + ")" });
+          el(g, "line", { x1: PX, x2: PX + PW + 120, y1: PY + PH, y2: PY + PH, stroke: INK, "stroke-width": 2.5 });
+          var zones = el(plot, "g", { opacity: 0 }), cg = el(plot, "g", {});
+          var area = el(cg, "path", { fill: "url(#fa" + id + ")" });
+          var pOld = el(cg, "path", { fill: "none", stroke: INK, "stroke-width": 4.5, "stroke-linejoin": "round" });
+          var pNew = el(cg, "path", { fill: "none", stroke: ROUGE, "stroke-width": 5, "stroke-linejoin": "round" });
+          var dGlow = el(plot, "path", { fill: "none", stroke: OR2, "stroke-width": 22, "stroke-opacity": 0, "stroke-linejoin": "round", "stroke-linecap": "round" });
+          var dl = el(plot, "path", { fill: "none", stroke: OR2, "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" });
+          var head = el(g, "circle", { r: 11, fill: "#fff", stroke: ROUGE, "stroke-width": 5, opacity: 0 });
+          var S = { a: init.a, b: init.b, lo: LG(init.lo), hi: LG(init.hi), p: init.p == null ? LAST : init.p, dk: 0, dw: 6, glow: 0, head: 0 };
+          function X(i) { return PX + (i - S.a) / (S.b - S.a) * PW; }
+          function Y(v) { return PY + PH - (LG(v) - S.lo) / (S.hi - S.lo) * PH; }
+          function val(i, c) { var f = Math.max(0, Math.floor(i)), n = Math.min(f + 1, LAST); return B[f][c] + (B[n][c] - B[f][c]) * (i - f); }
+          function path(i0, i1, c) { var d = "", s0 = Math.max(0, Math.floor(Math.max(i0, S.a - 3))), e = Math.min(i1, S.b + 3, LAST); if (e <= s0) return "";
+            var step = Math.max(1, Math.floor((S.b - S.a) / 900));
+            for (var i = s0; i < e; i += step) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][c]).toFixed(1); return d + (d ? "L" : "M") + X(e).toFixed(1) + " " + Y(val(e, c)).toFixed(1); }
+          // périodes où le prix passe sous la ligne
+          var Z = [], inZ = -1; B.forEach(function (r, i) { if (r[1] < r[2] && inZ < 0) inZ = i; if ((r[1] >= r[2] || i === LAST) && inZ >= 0) { Z.push([inZ, i]); inZ = -1; } });
+          var zr = Z.map(function () { return el(zones, "rect", { fill: ROUGE, "fill-opacity": .16 }); });
+          function r() {
+            axis.textContent = ""; var lastY = 1e9;
+            (S.hi - S.lo > 1.5 ? [100, 1000, 10000, 100000] : YT).forEach(function (v) { var y = Y(v); if (y < PY + 10 || y > PY + PH - 30 || lastY - y < 70) return; lastY = y;
+              el(axis, "line", { x1: PX, x2: PX + PW + 120, y1: y, y2: y, stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
+              el(axis, "text", { x: 980, y: y - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v) + " $"); });
+            var span = S.b - S.a, lastX = -1e9;
+            for (var i = Math.max(1, Math.ceil(S.a)); i <= Math.min(LAST, S.b); i++) { var d0 = B[i - 1][0], d1 = B[i][0]; if (d1.slice(5, 7) === d0.slice(5, 7)) continue;
+              var mo = +d1.slice(5, 7), yr = +d1.slice(0, 4), lab = null;
+              if (span > 1500) { if (mo === 1 && (span < 3000 || yr % 2 === 0)) lab = "" + yr; }
+              else if (span > 200) { if (mo % 3 === 1) lab = mo === 1 ? "" + yr : MO[mo - 1]; }
+              else lab = mo === 1 ? "" + yr : MO[mo - 1];
+              if (lab && X(i) - lastX > 110 && X(i) > PX + 30 && X(i) < PX + PW + 40) { lastX = X(i); el(axis, "text", { x: X(i), y: PY + PH + 50, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, lab); } }
+            pOld.setAttribute("d", path(0, Math.min(S.p, ATH), 1));
+            var dn = S.p > ATH ? path(ATH, S.p, 1) : ""; pNew.setAttribute("d", dn);
+            area.setAttribute("d", dn ? dn + "L" + X(Math.min(S.p, S.b + 3)).toFixed(1) + " " + (PY + PH) + "L" + X(Math.max(ATH, S.a - 3)).toFixed(1) + " " + (PY + PH) + "Z" : "");
+            var de = S.a + (Math.min(LAST, S.b) - S.a) * S.dk, dp = S.dk > 0 ? path(0, de, 2) : "";
+            dl.setAttribute("d", dp); dl.setAttribute("stroke-width", S.dw); dGlow.setAttribute("d", dp); dGlow.setAttribute("stroke-opacity", .25 * S.glow);
+            head.setAttribute("cx", X(S.p)); head.setAttribute("cy", Y(val(S.p, 1))); head.style.opacity = S.head;
+            Z.forEach(function (z, k) { zr[k].setAttribute("x", X(z[0])); zr[k].setAttribute("width", Math.max(3, X(z[1]) - X(z[0]))); zr[k].setAttribute("y", PY); zr[k].setAttribute("height", PH); });
+          }
+          var o = { g: g, S: S, X: X, Y: Y, val: val, r: r, cg: cg, zones: zones, plot: plot };
+          o.cam = function (t, a, b, lo, hi, d, extra) { var q = { a: a, b: b, lo: LG(lo), hi: LG(hi), duration: d || .8, ease: "power2.inOut" }; for (var k in extra || {}) q[k] = extra[k]; tl.to(S, q, t); };
+          o.dot = function (i, c, col, t) { var e = el(g, "circle", { r: 12, fill: col, stroke: "#fff", "stroke-width": 4, opacity: 0 }); o.dots = o.dots || []; o.dots.push([e, i, c]); fade(e, t, .2); return e; };
+          var r0 = r; o.r = function () { r0(); (o.dots || []).forEach(function (d) { d[0].setAttribute("cx", X(d[1])); d[0].setAttribute("cy", Y(B[d[1]][d[2]])); }); };
+          charts.push(o); return o; }
+        function render() { charts.forEach(function (c) { c.r(); }); }
+
+        // ================= 1. HOOK (0 → 11,70) =================
+        var D2 = idx("2026-12-02"), F24 = idx("2024-02-01"), LOWS = [idx("2015-01-14"), idx("2018-12-15"), idx("2022-11-09")];
+        (function () { var s = sc(0, 11.70); bg(s);
+          var c = chart(s, 1, { a: idx("2026-09-01"), b: LAST + 4, lo: 38000, hi: 100000, p: idx("2026-09-01") });
+          // en-tête : le Bitcoin, cours en direct
+          var hd = div(s, "", "left:100px; top:290px; width:880px; height:220px");
+          div(hd, "<svg width='52' height='52' viewBox='0 0 64 64' style='position:static; vertical-align:middle'><circle cx='32' cy='32' r='32' fill='" + BTCO + "'/><text x='32' y='45' text-anchor='middle' font-size='38' font-weight='800' fill='#fff' style='font-family:Display'>₿</text></svg><span style='vertical-align:middle; margin-left:14px; font-size:42px; font-weight:700; letter-spacing:-.04em'>Bitcoin</span>", "left:0; top:0");
+          var tick = div(hd, "", "left:0; top:74px; font-size:104px; font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap");
+          var pct = div(hd, "", "right:0; top:96px; padding:4px 16px 8px; border-radius:6px; background:rgba(255,23,68,.1); color:" + ROUGET + "; font-size:46px; font-weight:700; letter-spacing:-.04em; white-space:nowrap; opacity:0");
+          var sub = div(hd, "en 3 jours", "right:0; top:170px; font-size:30px; font-weight:700; color:" + ROUGET + "; opacity:0");
+          var H3 = 60655;
+          function upd() { var v = c.val(c.S.p, 1); tick.textContent = fr(v) + " $"; tick.style.color = c.S.p > D2 + .2 ? ROUGET : INK; pct.textContent = "−" + Math.max(0, Math.round((1 - v / H3) * 100)) + " %"; }
+          tl.eventCallback("onUpdate", function () { render(); upd(); });
+          // « En trois jours, le Bitcoin vient de chuter de 32 % » : la courbe file jusqu'au 2 décembre, puis le décrochage
+          tl.fromTo(c.S, { p: idx("2026-09-01") }, { p: D2, duration: 1.0, ease: "power1.in", immediateRender: false }, 0);
+          tl.fromTo(c.S, { p: D2 }, { p: LAST, duration: 1.9, ease: "power2.in", immediateRender: false }, 1.0);
+          tl.set(c.S, { head: 1 }, 0); tl.fromTo(c.g, { scale: 1.04, transformOrigin: "50% 50%" }, { scale: 1, duration: 3.2, ease: "power1.out", immediateRender: false }, 0);
+          fade(pct, 1.0, .2); fade(sub, 1.2, .2);
+          // « sous les 42 000 dollars » puis « du jamais vu depuis près de trois ans » : la ligne des 42 000 $ remonte jusqu'en février 2024
+          var hl = { i0: LAST - 2, k: 0 }, ln = el(c.plot, "line", { stroke: ROUGE, "stroke-width": 3.5, "stroke-dasharray": "12 9" });
+          var l1 = div(s, "42 000 $", "left:0; top:0; font-size:34px; font-weight:800; color:" + ROUGET + "; opacity:0");
+          var l2 = div(s, "Plus bas depuis février 2024", "left:0; top:0; font-size:34px; font-weight:800; color:" + ROUGET + "; opacity:0");
+          var d24 = el(c.g, "circle", { r: 11, fill: "#fff", stroke: ROUGE, "stroke-width": 5, opacity: 0 });
+          charts.push({ r: function () { var y = c.Y(42000), x0 = c.X(hl.i0), x1 = c.X(LAST); ln.setAttribute("x1", x1 + (x0 - x1) * hl.k); ln.setAttribute("x2", x1); ln.setAttribute("y1", y); ln.setAttribute("y2", y);
+            l1.style.left = (x1 - 190) + "px"; l1.style.top = (y - 58) + "px"; l2.style.left = Math.max(100, c.X(F24) - 10) + "px"; l2.style.top = (y - 58) + "px"; d24.setAttribute("cx", c.X(F24)); d24.setAttribute("cy", y); } });
+          tl.fromTo(hl, { k: 0 }, { k: 1, duration: .5, ease: "power2.out", immediateRender: false }, 4.3); fade(l1, 4.5, .2);
+          c.cam(5.35, idx("2023-11-01"), LAST + 20, 25000, 140000, .9);
+          tl.to(hl, { i0: F24, duration: .9, ease: "power2.inOut" }, 5.35);
+          out(l1, 5.35); fade(l2, 6.2, .25); fade(d24, 6.2, .2);
+          // « il approche de cette ligne, sur laquelle il a rebondi à chaque grand krach » : toute l'histoire, la ligne orange apparaît
+          tl.to([ln, d24, l2], { opacity: 0, duration: .2 }, 7.45);
+          tl.to(hd, { opacity: 0, duration: .2 }, 7.45); tl.set(c.S, { head: 0 }, 7.45);
+          c.cam(7.5, idx("2014-01-01"), LAST + 90, 120, 250000, 1.0);
+          tl.to(c.cg, { opacity: .3, duration: .4 }, 8.6);
+          tl.fromTo(c.S, { dk: 0 }, { dk: 1, duration: .9, ease: "power1.inOut", immediateRender: false }, 8.65);
+          var tt = T(s, "Cette ligne", 8.7, false, ORT);
+          LOWS.forEach(function (i, k) { c.dot(i, 1, VERT, 10.3 + k * .3); });
+          source(s, "Bitcoin · Clôtures quotidiennes et plus bas du 5 déc. · Sources : Coin Metrics, Yahoo Finance"); })();
+
+        // ===== 2. Générique « épisode 16 » (11,70 → 15,05) =====
+        (function () { var t0 = 11.70, s = sc(t0, 15.05); s.style.background = "#f2f2f4";
+          div(s, "<svg width='1080' height='1920' style='position:absolute; inset:0'><filter id='gr2'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='1080' height='1920' filter='url(#gr2)'/></svg>", "inset:0");
+          div(s, "", "inset:0; background:radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.1) 100%)");
+          var gg = svg(s, 0, 0, 1080, 1920), SE = window.SER;
+          function line(v, y0, y1, op, w, t, dur) { var lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), d = "";
+            v.forEach(function (x, i) { var XX = -20 + i / (v.length - 1) * 1120, YY = y1 - (Math.log(x) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (y1 - y0); d += (i ? "L" : "M") + XX.toFixed(1) + " " + YY.toFixed(1); });
+            var p = el(gg, "path", { d: d, fill: "none", stroke: "#7c96e6", "stroke-width": w, "stroke-opacity": op, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+            tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: "power1.out", immediateRender: false }, t); }
+          line(SE.vix, 60, 640, .75, 3.5, t0, 2.4); line(SE.ndx, 1180, 1880, .35, 3, t0 + .1, 2.6); line(SE.spx, 1250, 1860, .75, 3.5, t0, 2.6);
+          var blk = div(s, "", "left:0; right:0; margin:auto; width:max-content; top:720px");
+          var row = div(blk, "", "position:relative; font-family:Helv, Helvetica, sans-serif; font-size:78px; font-weight:700; letter-spacing:-.035em; line-height:1.15; color:#00194B; white-space:nowrap; text-align:left");
+          ["le", "guide", "de", "la", "culture"].forEach(function (w, k) { var sp = document.createElement("span"); sp.textContent = w + (k < 4 ? " " : ""); sp.style.display = "inline-block"; sp.style.whiteSpace = "pre"; sp.style.opacity = 0; row.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + [.6, .8, 1.0, 1.1, 1.2][k]); });
+          var box = div(blk, "", "position:relative; margin-top:10px; background:#00194B; text-align:center; padding:10px 0 22px; font-family:Plex; font-size:116px; font-weight:700; line-height:1; color:#fff");
+          "financière".split("").forEach(function (c, k) { var sp = document.createElement("span"); sp.textContent = c; sp.style.opacity = 0; box.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: .18, ease: "power1.out", immediateRender: false }, t0 + 1.55 + k * .035); });
+          box.style.clipPath = "inset(0 100% 0 0)";
+          tl.fromTo(box, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .5, ease: "power3.inOut", immediateRender: false }, t0 + 1.35);
+          var ep = div(blk, "épisode 16", "position:relative; margin-top:14px; text-align:right; font-family:Lora, serif; font-size:56px; font-weight:400; letter-spacing:.01em; color:#00194B; opacity:0");
+          tl.fromTo(ep, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + 2.3); })();
+
+        // ===== 3. L'alerte, les ordinateurs quantiques, la panique (15,05 → 26,65) : photos =====
+        (function () { var s = photo(15.05, 17.80, "nsa.jpg", 1.08); T(s, "Alerte américaine", 15.1, true); })();
+        (function () { var s = photo(17.80, 21.48, "ibm-q.jpg", 1.1); T(s, "Ordinateurs quantiques", 17.85, true); })();
+        (function () { var s = photo(21.48, 23.05, "btc-rouge-pile.jpg", 1.08, "50% 50%"); T(s, "Panique", 21.55, true); })();
+        (function () { var s = photo(23.05, 26.65, "btc-rouge.jpg", 1.1, "50% 50%"); T(s, "Depuis le record", 23.1, true);
+          pop(div(s, "−67 %", "left:0; right:0; top:1080px; text-align:center; font-size:210px; font-weight:800; letter-spacing:-.06em; line-height:1; color:#fff; " + SHADOW + "; opacity:0"), 24.4); })();
+
+        // ===== 4. Les chutes des cycles précédents (26,65 → 37,10) =====
+        (function () { var s = sc(26.65, 37.10); bg(s);
+          T(s, "Chute depuis le record", 26.7); ST(s, "Cycles du Bitcoin", 26.9);
+          var base = 640, K = 6, BARS = [["2015", 85, INK, 130, 30.38, 31.87], ["2018", 84, INK, 340, 33.14, 33.91], ["2022", 77, INK, 550, 35.07, 35.95], ["2026", 67, ROUGE, 760, 26.75, 26.95]];
+          div(s, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
+          BARS.forEach(function (b) { var h = b[1] * K;
+            var col = div(s, "", "left:" + b[3] + "px; top:" + base + "px; width:190px; height:" + h + "px; background:" + b[2] + "; transform:scaleY(0); transform-origin:50% 0");
+            tl.fromTo(col, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power3.out", immediateRender: false }, b[4]);
+            fade(div(s, b[0], "left:" + b[3] + "px; width:190px; top:" + (base - 62) + "px; text-align:center; font-size:40px; font-weight:800; letter-spacing:-.03em; color:" + (b[2] === ROUGE ? ROUGET : INK) + "; opacity:0"), b[4]);
+            pop(div(s, "−" + b[1] + " %", "left:" + (b[3] - 30) + "px; width:250px; top:" + (base + h + 18) + "px; text-align:center; font-size:58px; font-weight:800; letter-spacing:-.045em; color:" + (b[2] === ROUGE ? ROUGET : INK) + "; opacity:0"), b[5]); });
+          source(s, "Baisse maximale depuis le record de chaque cycle · Sources : Coin Metrics, Yahoo Finance"); })();
+
+        // ===== 5. La ligne : Delta Realized Price, puis chaque krach (37,10 → 53,65) =====
+        (function () { var s = sc(37.10, 53.65); bg(s);
+          var c = chart(s, 2, { a: idx("2014-01-01"), b: LAST + 90, lo: 120, hi: 250000, p: idx("2014-01-01") });
+          tl.to(c.S, { p: LAST, duration: 1.5, ease: "power1.inOut" }, 37.12);
+          var t1 = T(s, "Bitcoin", 37.12); var s1 = ST(s, "Échelle log", 37.2);
+          tl.to(c.cg, { opacity: .35, duration: .4 }, 39.3);
+          tl.fromTo(c.S, { dk: 0 }, { dk: 1, duration: .9, ease: "power1.inOut", immediateRender: false }, 39.3);
+          out([t1, s1], 40.05); var t2 = T(s, "Delta Realized Price", 40.12, false, ORT);
+          var s2 = ST(s, "Calculé à partir du prix d'achat moyen", 42.05); tl.to(c.cg, { opacity: 1, duration: .3 }, 44.7);
+          // 2015, 2018, 2022, aujourd'hui : la caméra plonge sur chaque point bas
+          var Zm = [[44.85, "2014-07-01", "2015-10-01", 140, 700, "2015", "−20 %", 46.77, LOWS[0]], [47.7, "2018-07-01", "2019-05-01", 2400, 9000, "2018", "−15 %", 48.63, LOWS[1]],
+                    [49.33, "2022-04-01", "2023-03-01", 11000, 36000, "2022", "−3 %", 50.33, LOWS[2]], [50.95, "2026-06-01", null, 34000, 95000, "Aujourd'hui", "à 1 %", 52.47, LAST]];
+          var prevT = [t2, s2], prevB = null;
+          Zm.forEach(function (z, k) { c.cam(z[0], idx(z[1]), z[2] ? idx(z[2]) : LAST + 6, z[3], z[4], .75);
+            out(prevT.concat(prevB ? [prevB] : []), z[0] - .05); var tt = T(s, z[5], z[0] + .1); var ss = ST(s, "Écart avec la ligne", z[0] + .25, false);
+            prevB = BIG(s, z[6], z[7], k === 3 ? ORT : ROUGET); c.dot(z[8], 1, k === 3 ? ROUGE : ROUGE, z[7]); prevT = [tt, ss]; });
+          tl.to(c.S, { dw: 8, duration: .3 }, 44.85);
+          source(s, "Bitcoin et Delta Realized Price · Clôtures quotidiennes · Sources : Coin Metrics, Yahoo Finance"); })();
+
+        // ===== 6. « Même chute, même panique, même ligne » (53,65 → 56,02) =====
+        (function () { var s = photo(53.65, 54.45, "btc-rouge-pile.jpg", 1.06); T(s, "Même chute", 53.68, true); })();
+        (function () { var s = photo(54.45, 55.38, "btc-rouge.jpg", 1.06); T(s, "Même panique", 54.48, true); })();
+
+        // ===== 7. Ceux qui ont vendu sous la ligne, puis « regardez cette ligne » (55,38 → 64,85) =====
+        (function () { var s = sc(55.38, 64.85); bg(s);
+          var c = chart(s, 3, { a: idx("2014-01-01"), b: LAST + 90, lo: 120, hi: 250000 }); c.S.dk = 1; c.S.dw = 7;
+          var t1 = T(s, "Même ligne", 55.4, false, ORT);
+          tl.fromTo(c.S, { glow: 0 }, { glow: 1, duration: .3, yoyo: true, repeat: 1, immediateRender: false }, 55.45);
+          out(t1, 56.0); var t2 = T(s, "Vendre sous la ligne", 56.05); var s2 = ST(s, "Le pire moment du cycle", 59.05, false, ROUGET);
+          tl.to(c.zones, { opacity: 1, duration: .35 }, 57.7);
+          tl.to(c.zones, { opacity: .5, duration: .25, yoyo: true, repeat: 1 }, 59.1);
+          // « ne regardez pas le prix. Regardez cette ligne. »
+          out([t2, s2], 62.55); var t3 = T(s, "Pas le prix", 62.6);
+          tl.to(c.cg, { opacity: .12, duration: .4 }, 62.75); tl.to(c.zones, { opacity: 0, duration: .3 }, 62.6);
+          out(t3, 63.65); T(s, "Regardez cette ligne", 63.7, false, ORT);
+          tl.to(c.S, { dw: 11, glow: 1, duration: .4 }, 63.75);
+          source(s, "Zones rouges : prix sous le Delta Realized Price · Sources : Coin Metrics, Yahoo Finance"); })();
+
+        // ===== 8. L'avis (64,85 → 67,92) : vidéos de marché, piste 3 =====
+        (function () { var s = sc(64.85, 67.92, top); veil(s); T(s, "Notre avis", 64.9, true); ST(s, "Recul et sang-froid", 65.4, true); amf(s, true); })();
+
+        // ===== 9. CTA (67,92 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
+        (function () { var t0 = 67.92, tA = 71.44, s = sc(t0, 999); s.style.background = "#030b1d";
+          var glow = div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%); opacity:0");
+          tl.fromTo(glow, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .9, ease: "power2.out", immediateRender: false }, t0);
+          var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-financedata.png'></div>", "", "");
+          avt.id = "avatar"; avt.style.cssText += "; left:330px; top:520px; width:420px; height:420px"; avt.querySelector(".pic").style.cssText = "left:26px; top:26px; width:368px; height:368px";
+          tl.fromTo(avt, { opacity: 0, scale: .6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, t0 + .05);
+          var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
+          tl.fromTo(ring, { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut", immediateRender: false }, t0 + .1);
+          fade(div(s, "financedatafr", "left:0; right:0; top:990px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; color:#fff; opacity:0"), t0 + .25);
+          var btn = div(s, "<span class='b1' style='position:absolute; inset:0'>S'abonner</span><span class='b2' style='position:absolute; inset:0; opacity:0'>Abonné ✓</span>", "left:330px; top:1100px; width:420px; height:108px; border-radius:16px; background:#0095f6; color:#fff; font-size:46px; font-weight:700; letter-spacing:-.02em; text-align:center; line-height:106px; box-shadow:0 18px 44px rgba(0,90,200,.45); opacity:0");
+          tl.fromTo(btn, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out", immediateRender: false }, t0 + .5);
+          tl.to(btn, { scale: .94, duration: .1, ease: "power1.in" }, tA - .1); tl.to(btn, { scale: 1, duration: .22, ease: "back.out(2)" }, tA);
+          tl.to(btn, { backgroundColor: "#363636", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: .15 }, tA);
+          tl.set(btn.querySelector(".b1"), { opacity: 0 }, tA); tl.set(btn.querySelector(".b2"), { opacity: 1 }, tA); })();
+
+        // ===== sous-titres : 3 mots max, « % » rétabli, masqués pendant le générique (gardés pendant le CTA) =====
+        var PCT = [2.31, 24.40, 31.87, 33.91, 35.95, 46.77, 48.63, 50.33, 52.47];
+        var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
+        W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
+          var nx = W0[k + 1]; if (/[,.?:!…]$/.test(t.w) || (cur.length >= 3 && !(nx && /^\d{3}[,.]?$/.test(nx.w))) || !nx || /^[A-ZÉ]/.test(nx.w) && !/^(Bitcoin|Delta|Realized|Price)/.test(nx.w)) { groups.push(cur); cur = []; } });
+        var SKIP = [[11.70, 15.05]];
+        groups.forEach(function (gp, k) {
+          var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
+          if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
+          var d = div(top, "<span class='cap-box'>" + gp.map(function (t) { return t.w; }).join(" ") + "</span>", "", "cap-line");
+          tl.fromTo(d, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .1, ease: "power2.out", immediateRender: false }, Math.max(0, t0 - .06));
+          tl.set(d, { opacity: 0 }, Math.min(t1 - .07, gp[gp.length - 1].e + .6, END - .035));
+        });
+
+        tl.set({}, {}, END);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0); var cb = tl.eventCallback("onUpdate"); if (cb) cb();
+      })();
+    </script>
+  </body>
+</html>
