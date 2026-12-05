@@ -138,10 +138,14 @@
           function upd() { var v = c.val(c.S.p, 1); tick.textContent = fr(v) + " $"; tick.style.color = c.S.p > D2 + .2 ? ROUGET : INK; pct.textContent = "−" + Math.max(0, Math.round((1 - v / H3) * 100)) + " %"; }
           tl.eventCallback("onUpdate", function () { render(); upd(); });
           // « En trois jours, le Bitcoin vient de chuter de 32 % » : la courbe file jusqu'au 2 décembre, puis le décrochage
-          tl.fromTo(c.S, { p: idx("2026-09-01") }, { p: D2, duration: 1.0, ease: "power1.in", immediateRender: false }, 0);
-          tl.fromTo(c.S, { p: D2 }, { p: LAST, duration: 1.9, ease: "power2.in", immediateRender: false }, 1.0);
-          tl.set(c.S, { head: 1 }, 0); tl.fromTo(c.g, { scale: 1.04, transformOrigin: "50% 50%" }, { scale: 1, duration: 3.2, ease: "power1.out", immediateRender: false }, 0);
-          fade(pct, 1.0, .2); fade(sub, 1.2, .2);
+          tl.fromTo(c.S, { p: idx("2026-09-01") }, { p: D2, duration: 1.9, ease: "none", immediateRender: false }, 0);
+          tl.fromTo(c.S, { p: D2 }, { p: LAST, duration: .7, ease: "power2.in", immediateRender: false }, 1.9);
+          tl.set(c.S, { head: 1 }, 0); tl.fromTo(c.g, { scale: 1.05, transformOrigin: "50% 50%" }, { scale: 1, duration: 7.4, ease: "none", immediateRender: false }, 0);
+          // impact du krach : petite secousse, puis la caméra plonge doucement vers les derniers jours
+          tl.fromTo(c.g, { x: -14 }, { x: 0, duration: .45, ease: "elastic.out(1, .3)", immediateRender: false }, 2.6);
+          fade(pct, 1.9, .15); fade(sub, 2.0, .2);
+          tl.fromTo(pct, { scale: 1 }, { scale: 1.15, duration: .15, yoyo: true, repeat: 1, transformOrigin: "100% 50%", immediateRender: false }, 2.6);
+          c.cam(2.6, idx("2026-10-10"), LAST + 3, 39000, 90000, 2.0, { ease: "power1.inOut" });
           // « sous les 42 000 dollars » puis « du jamais vu depuis près de trois ans » : la ligne des 42 000 $ remonte jusqu'en février 2024
           var hl = { i0: LAST - 2, k: 0 }, ln = el(c.plot, "line", { stroke: ROUGE, "stroke-width": 3.5, "stroke-dasharray": "12 9" });
           var l1 = div(s, "42 000 $", "left:0; top:0; font-size:34px; font-weight:800; color:" + ROUGET + "; opacity:0");
@@ -149,10 +153,11 @@
           var d24 = el(c.g, "circle", { r: 11, fill: "#fff", stroke: ROUGE, "stroke-width": 5, opacity: 0 });
           charts.push({ r: function () { var y = c.Y(42000), x0 = c.X(hl.i0), x1 = c.X(LAST); ln.setAttribute("x1", x1 + (x0 - x1) * hl.k); ln.setAttribute("x2", x1); ln.setAttribute("y1", y); ln.setAttribute("y2", y);
             l1.style.left = (x1 - 190) + "px"; l1.style.top = (y - 58) + "px"; l2.style.left = Math.max(100, c.X(F24) - 10) + "px"; l2.style.top = (y - 58) + "px"; d24.setAttribute("cx", c.X(F24)); d24.setAttribute("cy", y); } });
-          tl.fromTo(hl, { k: 0 }, { k: 1, duration: .5, ease: "power2.out", immediateRender: false }, 4.3); fade(l1, 4.5, .2);
-          c.cam(5.35, idx("2023-11-01"), LAST + 20, 25000, 140000, .9);
-          tl.to(hl, { i0: F24, duration: .9, ease: "power2.inOut" }, 5.35);
-          out(l1, 5.35); fade(l2, 6.2, .25); fade(d24, 6.2, .2);
+          tl.fromTo(hl, { k: 0 }, { k: 1, duration: .5, ease: "power2.out", immediateRender: false }, 3.7); fade(l1, 3.95, .2);
+          c.cam(4.6, idx("2023-11-01"), LAST + 20, 25000, 165000, 1.2, { ease: "power2.out" });
+          tl.to(hl, { i0: F24, duration: 1.2, ease: "power2.out" }, 4.6);
+          c.cam(5.8, idx("2023-10-01"), LAST + 30, 23000, 175000, 1.65, { ease: "none" });
+          out(l1, 4.6); fade(l2, 5.6, .25); fade(d24, 5.6, .2);
           // « il approche de cette ligne, sur laquelle il a rebondi à chaque grand krach » : toute l'histoire, la ligne orange apparaît
           tl.to([ln, d24, l2], { opacity: 0, duration: .2 }, 7.45);
           tl.to(hd, { opacity: 0, duration: .2 }, 7.45); tl.set(c.S, { head: 0 }, 7.45);
