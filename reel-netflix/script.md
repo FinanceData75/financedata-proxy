@@ -1,10 +1,10 @@
-# Reel Netflix · épisode 17 (v1, à valider)
+# Reel Netflix · épisode 17 (v2, à valider)
 
-Netflix vient de perdre 57 % depuis son record. Pourtant, ses bénéfices continuent de grimper. Et la dernière fois que l'action a autant chuté, en 2022, elle a ensuite été multipliée par 8. Et aujourd'hui, un chiffre montre qu'elle est devenue beaucoup moins chère.
+Netflix vient de s'effondrer de 57 %, alors que ses bénéfices ont doublé en deux ans. La dernière fois que l'action a autant chuté, elle a ensuite été multipliée par 8. Et aujourd'hui, un chiffre montre qu'elle est devenue deux fois moins chère.
 
 Bienvenue dans le guide de la culture financière, épisode 17.
 
-Tout a commencé en décembre 2025. Netflix annonce vouloir racheter Warner Bros, le studio de Harry Potter et de Batman. Les investisseurs paniquent face au prix, et Netflix finit par abandonner le rachat. Ensuite, deux mauvaises nouvelles. Les abonnés regardent moins Netflix, environ 8 % de temps en moins qu'en 2023. Et la publicité rapportera 2,7 milliards de dollars cette année, au lieu des 3 milliards prévus.
+Pour comprendre cette chute, il faut revenir un an en arrière. En décembre 2025, Netflix annonce vouloir racheter Warner Bros, le studio de Harry Potter et de Batman. Les investisseurs paniquent face au prix, et Netflix finit par abandonner le rachat. Ensuite, deux mauvaises nouvelles. Les abonnés regardent moins Netflix, environ 8 % de temps en moins qu'en 2023. Et la publicité rapportera 2,7 milliards de dollars cette année, au lieu des 3 milliards prévus.
 
 Sauf que pendant ce temps, les bénéfices continuent de grimper. En 2023, Netflix gagnait 1,20 dollar par action. En 2025, 2,53 dollars, plus du double. Et au dernier trimestre, son bénéfice par action a encore bondi de 47 %.
 
