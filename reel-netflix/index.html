@@ -8,7 +8,7 @@
     <script src="assets/series.js"></script>
     <script src="assets/data.js"></script>
     <style>
-      /* Reel « Le guide de la culture financière, épisode 17 » : la chute de Netflix et ses deux raisons d'intérêt (78,7 s).
+      /* Reel « Le guide de la culture financière, épisode 17 » : la chute de Netflix et ses deux raisons d'intérêt (84,15 s).
          Hook dans le style du reel or du 20 novembre : fond clair quadrillé, cours en direct, aire rouge. */
       @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
       @font-face { font-family: "Plex"; src: url("assets/fonts/IBMPlexMono-Bold.ttf"); font-weight: 700; }
@@ -34,16 +34,16 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="78.7" data-width="1080" data-height="1920">
-      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="78.7" data-track-index="1"></audio>
-      <div id="stage" class="clip" data-start="0" data-duration="78.7" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
-      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="69.45" data-duration="2.25" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-trader" class="clip" src="assets/video/trader.mp4" data-start="71.7" data-duration="2.07" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <div id="top" class="clip" data-start="0" data-duration="78.7" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="84.15" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="84.15" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="84.15" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
+      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="74.9" data-duration="2.25" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-trader" class="clip" src="assets/video/trader.mp4" data-start="77.15" data-duration="2.07" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="84.15" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
       (function () {
-        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 78.7;
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 84.15;
         var st = document.getElementById("stage"), top = document.getElementById("top");
         var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00";
         var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.";
@@ -141,6 +141,7 @@
         var P21 = idx("2021-11-17"), L22 = idx("2022-05-11"), D25 = idx("2025-12-05");
         (function () { var s = sc(0, 12.95); bg(s);
           var c = chart(s, 1, { a: idx("2025-04-01"), b: LAST + 6, lo: 40, hi: 145, p: idx("2025-04-01") });
+          var srcH = div(s, "Netflix (NFLX) · Clôtures quotidiennes ajustées de la division 10:1 · Source : Yahoo Finance", "top:1320px", "src");
           // en-tête : Netflix, cours en direct
           var hd = div(s, "", "left:100px; top:290px; width:880px; height:220px");
           div(hd, "<svg width='52' height='52' viewBox='0 0 64 64' style='position:static; vertical-align:middle'><rect width='64' height='64' rx='12' fill='#000'/><text x='32' y='50' text-anchor='middle' font-size='50' font-weight='900' fill='#e50914' style='font-family:Display'>N</text></svg><span style='vertical-align:middle; margin-left:14px; font-size:42px; font-weight:700; letter-spacing:-.04em'>Netflix</span>", "left:0; top:0");
@@ -156,15 +157,17 @@
           tl.fromTo(c.g, { x: -14 }, { x: 0, duration: .45, ease: "elastic.out(1, .3)", immediateRender: false }, 2.2);
           tl.fromTo(pct, { scale: 1 }, { scale: 1.15, duration: .15, yoyo: true, repeat: 1, transformOrigin: "100% 50%", immediateRender: false }, 2.2);
           c.cam(2.2, idx("2025-05-15"), LAST + 4, 40, 140, 3.0, { ease: "power1.inOut" });
-          // « alors que ses bénéfices ont doublé en deux ans » : la courbe s'efface, deux barres vertes montent
-          tl.to(c.g, { opacity: .12, duration: .35 }, 2.95); tl.set(c.S, { head: 0 }, 2.95);
-          var eps = div(s, "", "inset:0; opacity:0"); tl.set(eps, { opacity: 1 }, 2.95);
-          fade(div(eps, "Bénéfice par action", "left:0; right:0; top:600px; text-align:center; font-size:40px; font-weight:700; color:" + VERTT), 2.99, .25);
+          // « alors que ses bénéfices ont doublé en deux ans » : nouvelle scène, deux barres montent
+          tl.set([c.g, hd], { opacity: 0 }, 3.04); tl.set(srcH, { opacity: 0 }, 3.04); tl.set(srcH, { opacity: 1 }, 5.35); tl.set(c.S, { head: 0 }, 2.95);
+          var eps = div(s, "", "inset:0; opacity:0"); bg(eps); tl.fromTo(eps, { opacity: 0 }, { opacity: 1, duration: .12, immediateRender: false }, 2.92);
+          T(eps, "Bénéfices", 2.99, false, VERTT); ST(eps, "Bénéfice par action de Netflix", 3.1);
+          div(eps, "", "left:100px; top:1180px; width:880px; height:3px; background:" + INK);
+          div(eps, "Bénéfice par action dilué, ajusté de la division 10:1 · Source : Netflix", "top:1320px", "src");
           vbar(eps, 250, 240, 1180, 1.20 * 160, INK, 3.35, "2023", null, "1,20 $");
           vbar(eps, 590, 240, 1180, 2.53 * 160, VERT, 3.75, "2025", null, "2,53 $");
           pop(div(eps, "×2", "left:250px; width:240px; top:770px; text-align:center; font-size:120px; font-weight:800; letter-spacing:-.05em; color:" + VERTT + "; opacity:0"), 4.23);
           // « la dernière fois que l'action a chuté comme ça » : retour en 2021
-          out(eps, 5.3, .2); tl.to(hd, { opacity: 0, duration: .2 }, 5.3);
+          out(eps, 5.3, .2);
           tl.to(c.g, { opacity: 1, duration: .3 }, 5.35);
           c.cam(5.35, idx("2021-01-01"), LAST + 30, 0, 150, 1.0, { ease: "power2.inOut" });
           tl.to(c.cg, { opacity: .25, duration: .3 }, 6.5);
@@ -179,7 +182,16 @@
           c.cam(10.32, idx("2024-09-01"), LAST + 15, 0, 150, 1.0, { ease: "power2.inOut" });
           c.cam(11.32, idx("2024-10-01"), LAST + 12, 0, 145, 1.63, { ease: "none" });
           ST(s, "2 raisons de s'y intéresser", 12.4, false, VERTT);
-          source(s, "Netflix (NFLX) · Clôtures quotidiennes ajustées de la division 10:1 · Source : Yahoo Finance"); })();
+          })();
+
+        // ===== 1 bis. « Et aujourd'hui, Netflix nous intéresse pour deux raisons » (10,30 → 12,95) : images de Netflix =====
+        (function () { var s = sc(10.30, 11.62); s.style.background = "#000";
+          // capture de l'application : des visages, donc l'image ne bouge pas
+          div(s, "<img src='assets/img/netflix-app.jpg' style='width:1080px; height:1920px; object-fit:cover; filter:blur(40px) brightness(.45); transform:scale(1.15)'>", "inset:0");
+          div(s, "<img src='assets/img/netflix-app.jpg' style='width:1080px; display:block'>", "left:0; top:656px; box-shadow:0 30px 80px rgba(0,0,0,.6)");
+          veil(s); T(s, "Aujourd'hui", 10.32, true); })();
+        (function () { var s = photo(11.62, 12.95, "netflix-n.jpg", 1.12, "50% 50%"); s.style.background = "#000";
+          pop(div(s, "2 raisons", "left:0; right:0; top:1180px; text-align:center; font-size:120px; font-weight:800; letter-spacing:-.05em; color:#fff; " + SHADOW + "; opacity:0; transform-origin:50% 50%"), 12.36); })();
 
         // ===== 2. Générique « épisode 17 » (12,95 → 16,35) =====
         (function () { var t0 = 12.95, s = sc(t0, 16.35); s.style.background = "#f2f2f4";
@@ -255,57 +267,59 @@
           BIG(b, "−10 %", 39.75, ROUGET);
           div(b, "Source : Netflix, prévisions de recettes publicitaires 2026", "top:1320px", "src"); })();
 
-        // ===== 7. Première raison : les bénéfices (40,40 → 57,55) =====
+        // ===== 7. Première raison : les bénéfices et la prévision 2026 (40,40 → 63,00) =====
         (function () { var s = photo(40.40, 43.44, "nflx-hq.jpg", 1.12, "60% 50%"); T(s, "Pendant ce temps", 40.43, true); ST(s, "L'entreprise va très bien", 41.5, true); })();
-        (function () { var s = sc(43.44, 57.55); bg(s);
+        (function () { var s = sc(43.44, 63.0); bg(s);
           T(s, "Raison n°1", 43.49, false, VERTT); ST(s, "Bénéfice par action", 44.4);
-          var base = 1200, K = 200, a = div(s, "", "inset:0");
+          var base = 1200, K = 140, a = div(s, "", "inset:0");
           div(a, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
-          fade(a.lastChild, 43.6, .3);
-          vbar(a, 150, 220, base, 1.20 * K, INK, 44.5, "2023", null, "1,20 $", 47.87);
-          vbar(a, 430, 220, base, 1.98 * K, INK, 44.8, "2024", null, "1,98 $", 49.15);
-          vbar(a, 710, 220, base, 2.53 * K, VERT, 45.1, "2025", null, "2,53 $", 50.72);
-          pop(div(a, "×2,1", "left:150px; width:220px; top:700px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + VERTT + "; opacity:0"), 52.29);
-          div(a, "Bénéfice par action dilué, ajusté de la division 10:1 · Source : Netflix", "top:1320px", "src");
-          out(a, 53.0, .15);
-          // « Et au dernier trimestre, son bénéfice par action a encore bondi de 47 % »
-          var b = div(s, "", "inset:0; opacity:0"); tl.set(b, { opacity: 1 }, 53.05);
+          vbar(a, 130, 180, base, 1.20 * K, INK, 44.5, "2023", null, "1,20 $", 48.03);
+          vbar(a, 350, 180, base, 1.98 * K, INK, 44.8, "2024", null, "1,98 $", 49.79);
+          vbar(a, 570, 180, base, 2.53 * K, INK, 45.1, "2025", null, "2,53 $", 50.94);
+          // 2026 : prévision des analystes, barre verte hachurée
+          var f = vbar(a, 790, 180, base, 3.55 * K, VERT, 53.2, "2026 (prév.)", null, "> 3,50 $", 55.34);
+          f.style.background = "repeating-linear-gradient(135deg, " + VERT + " 0 18px, #33d873 18px 30px)";
+          pop(div(a, "≈ ×3", "left:90px; width:260px; top:830px; text-align:center; font-size:84px; font-weight:800; letter-spacing:-.05em; color:" + VERTT + "; opacity:0"), 57.51);
+          div(a, "BPA dilué, ajusté de la division 10:1 · 2026 : consensus des analystes · Sources : Netflix, MarketBeat", "top:1320px", "src");
+          out(a, 58.3, .15);
+          // « Au dernier trimestre, son bénéfice par action a encore bondi de 47 % »
+          var b = div(s, "", "inset:0; opacity:0"); tl.set(b, { opacity: 1 }, 58.35);
           div(b, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
           var Q = 560;
-          vbar(b, 230, 260, base, .59 * Q, INK, 53.3, "3e trim. 2025", null, "0,59 $", 53.6);
-          vbar(b, 590, 260, base, .87 * Q, VERT, 54.35, "3e trim. 2026", null, "0,87 $", 54.65);
-          BIG(b, "+47 %", 56.59, VERTT);
+          vbar(b, 230, 260, base, .59 * Q, INK, 58.5, "3e trim. 2025", null, "0,59 $", 58.8);
+          vbar(b, 590, 260, base, .87 * Q, VERT, 59.55, "3e trim. 2026", null, "0,87 $", 59.85);
+          BIG(b, "+47 %", 61.79, VERTT);
           div(b, "Bénéfice par action dilué, ajusté de la division 10:1 · Source : Netflix", "top:1320px", "src"); })();
 
-        // ===== 8. Deuxième raison : la valorisation (57,55 → 66,03) =====
-        (function () { var s = sc(57.55, 66.03); bg(s);
-          T(s, "Raison n°2", 57.6, false, VERTT); var s1 = ST(s, "Beaucoup moins chère", 59.45, false, VERTT);
-          out(s1, 60.38); ST(s, "Cours / bénéfices attendus", 60.43);
+        // ===== 8. Deuxième raison : la valorisation (63,00 → 71,48) =====
+        (function () { var s = sc(63, 71.48); bg(s);
+          T(s, "Raison n°2", 63.05, false, VERTT); var s1 = ST(s, "Beaucoup moins chère", 64.9, false, VERTT);
+          out(s1, 65.83); ST(s, "Cours / bénéfices attendus", 65.88);
           var base = 1200, K = 15;
           div(s, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
-          vbar(s, 210, 280, base, 38 * K, INK, 58.0, "Fin 2024", null, "38 fois", 62.55);
-          vbar(s, 590, 280, base, 16 * K, VERT, 59.5, "Aujourd'hui", null, "16 fois", 65.5);
+          vbar(s, 210, 280, base, 38 * K, INK, 63.45, "Fin 2024", null, "38 fois", 68);
+          vbar(s, 590, 280, base, 16 * K, VERT, 64.95, "Aujourd'hui", null, "16 fois", 70.95);
           source(s, "Ratio cours / bénéfices attendus sur 12 mois · Sources : GuruFocus, Yahoo Finance"); })();
 
-        // ===== 9. « Le marché vend une histoire. Les chiffres, eux, racontent l'inverse » (66,03 → 69,45) =====
-        (function () { var s = sc(66.03, 69.45); bg(s);
-          var t1 = T(s, "Le marché", 66.08, false, ROUGET);
-          out(t1, 67.5); T(s, "Les chiffres", 67.55, false, VERTT);
+        // ===== 9. « Le marché vend une histoire. Les chiffres, eux, racontent l'inverse » (71,48 → 74,90) =====
+        (function () { var s = sc(71.48, 74.9); bg(s);
+          var t1 = T(s, "Le marché", 71.53, false, ROUGET);
+          out(t1, 72.95); T(s, "Les chiffres", 73, false, VERTT);
           function col(x, t, lab, big, c, up) {
             var g = div(s, "", "left:" + x + "px; top:600px; width:400px; height:640px; opacity:0");
             div(g, lab, "left:0; right:0; top:0; text-align:center; font-size:44px; font-weight:700; color:" + SOFT);
             div(g, "<svg width='220' height='300' viewBox='0 0 220 300' style='position:static'><path d='" + (up ? "M110 10 L200 130 L140 130 L140 290 L80 290 L80 130 L20 130 Z" : "M110 290 L200 170 L140 170 L140 10 L80 10 L80 170 L20 170 Z") + "' fill='" + c + "'/></svg>", "left:90px; top:90px");
             div(g, big, "left:0; right:0; top:430px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + (c === VERT ? VERTT : ROUGET));
             tl.fromTo(g, { opacity: 0, y: up ? 40 : -40 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t); }
-          col(100, 66.2, "Cours", "−57 %", ROUGE, false);
-          col(580, 67.7, "Bénéfices", "×2", VERT, true);
+          col(100, 71.65, "Cours", "−57 %", ROUGE, false);
+          col(580, 73.15, "Bénéfices", "×2", VERT, true);
           source(s, "Cours depuis le record de juin 2025 · Bénéfice par action 2023 → 2025 · Sources : Yahoo Finance, Netflix"); })();
 
-        // ===== 10. L'avis (69,45 → 73,77) : vidéos de marché, piste 3 =====
-        (function () { var s = sc(69.45, 73.77, top); veil(s); T(s, "Notre avis", 69.5, true); ST(s, "Une entreprise à suivre", 70.8, true); amf(s, true); })();
+        // ===== 10. L'avis (74,90 → 79,22) : vidéos de marché, piste 3 =====
+        (function () { var s = sc(74.9, 79.22, top); veil(s); T(s, "Notre avis", 74.95, true); ST(s, "Une entreprise à suivre", 76.25, true); amf(s, true); })();
 
-        // ===== 9. CTA (73,77 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
-        (function () { var t0 = 73.77, tA = 77.45, s = sc(t0, 999); s.style.background = "#030b1d";
+        // ===== 11. CTA (79,22 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
+        (function () { var t0 = 79.22, tA = 82.9, s = sc(t0, 999); s.style.background = "#030b1d";
           var glow = div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%); opacity:0");
           tl.fromTo(glow, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .9, ease: "power2.out", immediateRender: false }, t0);
           var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-financedata.png'></div>", "", "");
@@ -321,7 +335,7 @@
           tl.set(btn.querySelector(".b1"), { opacity: 0 }, tA); tl.set(btn.querySelector(".b2"), { opacity: 1 }, tA); })();
 
         // ===== sous-titres : 3 mots max, « % » rétabli, masqués pendant le générique (gardés pendant le CTA) =====
-        var PCT = [1.84, 32.96, 56.59];
+        var PCT = [1.84, 32.96, 61.79];
         var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
         W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
           var nx = W0[k + 1]; if (/[,.?:!…]$/.test(t.w) || (cur.length >= 3 && !(nx && /^\d{3}[,.]?$/.test(nx.w))) || !nx || /^[A-ZÉ]/.test(nx.w) && !/^(Netflix|Warner|Bros|Harry|Potter|Batman)/.test(nx.w)) { groups.push(cur); cur = []; } });
