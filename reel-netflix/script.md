@@ -1,6 +1,8 @@
-# Reel Netflix · épisode 17 (v2, à valider)
+# Reel Netflix · épisode 17 (v3, à valider)
 
-Netflix vient de s'effondrer de 57 %, alors que ses bénéfices ont doublé en deux ans. La dernière fois que l'action a autant chuté, elle a ensuite été multipliée par 8. Et aujourd'hui, un chiffre montre qu'elle est devenue deux fois moins chère.
+Netflix vient de s'effondrer de 57 %, alors que ses bénéfices ont doublé en deux ans.
+
+Et la dernière fois que l'action a chuté comme ça, elle a ensuite été multipliée par 8 en 3 ans.
 
 Bienvenue dans le guide de la culture financière, épisode 17.
 
