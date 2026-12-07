@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/vo-words.js"></script>
+    <script src="assets/series.js"></script>
+    <script src="assets/data.js"></script>
+    <style>
+      /* Reel « Le guide de la culture financière, épisode 17 » : la chute de Netflix et ses deux raisons d'intérêt (78,7 s).
+         Hook dans le style du reel or du 20 novembre : fond clair quadrillé, cours en direct, aire rouge. */
+      @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Plex"; src: url("assets/fonts/IBMPlexMono-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f8fc; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #0b1f44; background: #f6f8fc; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      .bg { position: absolute; inset: 0; background: #f6f8fc; }
+      .bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,25,75,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,25,75,.05) 1px, transparent 1px); background-size: 48px 48px; background-position: 12px 0;
+        -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); }
+      .a { position: absolute; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { position: absolute; overflow: visible; }
+      svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+      .src { position: absolute; left: 100px; right: 100px; font-size: 28px; font-weight: 600; color: #6b7280; }
+      .w { color: #fff; }
+      #avatar { position: absolute; opacity: 0; }
+      #avatar .pic { position: absolute; border-radius: 50%; overflow: hidden; border: 10px solid #000a1f; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; }
+      .cap-line { position: absolute; left: 100px; right: 100px; top: 1400px; text-align: center; opacity: 0; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 4px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="78.7" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="78.7" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="78.7" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
+      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="69.45" data-duration="2.25" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-trader" class="clip" src="assets/video/trader.mp4" data-start="71.7" data-duration="2.07" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="78.7" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 78.7;
+        var st = document.getElementById("stage"), top = document.getElementById("top");
+        var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00";
+        var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.";
+        var SHADOW = "text-shadow:0 2px 24px rgba(0,0,0,.45)";
+        function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
+        function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+        function svg(p, x, y, w, h) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", w); g.setAttribute("height", h); g.style.left = x + "px"; g.style.top = y + "px"; p.appendChild(g); return g; }
+        function fade(n, t, d) { tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .3, ease: "power1.out", immediateRender: false }, t); return n; }
+        function rise(n, t, d) { tl.fromTo(n, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || .4, ease: "power3.out", immediateRender: false }, t); return n; }
+        function pop(n, t) { tl.fromTo(n, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, t); return n; }
+        function out(n, t, d) { tl.to(n, { opacity: 0, duration: d || .15 }, t); return n; }
+        function sc(t0, t1, p) { var s = div(p || st, "", "", "scene"); tl.set(s, { opacity: 1 }, t0); tl.set(s, { opacity: 0 }, t1); return s; }
+        function bg(s) { div(s, "<div class='grid'></div>", "", "bg"); }
+        function fr(v, dec) { var s = Math.abs(v).toFixed(dec || 0).split("."); return (v < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (s[1] ? "," + s[1] : ""); }
+        function source(s, txt) { div(s, txt, "top:1320px", "src"); }
+        function T(s, txt, t, white, col) { var d = div(s, txt, "left:100px; top:290px; font-size:88px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap" + (white ? "; " + SHADOW : "") + (col ? "; color:" + col : "") + (t != null ? "; opacity:0" : ""), white ? "a w" : "a"); if (t != null) rise(d, t, .35); return d; }
+        function ST(s, txt, t, white, col) { var d = div(s, txt, "left:100px; top:395px; font-size:40px; font-weight:" + (white || col ? 700 : 500) + "; color:" + (white ? "rgba(255,255,255,.9); " + SHADOW : col || SOFT) + (t != null ? "; opacity:0" : "")); if (t != null) fade(d, t, .3); return d; }
+        function BIG(s, txt, t, col) { return pop(div(s, txt, "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + col + "; opacity:0; transform-origin:100% 50%"), t); }
+        function veil(s) { div(s, "", "left:0; right:0; top:0; height:760px; background:linear-gradient(180deg, rgba(0,10,30,.6), rgba(0,10,30,0))"); }
+        function img(s, src, pos) { return div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; display:block; object-fit:cover; object-position:" + (pos || "50% 50%") + "'>", "inset:0"); }
+        function photo(t0, t1, src, z, pos, p) { var s = sc(t0, t1, p), q = img(s, src, pos); tl.fromTo(q, { scale: 1.02 }, { scale: z || 1.1, duration: t1 - t0, ease: "none", immediateRender: false }, t0); veil(s); return s; }
+        function amf(s, dark) { div(s, AMF, "left:100px; top:1640px; font-size:30px; line-height:1.3; color:" + (dark ? "rgba(255,255,255,.85); " + SHADOW : SOFT), "src"); }
+
+        // ================= le graphique de Netflix, avec une « caméra » (échelle linéaire) =================
+        var B = window.NFLX, LAST = B.length - 1;
+        function idx(d) { for (var i = 0; i < B.length; i++) if (B[i][0] >= d) return i; return LAST; }
+        var ATH = 0; B.forEach(function (r, i) { if (r[1] > B[ATH][1]) ATH = i; });
+        var MO = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+        var PX = 100, PW = 760, PY = 560, PH = 640, charts = [];
+        function chart(s, id, init) {
+          var g = svg(s, 0, 0, 1080, 1920), defs = el(g, "defs", {});
+          el(el(defs, "clipPath", { id: "pl" + id }), "rect", { x: PX - 6, y: PY - 10, width: PW + 12, height: PH + 10 });
+          var gr = el(defs, "linearGradient", { id: "fa" + id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(gr, "stop", { offset: 0, "stop-color": ROUGE, "stop-opacity": .26 }); el(gr, "stop", { offset: 1, "stop-color": ROUGE, "stop-opacity": 0 });
+          var axis = el(g, "g", {}), plot = el(g, "g", { "clip-path": "url(#pl" + id + ")" });
+          el(g, "line", { x1: PX, x2: PX + PW + 120, y1: PY + PH, y2: PY + PH, stroke: INK, "stroke-width": 2.5 });
+          var cg = el(plot, "g", {});
+          var area = el(cg, "path", { fill: "url(#fa" + id + ")" });
+          var pOld = el(cg, "path", { fill: "none", stroke: INK, "stroke-width": 4.5, "stroke-linejoin": "round" });
+          var pNew = el(cg, "path", { fill: "none", stroke: ROUGE, "stroke-width": 5, "stroke-linejoin": "round" });
+          var segs = el(plot, "g", {});
+          var head = el(g, "circle", { r: 11, fill: "#fff", stroke: ROUGE, "stroke-width": 5, opacity: 0 });
+          var S = { a: init.a, b: init.b, lo: init.lo, hi: init.hi, p: init.p == null ? LAST : init.p, head: 0 };
+          function X(i) { return PX + (i - S.a) / (S.b - S.a) * PW; }
+          function Y(v) { return PY + PH - (v - S.lo) / (S.hi - S.lo) * PH; }
+          function val(i) { var f = Math.max(0, Math.floor(i)), n = Math.min(f + 1, LAST); return B[f][1] + (B[n][1] - B[f][1]) * (i - f); }
+          function path(i0, i1) { var d = "", s0 = Math.max(0, Math.floor(Math.max(i0, S.a - 3))), e = Math.min(i1, S.b + 3, LAST); if (e <= s0) return "";
+            for (var i = s0; i < e; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][1]).toFixed(1); return d + (d ? "L" : "M") + X(e).toFixed(1) + " " + Y(val(e)).toFixed(1); }
+          var SG = [];
+          function r() {
+            axis.textContent = ""; var lastY = 1e9, stp = S.hi - S.lo > 110 ? 40 : 20;
+            for (var v = 0; v <= 200; v += stp) { var y = Y(v); if (y < PY + 10 || y > PY + PH - 30 || lastY - y < 70) continue; lastY = y;
+              el(axis, "line", { x1: PX, x2: PX + PW + 120, y1: y, y2: y, stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
+              el(axis, "text", { x: 980, y: y - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, v + " $"); }
+            var span = S.b - S.a, lastX = -1e9;
+            for (var i = Math.max(1, Math.ceil(S.a)); i <= Math.min(LAST, S.b); i++) { var d0 = B[i - 1][0], d1 = B[i][0]; if (d1.slice(5, 7) === d0.slice(5, 7)) continue;
+              var mo = +d1.slice(5, 7), yr = +d1.slice(0, 4), lab = null;
+              if (span > 600) { if (mo === 1) lab = "" + yr; }
+              else if (span > 150) { if (mo % 3 === 1) lab = mo === 1 ? "" + yr : MO[mo - 1]; }
+              else lab = mo === 1 ? "" + yr : MO[mo - 1];
+              if (lab && X(i) - lastX > 110 && X(i) > PX + 30 && X(i) < PX + PW + 40) { lastX = X(i); el(axis, "text", { x: X(i), y: PY + PH + 50, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, lab); } }
+            pOld.setAttribute("d", path(0, Math.min(S.p, ATH)));
+            var dn = S.p > ATH ? path(ATH, S.p) : ""; pNew.setAttribute("d", dn);
+            area.setAttribute("d", dn ? dn + "L" + X(Math.min(S.p, S.b + 3)).toFixed(1) + " " + (PY + PH) + "L" + X(Math.max(ATH, S.a - 3)).toFixed(1) + " " + (PY + PH) + "Z" : "");
+            head.setAttribute("cx", X(S.p)); head.setAttribute("cy", Y(val(S.p))); head.style.opacity = S.head;
+            SG.forEach(function (q) { q.e.setAttribute("d", q.k > 0 ? path(q.i0, q.i0 + (q.i1 - q.i0) * q.k) : ""); });
+            (o.dots || []).forEach(function (d) { d[0].setAttribute("cx", X(d[1])); d[0].setAttribute("cy", Y(B[d[1]][1])); });
+            (o.tags || []).forEach(function (d) { d[0].style.left = (X(d[1]) + d[2]) + "px"; d[0].style.top = (Y(B[d[1]][1]) + d[3]) + "px"; });
+          }
+          var o = { g: g, S: S, X: X, Y: Y, val: val, r: r, cg: cg, plot: plot, segs: segs };
+          o.cam = function (t, a, b, lo, hi, d, extra) { var q = { a: a, b: b, lo: lo, hi: hi, duration: d || .8, ease: "power2.inOut" }; for (var k in extra || {}) q[k] = extra[k]; tl.to(S, q, t); };
+          o.dot = function (i, col, t) { var e = el(g, "circle", { r: 12, fill: col, stroke: "#fff", "stroke-width": 4, opacity: 0 }); o.dots = o.dots || []; o.dots.push([e, i]); fade(e, t, .2); return e; };
+          o.seg = function (i0, i1, col, t, d) { var q = { i0: i0, i1: i1, k: 0, e: el(segs, "path", { fill: "none", stroke: col, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }) }; SG.push(q);
+            tl.fromTo(q, { k: 0 }, { k: 1, duration: d || .6, ease: "power1.inOut", immediateRender: false }, t); return q; };
+          o.tag = function (i, html, dx, dy, t, col) { var e = div(s, html, "left:0; top:0; font-size:56px; font-weight:800; letter-spacing:-.045em; white-space:nowrap; color:" + col + "; opacity:0"); o.tags = o.tags || []; o.tags.push([e, i, dx, dy]); pop(e, t); return e; };
+          charts.push(o); return o; }
+        function render() { charts.forEach(function (c) { c.r(); }); }
+        tl.eventCallback("onUpdate", function () { render(); upd(); });
+        var upd = function () {};
+
+        // barres : verticales (x, largeur, base, hauteur max) ou horizontales
+        function vbar(s, x, w, base, h, col, t, lab, labT, valTxt, valT) {
+          var b = div(s, "", "left:" + x + "px; top:" + (base - h) + "px; width:" + w + "px; height:" + h + "px; border-radius:8px 8px 0 0; background:" + col + "; transform:scaleY(0); transform-origin:50% 100%");
+          tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
+          fade(div(s, lab, "left:" + (x - 40) + "px; width:" + (w + 80) + "px; top:" + (base + 18) + "px; text-align:center; font-size:38px; font-weight:700; letter-spacing:-.03em; color:" + SOFT + "; opacity:0"), labT == null ? t : labT);
+          pop(div(s, valTxt, "left:" + (x - 60) + "px; width:" + (w + 120) + "px; top:" + (base - h - 78) + "px; text-align:center; font-size:58px; font-weight:800; letter-spacing:-.045em; color:" + (col === VERT ? VERTT : col === ROUGE ? ROUGET : INK) + "; opacity:0"), valT == null ? t + .3 : valT);
+          return b; }
+        function hbar(s, y, w, col, t, lab, valTxt, valT, dashed) {
+          fade(div(s, lab, "left:100px; top:" + (y + 30) + "px; font-size:40px; font-weight:700; letter-spacing:-.03em; color:" + SOFT + "; opacity:0"), t);
+          var b = div(s, "", "left:330px; top:" + y + "px; width:" + w + "px; height:110px; border-radius:0 8px 8px 0; " + (dashed ? "border:4px dashed " + SOFT + "; border-left:none" : "background:" + col) + "; transform:scaleX(0); transform-origin:0 50%");
+          tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
+          pop(div(s, valTxt, "left:" + (330 + w + 18) + "px; top:" + (y + 22) + "px; font-size:52px; font-weight:800; letter-spacing:-.045em; white-space:nowrap; color:" + (col === ROUGE ? ROUGET : dashed ? SOFT : INK) + "; opacity:0; transform-origin:0 50%"), valT == null ? t + .3 : valT);
+          return b; }
+
+        // ================= 1. HOOK (0 → 12,95) =================
+        var P21 = idx("2021-11-17"), L22 = idx("2022-05-11"), D25 = idx("2025-12-05");
+        (function () { var s = sc(0, 12.95); bg(s);
+          var c = chart(s, 1, { a: idx("2025-04-01"), b: LAST + 6, lo: 40, hi: 145, p: idx("2025-04-01") });
+          // en-tête : Netflix, cours en direct
+          var hd = div(s, "", "left:100px; top:290px; width:880px; height:220px");
+          div(hd, "<svg width='52' height='52' viewBox='0 0 64 64' style='position:static; vertical-align:middle'><rect width='64' height='64' rx='12' fill='#000'/><text x='32' y='50' text-anchor='middle' font-size='50' font-weight='900' fill='#e50914' style='font-family:Display'>N</text></svg><span style='vertical-align:middle; margin-left:14px; font-size:42px; font-weight:700; letter-spacing:-.04em'>Netflix</span>", "left:0; top:0");
+          var tick = div(hd, "", "left:0; top:74px; font-size:104px; font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap");
+          var pct = div(hd, "", "right:0; top:96px; padding:4px 16px 8px; border-radius:6px; background:rgba(255,23,68,.1); color:" + ROUGET + "; font-size:46px; font-weight:700; letter-spacing:-.04em; white-space:nowrap; opacity:0");
+          var sub = div(hd, "depuis le record", "right:0; top:170px; font-size:30px; font-weight:700; color:" + ROUGET + "; opacity:0");
+          upd = function () { var v = c.val(c.S.p); tick.textContent = fr(v, 2) + " $"; tick.style.color = c.S.p > ATH + 5 ? ROUGET : INK; pct.textContent = "−" + Math.max(0, Math.round((1 - v / B[ATH][1]) * 100)) + " %"; };
+          // « Netflix vient de s'effondrer de 57 % » : la courbe file du record jusqu'à aujourd'hui
+          tl.set(c.S, { head: 1 }, 0);
+          tl.fromTo(c.S, { p: idx("2025-04-01") }, { p: LAST, duration: 2.2, ease: "none", immediateRender: false }, 0);
+          tl.fromTo(c.g, { scale: 1.05, transformOrigin: "50% 50%" }, { scale: 1, duration: 5.3, ease: "none", immediateRender: false }, 0);
+          fade(pct, .55, .15); fade(sub, .65, .2);
+          tl.fromTo(c.g, { x: -14 }, { x: 0, duration: .45, ease: "elastic.out(1, .3)", immediateRender: false }, 2.2);
+          tl.fromTo(pct, { scale: 1 }, { scale: 1.15, duration: .15, yoyo: true, repeat: 1, transformOrigin: "100% 50%", immediateRender: false }, 2.2);
+          c.cam(2.2, idx("2025-05-15"), LAST + 4, 40, 140, 3.0, { ease: "power1.inOut" });
+          // « alors que ses bénéfices ont doublé en deux ans » : la courbe s'efface, deux barres vertes montent
+          tl.to(c.g, { opacity: .12, duration: .35 }, 2.95); tl.set(c.S, { head: 0 }, 2.95);
+          var eps = div(s, "", "inset:0; opacity:0"); tl.set(eps, { opacity: 1 }, 2.95);
+          fade(div(eps, "Bénéfice par action", "left:0; right:0; top:600px; text-align:center; font-size:40px; font-weight:700; color:" + VERTT), 2.99, .25);
+          vbar(eps, 250, 240, 1180, 1.20 * 160, INK, 3.35, "2023", null, "1,20 $");
+          vbar(eps, 590, 240, 1180, 2.53 * 160, VERT, 3.75, "2025", null, "2,53 $");
+          pop(div(eps, "×2", "left:250px; width:240px; top:770px; text-align:center; font-size:120px; font-weight:800; letter-spacing:-.05em; color:" + VERTT + "; opacity:0"), 4.23);
+          // « la dernière fois que l'action a chuté comme ça » : retour en 2021
+          out(eps, 5.3, .2); tl.to(hd, { opacity: 0, duration: .2 }, 5.3);
+          tl.to(c.g, { opacity: 1, duration: .3 }, 5.35);
+          c.cam(5.35, idx("2021-01-01"), LAST + 30, 0, 150, 1.0, { ease: "power2.inOut" });
+          tl.to(c.cg, { opacity: .25, duration: .3 }, 6.5);
+          c.seg(P21, L22, ROUGE, 6.55, .5); c.dot(L22, ROUGE, 7.0); c.tag(L22, "−76 %", 30, -20, 6.9, ROUGET);
+          // « elle a ensuite été multipliée par 8 en trois ans »
+          c.seg(L22, ATH, VERT, 8.3, .9); c.dot(ATH, VERT, 9.15); c.tag(ATH, "×8", -150, -40, 9.21, VERTT);
+          var t1 = T(s, "En 3 ans", 9.8, false, VERTT);
+          c.cam(6.4, idx("2021-01-01") - 20, LAST + 40, 0, 155, 3.9, { ease: "none" });
+          // « Et aujourd'hui, Netflix nous intéresse pour deux raisons »
+          out(t1, 10.27); T(s, "Aujourd'hui", 10.32); tl.to([c.segs].concat(c.tags.map(function (d) { return d[0]; }), c.dots.map(function (d) { return d[0]; })), { opacity: 0, duration: .25 }, 10.27);
+          tl.to(c.cg, { opacity: 1, duration: .3 }, 10.32); tl.set(c.S, { head: 1 }, 10.32);
+          c.cam(10.32, idx("2024-09-01"), LAST + 15, 0, 150, 1.0, { ease: "power2.inOut" });
+          c.cam(11.32, idx("2024-10-01"), LAST + 12, 0, 145, 1.63, { ease: "none" });
+          ST(s, "2 raisons de s'y intéresser", 12.4, false, VERTT);
+          source(s, "Netflix (NFLX) · Clôtures quotidiennes ajustées de la division 10:1 · Source : Yahoo Finance"); })();
+
+        // ===== 2. Générique « épisode 17 » (12,95 → 16,35) =====
+        (function () { var t0 = 12.95, s = sc(t0, 16.35); s.style.background = "#f2f2f4";
+          div(s, "<svg width='1080' height='1920' style='position:absolute; inset:0'><filter id='gr2'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='1080' height='1920' filter='url(#gr2)'/></svg>", "inset:0");
+          div(s, "", "inset:0; background:radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.1) 100%)");
+          var gg = svg(s, 0, 0, 1080, 1920), SE = window.SER;
+          function line(v, y0, y1, op, w, t, dur) { var lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), d = "";
+            v.forEach(function (x, i) { var XX = -20 + i / (v.length - 1) * 1120, YY = y1 - (Math.log(x) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (y1 - y0); d += (i ? "L" : "M") + XX.toFixed(1) + " " + YY.toFixed(1); });
+            var p = el(gg, "path", { d: d, fill: "none", stroke: "#7c96e6", "stroke-width": w, "stroke-opacity": op, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+            tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: "power1.out", immediateRender: false }, t); }
+          line(SE.vix, 60, 640, .75, 3.5, t0, 2.4); line(SE.ndx, 1180, 1880, .35, 3, t0 + .1, 2.6); line(SE.spx, 1250, 1860, .75, 3.5, t0, 2.6);
+          var blk = div(s, "", "left:0; right:0; margin:auto; width:max-content; top:720px");
+          var row = div(blk, "", "position:relative; font-family:Helv, Helvetica, sans-serif; font-size:78px; font-weight:700; letter-spacing:-.035em; line-height:1.15; color:#00194B; white-space:nowrap; text-align:left");
+          ["le", "guide", "de", "la", "culture"].forEach(function (w, k) { var sp = document.createElement("span"); sp.textContent = w + (k < 4 ? " " : ""); sp.style.display = "inline-block"; sp.style.whiteSpace = "pre"; sp.style.opacity = 0; row.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + [.6, .8, 1.0, 1.1, 1.2][k]); });
+          var box = div(blk, "", "position:relative; margin-top:10px; background:#00194B; text-align:center; padding:10px 0 22px; font-family:Plex; font-size:116px; font-weight:700; line-height:1; color:#fff");
+          "financière".split("").forEach(function (c, k) { var sp = document.createElement("span"); sp.textContent = c; sp.style.opacity = 0; box.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: .18, ease: "power1.out", immediateRender: false }, t0 + 1.55 + k * .035); });
+          box.style.clipPath = "inset(0 100% 0 0)";
+          tl.fromTo(box, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .5, ease: "power3.inOut", immediateRender: false }, t0 + 1.35);
+          var ep = div(blk, "épisode 17", "position:relative; margin-top:14px; text-align:right; font-family:Lora, serif; font-size:56px; font-weight:400; letter-spacing:.01em; color:#00194B; opacity:0");
+          tl.fromTo(ep, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + 2.3); })();
+
+        // ===== 3. « Pour comprendre cette chute, il faut revenir un an en arrière » (16,35 → 20,72) : retour en décembre 2025 =====
+        (function () { var s = sc(16.35, 20.72); bg(s);
+          var c = chart(s, 2, { a: idx("2025-01-01"), b: LAST + 8, lo: 40, hi: 145 });
+          tl.fromTo(c.g, { scale: 1.03, transformOrigin: "50% 50%" }, { scale: 1, duration: 4.4, ease: "none", immediateRender: false }, 16.35);
+          var t1 = T(s, "Cette chute", 16.4, false, ROUGET);
+          // un curseur remonte le temps, la partie à droite s'efface
+          var rw = { i: LAST }, veilR = el(c.g, "rect", { y: PY - 10, height: PH + 10, fill: "#f6f8fc", "fill-opacity": .78 }), cur = el(c.g, "line", { y1: PY - 10, y2: PY + PH, stroke: INK, "stroke-width": 3, "stroke-dasharray": "8 8", opacity: 0 });
+          charts.push({ r: function () { var x = c.X(rw.i); veilR.setAttribute("x", x); veilR.setAttribute("width", Math.max(0, PX + PW + 6 - x)); cur.setAttribute("x1", x); cur.setAttribute("x2", x); } });
+          fade(cur, 17.6, .2);
+          tl.to(rw, { i: D25, duration: 1.2, ease: "power2.inOut" }, 17.75);
+          out(t1, 17.7); var t2 = T(s, "Un an en arrière", 17.75);
+          out(t2, 19.08); T(s, "Décembre 2025", 19.13); c.dot(D25, INK, 19.15);
+          source(s, "Netflix (NFLX) · Clôtures quotidiennes · Source : Yahoo Finance"); })();
+
+        // ===== 4. Netflix veut racheter Warner Bros (20,72 → 24,80) : photos =====
+        (function () { var s = photo(20.72, 21.73, "nflx-hq.jpg", 1.06, "35% 50%"); T(s, "Netflix", 20.75, true); ST(s, "Siège de Los Gatos, Californie", 20.85, true); })();
+        (function () { var s = photo(21.73, 24.80, "wb-tower.jpg", 1.12, "45% 50%"); T(s, "Warner Bros", 21.76, true); ST(s, "Rachat annoncé", 21.9, true);
+          var h = div(s, "Harry Potter · Batman", "left:0; right:0; top:1120px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; color:#fff; " + SHADOW + "; opacity:0"); rise(h, 23.5); })();
+
+        // ===== 5. La panique, le rachat abandonné (24,80 → 28,95) =====
+        (function () { var s = sc(24.80, 28.95); bg(s);
+          var c = chart(s, 3, { a: idx("2025-05-01"), b: LAST + 8, lo: 40, hi: 145, p: D25 });
+          tl.set(c.S, { head: 1 }, 24.8);
+          tl.fromTo(c.S, { p: D25 }, { p: LAST, duration: 3.6, ease: "power1.inOut", immediateRender: false }, 24.85);
+          c.dot(D25, INK, 24.8);
+          T(s, "Panique", 24.85, false, ROUGET);
+          var s1 = ST(s, "Le prix du rachat inquiète", 25.9); out(s1, 27.95); ST(s, "Rachat abandonné", 28.0, false, ROUGET);
+          source(s, "Netflix (NFLX) · Clôtures quotidiennes · Source : Yahoo Finance"); })();
+
+        // ===== 6. Deux mauvaises nouvelles (28,95 → 40,40) =====
+        (function () { var s = sc(28.95, 40.40); bg(s);
+          var t0 = T(s, "Ensuite", 28.99);
+          var n1 = pop(div(s, "1", "left:300px; top:760px; width:200px; height:200px; border-radius:50%; background:" + ROUGE + "; color:#fff; text-align:center; line-height:196px; font-size:120px; font-weight:800; opacity:0"), 29.69);
+          var n2 = pop(div(s, "2", "left:580px; top:760px; width:200px; height:200px; border-radius:50%; background:" + ROUGE + "; color:#fff; text-align:center; line-height:196px; font-size:120px; font-weight:800; opacity:0"), 29.85);
+          var nl = div(s, "mauvaises nouvelles", "left:0; right:0; top:1010px; text-align:center; font-size:52px; font-weight:800; letter-spacing:-.04em; color:" + ROUGET + "; opacity:0"); fade(nl, 30.0, .25);
+          out([t0, n1, n2, nl], 30.55);
+          // 1. Le temps de visionnage
+          var a = div(s, "", "inset:0; opacity:0"); tl.set(a, { opacity: 1 }, 30.6);
+          T(a, "1. Visionnage", 30.62); ST(a, "Temps passé sur Netflix", 31.0);
+          hbar(a, 680, 520, INK, 31.2, "2023", "100", 31.5);
+          hbar(a, 880, 478, ROUGE, 32.6, "2026", "92", 32.9);
+          BIG(a, "−8 %", 32.96, ROUGET);
+          div(a, "Indice base 100 en 2023 · Estimation : Wells Fargo", "top:1320px", "src");
+          out(a, 35.1, .15);
+          // 2. La publicité
+          var b = div(s, "", "inset:0; opacity:0"); tl.set(b, { opacity: 1 }, 35.15);
+          T(b, "2. Publicité", 35.2); ST(b, "Recettes publicitaires 2026", 35.6);
+          hbar(b, 680, 420, ROUGE, 36.6, "Réel", "2,7 Md$", 36.77);
+          hbar(b, 880, 467, INK, 39.3, "Prévu", "3 Md$", 39.47, true);
+          BIG(b, "−10 %", 39.75, ROUGET);
+          div(b, "Source : Netflix, prévisions de recettes publicitaires 2026", "top:1320px", "src"); })();
+
+        // ===== 7. Première raison : les bénéfices (40,40 → 57,55) =====
+        (function () { var s = photo(40.40, 43.44, "nflx-hq.jpg", 1.12, "60% 50%"); T(s, "Pendant ce temps", 40.43, true); ST(s, "L'entreprise va très bien", 41.5, true); })();
+        (function () { var s = sc(43.44, 57.55); bg(s);
+          T(s, "Raison n°1", 43.49, false, VERTT); ST(s, "Bénéfice par action", 44.4);
+          var base = 1200, K = 200, a = div(s, "", "inset:0");
+          div(a, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
+          fade(a.lastChild, 43.6, .3);
+          vbar(a, 150, 220, base, 1.20 * K, INK, 44.5, "2023", null, "1,20 $", 47.87);
+          vbar(a, 430, 220, base, 1.98 * K, INK, 44.8, "2024", null, "1,98 $", 49.15);
+          vbar(a, 710, 220, base, 2.53 * K, VERT, 45.1, "2025", null, "2,53 $", 50.72);
+          pop(div(a, "×2,1", "left:150px; width:220px; top:700px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + VERTT + "; opacity:0"), 52.29);
+          div(a, "Bénéfice par action dilué, ajusté de la division 10:1 · Source : Netflix", "top:1320px", "src");
+          out(a, 53.0, .15);
+          // « Et au dernier trimestre, son bénéfice par action a encore bondi de 47 % »
+          var b = div(s, "", "inset:0; opacity:0"); tl.set(b, { opacity: 1 }, 53.05);
+          div(b, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
+          var Q = 560;
+          vbar(b, 230, 260, base, .59 * Q, INK, 53.3, "3e trim. 2025", null, "0,59 $", 53.6);
+          vbar(b, 590, 260, base, .87 * Q, VERT, 54.35, "3e trim. 2026", null, "0,87 $", 54.65);
+          BIG(b, "+47 %", 56.59, VERTT);
+          div(b, "Bénéfice par action dilué, ajusté de la division 10:1 · Source : Netflix", "top:1320px", "src"); })();
+
+        // ===== 8. Deuxième raison : la valorisation (57,55 → 66,03) =====
+        (function () { var s = sc(57.55, 66.03); bg(s);
+          T(s, "Raison n°2", 57.6, false, VERTT); var s1 = ST(s, "Beaucoup moins chère", 59.45, false, VERTT);
+          out(s1, 60.38); ST(s, "Cours / bénéfices attendus", 60.43);
+          var base = 1200, K = 15;
+          div(s, "", "left:100px; top:" + base + "px; width:880px; height:3px; background:" + INK);
+          vbar(s, 210, 280, base, 38 * K, INK, 58.0, "Fin 2024", null, "38 fois", 62.55);
+          vbar(s, 590, 280, base, 16 * K, VERT, 59.5, "Aujourd'hui", null, "16 fois", 65.5);
+          source(s, "Ratio cours / bénéfices attendus sur 12 mois · Sources : GuruFocus, Yahoo Finance"); })();
+
+        // ===== 9. « Le marché vend une histoire. Les chiffres, eux, racontent l'inverse » (66,03 → 69,45) =====
+        (function () { var s = sc(66.03, 69.45); bg(s);
+          var t1 = T(s, "Le marché", 66.08, false, ROUGET);
+          out(t1, 67.5); T(s, "Les chiffres", 67.55, false, VERTT);
+          function col(x, t, lab, big, c, up) {
+            var g = div(s, "", "left:" + x + "px; top:600px; width:400px; height:640px; opacity:0");
+            div(g, lab, "left:0; right:0; top:0; text-align:center; font-size:44px; font-weight:700; color:" + SOFT);
+            div(g, "<svg width='220' height='300' viewBox='0 0 220 300' style='position:static'><path d='" + (up ? "M110 10 L200 130 L140 130 L140 290 L80 290 L80 130 L20 130 Z" : "M110 290 L200 170 L140 170 L140 10 L80 10 L80 170 L20 170 Z") + "' fill='" + c + "'/></svg>", "left:90px; top:90px");
+            div(g, big, "left:0; right:0; top:430px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + (c === VERT ? VERTT : ROUGET));
+            tl.fromTo(g, { opacity: 0, y: up ? 40 : -40 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t); }
+          col(100, 66.2, "Cours", "−57 %", ROUGE, false);
+          col(580, 67.7, "Bénéfices", "×2", VERT, true);
+          source(s, "Cours depuis le record de juin 2025 · Bénéfice par action 2023 → 2025 · Sources : Yahoo Finance, Netflix"); })();
+
+        // ===== 10. L'avis (69,45 → 73,77) : vidéos de marché, piste 3 =====
+        (function () { var s = sc(69.45, 73.77, top); veil(s); T(s, "Notre avis", 69.5, true); ST(s, "Une entreprise à suivre", 70.8, true); amf(s, true); })();
+
+        // ===== 9. CTA (73,77 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
+        (function () { var t0 = 73.77, tA = 77.45, s = sc(t0, 999); s.style.background = "#030b1d";
+          var glow = div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%); opacity:0");
+          tl.fromTo(glow, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .9, ease: "power2.out", immediateRender: false }, t0);
+          var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-financedata.png'></div>", "", "");
+          avt.id = "avatar"; avt.style.cssText += "; left:330px; top:520px; width:420px; height:420px"; avt.querySelector(".pic").style.cssText = "left:26px; top:26px; width:368px; height:368px";
+          tl.fromTo(avt, { opacity: 0, scale: .6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, t0 + .05);
+          var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
+          tl.fromTo(ring, { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut", immediateRender: false }, t0 + .1);
+          fade(div(s, "financedatafr", "left:0; right:0; top:990px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; color:#fff; opacity:0"), t0 + .25);
+          var btn = div(s, "<span class='b1' style='position:absolute; inset:0'>S'abonner</span><span class='b2' style='position:absolute; inset:0; opacity:0'>Abonné ✓</span>", "left:330px; top:1100px; width:420px; height:108px; border-radius:16px; background:#0095f6; color:#fff; font-size:46px; font-weight:700; letter-spacing:-.02em; text-align:center; line-height:106px; box-shadow:0 18px 44px rgba(0,90,200,.45); opacity:0");
+          tl.fromTo(btn, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out", immediateRender: false }, t0 + .5);
+          tl.to(btn, { scale: .94, duration: .1, ease: "power1.in" }, tA - .1); tl.to(btn, { scale: 1, duration: .22, ease: "back.out(2)" }, tA);
+          tl.to(btn, { backgroundColor: "#363636", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: .15 }, tA);
+          tl.set(btn.querySelector(".b1"), { opacity: 0 }, tA); tl.set(btn.querySelector(".b2"), { opacity: 1 }, tA); })();
+
+        // ===== sous-titres : 3 mots max, « % » rétabli, masqués pendant le générique (gardés pendant le CTA) =====
+        var PCT = [1.84, 32.96, 56.59];
+        var W0 = window.VO.words.filter(function (w) { return w.s < END; }), groups = [], cur = [];
+        W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
+          var nx = W0[k + 1]; if (/[,.?:!…]$/.test(t.w) || (cur.length >= 3 && !(nx && /^\d{3}[,.]?$/.test(nx.w))) || !nx || /^[A-ZÉ]/.test(nx.w) && !/^(Netflix|Warner|Bros|Harry|Potter|Batman)/.test(nx.w)) { groups.push(cur); cur = []; } });
+        var SKIP = [[12.95, 16.35]];
+        groups.forEach(function (gp, k) {
+          var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
+          if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
+          var d = div(top, "<span class='cap-box'>" + gp.map(function (t) { return t.w; }).join(" ") + "</span>", "", "cap-line");
+          tl.fromTo(d, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .1, ease: "power2.out", immediateRender: false }, Math.max(0, t0 - .06));
+          tl.set(d, { opacity: 0 }, Math.min(t1 - .07, gp[gp.length - 1].e + .6, END - .035));
+        });
+
+        tl.set({}, {}, END);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0); var cb = tl.eventCallback("onUpdate"); if (cb) cb();
+      })();
+    </script>
+  </body>
+</html>
