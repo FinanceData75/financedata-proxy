@@ -1,6 +1,6 @@
-# Reel Peter Lynch — Le guide de la culture financière, épisode 18 (v1)
+# Reel Peter Lynch — Le guide de la culture financière, épisode 18 (v2)
 
-1 000 dollars confiés à cet homme en 1977 valaient 28 000 dollars treize ans plus tard. Peter Lynch a battu tout Wall Street avec une méthode que tout le monde peut utiliser, en faisant ses courses au supermarché. Et elle tient en trois règles très simples.
+Si vous aviez confié 1 000 dollars à cet homme en 1977, vous auriez eu 28 000 dollars treize ans plus tard. Peter Lynch a battu tout Wall Street avec une méthode que vous pouvez appliquer dès vos prochaines courses au supermarché. Et elle tient en trois règles très simples.
 
 Bienvenue dans le guide de la culture financière, épisode 18.
 
