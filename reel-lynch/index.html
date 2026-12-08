@@ -26,18 +26,16 @@
       .src { position: absolute; left: 100px; right: 100px; font-size: 28px; font-weight: 600; color: #6b7280; }
       .w { color: #fff; }
       #avatar { position: absolute; opacity: 0; }
-      #avatar .pic { position: absolute; border-radius: 50%; overflow: hidden; border: 10px solid #000a1f; }
+      #avatar .pic { position: absolute; overflow: hidden; border: 10px solid #000a1f; }
       #avatar .pic img { width: 100%; height: 100%; display: block; }
       .cap-line { position: absolute; left: 100px; right: 100px; top: 1400px; text-align: center; opacity: 0; }
-      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 4px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="83.2" data-width="1080" data-height="1920">
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="83.2" data-track-index="1"></audio>
       <div id="stage" class="clip" data-start="0" data-duration="83.2" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
-      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="75.1" data-duration="1.5" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-trader" class="clip" src="assets/video/trader.mp4" data-start="76.6" data-duration="1.5" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
       <div id="top" class="clip" data-start="0" data-duration="83.2" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -76,14 +74,14 @@
           return s; }
         function still(t0, t1, src, pos, p) { var s = sc(t0, t1, p); img(s, src, pos); veil(s); return s; }
         function vbar(s, x, w, base, h, col, t, lab, valTxt, valT) {
-          var b = div(s, "", "left:" + x + "px; top:" + (base - h) + "px; width:" + w + "px; height:" + h + "px; border-radius:8px 8px 0 0; background:" + col + "; transform:scaleY(0); transform-origin:50% 100%");
+          var b = div(s, "", "left:" + x + "px; top:" + (base - h) + "px; width:" + w + "px; height:" + h + "px; background:" + col + "; transform:scaleY(0); transform-origin:50% 100%");
           tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
           fade(div(s, lab, "left:" + (x - 40) + "px; width:" + (w + 80) + "px; top:" + (base + 18) + "px; text-align:center; font-size:38px; font-weight:700; letter-spacing:-.03em; color:" + SOFT + "; opacity:0"), t);
           if (valTxt) pop(div(s, valTxt, "left:" + (x - 80) + "px; width:" + (w + 160) + "px; top:" + (base - h - 78) + "px; text-align:center; font-size:58px; font-weight:800; letter-spacing:-.045em; color:" + (col === VERT ? VERTT : col === ROUGE ? ROUGET : INK) + "; opacity:0"), valT == null ? t + .3 : valT);
           return b; }
         function hbar(s, y, w, col, t, lab, valTxt, valT) {
           fade(div(s, lab, "left:100px; top:" + (y + 30) + "px; font-size:40px; font-weight:700; letter-spacing:-.03em; color:" + SOFT + "; opacity:0"), t);
-          var b = div(s, "", "left:360px; top:" + y + "px; width:" + w + "px; height:110px; border-radius:0 8px 8px 0; background:" + col + "; transform:scaleX(0); transform-origin:0 50%");
+          var b = div(s, "", "left:360px; top:" + y + "px; width:" + w + "px; height:110px; background:" + col + "; transform:scaleX(0); transform-origin:0 50%");
           tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
           pop(div(s, valTxt, "left:" + (360 + w + 18) + "px; top:" + (y + 22) + "px; font-size:52px; font-weight:800; letter-spacing:-.045em; white-space:nowrap; color:" + (col === VERT ? VERTT : INK) + "; opacity:0; transform-origin:0 50%"), valT == null ? t + .3 : valT);
           return b; }
@@ -117,14 +115,14 @@
           // « Peter Lynch a explosé les performances des autres investisseurs »
           out([tick, sub], 6.47); T(s, "Peter Lynch", 6.52, false, VERTT); ST(s, "Face aux autres investisseurs", 8.5);
           tl.fromTo(S, { s: 0 }, { s: 1, duration: 1.3, ease: "power1.inOut", immediateRender: false }, 8.6);
-          var lb = div(s, "S&P 500 ≈ 5 500 $", "left:640px; top:" + (Y(5490) - 70) + "px; font-size:40px; font-weight:800; color:#7b8494; opacity:0"); fade(lb, 9.8, .25);
-          div(s, "Croissance de 1 000 $ au rythme annuel moyen : Magellan 29,2 %, S&P 500 ≈ 14 % · Sources : Fidelity, Wikipédia", "top:1320px", "src"); })();
+          var lb = div(s, "S&P 500 ≈ 5 500 $", "left:100px; top:990px; font-size:40px; font-weight:800; color:#7b8494; opacity:0"); fade(lb, 9.8, .25);
+          })();
         // « grâce à une méthode que vous pouvez appliquer facilement »
         (function () { var s = framed(10.43, 13.08, "lynch-rideau.jpg", 760, "52% 40%"); T(s, "Sa méthode", 10.5, true); ST(s, "Accessible à tous", 11.7, true); })();
         // « Et elle tient en trois règles très simples »
         (function () { var s = sc(13.08, 15.35); bg(s); T(s, "3 règles", 13.12, false, VERTT); ST(s, "Très simples", 14.63);
-          [[13.95, 140], [14.19, 410], [14.63, 680]].forEach(function (r, k) {
-            pop(div(s, "" + (k + 1), "left:" + r[1] + "px; top:760px; width:260px; height:260px; border-radius:50%; background:" + INK + "; color:#fff; text-align:center; line-height:254px; font-size:150px; font-weight:800; opacity:0; transform-origin:50% 50%"), r[0]); }); })();
+          [[13.95, 150], [14.19, 430], [14.63, 710]].forEach(function (r, k) {
+            pop(div(s, "" + (k + 1), "left:" + r[1] + "px; top:760px; width:220px; height:220px; background:" + INK + "; color:#fff; text-align:center; line-height:214px; font-size:150px; font-weight:800; opacity:0; transform-origin:50% 50%"), r[0]); }); })();
 
         // ===== 2. Générique « épisode 18 » (15,35 → 18,75) =====
         (function () { var t0 = 15.35, s = sc(t0, 18.75); s.style.background = "#f2f2f4";
@@ -158,15 +156,15 @@
           vbar(s, 200, 260, 1200, 6, INK, 24.55, "1977", "18 M$", 24.65);
           out(s1, 26.42); ST(s, "13 ans plus tard", 26.47, false, VERTT);
           vbar(s, 620, 260, 1200, 600, VERT, 27.9, "1990", "14 Md$", 28.05);
-          div(s, "Actifs gérés par le fonds Magellan · Source : Fidelity", "top:1320px", "src"); })();
+          })();
 
         // ===== 5. 29,2 % par an, plus de deux fois le S&P 500 (29,28 → 34,05) =====
         (function () { var s = sc(29.28, 34.05); bg(s);
           T(s, "Par an", 29.33); ST(s, "Performance annuelle moyenne, 1977 → 1990", 29.6);
-          hbar(s, 720, 520, VERT, 29.45, "Magellan", "29,2 %", 29.6);
-          hbar(s, 920, 250, INK, 32.95, "S&P 500", "≈ 14 %", 33.15);
+          hbar(s, 720, 440, VERT, 29.45, "Magellan", "29,2 %", 29.6);
+          hbar(s, 920, 211, INK, 32.95, "S&P 500", "≈ 14 %", 33.15);
           BIG(s, "×2", 32.6, VERTT);
-          div(s, "Sources : Fidelity, Wikipédia", "top:1320px", "src"); })();
+          })();
 
         // ===== 6. Sa philosophie (34,05 → 37,98) : photo fixe =====
         (function () { var s = framed(34.05, 37.98, "lynch-5.jpg", 820, "50% 10%"); T(s, "Sa philosophie", 34.1, true);
@@ -180,7 +178,7 @@
             "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><path d='M10 62 L18 42 Q22 34 32 34 H66 Q76 34 80 42 L90 62 V74 H10 Z' fill='" + ROUGE + "'/><rect x='26' y='40' width='48' height='16' rx='3' fill='#cfe3ff'/><circle cx='28' cy='76' r='10' fill='" + INK + "'/><circle cx='72' cy='76' r='10' fill='" + INK + "'/></svg>",
             "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><rect x='18' y='26' width='64' height='64' fill='" + INK + "'/><rect x='30' y='10' width='40' height='18' rx='3' fill='" + OR2 + "'/>" + [36, 52, 68].map(function (y) { return [26, 44, 62].map(function (x) { return "<rect x='" + x + "' y='" + y + "' width='12' height='10' fill='#ffd76a'/>"; }).join(""); }).join("") + "<rect x='42' y='76' width='16' height='14' fill='#fff'/></svg>"];
           [["Fast-food", 38.02], ["Voitures", 38.66], ["Motels", 39.34]].forEach(function (c, k) {
-            var card = div(s, "<div style='margin:34px auto 10px; width:160px'>" + IC[k] + "</div><div style='font-size:44px; font-weight:800; letter-spacing:-.04em'>" + c[0] + "</div>", "left:" + (100 + k * 300) + "px; top:620px; width:280px; height:320px; border-radius:24px; background:#fff; box-shadow:0 18px 50px rgba(11,31,68,.12); text-align:center; opacity:0");
+            var card = div(s, "<div style='margin:34px auto 10px; width:160px'>" + IC[k] + "</div><div style='font-size:44px; font-weight:800; letter-spacing:-.04em'>" + c[0] + "</div>", "left:" + (100 + k * 300) + "px; top:620px; width:280px; height:320px; background:#fff; box-shadow:0 18px 50px rgba(11,31,68,.12); text-align:center; opacity:0");
             pop(card, c[1]); });
           out([t1, s1], 40.25); T(s, "Ses pépites", 40.3, false, VERTT); ST(s, "Dans la vie de tous les jours", 41.0); })();
 
@@ -190,7 +188,7 @@
           var t0 = T(s, "Avant d'investir", 42.52); var s0 = ST(s, "Chaque action passe 3 règles", 43.6);
           var L = div(s, "", "left:100px; top:620px; width:880px; height:620px; opacity:0"); fade(L, 42.6, .3);
           var R = ["Très peu de dettes", "Des bénéfices qui grimpent", "Un prix raisonnable"], boxes = [];
-          R.forEach(function (r, k) { var row = div(L, "<span class='bx' style='display:inline-block; width:84px; height:84px; border-radius:16px; border:6px solid " + INK + "; vertical-align:middle; margin-right:34px; text-align:center; line-height:72px; font-size:62px; color:#fff'></span><span style='vertical-align:middle; font-size:52px; font-weight:800; letter-spacing:-.04em'>" + (k + 1) + ". " + r + "</span>", "left:0; top:" + (k * 190) + "px; opacity:0");
+          R.forEach(function (r, k) { var row = div(L, "<span class='bx' style='display:inline-block; width:84px; height:84px; border:6px solid " + INK + "; vertical-align:middle; margin-right:34px; text-align:center; line-height:72px; font-size:62px; color:#fff'></span><span style='vertical-align:middle; font-size:52px; font-weight:800; letter-spacing:-.04em'>" + (k + 1) + ". " + r + "</span>", "left:0; top:" + (k * 190) + "px; opacity:0");
             fade(row, 42.7 + k * .25, .25); boxes.push(row.querySelector(".bx")); });
           out([t0, s0, L], 45.62);
           // règle 1 : très peu de dettes
@@ -200,7 +198,6 @@
           vbar(a, 210, 280, 1200, 540, INK, 46.6, "Capitaux propres", null);
           vbar(a, 590, 280, 1200, 90, ROUGE, 46.96, "Dettes", null);
           var sh = div(a, "Traverser les crises", "left:560px; top:880px; width:340px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.04em; color:" + VERTT + "; opacity:0"); rise(sh, 48.0);
-          div(a, "Illustration · Bilan solide : peu de dettes face aux capitaux propres", "top:1320px", "src");
           out(a, 49.27, .12);
           // règle 2 : des bénéfices qui grimpent de 20 à 25 % par an
           var b = div(s, "", "inset:0; opacity:0"); tl.set(b, { opacity: 1 }, 49.31);
@@ -208,7 +205,6 @@
           base(b, 1200);
           [100, 122, 149, 182, 222].forEach(function (v, k) { vbar(b, 130 + k * 170, 130, 1200, v * 2.3, k === 4 ? VERT : INK, 50.3 + k * .22, "An " + (k + 1), null); });
           BIG(b, "+20 à 25 %", 51.64, VERTT);
-          div(b, "Illustration · Bénéfices en hausse de 22 % par an pendant 5 ans", "top:1320px", "src");
           out(b, 53.3, .12);
           // règle 3 : le PEG
           var c = div(s, "", "inset:0; opacity:0"); tl.set(c, { opacity: 1 }, 53.34);
@@ -219,15 +215,13 @@
           div(f, "<b style='color:" + INK + "'>PER</b>", "left:0; top:0; width:360px; text-align:center; font-size:96px; font-weight:800");
           div(f, "÷", "left:360px; top:0; width:160px; text-align:center; font-size:96px; font-weight:800; color:" + SOFT);
           var g2 = div(f, "Croissance", "left:520px; top:16px; width:360px; text-align:center; font-size:64px; font-weight:800; color:" + VERTT + "; opacity:0"); fade(g2, 60.6, .25);
-          var e1 = div(f, "Prix payé pour<br>1 $ de bénéfice", "left:0; top:130px; width:360px; text-align:center; font-size:34px; font-weight:700; line-height:1.2; color:" + SOFT + "; opacity:0"); fade(e1, 58.2, .25);
-          var e2 = div(f, "des bénéfices", "left:520px; top:110px; width:360px; text-align:center; font-size:34px; font-weight:700; color:" + SOFT + "; opacity:0"); fade(e2, 61.18, .25);
           out([peg, f, s3], 61.95);
           // la jauge : sous 1 bon marché, au-dessus de 2 chère
           var gz = div(c, "", "left:100px; top:720px; width:880px; height:400px; opacity:0"); tl.set(gz, { opacity: 1 }, 62.0);
           var GX = function (v) { return v / 3 * 880; };
-          var zg = div(gz, "", "left:0; top:120px; width:" + GX(1) + "px; height:90px; border-radius:12px 0 0 12px; background:" + VERT + "; transform:scaleX(0); transform-origin:0 50%");
+          var zg = div(gz, "", "left:0; top:120px; width:" + GX(1) + "px; height:90px; background:" + VERT + "; transform:scaleX(0); transform-origin:0 50%");
           var zm = div(gz, "", "left:" + GX(1) + "px; top:120px; width:" + (GX(2) - GX(1)) + "px; height:90px; background:#d5d9e2; opacity:0");
-          var zr = div(gz, "", "left:" + GX(2) + "px; top:120px; width:" + (GX(3) - GX(2)) + "px; height:90px; border-radius:0 12px 12px 0; background:" + ROUGE + "; transform:scaleX(0); transform-origin:0 50%");
+          var zr = div(gz, "", "left:" + GX(2) + "px; top:120px; width:" + (GX(3) - GX(2)) + "px; height:90px; background:" + ROUGE + "; transform:scaleX(0); transform-origin:0 50%");
           tl.fromTo(zg, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.out", immediateRender: false }, 62.03);
           fade(zm, 62.6, .3);
           tl.fromTo(zr, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.out", immediateRender: false }, 64.14);
@@ -235,7 +229,7 @@
           fade(div(gz, "Bon marché", "left:0; width:" + GX(1) + "px; top:30px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.04em; color:" + VERTT + "; opacity:0"), 63.4);
           fade(div(gz, "Chère", "left:" + GX(2) + "px; width:" + (GX(3) - GX(2)) + "px; top:30px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.04em; color:" + ROUGET + "; opacity:0"), 65.4);
           ST(c, "Le PEG selon Peter Lynch", 62.03);
-          div(c, "PEG = PER ÷ croissance annuelle des bénéfices (en %) · Seuils : Peter Lynch, One Up on Wall Street", "top:1320px", "src"); })();
+          })();
 
         // ===== 9. Le paradoxe : beaucoup de clients ont perdu de l'argent (65,85 → 71,74) =====
         (function () { var s = sc(65.85, 71.74); bg(s);
@@ -253,14 +247,22 @@
             if (k === 0) fade(div(s, "Entrée", "left:" + (q[0] - 80) + "px; width:160px; top:" + (q[1] - 80) + "px; text-align:center; font-size:40px; font-weight:800; color:" + INK + "; opacity:0"), 68.8); });
           troughs.forEach(function (q, k) { var e = el(g, "circle", { cx: q[0], cy: q[1], r: 16, fill: ROUGE, stroke: "#fff", "stroke-width": 5, opacity: 0 }); fade(e, 70.37 + k * .15, .2);
             if (k === 0) fade(div(s, "Sortie", "left:" + (q[0] + 24) + "px; width:160px; top:" + (q[1] - 20) + "px; font-size:40px; font-weight:800; color:" + ROUGET + "; opacity:0"), 70.4); });
-          div(s, "Illustration · Entrer après les hausses, sortir après les baisses", "top:1320px", "src"); })();
+          })();
 
         // ===== 10. La leçon (71,74 → 75,10) : photo fixe =====
         (function () { var s = framed(71.74, 75.10, "lynch-maison.jpg", 720, "40% 40%"); T(s, "La leçon", 71.77, true);
           var q = div(s, "Le meilleur gérant du monde ne peut rien contre un investisseur pressé.", "left:100px; right:100px; top:395px; font-size:44px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:#fff; " + SHADOW + "; opacity:0"); rise(q, 72.0); })();
 
-        // ===== 11. L'avis (75,10 → 78,10) : vidéos de marché, piste 3 =====
-        (function () { var s = sc(75.10, 78.10, top); veil(s); T(s, "Notre avis", 75.15, true); ST(s, "La patience", 76.38, true); amf(s, true); })();
+        // ===== 11. L'avis (75,10 → 78,10) : la patience, une longue courbe qui monte lentement =====
+        (function () { var s = sc(75.10, 78.10); bg(s);
+          T(s, "Notre avis", 75.15); ST(s, "La patience", 76.38, false, VERTT);
+          var g = svg(s, 0, 0, 1080, 1920), d = "";
+          for (var i = 0; i <= 80; i++) { var t = i / 80; d += (i ? "L" : "M") + (100 + t * 880).toFixed(1) + " " + (1180 - (Math.pow(1.292, t * 13) - 1) / 27 * 520 - Math.sin(t * 40) * 14 * t).toFixed(1); }
+          el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
+          var p = el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 7, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+          tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.8, ease: "none", immediateRender: false }, 75.15);
+          pop(div(s, "Le temps", "left:100px; top:560px; font-size:96px; font-weight:800; letter-spacing:-.05em; color:" + INK + "; opacity:0; transform-origin:0 50%"), 77.0);
+          amf(s, false); })();
 
         // ===== 11. CTA (78,12 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
         (function () { var t0 = 78.12, tA = 81.85, s = sc(t0, 999); s.style.background = "#030b1d";
