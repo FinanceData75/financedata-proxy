@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/vo-words.js"></script>
+    <script src="assets/series.js"></script>
+    <style>
+      /* Reel « Le guide de la culture financière, épisode 18 » : Peter Lynch, le fonds Magellan et ses trois règles (83,2 s).
+         Fond clair quadrillé, photos de Peter Lynch fixes, barres et jauge animées. */
+      @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Plex"; src: url("assets/fonts/IBMPlexMono-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f8fc; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #0b1f44; background: #f6f8fc; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      .bg { position: absolute; inset: 0; background: #f6f8fc; }
+      .bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,25,75,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,25,75,.05) 1px, transparent 1px); background-size: 48px 48px; background-position: 12px 0;
+        -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); }
+      .a { position: absolute; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { position: absolute; overflow: visible; }
+      svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+      .src { position: absolute; left: 100px; right: 100px; font-size: 28px; font-weight: 600; color: #6b7280; }
+      .w { color: #fff; }
+      #avatar { position: absolute; opacity: 0; }
+      #avatar .pic { position: absolute; border-radius: 50%; overflow: hidden; border: 10px solid #000a1f; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; }
+      .cap-line { position: absolute; left: 100px; right: 100px; top: 1400px; text-align: center; opacity: 0; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 4px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="83.2" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="83.2" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="83.2" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
+      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="75.1" data-duration="1.5" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-trader" class="clip" src="assets/video/trader.mp4" data-start="76.6" data-duration="1.5" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <div id="top" class="clip" data-start="0" data-duration="83.2" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 83.2;
+        var st = document.getElementById("stage"), top = document.getElementById("top");
+        var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00";
+        var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.";
+        var SHADOW = "text-shadow:0 2px 24px rgba(0,0,0,.45)";
+        function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
+        function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+        function svg(p, x, y, w, h) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", w); g.setAttribute("height", h); g.style.left = x + "px"; g.style.top = y + "px"; p.appendChild(g); return g; }
+        function fade(n, t, d) { tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .3, ease: "power1.out", immediateRender: false }, t); return n; }
+        function rise(n, t, d) { tl.fromTo(n, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: d || .4, ease: "power3.out", immediateRender: false }, t); return n; }
+        function pop(n, t) { tl.fromTo(n, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, t); return n; }
+        function out(n, t, d) { tl.to(n, { opacity: 0, duration: d || .15 }, t); return n; }
+        function sc(t0, t1, p) { var s = div(p || st, "", "", "scene"); tl.set(s, { opacity: 1 }, t0); tl.set(s, { opacity: 0 }, t1); return s; }
+        function bg(s) { div(s, "<div class='grid'></div>", "", "bg"); }
+        function fr(v, dec) { var s = Math.abs(v).toFixed(dec || 0).split("."); return (v < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (s[1] ? "," + s[1] : ""); }
+        function source(s, txt) { div(s, txt, "top:1320px", "src"); }
+        function T(s, txt, t, white, col) { var d = div(s, txt, "left:100px; top:290px; font-size:88px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap" + (white ? "; " + SHADOW : "") + (col ? "; color:" + col : "") + (t != null ? "; opacity:0" : ""), white ? "a w" : "a"); if (t != null) rise(d, t, .35); return d; }
+        function ST(s, txt, t, white, col) { var d = div(s, txt, "left:100px; top:395px; font-size:40px; font-weight:" + (white || col ? 700 : 500) + "; color:" + (white ? "rgba(255,255,255,.9); " + SHADOW : col || SOFT) + (t != null ? "; opacity:0" : "")); if (t != null) fade(d, t, .3); return d; }
+        function BIG(s, txt, t, col) { return pop(div(s, txt, "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + col + "; opacity:0; transform-origin:100% 50%"), t); }
+        function veil(s) { div(s, "", "left:0; right:0; top:0; height:760px; background:linear-gradient(180deg, rgba(0,10,30,.6), rgba(0,10,30,0))"); }
+        function img(s, src, pos) { return div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; display:block; object-fit:cover; object-position:" + (pos || "50% 50%") + "'>", "inset:0"); }
+        function photo(t0, t1, src, z, pos, p) { var s = sc(t0, t1, p), q = img(s, src, pos); tl.fromTo(q, { scale: 1.02 }, { scale: z || 1.1, duration: t1 - t0, ease: "none", immediateRender: false }, t0); veil(s); return s; }
+        function amf(s, dark) { div(s, AMF, "left:100px; top:1640px; font-size:30px; line-height:1.3; color:" + (dark ? "rgba(255,255,255,.85); " + SHADOW : SOFT), "src"); }
+
+        // ================= outils propres à ce reel =================
+        var onUp = []; tl.eventCallback("onUpdate", function () { onUp.forEach(function (f) { f(); }); });
+        // photo de personne : fixe, cadrée dans la largeur, fond flou de la même image
+        function framed(t0, t1, src, h, pos, p) { var s = sc(t0, t1, p); s.style.background = "#0b1f44";
+          div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; filter:blur(36px) brightness(.5); transform:scale(1.15)'>", "inset:0");
+          var fr0 = div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:" + h + "px; display:block; object-fit:cover; object-position:" + (pos || "50% 50%") + "'>", "left:0; top:540px; width:1080px; height:" + h + "px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.5)");
+          tl.fromTo(fr0, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out", immediateRender: false }, t0);
+          return s; }
+        function still(t0, t1, src, pos, p) { var s = sc(t0, t1, p); img(s, src, pos); veil(s); return s; }
+        function vbar(s, x, w, base, h, col, t, lab, valTxt, valT) {
+          var b = div(s, "", "left:" + x + "px; top:" + (base - h) + "px; width:" + w + "px; height:" + h + "px; border-radius:8px 8px 0 0; background:" + col + "; transform:scaleY(0); transform-origin:50% 100%");
+          tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
+          fade(div(s, lab, "left:" + (x - 40) + "px; width:" + (w + 80) + "px; top:" + (base + 18) + "px; text-align:center; font-size:38px; font-weight:700; letter-spacing:-.03em; color:" + SOFT + "; opacity:0"), t);
+          if (valTxt) pop(div(s, valTxt, "left:" + (x - 80) + "px; width:" + (w + 160) + "px; top:" + (base - h - 78) + "px; text-align:center; font-size:58px; font-weight:800; letter-spacing:-.045em; color:" + (col === VERT ? VERTT : col === ROUGE ? ROUGET : INK) + "; opacity:0"), valT == null ? t + .3 : valT);
+          return b; }
+        function hbar(s, y, w, col, t, lab, valTxt, valT) {
+          fade(div(s, lab, "left:100px; top:" + (y + 30) + "px; font-size:40px; font-weight:700; letter-spacing:-.03em; color:" + SOFT + "; opacity:0"), t);
+          var b = div(s, "", "left:360px; top:" + y + "px; width:" + w + "px; height:110px; border-radius:0 8px 8px 0; background:" + col + "; transform:scaleX(0); transform-origin:0 50%");
+          tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
+          pop(div(s, valTxt, "left:" + (360 + w + 18) + "px; top:" + (y + 22) + "px; font-size:52px; font-weight:800; letter-spacing:-.045em; white-space:nowrap; color:" + (col === VERT ? VERTT : INK) + "; opacity:0; transform-origin:0 50%"), valT == null ? t + .3 : valT);
+          return b; }
+        function base(s, y) { div(s, "", "left:100px; top:" + y + "px; width:880px; height:3px; background:" + INK); }
+
+        // ================= 1. HOOK (0 → 15,35) =================
+        // « Si vous aviez confié 1 000 dollars à cet homme en 1977 » : son portrait, le montant
+        (function () { var s = framed(0, 3.78, "lynch-portrait.jpg", 727, "50% 30%");
+          var a = pop(div(s, "1 000 $", "left:0; right:0; top:1110px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.05em; color:#fff; " + SHADOW + "; opacity:0; transform-origin:50% 50%"), .05);
+          T(s, "Cet homme", 1.76, true); ST(s, "En 1977", 2.36, true); })();
+        // « vous auriez eu 28 000 dollars treize ans plus tard » puis « explosé les performances … à Wall Street »
+        (function () { var s = sc(3.78, 10.43); bg(s);
+          var g = svg(s, 0, 0, 1080, 1920), X0 = 100, W = 760, Y0 = 1200, H = 600, MAX = 30000;
+          function X(t) { return X0 + t / 13 * W; } function Y(v) { return Y0 - v / MAX * H; }
+          el(g, "line", { x1: X0, x2: X0 + W + 120, y1: Y0, y2: Y0, stroke: INK, "stroke-width": 2.5 });
+          [10000, 20000, 30000].forEach(function (v) { el(g, "line", { x1: X0, x2: X0 + W + 120, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
+            el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v) + " $"); });
+          [0, 3, 6, 9, 13].forEach(function (t) { el(g, "text", { x: X(t), y: Y0 + 50, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, "" + (1977 + t)); });
+          var lm = el(g, "path", { fill: "none", stroke: VERT, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" });
+          var ls = el(g, "path", { fill: "none", stroke: "#9aa3b2", "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" });
+          var hm = el(g, "circle", { r: 12, fill: "#fff", stroke: VERT, "stroke-width": 5 });
+          var S = { m: 0, s: 0 };
+          function pth(r, k) { var d = ""; for (var i = 0; i <= 60 * k; i++) { var t = i / 60 * 13; d += (d ? "L" : "M") + X(t).toFixed(1) + " " + Y(1000 * Math.pow(1 + r, t)).toFixed(1); } return d; }
+          var tick = div(s, "", "left:100px; top:290px; font-size:120px; font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap; color:" + VERTT);
+          var sub = div(s, "Fonds Magellan · de 1977 à 1990", "left:100px; top:430px; font-size:38px; font-weight:700; color:" + SOFT);
+          onUp.push(function () { lm.setAttribute("d", pth(.292, S.m)); ls.setAttribute("d", S.s > 0 ? pth(.14, S.s) : "");
+            var tt = S.m * 13; hm.setAttribute("cx", X(tt)); hm.setAttribute("cy", Y(1000 * Math.pow(1.292, tt)));
+            tick.textContent = fr(Math.round(1000 * Math.pow(1.292, tt) / 100) * 100) + " $"; });
+          tl.fromTo(S, { m: 0 }, { m: 1, duration: 2.2, ease: "power1.out", immediateRender: false }, 3.8);
+          pop(div(s, "×28", "left:540px; top:580px; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + VERTT + "; opacity:0"), 5.9);
+          // « Peter Lynch a explosé les performances des autres investisseurs »
+          out([tick, sub], 6.47); T(s, "Peter Lynch", 6.52, false, VERTT); ST(s, "Face aux autres investisseurs", 8.5);
+          tl.fromTo(S, { s: 0 }, { s: 1, duration: 1.3, ease: "power1.inOut", immediateRender: false }, 8.6);
+          var lb = div(s, "S&P 500 ≈ 5 500 $", "left:640px; top:" + (Y(5490) - 70) + "px; font-size:40px; font-weight:800; color:#7b8494; opacity:0"); fade(lb, 9.8, .25);
+          div(s, "Croissance de 1 000 $ au rythme annuel moyen : Magellan 29,2 %, S&P 500 ≈ 14 % · Sources : Fidelity, Wikipédia", "top:1320px", "src"); })();
+        // « grâce à une méthode que vous pouvez appliquer facilement »
+        (function () { var s = framed(10.43, 13.08, "lynch-rideau.jpg", 760, "52% 40%"); T(s, "Sa méthode", 10.5, true); ST(s, "Accessible à tous", 11.7, true); })();
+        // « Et elle tient en trois règles très simples »
+        (function () { var s = sc(13.08, 15.35); bg(s); T(s, "3 règles", 13.12, false, VERTT); ST(s, "Très simples", 14.63);
+          [[13.95, 140], [14.19, 410], [14.63, 680]].forEach(function (r, k) {
+            pop(div(s, "" + (k + 1), "left:" + r[1] + "px; top:760px; width:260px; height:260px; border-radius:50%; background:" + INK + "; color:#fff; text-align:center; line-height:254px; font-size:150px; font-weight:800; opacity:0; transform-origin:50% 50%"), r[0]); }); })();
+
+        // ===== 2. Générique « épisode 18 » (15,35 → 18,75) =====
+        (function () { var t0 = 15.35, s = sc(t0, 18.75); s.style.background = "#f2f2f4";
+          div(s, "<svg width='1080' height='1920' style='position:absolute; inset:0'><filter id='gr2'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='1080' height='1920' filter='url(#gr2)'/></svg>", "inset:0");
+          div(s, "", "inset:0; background:radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.1) 100%)");
+          var gg = svg(s, 0, 0, 1080, 1920), SE = window.SER;
+          function line(v, y0, y1, op, w, t, dur) { var lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), d = "";
+            v.forEach(function (x, i) { var XX = -20 + i / (v.length - 1) * 1120, YY = y1 - (Math.log(x) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (y1 - y0); d += (i ? "L" : "M") + XX.toFixed(1) + " " + YY.toFixed(1); });
+            var p = el(gg, "path", { d: d, fill: "none", stroke: "#7c96e6", "stroke-width": w, "stroke-opacity": op, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+            tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: "power1.out", immediateRender: false }, t); }
+          line(SE.vix, 60, 640, .75, 3.5, t0, 2.4); line(SE.ndx, 1180, 1880, .35, 3, t0 + .1, 2.6); line(SE.spx, 1250, 1860, .75, 3.5, t0, 2.6);
+          var blk = div(s, "", "left:0; right:0; margin:auto; width:max-content; top:720px");
+          var row = div(blk, "", "position:relative; font-family:Helv, Helvetica, sans-serif; font-size:78px; font-weight:700; letter-spacing:-.035em; line-height:1.15; color:#00194B; white-space:nowrap; text-align:left");
+          ["le", "guide", "de", "la", "culture"].forEach(function (w, k) { var sp = document.createElement("span"); sp.textContent = w + (k < 4 ? " " : ""); sp.style.display = "inline-block"; sp.style.whiteSpace = "pre"; sp.style.opacity = 0; row.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + [.6, .8, 1.0, 1.1, 1.2][k]); });
+          var box = div(blk, "", "position:relative; margin-top:10px; background:#00194B; text-align:center; padding:10px 0 22px; font-family:Plex; font-size:116px; font-weight:700; line-height:1; color:#fff");
+          "financière".split("").forEach(function (c, k) { var sp = document.createElement("span"); sp.textContent = c; sp.style.opacity = 0; box.appendChild(sp);
+            tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: .18, ease: "power1.out", immediateRender: false }, t0 + 1.55 + k * .035); });
+          box.style.clipPath = "inset(0 100% 0 0)";
+          tl.fromTo(box, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .5, ease: "power3.inOut", immediateRender: false }, t0 + 1.35);
+          var ep = div(blk, "épisode 18", "position:relative; margin-top:14px; text-align:right; font-family:Lora, serif; font-size:56px; font-weight:400; letter-spacing:.01em; color:#00194B; opacity:0");
+          tl.fromTo(ep, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t0 + 2.3); })();
+
+        // ===== 3. « Pour comprendre cette méthode, il faut revenir en 1977 » (18,75 → 22,40) =====
+        (function () { var s = framed(18.75, 22.40, "lynch-tours.jpg", 820, "50% 25%"); T(s, "Retour en 1977", 21.0, true); })();
+
+        // ===== 4. Magellan : de 18 millions à 14 milliards (22,40 → 29,28) =====
+        (function () { var s = sc(22.40, 29.28); bg(s);
+          T(s, "Fidelity Magellan", 22.45); var s1 = ST(s, "Le fonds qu'on lui confie", 23.2);
+          base(s, 1200);
+          vbar(s, 200, 260, 1200, 6, INK, 24.55, "1977", "18 M$", 24.65);
+          out(s1, 26.42); ST(s, "13 ans plus tard", 26.47, false, VERTT);
+          vbar(s, 620, 260, 1200, 600, VERT, 27.9, "1990", "14 Md$", 28.05);
+          div(s, "Actifs gérés par le fonds Magellan · Source : Fidelity", "top:1320px", "src"); })();
+
+        // ===== 5. 29,2 % par an, plus de deux fois le S&P 500 (29,28 → 34,05) =====
+        (function () { var s = sc(29.28, 34.05); bg(s);
+          T(s, "Par an", 29.33); ST(s, "Performance annuelle moyenne, 1977 → 1990", 29.6);
+          hbar(s, 720, 520, VERT, 29.45, "Magellan", "29,2 %", 29.6);
+          hbar(s, 920, 250, INK, 32.95, "S&P 500", "≈ 14 %", 33.15);
+          BIG(s, "×2", 32.6, VERTT);
+          div(s, "Sources : Fidelity, Wikipédia", "top:1320px", "src"); })();
+
+        // ===== 6. Sa philosophie (34,05 → 37,98) : photo fixe =====
+        (function () { var s = framed(34.05, 37.98, "lynch-5.jpg", 820, "50% 10%"); T(s, "Sa philosophie", 34.1, true);
+          var q = div(s, "« Investir dans ce que<br>vous connaissez »", "left:0; right:0; top:1150px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; line-height:1.1; color:#fff; " + SHADOW + "; opacity:0"); rise(q, 36.2); })();
+
+        // ===== 7. Fast-food, voitures, motels : la vie de tous les jours (37,98 → 42,48) =====
+        (function () { var s = sc(37.98, 42.48); bg(s);
+          var t1 = T(s, "Le quotidien", 38.0); var s1 = ST(s, "Ses terrains de chasse", 38.3);
+          var IC = [
+            "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><path d='M14 44 Q50 6 86 44 Z' fill='#e0a040'/><rect x='12' y='50' width='76' height='10' rx='5' fill='#5a8f29'/><rect x='12' y='62' width='76' height='12' rx='4' fill='#7a3b1d'/><path d='M14 78 H86 Q86 90 74 90 H26 Q14 90 14 78 Z' fill='#e0a040'/></svg>",
+            "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><path d='M10 62 L18 42 Q22 34 32 34 H66 Q76 34 80 42 L90 62 V74 H10 Z' fill='" + ROUGE + "'/><rect x='26' y='40' width='48' height='16' rx='3' fill='#cfe3ff'/><circle cx='28' cy='76' r='10' fill='" + INK + "'/><circle cx='72' cy='76' r='10' fill='" + INK + "'/></svg>",
+            "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><rect x='18' y='26' width='64' height='64' fill='" + INK + "'/><rect x='30' y='10' width='40' height='18' rx='3' fill='" + OR2 + "'/>" + [36, 52, 68].map(function (y) { return [26, 44, 62].map(function (x) { return "<rect x='" + x + "' y='" + y + "' width='12' height='10' fill='#ffd76a'/>"; }).join(""); }).join("") + "<rect x='42' y='76' width='16' height='14' fill='#fff'/></svg>"];
+          [["Fast-food", 38.02], ["Voitures", 38.66], ["Motels", 39.34]].forEach(function (c, k) {
+            var card = div(s, "<div style='margin:34px auto 10px; width:160px'>" + IC[k] + "</div><div style='font-size:44px; font-weight:800; letter-spacing:-.04em'>" + c[0] + "</div>", "left:" + (100 + k * 300) + "px; top:620px; width:280px; height:320px; border-radius:24px; background:#fff; box-shadow:0 18px 50px rgba(11,31,68,.12); text-align:center; opacity:0");
+            pop(card, c[1]); });
+          out([t1, s1], 40.25); T(s, "Ses pépites", 40.3, false, VERTT); ST(s, "Dans la vie de tous les jours", 41.0); })();
+
+        // ===== 8. Les trois règles (42,48 → 65,85) =====
+        (function () { var s = sc(42.48, 65.85); bg(s);
+          // la check-list : trois cases qui se remplissent au fil des règles
+          var t0 = T(s, "Avant d'investir", 42.52); var s0 = ST(s, "Chaque action passe 3 règles", 43.6);
+          var L = div(s, "", "left:100px; top:620px; width:880px; height:620px; opacity:0"); fade(L, 42.6, .3);
+          var R = ["Très peu de dettes", "Des bénéfices qui grimpent", "Un prix raisonnable"], boxes = [];
+          R.forEach(function (r, k) { var row = div(L, "<span class='bx' style='display:inline-block; width:84px; height:84px; border-radius:16px; border:6px solid " + INK + "; vertical-align:middle; margin-right:34px; text-align:center; line-height:72px; font-size:62px; color:#fff'></span><span style='vertical-align:middle; font-size:52px; font-weight:800; letter-spacing:-.04em'>" + (k + 1) + ". " + r + "</span>", "left:0; top:" + (k * 190) + "px; opacity:0");
+            fade(row, 42.7 + k * .25, .25); boxes.push(row.querySelector(".bx")); });
+          out([t0, s0, L], 45.62);
+          // règle 1 : très peu de dettes
+          var a = div(s, "", "inset:0; opacity:0"); tl.set(a, { opacity: 1 }, 45.67);
+          T(a, "Règle n°1", 45.67, false, VERTT); ST(a, "Très peu de dettes", 46.44);
+          base(a, 1200);
+          vbar(a, 210, 280, 1200, 540, INK, 46.6, "Capitaux propres", null);
+          vbar(a, 590, 280, 1200, 90, ROUGE, 46.96, "Dettes", null);
+          var sh = div(a, "Traverser les crises", "left:560px; top:880px; width:340px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.04em; color:" + VERTT + "; opacity:0"); rise(sh, 48.0);
+          div(a, "Illustration · Bilan solide : peu de dettes face aux capitaux propres", "top:1320px", "src");
+          out(a, 49.27, .12);
+          // règle 2 : des bénéfices qui grimpent de 20 à 25 % par an
+          var b = div(s, "", "inset:0; opacity:0"); tl.set(b, { opacity: 1 }, 49.31);
+          T(b, "Règle n°2", 49.31, false, VERTT); ST(b, "Des bénéfices qui grimpent", 50.2);
+          base(b, 1200);
+          [100, 122, 149, 182, 222].forEach(function (v, k) { vbar(b, 130 + k * 170, 130, 1200, v * 2.3, k === 4 ? VERT : INK, 50.3 + k * .22, "An " + (k + 1), null); });
+          BIG(b, "+20 à 25 %", 51.64, VERTT);
+          div(b, "Illustration · Bénéfices en hausse de 22 % par an pendant 5 ans", "top:1320px", "src");
+          out(b, 53.3, .12);
+          // règle 3 : le PEG
+          var c = div(s, "", "inset:0; opacity:0"); tl.set(c, { opacity: 1 }, 53.34);
+          var t3 = T(c, "Règle n°3", 53.34, false, VERTT); var s3 = ST(c, "Un prix raisonnable", 54.43);
+          var peg = pop(div(c, "PEG", "left:0; right:0; top:640px; text-align:center; font-size:220px; font-weight:800; letter-spacing:-.05em; color:" + INK + "; opacity:0; transform-origin:50% 50%"), 56.2);
+          // la formule : PER ÷ croissance
+          var f = div(c, "", "left:100px; top:900px; width:880px; height:300px; opacity:0"); fade(f, 56.9, .25);
+          div(f, "<b style='color:" + INK + "'>PER</b>", "left:0; top:0; width:360px; text-align:center; font-size:96px; font-weight:800");
+          div(f, "÷", "left:360px; top:0; width:160px; text-align:center; font-size:96px; font-weight:800; color:" + SOFT);
+          var g2 = div(f, "Croissance", "left:520px; top:16px; width:360px; text-align:center; font-size:64px; font-weight:800; color:" + VERTT + "; opacity:0"); fade(g2, 60.6, .25);
+          var e1 = div(f, "Prix payé pour<br>1 $ de bénéfice", "left:0; top:130px; width:360px; text-align:center; font-size:34px; font-weight:700; line-height:1.2; color:" + SOFT + "; opacity:0"); fade(e1, 58.2, .25);
+          var e2 = div(f, "des bénéfices", "left:520px; top:110px; width:360px; text-align:center; font-size:34px; font-weight:700; color:" + SOFT + "; opacity:0"); fade(e2, 61.18, .25);
+          out([peg, f, s3], 61.95);
+          // la jauge : sous 1 bon marché, au-dessus de 2 chère
+          var gz = div(c, "", "left:100px; top:720px; width:880px; height:400px; opacity:0"); tl.set(gz, { opacity: 1 }, 62.0);
+          var GX = function (v) { return v / 3 * 880; };
+          var zg = div(gz, "", "left:0; top:120px; width:" + GX(1) + "px; height:90px; border-radius:12px 0 0 12px; background:" + VERT + "; transform:scaleX(0); transform-origin:0 50%");
+          var zm = div(gz, "", "left:" + GX(1) + "px; top:120px; width:" + (GX(2) - GX(1)) + "px; height:90px; background:#d5d9e2; opacity:0");
+          var zr = div(gz, "", "left:" + GX(2) + "px; top:120px; width:" + (GX(3) - GX(2)) + "px; height:90px; border-radius:0 12px 12px 0; background:" + ROUGE + "; transform:scaleX(0); transform-origin:0 50%");
+          tl.fromTo(zg, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.out", immediateRender: false }, 62.03);
+          fade(zm, 62.6, .3);
+          tl.fromTo(zr, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.out", immediateRender: false }, 64.14);
+          [0, 1, 2, 3].forEach(function (v) { div(gz, "" + v, "left:" + (GX(v) - 40) + "px; width:80px; top:230px; text-align:center; font-size:40px; font-weight:800; color:" + INK); });
+          fade(div(gz, "Bon marché", "left:0; width:" + GX(1) + "px; top:30px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.04em; color:" + VERTT + "; opacity:0"), 63.4);
+          fade(div(gz, "Chère", "left:" + GX(2) + "px; width:" + (GX(3) - GX(2)) + "px; top:30px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.04em; color:" + ROUGET + "; opacity:0"), 65.4);
+          ST(c, "Le PEG selon Peter Lynch", 62.03);
+          div(c, "PEG = PER ÷ croissance annuelle des bénéfices (en %) · Seuils : Peter Lynch, One Up on Wall Street", "top:1320px", "src"); })();
+
+        // ===== 9. Le paradoxe : beaucoup de clients ont perdu de l'argent (65,85 → 71,74) =====
+        (function () { var s = sc(65.85, 71.74); bg(s);
+          T(s, "Ses clients", 65.9); ST(s, "Beaucoup ont perdu de l'argent", 66.64, false, ROUGET);
+          var g = svg(s, 0, 0, 1080, 1920), N = 120, pts = [];
+          for (var i = 0; i <= N; i++) { var t = i / N; pts.push([100 + t * 840, 1150 - t * 420 - Math.sin(t * Math.PI * 6) * 110]); }
+          var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
+          el(g, "line", { x1: 100, x2: 980, y1: 1220, y2: 1220, stroke: INK, "stroke-width": 2.5 });
+          var p = el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 7, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+          tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 65.95);
+          // les sommets : ils entrent ; les creux : ils sortent
+          var peaks = [], troughs = [];
+          for (var k = 0; k < 3; k++) { peaks.push(pts[Math.round(N * (k / 3 + 1 / 12))]); troughs.push(pts[Math.round(N * (k / 3 + 3 / 12))]); }
+          peaks.forEach(function (q, k) { var e = el(g, "circle", { cx: q[0], cy: q[1], r: 16, fill: INK, stroke: "#fff", "stroke-width": 5, opacity: 0 }); fade(e, 68.75 + k * .15, .2);
+            if (k === 0) fade(div(s, "Entrée", "left:" + (q[0] - 80) + "px; width:160px; top:" + (q[1] - 80) + "px; text-align:center; font-size:40px; font-weight:800; color:" + INK + "; opacity:0"), 68.8); });
+          troughs.forEach(function (q, k) { var e = el(g, "circle", { cx: q[0], cy: q[1], r: 16, fill: ROUGE, stroke: "#fff", "stroke-width": 5, opacity: 0 }); fade(e, 70.37 + k * .15, .2);
+            if (k === 0) fade(div(s, "Sortie", "left:" + (q[0] + 24) + "px; width:160px; top:" + (q[1] - 20) + "px; font-size:40px; font-weight:800; color:" + ROUGET + "; opacity:0"), 70.4); });
+          div(s, "Illustration · Entrer après les hausses, sortir après les baisses", "top:1320px", "src"); })();
+
+        // ===== 10. La leçon (71,74 → 75,10) : photo fixe =====
+        (function () { var s = framed(71.74, 75.10, "lynch-maison.jpg", 720, "40% 40%"); T(s, "La leçon", 71.77, true);
+          var q = div(s, "Le meilleur gérant du monde ne peut rien contre un investisseur pressé.", "left:100px; right:100px; top:395px; font-size:44px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:#fff; " + SHADOW + "; opacity:0"); rise(q, 72.0); })();
+
+        // ===== 11. L'avis (75,10 → 78,10) : vidéos de marché, piste 3 =====
+        (function () { var s = sc(75.10, 78.10, top); veil(s); T(s, "Notre avis", 75.15, true); ST(s, "La patience", 76.38, true); amf(s, true); })();
+
+        // ===== 11. CTA (78,12 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
+        (function () { var t0 = 78.12, tA = 81.85, s = sc(t0, 999); s.style.background = "#030b1d";
+          var glow = div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%); opacity:0");
+          tl.fromTo(glow, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .9, ease: "power2.out", immediateRender: false }, t0);
+          var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-financedata.png'></div>", "", "");
+          avt.id = "avatar"; avt.style.cssText += "; left:330px; top:520px; width:420px; height:420px"; avt.querySelector(".pic").style.cssText = "left:26px; top:26px; width:368px; height:368px";
+          tl.fromTo(avt, { opacity: 0, scale: .6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, t0 + .05);
+          var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
+          tl.fromTo(ring, { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut", immediateRender: false }, t0 + .1);
+          fade(div(s, "financedatafr", "left:0; right:0; top:990px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; color:#fff; opacity:0"), t0 + .25);
+          var btn = div(s, "<span class='b1' style='position:absolute; inset:0'>S'abonner</span><span class='b2' style='position:absolute; inset:0; opacity:0'>Abonné ✓</span>", "left:330px; top:1100px; width:420px; height:108px; border-radius:16px; background:#0095f6; color:#fff; font-size:46px; font-weight:700; letter-spacing:-.02em; text-align:center; line-height:106px; box-shadow:0 18px 44px rgba(0,90,200,.45); opacity:0");
+          tl.fromTo(btn, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out", immediateRender: false }, t0 + .5);
+          tl.to(btn, { scale: .94, duration: .1, ease: "power1.in" }, tA - .1); tl.to(btn, { scale: 1, duration: .22, ease: "back.out(2)" }, tA);
+          tl.to(btn, { backgroundColor: "#363636", boxShadow: "0 0 0 rgba(0,0,0,0)", duration: .15 }, tA);
+          tl.set(btn.querySelector(".b1"), { opacity: 0 }, tA); tl.set(btn.querySelector(".b2"), { opacity: 1 }, tA); })();
+
+        // ===== sous-titres : 3 mots max, « % » rétabli, masqués pendant le générique (gardés pendant le CTA) =====
+        var PCT = [29.57, 52.12];
+        // « S and P », « P E G », « P E R » : les lettres épelées redeviennent des sigles
+        var W0 = [], VW = window.VO.words.filter(function (w) { return w.s < END; });
+        for (var q = 0; q < VW.length; q++) { var w = VW[q];
+          if (w.w === "S" && VW[q + 1] && VW[q + 1].w === "and") { W0.push({ w: "S&P", s: w.s, e: VW[q + 2].e }); q += 2; continue; }
+          if (w.w === "P" && VW[q + 1] && VW[q + 1].w === "E" && VW[q + 2]) { W0.push({ w: "PE" + VW[q + 2].w, s: w.s, e: VW[q + 2].e }); q += 2; continue; }
+          W0.push(w); }
+        var groups = [], cur = [];
+        W0.forEach(function (t, k) { var w = { w: t.w, s: t.s, e: t.e }; if (PCT.some(function (p) { return Math.abs(p - t.s) < .1; })) w.w = w.w.replace(/[,.]?$/, function (m) { return " %" + m; }); cur.push(w);
+          var nx = W0[k + 1]; if (/[,.?:!…]$/.test(t.w) || (cur.length >= 3 && !(nx && /^\d{3}[,.]?$/.test(nx.w))) || !nx || /^[A-ZÉ]/.test(nx.w) && !/^(Peter|Lynch|Wall|Street|Fidelity|Magellan|S&P|PEG|PER)/.test(nx.w)) { groups.push(cur); cur = []; } });
+        var SKIP = [[15.35, 18.75]];
+        groups.forEach(function (gp, k) {
+          var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
+          if (SKIP.some(function (r) { return t0 >= r[0] - .05 && t0 < r[1]; })) return;
+          var d = div(top, "<span class='cap-box'>" + gp.map(function (t) { return t.w; }).join(" ") + "</span>", "", "cap-line");
+          tl.fromTo(d, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .1, ease: "power2.out", immediateRender: false }, Math.max(0, t0 - .06));
+          tl.set(d, { opacity: 0 }, Math.min(t1 - .07, gp[gp.length - 1].e + .6, END - .035));
+        });
+
+        tl.set({}, {}, END);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0); var cb = tl.eventCallback("onUpdate"); if (cb) cb();
+      })();
+    </script>
+  </body>
+</html>
