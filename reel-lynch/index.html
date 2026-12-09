@@ -26,21 +26,21 @@
       .src { position: absolute; left: 100px; right: 100px; font-size: 28px; font-weight: 600; color: #6b7280; }
       .w { color: #fff; }
       #avatar { position: absolute; opacity: 0; }
-      #avatar .pic { position: absolute; overflow: hidden; border: 10px solid #000a1f; }
-      #avatar .pic img { width: 100%; height: 100%; display: block; }
+      #avatar .pic { position: absolute; overflow: hidden; box-sizing: border-box; border-radius: 50%; border: 10px solid #000a1f; background: #000a1f; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
       .cap-line { position: absolute; left: 100px; right: 100px; top: 1400px; text-align: center; opacity: 0; }
       .cap-box { display: inline-block; padding: 8px 22px 13px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 52px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="83.2" data-width="1080" data-height="1920">
-      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="83.2" data-track-index="1"></audio>
-      <div id="stage" class="clip" data-start="0" data-duration="83.2" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
-      <div id="top" class="clip" data-start="0" data-duration="83.2" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.96" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="70.96" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="70.96" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
+      <div id="top" class="clip" data-start="0" data-duration="70.96" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
       (function () {
-        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 83.2;
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 70.96;
         var st = document.getElementById("stage"), top = document.getElementById("top");
         var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#02BB92", VERTT = "#02BB92", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00";
         var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.";
@@ -227,45 +227,12 @@
           ST(c, "Le PEG selon Peter Lynch", 62.03);
           })();
 
-        // ===== 9. Le paradoxe : beaucoup de clients ont perdu de l'argent (65,85 → 71,74) =====
-        (function () { var s = sc(65.85, 71.74); bg(s);
-          T(s, "Ses clients", 65.9); ST(s, "Beaucoup ont perdu de l'argent", 66.64, false, ROUGET);
-          var g = svg(s, 0, 0, 1080, 1920), N = 120, pts = [];
-          for (var i = 0; i <= N; i++) { var t = i / N; pts.push([100 + t * 840, 1150 - t * 420 - Math.sin(t * Math.PI * 6) * 110]); }
-          var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
-          el(g, "line", { x1: 100, x2: 980, y1: 1220, y2: 1220, stroke: INK, "stroke-width": 2.5 });
-          var p = el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 7, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
-          tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 65.95);
-          // les sommets : ils entrent ; les creux : ils sortent
-          var peaks = [], troughs = [];
-          for (var k = 0; k < 3; k++) { peaks.push(pts[Math.round(N * (k / 3 + 1 / 12))]); troughs.push(pts[Math.round(N * (k / 3 + 3 / 12))]); }
-          peaks.forEach(function (q, k) { var e = el(g, "circle", { cx: q[0], cy: q[1], r: 16, fill: INK, stroke: "#fff", "stroke-width": 5, opacity: 0 }); fade(e, 68.75 + k * .15, .2);
-            if (k === 0) fade(div(s, "Entrée", "left:" + (q[0] - 80) + "px; width:160px; top:" + (q[1] - 80) + "px; text-align:center; font-size:40px; font-weight:800; color:" + INK + "; opacity:0"), 68.8); });
-          troughs.forEach(function (q, k) { var e = el(g, "circle", { cx: q[0], cy: q[1], r: 16, fill: ROUGE, stroke: "#fff", "stroke-width": 5, opacity: 0 }); fade(e, 70.37 + k * .15, .2);
-            if (k === 0) fade(div(s, "Sortie", "left:" + (q[0] + 24) + "px; width:160px; top:" + (q[1] - 20) + "px; font-size:40px; font-weight:800; color:" + ROUGET + "; opacity:0"), 70.4); });
-          })();
-
-        // ===== 10. La leçon (71,74 → 75,10) : photo fixe =====
-        (function () { var s = framed(71.74, 75.10, "lynch-maison.jpg", 720, "40% 40%"); T(s, "La leçon", 71.77, true);
-          var q = div(s, "Le meilleur gérant du monde ne peut rien contre un investisseur pressé.", "left:100px; right:100px; top:395px; font-size:44px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:#fff; " + SHADOW + "; opacity:0"); rise(q, 72.0); })();
-
-        // ===== 11. L'avis (75,10 → 78,10) : la patience, une longue courbe qui monte lentement =====
-        (function () { var s = sc(75.10, 78.10); bg(s);
-          T(s, "Notre avis", 75.15); ST(s, "La patience", 76.38, false, VERTT);
-          var g = svg(s, 0, 0, 1080, 1920), d = "";
-          for (var i = 0; i <= 80; i++) { var t = i / 80; d += (i ? "L" : "M") + (100 + t * 880).toFixed(1) + " " + (1180 - (Math.pow(1.292, t * 13) - 1) / 27 * 520 - Math.sin(t * 40) * 14 * t).toFixed(1); }
-          el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
-          var p = el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 7, "stroke-linejoin": "round" }), L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
-          tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.8, ease: "none", immediateRender: false }, 75.15);
-          pop(div(s, "Le temps", "left:100px; top:560px; font-size:96px; font-weight:800; letter-spacing:-.05em; color:" + INK + "; opacity:0; transform-origin:0 50%"), 77.0);
-          amf(s, false); })();
-
-        // ===== 11. CTA (78,12 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
-        (function () { var t0 = 78.12, tA = 81.85, s = sc(t0, 999); s.style.background = "#030b1d";
+        // ===== 9. CTA (65,88 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
+        (function () { var t0 = 65.88, tA = 69.61, s = sc(t0, 999); s.style.background = "#030b1d";
           var glow = div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%); opacity:0");
           tl.fromTo(glow, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .9, ease: "power2.out", immediateRender: false }, t0);
           var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-financedata.png'></div>", "", "");
-          avt.id = "avatar"; avt.style.cssText += "; left:330px; top:520px; width:420px; height:420px"; avt.querySelector(".pic").style.cssText = "left:26px; top:26px; width:368px; height:368px";
+          avt.id = "avatar"; avt.style.cssText += "; left:330px; top:520px; width:420px; height:420px"; avt.querySelector(".pic").style.cssText = "left:30px; top:30px; width:360px; height:360px";
           tl.fromTo(avt, { opacity: 0, scale: .6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, t0 + .05);
           var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
           tl.fromTo(ring, { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut", immediateRender: false }, t0 + .1);

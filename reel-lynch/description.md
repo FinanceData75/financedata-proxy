@@ -12,15 +12,11 @@ Et chaque action devait passer ses 3 règles :
 ⠀
 3️⃣ Un prix raisonnable, mesuré par le PEG : le PER divisé par la croissance des bénéfices. Sous 1, l'action paraît bon marché. Au-dessus de 2, elle paraît chère.
 ⠀
-Et pourtant, beaucoup de ses clients ont perdu de l'argent : ils entraient après les hausses et sortaient après les baisses.
-⠀
-Le meilleur gérant du monde ne peut rien contre un investisseur pressé.
-⠀
 Le guide de la culture financière, épisode 18.
 ⠀
 👉 Abonnez-vous à @financedatafr pour comprendre les mécanismes invisibles des marchés.
 ⠀
-Avis de la rédaction. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Sources : Fidelity, Peter Lynch (One Up on Wall Street, Beating the Street).
+Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Sources : Fidelity, Peter Lynch (One Up on Wall Street, Beating the Street).
 ⠀
 Photos : Shinya Suzuki (CC BY 2.0), Corvair Owner (CC BY-SA 2.0), Saalebaer (CC0), via Wikimedia Commons.
 ⠀
