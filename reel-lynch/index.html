@@ -42,7 +42,7 @@
       (function () {
         var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 83.2;
         var st = document.getElementById("stage"), top = document.getElementById("top");
-        var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00c853", VERTT = "#00a344", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00";
+        var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#02BB92", VERTT = "#02BB92", ROUGE = "#ff1744", ROUGET = "#d50f35", OR2 = "#ffab00", ORT = "#e08e00";
         var AMF = "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.";
         var SHADOW = "text-shadow:0 2px 24px rgba(0,0,0,.45)";
         function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
@@ -173,12 +173,8 @@
         // ===== 7. Fast-food, voitures, motels : la vie de tous les jours (37,98 → 42,48) =====
         (function () { var s = sc(37.98, 42.48); bg(s);
           var t1 = T(s, "Le quotidien", 38.0); var s1 = ST(s, "Ses terrains de chasse", 38.3);
-          var IC = [
-            "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><path d='M14 44 Q50 6 86 44 Z' fill='#e0a040'/><rect x='12' y='50' width='76' height='10' rx='5' fill='#5a8f29'/><rect x='12' y='62' width='76' height='12' rx='4' fill='#7a3b1d'/><path d='M14 78 H86 Q86 90 74 90 H26 Q14 90 14 78 Z' fill='#e0a040'/></svg>",
-            "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><path d='M10 62 L18 42 Q22 34 32 34 H66 Q76 34 80 42 L90 62 V74 H10 Z' fill='" + ROUGE + "'/><rect x='26' y='40' width='48' height='16' rx='3' fill='#cfe3ff'/><circle cx='28' cy='76' r='10' fill='" + INK + "'/><circle cx='72' cy='76' r='10' fill='" + INK + "'/></svg>",
-            "<svg width='160' height='160' viewBox='0 0 100 100' style='position:static'><rect x='18' y='26' width='64' height='64' fill='" + INK + "'/><rect x='30' y='10' width='40' height='18' rx='3' fill='" + OR2 + "'/>" + [36, 52, 68].map(function (y) { return [26, 44, 62].map(function (x) { return "<rect x='" + x + "' y='" + y + "' width='12' height='10' fill='#ffd76a'/>"; }).join(""); }).join("") + "<rect x='42' y='76' width='16' height='14' fill='#fff'/></svg>"];
-          [["Fast-food", 38.02], ["Voitures", 38.66], ["Motels", 39.34]].forEach(function (c, k) {
-            var card = div(s, "<div style='margin:34px auto 10px; width:160px'>" + IC[k] + "</div><div style='font-size:44px; font-weight:800; letter-spacing:-.04em'>" + c[0] + "</div>", "left:" + (100 + k * 300) + "px; top:620px; width:280px; height:320px; background:#fff; box-shadow:0 18px 50px rgba(11,31,68,.12); text-align:center; opacity:0");
+          [["Fast-food", 38.02, "quotidien-fastfood.jpg", "50% 22%"], ["Voitures", 38.66, "quotidien-voiture.jpg", "50% 58%"], ["Motels", 39.34, "quotidien-motel.jpg", "50% 40%"]].forEach(function (c, k) {
+            var card = div(s, "<img src='assets/img/" + c[2] + "' style='width:880px; height:230px; display:block; object-fit:cover; object-position:" + c[3] + "'><div style='position:absolute; left:0; bottom:0; padding:12px 28px; background:" + INK + "; color:#fff; font-size:44px; font-weight:800; letter-spacing:-.04em'>" + c[0] + "</div>", "left:100px; top:" + (500 + k * 250) + "px; width:880px; height:230px; box-shadow:0 18px 50px rgba(11,31,68,.18); overflow:hidden; opacity:0");
             pop(card, c[1]); });
           out([t1, s1], 40.25); T(s, "Ses pépites", 40.3, false, VERTT); ST(s, "Dans la vie de tous les jours", 41.0); })();
 
