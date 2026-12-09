@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Carrousel Netflix</title>
+<script src="assets/nflx.js"></script>
+<style>
+  /* Carrousel Instagram Netflix (7 pages, 1080 × 1350), style des carrousels FinanceData :
+     couverture = vraie photo plein cadre + titre blanc League Spartan ; pages suivantes = fond blanc,
+     titre League Spartan, texte DM Sans marine en haut, un visuel en bas. Coins carrés partout.
+     Chaque page s'affiche avec ?p=1 … ?p=7 (capture : node slides/capture.cjs). */
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin-wght-normal.woff2"); font-weight: 100 1000; }
+  @font-face { font-family: "League Spartan"; src: url("assets/fonts/league-spartan-latin-wght-normal.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1350px; overflow: hidden; background: #fff; color: #0b1f44; font-family: "DM Sans"; -webkit-font-smoothing: antialiased; position: relative; font-feature-settings: "tnum" 1; }
+  .pg { position: absolute; inset: 0; display: none; background: #fff; }
+  .txt { position: absolute; left: 104px; top: 120px; width: 872px; font-size: 42px; line-height: 1.22; letter-spacing: -.012em; }
+  .txt h2 { font-family: "League Spartan"; font-weight: 700; font-size: 66px; line-height: 1.04; letter-spacing: -.01em; margin-bottom: 40px; }
+  .txt p + p, .txt ul + p, .txt p + ul { margin-top: 30px; }
+  .txt ul { list-style: none; }
+  .txt li { position: relative; padding-left: 40px; }
+  .txt li + li { margin-top: 24px; }
+  .txt li::before { content: ""; position: absolute; left: 0; top: 19px; width: 16px; height: 16px; background: #02BB92; }
+  .txt b { font-weight: 700; }
+  .ph { position: absolute; left: 0; width: 1080px; object-fit: cover; display: block; }
+  .card { position: absolute; left: 104px; width: 872px; overflow: hidden; }
+  svg { position: absolute; overflow: visible; }
+  svg text { font-family: "DM Sans"; font-feature-settings: "tnum" 1; }
+  .arrow { position: absolute; left: 508px; top: 1262px; width: 64px; height: 64px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="pg" id="p1" style="background:#000">
+  <img src="assets/photos/netflix-n.jpg" style="position:absolute; left:-660px; top:-250px; width:2400px; height:1350px; object-fit:cover">
+  <div style="position:absolute; left:0; right:0; bottom:0; height:640px; background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.8) 40%, #000 100%)"></div>
+  <div style="position:absolute; left:90px; right:90px; top:820px; text-align:center; font-family:'League Spartan'; font-weight:700; font-size:80px; line-height:1.04; letter-spacing:-.01em; color:#fff">Pourquoi Netflix chute de <span style="color:#FF1744">47 %</span>… alors que ses bénéfices bondissent ?</div>
+  <img src="assets/img/fd-fleche-blanche.png" style="position:absolute; left:495px; top:1210px; width:90px; height:90px">
+</section>
+
+<!-- 2. Une chute brutale -->
+<section class="pg" id="p2">
+  <div class="txt">
+    <h2>Une chute brutale</h2>
+    <ul>
+      <li>Avril 2026 : <b>108 $</b>. Début décembre : <b>58 $</b>.</li>
+      <li><b>−47 % depuis son record</b>, et −38 % depuis janvier.</li>
+      <li>Pourtant, son <b>bénéfice par action a bondi de +49 %</b> au dernier trimestre.</li>
+    </ul>
+  </div>
+  <div class="card vis" id="stock" style="height:600px; background:#0b1f44"></div>
+</section>
+
+<!-- 3. Pourquoi les investisseurs s'inquiètent -->
+<section class="pg" id="p3">
+  <div class="txt" style="font-size:38px">
+    <h2>Pourquoi les investisseurs s'inquiètent</h2>
+    <ul>
+      <li><b>Le rachat de Warner Bros a échoué.</b> Un gros pari stratégique qui tombe à l'eau.</li>
+      <li><b>La pub déçoit.</b> Les revenus publicitaires 2026 sont revus de 3 à 2,7 milliards $.</li>
+      <li><b>On regarde moins Netflix.</b> Le temps passé sur la plateforme progresse moins qu'espéré.</li>
+    </ul>
+  </div>
+  <img class="ph vis" src="assets/photos/wb-tower.jpg" style="object-position:50% 40%">
+</section>
+
+<!-- 4. La confiance s'effrite -->
+<section class="pg" id="p4">
+  <div class="txt">
+    <h2>Résultat, la confiance s'effrite</h2>
+  </div>
+  <div class="card vis" id="trust" style="height:900px"></div>
+</section>
+
+<!-- 5. Très rentable -->
+<section class="pg" id="p5">
+  <div class="txt">
+    <h2>Pourtant, l'entreprise reste très rentable</h2>
+    <p>Au troisième trimestre 2026 :</p>
+  </div>
+  <div class="card vis" id="kpi" style="height:760px; background:#fff; box-shadow:inset 0 0 0 2px #e3e6ee"></div>
+</section>
+
+<!-- 6. Valorisation -->
+<section class="pg" id="p6">
+  <div class="txt" style="font-size:38px">
+    <h2>Une valorisation redevenue plus normale</h2>
+    <ul>
+      <li>Prix payé pour 1 $ de bénéfice : <b>environ 16 fois aujourd'hui</b>, contre une médiane de 55 sur 13 ans.</li>
+      <li>Mais une action moins chère n'est pas forcément une bonne affaire : <b>le marché doute encore de sa croissance.</b></li>
+    </ul>
+  </div>
+  <div class="card vis" id="per" style="height:470px; background:#fff; box-shadow:inset 0 0 0 2px #e3e6ee"></div>
+</section>
+
+<!-- 7. XTB -->
+<section class="pg" id="p7">
+  <div class="txt" style="font-size:40px">
+    <h2>Vous voulez investir dans les actions américaines ?</h2>
+    <ul>
+      <li>Avec XTB, vous pouvez acheter des actions et des ETF <b>sans frais de commission.</b></li>
+      <li>Sur le long terme, <b>les frais économisés font une vraie différence.</b></li>
+      <li>Le lien est dans la bio.</li>
+    </ul>
+  </div>
+  <div class="card" style="top:720px; height:340px; background:#f4f5f8">
+    <div style="position:absolute; left:56px; top:70px; font-family:'League Spartan'; font-weight:700; font-size:140px; line-height:1; color:#02BB92">0 %</div>
+    <div style="position:absolute; left:340px; top:88px; font-size:38px; line-height:1.2; font-weight:700">de commission sur<br>les actions et les ETF</div>
+    <div style="position:absolute; left:56px; top:250px; font-size:26px; color:#7a8299">dans la limite de 100 000 € investis par mois</div>
+  </div>
+  <div style="position:absolute; left:104px; top:1150px; width:872px; font-size:19px; line-height:1.4; color:#7a8299; font-style:italic">Ceci n'est pas un conseil en investissement. Collaboration commerciale avec XTB. 0 % de commission dans la limite de 100 000 € investis par mois. Des frais de conversion de 0,5 % peuvent s'appliquer.</div>
+  <div style="position:absolute; left:0; right:0; top:1240px; display:flex; justify-content:center; align-items:center; gap:30px"><img src="assets/img/fd-fleche-marine.png" style="width:64px; height:64px"><span style="font-size:32px">x</span><img src="assets/img/xtb.svg" style="height:46px"></div>
+</section>
+
+<script>
+  var NS = "http://www.w3.org/2000/svg", NAVY = "#0b1f44", GREEN = "#02BB92", RED = "#FF1744", GREY = "#7a8299";
+  function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+  function T(s, x, y, str, size, fill, w, anchor) { return el(s, "text", { x: x, y: y, "font-size": size, fill: fill, "font-weight": w || 500, "text-anchor": anchor || "start" }, str); }
+  function svgIn(box, w, h) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", w); g.setAttribute("height", h); g.style.left = 0; g.style.top = 0; box.appendChild(g); return g; }
+
+  // page 2 : cours sur un an, carte marine, aire rouge, record et point bas annotés
+  (function () {
+    var S = window.NF.filter(function (r) { return r[0] >= "2025-12-31"; }), n = S.length, card = document.getElementById("stock");
+    card.insertAdjacentHTML("beforeend",
+      "<div style='position:absolute; left:40px; top:30px; display:flex; align-items:baseline; gap:18px'><span style='font-family:League Spartan; font-size:54px; font-weight:700; color:#fff'>NFLX</span><span style='font-size:30px; color:#aab3c5'>Netflix</span></div>" +
+      "<div style='position:absolute; right:40px; top:40px; font-size:40px; font-weight:700; color:" + RED + "'>−47 %</div>");
+    var g = svgIn(card, 872, 600), x0 = 40, PW = 720, top = 140, H = 370, lo = 40, hi = 115;
+    var X = function (i) { return x0 + i / (n - 1) * PW; }, Y = function (v) { return top + H - (v - lo) / (hi - lo) * H; };
+    [60, 80, 100].forEach(function (v) { el(g, "line", { x1: x0, x2: x0 + PW, y1: Y(v), y2: Y(v), stroke: "#fff", "stroke-opacity": .1, "stroke-width": 2 }); T(g, x0 + PW + 18, Y(v) + 9, v + " $", 26, "#aab3c5", 600); });
+    var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "ar", x1: 0, y1: 0, x2: 0, y2: 1 });
+    el(lg, "stop", { offset: 0, "stop-color": RED, "stop-opacity": .4 }); el(lg, "stop", { offset: 1, "stop-color": RED, "stop-opacity": 0 });
+    var d = S.map(function (r, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); }).join(" ");
+    el(g, "path", { d: "M" + x0 + " " + (top + H) + " " + d.replace(/^M/, "L") + " L" + X(n - 1) + " " + (top + H) + " Z", fill: "url(#ar)" });
+    el(g, "path", { d: d, fill: "none", stroke: RED, "stroke-width": 5, "stroke-linejoin": "round" });
+    el(g, "line", { x1: x0, x2: x0 + PW, y1: top + H, y2: top + H, stroke: "#fff", "stroke-opacity": .35, "stroke-width": 2 });
+    var ip = 0; S.forEach(function (r, i) { if (r[1] > S[ip][1]) ip = i; });
+    var il = S.findIndex(function (r) { return r[0] === "2026-12-04"; });
+    // annotations FT : trait fin vertical, texte en tête
+    el(g, "line", { x1: X(ip), x2: X(ip), y1: Y(S[ip][1]) - 8, y2: top - 20, stroke: "#fff", "stroke-opacity": .6, "stroke-width": 2 });
+    T(g, X(ip) + 12, top - 2, "108 $", 30, "#fff", 700); T(g, X(ip) + 12, top + 28, "avril", 22, "#aab3c5", 500);
+    T(g, X(il) - 6, Y(S[il][1]) + 48, "58 $", 30, "#fff", 700, "middle");
+    var M = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+    ["2026-01", "2026-03", "2026-05", "2026-07", "2026-09", "2026-11", "2026-12"].forEach(function (m) { var i = S.findIndex(function (r) { return r[0] >= m; }); T(g, X(i), top + H + 44, M[+m.slice(5) - 1], 24, "#aab3c5", 600); });
+  })();
+
+  // page 4 : deux grands chiffres
+  (function () {
+    var box = document.getElementById("trust");
+    [["6", "publications de résultats d'affilée suivies d'une baisse de l'action"], ["0", "achat d'actions par les dirigeants en un an. Seulement des ventes."]].forEach(function (r, k) {
+      box.insertAdjacentHTML("beforeend", "<div style='position:absolute; left:0; top:" + (k * 460) + "px; width:872px; height:420px; background:" + (k ? "#f4f5f8" : NAVY) + "'>" +
+        "<div style='position:absolute; left:56px; top:80px; font-family:League Spartan; font-weight:700; font-size:260px; line-height:1; color:" + RED + "'>" + r[0] + "</div>" +
+        "<div style='position:absolute; left:290px; top:0; bottom:0; width:520px; display:flex; align-items:center; font-size:46px; line-height:1.2; font-weight:700; color:" + (k ? NAVY : "#fff") + "'>" + r[1] + "</div></div>");
+    });
+  })();
+
+  // page 5 : trois indicateurs, la marge comparée à un an plus tôt
+  (function () {
+    var box = document.getElementById("kpi");
+    function row(y, big, lab, extra) { box.insertAdjacentHTML("beforeend",
+      "<div style='position:absolute; left:50px; top:" + y + "px; font-family:League Spartan; font-weight:700; font-size:96px; line-height:1; color:" + GREEN + "'>" + big + "</div>" +
+      "<div style='position:absolute; left:400px; top:" + (y + 18) + "px; width:420px; font-size:36px; line-height:1.15; font-weight:700'>" + lab + "</div>" + (extra || "")); }
+    row(50, "+12 %", "de chiffre d'affaires");
+    var bars = "<div style='position:absolute; left:400px; top:375px; width:420px'>" +
+      "<div style='height:26px; width:" + (28.2 / 34.6 * 100) + "%; background:#c5cad3'></div><div style='font-size:22px; color:" + GREY + "; margin:6px 0 14px'>28,2 % un an plus tôt</div>" +
+      "<div style='height:26px; width:100%; background:" + GREEN + "'></div><div style='font-size:22px; color:" + GREY + "; margin-top:6px'>34,6 % aujourd'hui</div></div>";
+    row(250, "34,6 %", "de marge opérationnelle", bars);
+    row(600, "+49 %", "de bénéfice par action");
+    [215, 565].forEach(function (y) { box.insertAdjacentHTML("beforeend", "<div style='position:absolute; left:50px; right:50px; top:" + y + "px; height:2px; background:#e3e6ee'></div>"); });
+  })();
+
+  // page 6 : PER actuel contre médiane 13 ans
+  (function () {
+    var box = document.getElementById("per"), g = svgIn(box, 872, 470), L = 50, W = 640, sc = function (v) { return W * v / 55; };
+    box.insertAdjacentHTML("beforeend", "<div style='position:absolute; left:50px; top:40px; font-size:34px; font-weight:700'>Prix payé pour 1 $ de bénéfice</div>");
+    [[55, "Médiane sur 13 ans", "#c5cad3", 150], [16, "Aujourd'hui", GREEN, 300]].forEach(function (r) {
+      T(g, L, r[3] - 14, r[1], 28, GREY, 600);
+      el(g, "rect", { x: L, y: r[3], width: sc(r[0]), height: 80, fill: r[2] });
+      T(g, L + sc(r[0]) + 20, r[3] + 58, "×" + r[0], 46, r[0] === 16 ? GREEN : NAVY, 700);
+    });
+  })();
+
+  var p = +(new URLSearchParams(location.search).get("p") || 1), pg = document.getElementById("p" + p);
+  pg.style.display = "block";
+  var tx = pg.querySelector(".txt"), v = pg.querySelector(".vis");
+  function place() { if (tx && v) { var vt = tx.offsetTop + tx.offsetHeight + 60; v.style.top = vt + "px"; if (v.classList.contains("ph")) v.style.height = (1350 - vt) + "px"; } }
+  place(); document.fonts.ready.then(place);
+</script>
+</body>
+</html>
