@@ -1,21 +1,71 @@
-# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v5, /script-viral, 10 décembre 2026)
+# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v6, /script-viral, 10 décembre 2026)
 
-## Voix off
+## Voix off (≈ 215 mots, ≈ 75 s)
 
 David Lisnard grimpe dans les sondages, et vous devez absolument regarder cette courbe. En octobre, elle touchait son plus haut depuis 24 ans. Depuis, elle chute. Et c'est sur elle que les banques calent le prix de votre crédit immobilier.
 
 En deux mois, elle est passée de 5,14 % à 4,45 %.
 
-C'est le taux auquel la France emprunte sur 10 ans. Plus il baisse, moins notre dette de près de 3 600 milliards d'euros coûte cher.
+C'est le taux auquel la France emprunte sur 10 ans, pour financer près de 3 600 milliards d'euros de dette.
 
-Début décembre, un sondage Ifop qualifie le maire de Cannes au second tour. Odoxa le donne même gagnant face au Rassemblement national, avec 53 %. Et pour les investisseurs qui prêtent à la France, c'est rassurant. Lisnard promet 200 milliards d'euros d'économies pour réduire la dette. Plus ses chances d'être président augmentent, moins ils craignent pour leur argent, et moins ils exigent d'intérêts.
+Et Lisnard promet 200 milliards d'euros d'économies. Début décembre, Ifop le qualifie au second tour, et Odoxa le donne gagnant face au Rassemblement national. Plus ses chances d'être président montent, plus ceux qui prêtent à la France sont rassurés, et moins ils exigent d'intérêts.
 
-Regardez, en avril 2017, le soir où Emmanuel Macron se qualifie au second tour, l'écart de taux avec l'Allemagne fond de près de 40 % en une seule séance. Pareil aujourd'hui, il est passé de 1,5 point mi-novembre à 1,25 point.
+Regardez, en avril 2017, au lendemain de la qualification d'Emmanuel Macron, l'écart de taux avec l'Allemagne fond de près de 40 % en une séance.
 
 Et un deuxième signal le confirme. En une semaine, l'action Société Générale a bondi de 8 %, portée par la baisse des taux.
 
-Tout le monde parle d'un effet Lisnard. Sauf qu'un sondage peut se retourner en une semaine, et dès le 9 décembre, la bataille du budget a fait remonter les taux.
+Tout le monde parle d'un effet Lisnard. Sauf que l'élection est en avril, et dès le 9 décembre, la bataille du budget a fait remonter les taux.
 
-Pour nous, cette baisse est une bonne nouvelle pour votre futur crédit, mais elle restera fragile tant que rien n'est voté.
+Pour nous, cette baisse est une bonne nouvelle pour votre futur crédit, mais elle restera fragile tant qu'aucun budget n'est voté.
 
 Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
+
+## Vérification des chiffres
+
+| Chiffre | Valeur exacte | Source | À revérifier le jour J |
+|---|---|---|---|
+| Plus haut de l'OAT 10 ans | 5,14 % en octobre, plus haut depuis 24 ans | CNBC | Non |
+| OAT 10 ans aujourd'hui | 4,45 % le 8 décembre, ~4,47 % le 9 | ABC Bourse, Centaure, CNBC | **Oui**, mettre le dernier cours |
+| Dette publique | 3 595,5 Md€ au T2 2026 | Insee | Non |
+| Programme Lisnard | 200 Md€ d'économies (non détaillées) | ING | Non |
+| Ifop 1er décembre | Lisnard qualifié au second tour (~15 %) | Ifop | Non |
+| Odoxa 8 décembre | 53 % face au RN au second tour | Odoxa (source unique) | **Oui**, recouper |
+| Avril 2017 | Écart OAT-Bund 66 → 40 pb au lendemain du 1er tour (−39 %) | Tradeweb | Non |
+| Écart OAT-Bund 2026 | 150,4 pb le 19 nov. → ~125 pb le 8 déc. (pour l'écran) | Idéal Investisseur | **Oui** |
+| Société Générale | 64,53 € (30 nov.) → 69,80 € (7 déc.), +8,2 % | Yahoo Finance, clôtures | **Oui** |
+| Remontée du 9 décembre | Taux en légère hausse, bataille du budget | CNBC | Non |
+
+## Plan visuel
+
+| Temps | Voix | Écran |
+|---|---|---|
+| 0–4 s | « David Lisnard grimpe… cette courbe » | Photo Lisnard + nom, puis courbe OAT sans titre ni axe |
+| 4–8 s | « plus haut depuis 24 ans… elle chute » | Annotation FT au pic « 5,14 % / octobre » |
+| 8–12 s | « crédit immobilier » | Image clé + clé, la courbe qui descend derrière |
+| 12–15 s | « 5,14 % à 4,45 % » | Annotation au dernier point en vert « 4,45 % / aujourd'hui » |
+| 15–20 s | « taux auquel la France emprunte… 3 600 milliards » | Titre de la courbe apparaît, compteur dette |
+| 20–24 s | « 200 milliards d'économies » | Chiffre 200 Md€ sous la photo |
+| 24–29 s | « Ifop… Odoxa » | Barres Ifop, jauge 53 % |
+| 29–36 s | « Plus ses chances… moins ils exigent d'intérêts » | Deux jauges : chances de Lisnard ↑, taux ↓ |
+| 36–43 s | « Regardez, en avril 2017… 40 % » | Courbe écart OAT-Bund 2017, chute annotée « −40 % en 1 séance » ; puis en surimpression l'écart 2026 1,5 → 1,25 point |
+| 43–50 s | « deuxième signal… Société Générale +8 % » | Logo + courbe SocGen, annotation « +8 % » |
+| 50–58 s | « effet Lisnard… 9 décembre » | Courbe OAT zoomée, petit rebond rouge le 9 décembre, étiquette « Élection : avril 2027 » |
+| 58–65 s | « Pour nous… » | « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
+| 65–75 s | CTA | Avatar rond FinanceData, bouton s'abonner |
+
+## Points de vigilance
+
+- **Lien de cause** : rien ne prouve que les sondages expliquent seuls la baisse (BCE, taux américains, budget jouent aussi). Le texte dit « ceux qui prêtent sont rassurés », pas « les sondages ont fait baisser » ; à garder ainsi.
+- **Crédit immobilier** : les banques s'appuient sur l'OAT 10 ans, mais avec retard ; « futur crédit » reste prudent.
+- **Odoxa 53 %** : retiré de la voix (source unique), seulement à l'écran si recoupé.
+- **2017** : c'était le lundi 24 avril, le lendemain du premier tour, d'où « au lendemain ».
+- **Neutralité politique** : on décrit la réaction des marchés, pas un soutien. Pas de jugement sur le programme.
+- **Voix** : « OAT » n'est pas dit. Vérifier « 5,14 % » (« cinq virgule quatorze pour cent ») et « Rassemblement national ».
+- **Creux de rétention probable** : 15–24 s (définition + dette). Changer d'image toutes les 3 s.
+
+## Écarté volontairement
+
+- « Pareil aujourd'hui, 1,5 → 1,25 point » : coupé de la voix pour la longueur, gardé à l'écran.
+- Le score 53 % dans la voix : source unique.
+- La carte « Bienvenue dans le guide de la culture financière, épisode 19 » : retirée du début (décrochage mesuré sur Bitcoin). Possible sur la couverture ou en étiquette discrète.
+- Harris (18 %, à égalité avec Mélenchon) : un sondage de trop.
