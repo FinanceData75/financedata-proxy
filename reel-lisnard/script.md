@@ -16,7 +16,7 @@ Et un deuxième signal le confirme. En une semaine, l'action Société Général
 
 Attention, l'élection n'est qu'en avril, et le 9 décembre, les taux sont déjà un peu remontés.
 
-Mais pour nous, c'est plutôt rassurant. Avec 3 600 milliards d'euros de dette, ça donne un peu d'air à l'État, et à votre futur crédit.
+Mais pour nous, c'est plutôt rassurant. Avec près de 3 600 milliards d'euros de dette, ça donne un peu d'air à l'État, et à votre futur crédit.
 
 Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
 
