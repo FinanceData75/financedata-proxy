@@ -1,8 +1,8 @@
-# Reel épisode 19 : le « effet Lisnard » sur le taux d'emprunt français (v1, 10 décembre 2026)
+# Reel épisode 19 : le « effet Lisnard » sur le taux d'emprunt français (v2, 10 décembre 2026)
 
 ## Voix off
 
-Un simple sondage pourrait faire économiser près de 2 milliards d'euros par an à la France. Et l'homme derrière ce sondage, c'est le maire de Cannes. Si vous préparez un crédit immobilier, la suite vous concerne directement.
+Si vous êtes Français, vous portez déjà plus de 50 000 euros de dette publique. Et cet homme vient d'en faire baisser le coût de près de 2 milliards d'euros par an, juste en montant dans les sondages. Et la suite peut changer le prix de votre prochain crédit immobilier.
 
 Bienvenue dans le guide de la culture financière, épisode 19.
 
