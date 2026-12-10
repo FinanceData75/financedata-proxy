@@ -1,6 +1,6 @@
-# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v8, /script-viral, 10 décembre 2026)
+# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v9, /script-viral, 10 décembre 2026)
 
-## Voix off (≈ 245 mots, ≈ 85 s, hook de l'utilisateur, avec liaisons logiques)
+## Voix off (≈ 235 mots, ≈ 82 s)
 
 David Lisnard grimpe tellement dans les sondages pour la présidentielle qu'il vient de faire chuter cette courbe que vous voyez. Et c'est une bonne nouvelle pour vous pour une raison simple.
 
@@ -8,15 +8,15 @@ Parce que cette courbe, c'est le taux auquel la France emprunte sur 10 ans. Et c
 
 En octobre, elle touchait 5,14 %, son plus haut depuis 24 ans. Et aujourd'hui, elle est retombée à 4,45 %.
 
-Et si elle baisse, c'est parce que Lisnard promet 200 milliards d'euros d'économies. Et justement, début décembre, Ifop le qualifie au second tour, et Odoxa le donne même gagnant face au Rassemblement national. Du coup, plus ses chances d'être président montent, plus ceux qui prêtent à la France sont rassurés. Et donc moins ils exigent d'intérêts.
+Et si elle baisse, c'est en partie parce que Lisnard promet 200 milliards d'euros d'économies. Et justement, début décembre, Ifop le qualifie au second tour, et Odoxa le donne même gagnant face au Rassemblement national. Du coup, plus ses chances d'être président montent, plus ceux qui prêtent à la France sont rassurés. Et donc moins ils exigent d'intérêts.
 
 Et ça s'est déjà vu. Regardez, en avril 2017, au lendemain de la qualification d'Emmanuel Macron, l'écart de taux avec l'Allemagne fond de près de 40 % en une séance.
 
 Et un deuxième signal le confirme. En une semaine, l'action Société Générale a bondi de 8 %, portée par la baisse des taux.
 
-Alors tout le monde parle d'un effet Lisnard. Sauf que l'élection n'a lieu qu'en avril, et dès le 9 décembre, la bataille du budget a fait remonter les taux.
+Attention, l'élection n'est qu'en avril, et le 9 décembre, les taux sont déjà un peu remontés.
 
-Mais pour nous, cette baisse reste plutôt rassurante. Parce qu'avec près de 3 600 milliards d'euros de dette, elle donne un peu d'air à l'État, et à votre futur crédit.
+Mais pour nous, c'est plutôt rassurant. Avec 3 600 milliards d'euros de dette, ça donne un peu d'air à l'État, et à votre futur crédit.
 
 Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
 
