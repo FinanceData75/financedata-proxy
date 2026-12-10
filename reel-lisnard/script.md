@@ -1,4 +1,4 @@
-# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v4, /script-viral, 10 décembre 2026)
+# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v5, /script-viral, 10 décembre 2026)
 
 ## Voix off
 
@@ -8,7 +8,7 @@ En deux mois, elle est passée de 5,14 % à 4,45 %.
 
 C'est le taux auquel la France emprunte sur 10 ans. Plus il baisse, moins notre dette de près de 3 600 milliards d'euros coûte cher.
 
-Début décembre, un sondage Ifop qualifie le maire de Cannes au second tour. Odoxa le donne même gagnant face au Rassemblement national, avec 53 %. Les marchés y voient 200 milliards d'euros d'économies promises.
+Début décembre, un sondage Ifop qualifie le maire de Cannes au second tour. Odoxa le donne même gagnant face au Rassemblement national, avec 53 %. Et pour les investisseurs qui prêtent à la France, c'est rassurant. Lisnard promet 200 milliards d'euros d'économies pour réduire la dette. Plus ses chances d'être président augmentent, moins ils craignent pour leur argent, et moins ils exigent d'intérêts.
 
 Regardez, en avril 2017, le soir où Emmanuel Macron se qualifie au second tour, l'écart de taux avec l'Allemagne fond de près de 40 % en une seule séance. Pareil aujourd'hui, il est passé de 1,5 point mi-novembre à 1,25 point.
 
