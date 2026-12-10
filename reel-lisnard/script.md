@@ -1,14 +1,14 @@
-# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v6, /script-viral, 10 décembre 2026)
+# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v7, /script-viral, 10 décembre 2026)
 
-## Voix off (≈ 215 mots, ≈ 75 s)
+## Voix off (≈ 220 mots, ≈ 77 s, hook de l'utilisateur)
 
-David Lisnard grimpe dans les sondages, et vous devez absolument regarder cette courbe. En octobre, elle touchait son plus haut depuis 24 ans. Depuis, elle chute. Et c'est sur elle que les banques calent le prix de votre crédit immobilier.
+David Lisnard grimpe tellement dans les sondages pour la présidentielle qu'il vient de faire chuter cette courbe que vous voyez. Et c'est une bonne nouvelle pour vous pour une raison simple.
 
-En deux mois, elle est passée de 5,14 % à 4,45 %.
+Cette courbe, c'est le taux auquel la France emprunte sur 10 ans. Et c'est sur elle que les banques calent le prix de votre crédit immobilier.
 
-C'est le taux auquel la France emprunte sur 10 ans, pour financer près de 3 600 milliards d'euros de dette.
+En octobre, elle touchait 5,14 %, son plus haut depuis 24 ans. Aujourd'hui, elle est à 4,45 %.
 
-Et Lisnard promet 200 milliards d'euros d'économies. Début décembre, Ifop le qualifie au second tour, et Odoxa le donne gagnant face au Rassemblement national. Plus ses chances d'être président montent, plus ceux qui prêtent à la France sont rassurés, et moins ils exigent d'intérêts.
+Lisnard promet 200 milliards d'euros d'économies. Début décembre, Ifop le qualifie au second tour, et Odoxa le donne gagnant face au Rassemblement national. Plus ses chances d'être président montent, plus ceux qui prêtent à la France sont rassurés, et moins ils exigent d'intérêts.
 
 Regardez, en avril 2017, au lendemain de la qualification d'Emmanuel Macron, l'écart de taux avec l'Allemagne fond de près de 40 % en une séance.
 
@@ -16,7 +16,7 @@ Et un deuxième signal le confirme. En une semaine, l'action Société Général
 
 Tout le monde parle d'un effet Lisnard. Sauf que l'élection est en avril, et dès le 9 décembre, la bataille du budget a fait remonter les taux.
 
-Pour nous, cette baisse est une bonne nouvelle pour votre futur crédit, mais elle restera fragile tant qu'aucun budget n'est voté.
+Pour nous, cette baisse reste plutôt rassurante. Avec près de 3 600 milliards d'euros de dette, elle donne un peu d'air à l'État, et à votre futur crédit.
 
 Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
 
@@ -39,7 +39,7 @@ Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abon
 
 | Temps | Voix | Écran |
 |---|---|---|
-| 0–4 s | « David Lisnard grimpe… cette courbe » | Photo Lisnard + nom, puis courbe OAT sans titre ni axe |
+| 0–4 s | « David Lisnard grimpe… cette courbe que vous voyez » | Photo Lisnard + nom, la courbe OAT sans titre plonge à côté |
 | 4–8 s | « plus haut depuis 24 ans… elle chute » | Annotation FT au pic « 5,14 % / octobre » |
 | 8–12 s | « crédit immobilier » | Image clé + clé, la courbe qui descend derrière |
 | 12–15 s | « 5,14 % à 4,45 % » | Annotation au dernier point en vert « 4,45 % / aujourd'hui » |
@@ -50,11 +50,12 @@ Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abon
 | 36–43 s | « Regardez, en avril 2017… 40 % » | Courbe écart OAT-Bund 2017, chute annotée « −40 % en 1 séance » ; puis en surimpression l'écart 2026 1,5 → 1,25 point |
 | 43–50 s | « deuxième signal… Société Générale +8 % » | Logo + courbe SocGen, annotation « +8 % » |
 | 50–58 s | « effet Lisnard… 9 décembre » | Courbe OAT zoomée, petit rebond rouge le 9 décembre, étiquette « Élection : avril 2027 » |
-| 58–65 s | « Pour nous… » | « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
+| 58–65 s | « Pour nous… un peu d'air à l'État » | « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
 | 65–75 s | CTA | Avatar rond FinanceData, bouton s'abonner |
 
 ## Points de vigilance
 
+- **« il vient de faire chuter »** (hook) : affirmation de cause forte, la baisse a commencé dès octobre, avant le sondage Ifop du 1er décembre. Un contradicteur peut le relever ; version plus sûre : « qu'il contribue à faire chuter ».
 - **Lien de cause** : rien ne prouve que les sondages expliquent seuls la baisse (BCE, taux américains, budget jouent aussi). Le texte dit « ceux qui prêtent sont rassurés », pas « les sondages ont fait baisser » ; à garder ainsi.
 - **Crédit immobilier** : les banques s'appuient sur l'OAT 10 ans, mais avec retard ; « futur crédit » reste prudent.
 - **Odoxa 53 %** : retiré de la voix (source unique), seulement à l'écran si recoupé.
