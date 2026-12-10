@@ -1,21 +1,21 @@
-# Reel épisode 19 : le « effet Lisnard » sur le taux d'emprunt français (v3, 10 décembre 2026)
+# Reel épisode 19 : l'effet Lisnard sur le taux d'emprunt français (v4, /script-viral, 10 décembre 2026)
 
 ## Voix off
 
-Si vous êtes Français, vous portez déjà plus de 50 000 euros de dette publique. Et David Lisnard vient d'en faire baisser le coût de près de 2 milliards d'euros par an, juste en montant dans les sondages. La suite peut changer le prix de votre prochain crédit immobilier.
+David Lisnard grimpe dans les sondages, et vous devez absolument regarder cette courbe. En octobre, elle touchait son plus haut depuis 24 ans. Depuis, elle chute. Et c'est sur elle que les banques calent le prix de votre crédit immobilier.
 
-Bienvenue dans le guide de la culture financière, épisode 19.
+En deux mois, elle est passée de 5,14 % à 4,45 %.
 
-Pour comprendre, regardez le taux auquel la France emprunte sur 10 ans. En octobre, il atteignait 5,14 %, son plus haut depuis 24 ans. Le 8 décembre, il est retombé à 4,45 %.
+C'est le taux auquel la France emprunte sur 10 ans. Plus il baisse, moins notre dette de près de 3 600 milliards d'euros coûte cher.
 
-Début décembre, un sondage Ifop qualifie le maire de Cannes au second tour de la présidentielle. Un sondage Odoxa le donne même gagnant face au Rassemblement national, avec 53 %.
+Début décembre, un sondage Ifop qualifie le maire de Cannes au second tour. Odoxa le donne même gagnant face au Rassemblement national, avec 53 %. Les marchés y voient 200 milliards d'euros d'économies promises.
 
-Les investisseurs y voient un candidat qui promet 200 milliards d'euros d'économies. Alors ils prêtent à la France moins cher. L'écart avec l'Allemagne est passé de 1,5 point mi-novembre à 1,25 point.
+Regardez, en avril 2017, le soir où Emmanuel Macron se qualifie au second tour, l'écart de taux avec l'Allemagne fond de près de 40 % en une seule séance. Pareil aujourd'hui, il est passé de 1,5 point mi-novembre à 1,25 point.
 
-Sur les quelque 300 milliards que la France emprunte chaque année, 0,7 point de moins, c'est environ 2 milliards d'intérêts économisés par an. Et ce taux sert de référence aux banques pour fixer le prix de votre crédit immobilier.
+Et un deuxième signal le confirme. En une semaine, l'action Société Générale a bondi de 8 %, portée par la baisse des taux.
 
-Mais l'élection n'a lieu qu'en avril 2027. Et dès le 9 décembre, la bataille du budget a fait remonter les taux.
+Tout le monde parle d'un effet Lisnard. Sauf qu'un sondage peut se retourner en une semaine, et dès le 9 décembre, la bataille du budget a fait remonter les taux.
 
-Pour nous, un sondage ne remplace pas un budget voté. Le marché parie sur une promesse, il attend maintenant des chiffres.
+Pour nous, cette baisse est une bonne nouvelle pour votre futur crédit, mais elle restera fragile tant que rien n'est voté.
 
 Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
