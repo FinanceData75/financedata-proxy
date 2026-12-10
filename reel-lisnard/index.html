@@ -7,7 +7,7 @@
     <script src="assets/vo-words.js"></script>
         <script src="assets/data.js"></script>
     <style>
-      /* Reel « l'effet Lisnard » (71,5 s), au format du reel Netflix : courbe en direct avec caméra, deux photos fixes de David Lisnard. */
+      /* Reel « l'effet Lisnard » (71,5 s), au format du reel Netflix : style du reel « l'or rebondit » : sous-titres, photos, graphiques animés et annotés. */
       @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
       @font-face { font-family: "Plex"; src: url("assets/fonts/IBMPlexMono-Bold.ttf"); font-weight: 700; }
       @font-face { font-family: "Lora"; src: url("assets/fonts/Lora.ttf"); font-weight: 400 700; }
@@ -35,7 +35,9 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="71.5" data-width="1080" data-height="1920">
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="71.5" data-track-index="1"></audio>
       <div id="stage" class="clip" data-start="0" data-duration="71.5" data-track-index="2" style="position:absolute; inset:0; background:#f6f8fc"></div>
-      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="60.88" data-duration="6.6" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-salle" class="clip" src="assets/video/nyse-salle.mp4" data-start="34.11" data-duration="2.4" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-bourse" class="clip" src="assets/video/bourse.mp4" data-start="60.42" data-duration="3.58" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-wsn" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="64.0" data-duration="3.48" data-track-index="3" muted playsinline style="position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover"></video>
       <div id="top" class="clip" data-start="0" data-duration="71.5" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -64,202 +66,115 @@
         function photo(t0, t1, src, z, pos, p) { var s = sc(t0, t1, p), q = img(s, src, pos); tl.fromTo(q, { scale: 1.02 }, { scale: z || 1.1, duration: t1 - t0, ease: "none", immediateRender: false }, t0); veil(s); return s; }
         function amf(s, dark) { div(s, AMF, "left:100px; top:1640px; font-size:30px; line-height:1.3; color:" + (dark ? "rgba(255,255,255,.85); " + SHADOW : SOFT), "src"); }
 
-        // ================= graphique avec « caméra » (format du reel Netflix), données génériques =================
-        var MO = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-        var PX = 100, PW = 760, PY = 600, PH = 600, charts = [];
-        function chart(s, id, B, init, opt) {
-          var LAST = B.length - 1, HI = opt.from;
-          var g = svg(s, 0, 0, 1080, 1920), defs = el(g, "defs", {});
-          el(el(defs, "clipPath", { id: "pl" + id }), "rect", { x: PX - 6, y: PY - 10, width: PW + 12, height: PH + 10 });
-          var gr = el(defs, "linearGradient", { id: "fa" + id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(gr, "stop", { offset: 0, "stop-color": opt.col, "stop-opacity": .26 }); el(gr, "stop", { offset: 1, "stop-color": opt.col, "stop-opacity": 0 });
-          var axis = el(g, "g", {}), plot = el(g, "g", { "clip-path": "url(#pl" + id + ")" });
-          el(g, "line", { x1: PX, x2: PX + PW + 120, y1: PY + PH, y2: PY + PH, stroke: INK, "stroke-width": 2.5 });
-          var cg = el(plot, "g", {});
-          var area = el(cg, "path", { fill: "url(#fa" + id + ")" });
-          var pOld = el(cg, "path", { fill: "none", stroke: INK, "stroke-width": 4.5, "stroke-linejoin": "round" });
-          var pNew = el(cg, "path", { fill: "none", stroke: opt.col, "stroke-width": 6, "stroke-linejoin": "round" });
-          var segs = el(plot, "g", {});
-          var head = el(g, "circle", { r: 11, fill: "#fff", stroke: opt.col, "stroke-width": 5, opacity: 0 });
-          var S = { a: init.a, b: init.b, lo: init.lo, hi: init.hi, p: init.p == null ? LAST : init.p, head: 0 };
-          function X(i) { return PX + (i - S.a) / (S.b - S.a) * PW; }
-          function Y(v) { return PY + PH - (v - S.lo) / (S.hi - S.lo) * PH; }
-          function val(i) { var f = Math.max(0, Math.floor(i)), n = Math.min(f + 1, LAST); return B[f][1] + (B[n][1] - B[f][1]) * (i - f); }
-          function path(i0, i1) { var d = "", s0 = Math.max(0, Math.floor(Math.max(i0, S.a - 3))), e = Math.min(i1, S.b + 3, LAST); if (e <= s0) return "";
-            for (var i = s0; i < e; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][1]).toFixed(1); return d + (d ? "L" : "M") + X(e).toFixed(1) + " " + Y(val(e)).toFixed(1); }
-          var SG = [], HL = [];
-          function r() {
-            axis.textContent = ""; var lastY = 1e9, stp = opt.step(S.hi - S.lo);
-            for (var v = Math.ceil(S.lo / stp) * stp; v <= S.hi; v += stp) { var y = Y(v); if (y < PY + 10 || y > PY + PH - 30 || lastY - y < 70) continue; lastY = y;
-              el(axis, "line", { x1: PX, x2: PX + PW + 120, y1: y, y2: y, stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
-              el(axis, "text", { x: 980, y: y - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v) + opt.unit); }
-            var span = S.b - S.a, lastX = -1e9;
-            for (var i = Math.max(1, Math.ceil(S.a)); i <= Math.min(LAST, S.b); i++) { var lab = opt.xlab(B, i, span);
-              if (lab && X(i) - lastX > 120 && X(i) > PX + 40 && X(i) < PX + PW + 20) { lastX = X(i); el(axis, "text", { x: X(i), y: PY + PH + 50, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, lab); } }
-            pOld.setAttribute("d", path(0, Math.min(S.p, HI)));
-            var dn = S.p > HI ? path(HI, S.p) : ""; pNew.setAttribute("d", dn);
-            area.setAttribute("d", dn ? dn + "L" + X(Math.min(S.p, S.b + 3)).toFixed(1) + " " + (PY + PH) + "L" + X(Math.max(HI, S.a - 3)).toFixed(1) + " " + (PY + PH) + "Z" : "");
-            head.setAttribute("cx", X(S.p)); head.setAttribute("cy", Y(val(S.p))); head.style.opacity = S.head;
-            SG.forEach(function (q) { q.e.setAttribute("d", q.k > 0 ? path(q.i0, q.i0 + (q.i1 - q.i0) * q.k) : ""); });
-            HL.forEach(function (q) { var xa = X(q.i1), xb = X(q.i1 + (q.i0 - q.i1) * q.k), y = Y(q.v); q.e.setAttribute("d", q.k > 0 ? "M" + xa.toFixed(1) + " " + y.toFixed(1) + "L" + xb.toFixed(1) + " " + y.toFixed(1) : ""); });
-            (o.dots || []).forEach(function (d) { d[0].setAttribute("cx", X(d[1])); d[0].setAttribute("cy", Y(B[d[1]][1])); });
-            (o.tags || []).forEach(function (d) { d[0].style.left = (X(d[1]) + d[2]) + "px"; d[0].style.top = (Y(B[d[1]][1]) + d[3]) + "px"; });
-          }
-          var o = { g: g, S: S, X: X, Y: Y, val: val, r: r, cg: cg, plot: plot, segs: segs, LAST: LAST };
-          o.cam = function (t, a, b, lo, hi, d, extra) { var q = { a: a, b: b, lo: lo, hi: hi, duration: d || .8, ease: "power2.inOut" }; for (var k in extra || {}) q[k] = extra[k]; tl.to(S, q, t); };
-          o.dot = function (i, col, t) { var e = el(g, "circle", { r: 12, fill: col, stroke: "#fff", "stroke-width": 4, opacity: 0 }); o.dots = o.dots || []; o.dots.push([e, i]); fade(e, t, .2); return e; };
-          o.seg = function (i0, i1, col, t, d) { var q = { i0: i0, i1: i1, k: 0, e: el(segs, "path", { fill: "none", stroke: col, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round" }) }; SG.push(q);
-            tl.fromTo(q, { k: 0 }, { k: 1, duration: d || .6, ease: "power1.inOut", immediateRender: false }, t); return q; };
-          o.hline = function (i0, i1, v, col, t, d) { var q = { i0: i0, i1: i1, v: v, k: 0, e: el(segs, "path", { fill: "none", stroke: col, "stroke-width": 3.5, "stroke-dasharray": "12 9" }) }; HL.push(q);
-            tl.fromTo(q, { k: 0 }, { k: 1, duration: d || .7, ease: "power2.inOut", immediateRender: false }, t); return q; };
-          o.tag = function (i, html, dx, dy, t, col, size) { var e = div(s, html, "left:0; top:0; font-size:" + (size || 56) + "px; font-weight:800; letter-spacing:-.045em; white-space:nowrap; color:" + col + "; opacity:0"); o.tags = o.tags || []; o.tags.push([e, i, dx, dy]); pop(e, t); return e; };
-          charts.push(o); return o; }
-        function render() { charts.forEach(function (c) { c.r(); }); }
-        tl.eventCallback("onUpdate", function () { render(); upds.forEach(function (f) { f(); }); });
-        var upds = [];
 
-        // barres verticales à coins arrondis (format Netflix)
-        function vbar(s, x, w, base, h, col, t, lab, valTxt, valT) {
-          var b = div(s, "", "left:" + x + "px; top:" + (base - h) + "px; width:" + w + "px; height:" + h + "px; border-radius:8px 8px 0 0; background:" + col + "; transform:scaleY(0); transform-origin:50% 100%");
-          tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
-          fade(div(s, lab, "left:" + (x - 60) + "px; width:" + (w + 120) + "px; top:" + (base + 18) + "px; text-align:center; font-size:36px; font-weight:700; letter-spacing:-.03em; line-height:1.15; color:" + SOFT + "; opacity:0"), t);
-          pop(div(s, valTxt, "left:" + (x - 80) + "px; width:" + (w + 160) + "px; top:" + (base - h - 78) + "px; text-align:center; font-size:58px; font-weight:800; letter-spacing:-.045em; color:" + (col === VERT ? VERTT : INK) + "; opacity:0"), valT == null ? t + .3 : valT);
-          return b; }
-        function base(s, y) { div(s, "", "left:100px; top:" + y + "px; width:880px; height:3px; background:" + INK); }
+        // ================= outils (style du reel « l'or rebondit ») =================
+        var onUp = []; tl.eventCallback("onUpdate", function () { onUp.forEach(function (f) { f(); }); });
+        function draw(p, t, d, ease) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: ease || "power1.inOut", immediateRender: false }, t); tl.set(p, { strokeDasharray: "none" }, t + d + .02); return p; }
+        // annotation façon FT : trait vertical fin, chiffre en gras, précision en gris
+        function note(p, g, x, yFrom, yTo, num, sub, align, tIn, col) {
+          var l = el(g, "line", { x1: x, x2: x, y1: yFrom, y2: yFrom, stroke: col || INK, "stroke-width": 2, "stroke-opacity": .7, opacity: 0 });
+          var d = div(p, "<div style='font-size:52px; font-weight:800; letter-spacing:-.04em; color:" + (col || INK) + "'>" + num + "</div><div style='font-size:30px; font-weight:600; color:" + SOFT + "'>" + sub + "</div>",
+            (align === "right" ? "left:" + (x - 616) + "px; width:600px; text-align:right" : "left:" + (x + 16) + "px") + "; top:" + (yTo - 6) + "px; line-height:1.1; white-space:nowrap; opacity:0");
+          tl.set(l, { opacity: 1 }, tIn); tl.fromTo(l, { attr: { y2: yFrom } }, { attr: { y2: yTo }, duration: .3, ease: "power2.out", immediateRender: false }, tIn);
+          tl.fromTo(d, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3, ease: "power2.out", immediateRender: false }, tIn + .1);
+          return { l: l, d: d }; }
         // photo de personne : plein écran, fixe
-        function still(t0, t1, src, pos) { var s = sc(t0, t1); s.style.background = "#000"; img(s, src, pos); veil(s);
-          div(s, "", "left:0; right:0; top:1000px; height:920px; background:linear-gradient(180deg, rgba(0,10,30,0), rgba(0,10,30,.7))"); return s; }
-        // en-tête « cours en direct »
-        function header(s, icon, name, nameT) { var hd = div(s, "", "left:100px; top:290px; width:880px; height:240px");
-          var nm = div(hd, icon + "<span style='vertical-align:middle; margin-left:14px; font-size:42px; font-weight:700; letter-spacing:-.04em'>" + name + "</span>", "left:0; top:0; white-space:nowrap" + (nameT != null ? "; opacity:0" : "")); if (nameT != null) fade(nm, nameT, .3);
-          var tick = div(hd, "", "left:0; top:74px; font-size:104px; font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap");
-          var pct = div(hd, "", "right:0; top:96px; padding:4px 16px 8px; border-radius:6px; background:rgba(2,187,146,.12); color:" + VERTT + "; font-size:46px; font-weight:700; letter-spacing:-.04em; white-space:nowrap; opacity:0");
-          var sub = div(hd, "", "right:0; top:170px; font-size:30px; font-weight:700; color:" + VERTT + "; opacity:0");
-          return { hd: hd, tick: tick, pct: pct, sub: sub }; }
-        var FLAG = "<svg width='52' height='52' viewBox='0 0 64 64' style='position:static; vertical-align:middle'><rect width='22' height='64' fill='#0055a4'/><rect x='21' width='22' height='64' fill='#fff' stroke='#e3e7ef'/><rect x='42' width='22' height='64' fill='#ef4135'/></svg>";
+        function still(t0, t1, src, pos) { var s = sc(t0, t1); s.style.background = "#000"; img(s, src, pos); return s; }
+        // photo horizontale : en bande au centre, fond flou de la même image, lent zoom
+        function band(t0, t1, src, pos) { var s = sc(t0, t1); s.style.background = "#0b1f44";
+          div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; filter:blur(36px) brightness(.5); transform:scale(1.15)'>", "inset:0");
+          var f = div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:820px; display:block; object-fit:cover; object-position:" + (pos || "50% 50%") + "'>", "left:0; top:500px; width:1080px; height:820px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.5)");
+          tl.fromTo(f.firstChild, { scale: 1 }, { scale: 1.08, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return s; }
+        function axisY(g, vals, Y, fmt) { vals.forEach(function (v) { el(g, "line", { x1: 100, x2: 980, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 12, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fmt(v)); });
+          el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 }); }
+        function NUM(s, txt, t, col) { return pop(div(s, txt, "right:100px; top:294px; font-size:78px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + col + "; opacity:0; transform-origin:100% 50%"), t); }
+        function pathOf(R, X, Y, a, b) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(R[i][1]).toFixed(1); return d; }
 
         var OAT = window.OAT, OL = OAT.length - 1, PEAK = OL - 2;
         function oi(d) { for (var i = 0; i < OAT.length; i++) if (OAT[i][0] >= d) return i; return OL; }
-        var oatOpt = { col: VERT, from: PEAK, unit: " %", step: function (r) { return r > 4 ? 2 : 1; },
-          xlab: function (B, i, span) { var d0 = B[i - 1][0], d1 = B[i][0], mo = +d1.slice(5, 7), yr = +d1.slice(0, 4);
-            if (span > 60) return mo === 1 && yr % 4 === 2 ? "" + yr : null; return mo === 1 ? "" + yr : mo % 3 === 1 ? MO[mo - 1] : null; } };
 
-        // ================= 1. HOOK : « David Lisnard grimpe tellement dans les sondages pour la présidentielle » =================
-        (function () { var s = still(0, 3.36, "lisnard-portrait.jpg", "50% 30%");
-          T(s, "David Lisnard", .05, true); ST(s, "Grimpe dans les sondages", 1.0, true);
-          pop(div(s, "Présidentielle 2027", "left:100px; top:1180px; padding:10px 26px 14px; background:" + VERT + "; color:#fff; font-size:46px; font-weight:800; letter-spacing:-.03em; opacity:0"), 2.4); })();
+        // ===== 1. « David Lisnard grimpe tellement dans les sondages pour la présidentielle » : photo fixe =====
+        still(0, 3.36, "lisnard-portrait.jpg", "50% 30%");
 
-        // ================= 2. la courbe (3,36 → 23,2), puis le crédit immobilier en photo =================
-        (function () { var s = sc(3.36, 23.2); bg(s);
-          var c = chart(s, 1, OAT, { a: oi("2025-01"), b: OL + 1.5, lo: 2.8, hi: 5.6, p: oi("2025-01") }, oatOpt);
-          var src = div(s, "Taux d'emprunt de la France à 10 ans · Moyennes mensuelles OCDE, plus haut d'octobre (CNBC), 8 décembre (ABC Bourse)", "top:1320px", "src");
-          var H = header(s, FLAG, "Taux d'emprunt de la France · 10 ans", 9.0);
-          upds.push(function () { var v = c.val(c.S.p); H.tick.textContent = fr(v, 2) + " %"; H.tick.style.color = c.S.p > PEAK + .3 ? VERTT : INK;
-            var dv = OAT[PEAK][1] - v; H.pct.textContent = "−" + fr(Math.max(0, dv), 2) + " pt"; });
-          H.sub.textContent = "depuis octobre";
-          // « qu'il vient de faire chuter cette courbe que vous voyez »
-          tl.set(c.S, { head: 1 }, 3.36);
-          tl.fromTo(c.S, { p: oi("2025-01") }, { p: OL, duration: 1.7, ease: "power1.in", immediateRender: false }, 3.36);
-          tl.fromTo(c.g, { scale: 1.05, transformOrigin: "50% 50%" }, { scale: 1, duration: 4, ease: "none", immediateRender: false }, 3.36);
-          fade(H.pct, 4.6, .15); fade(H.sub, 4.7, .2);
-          tl.fromTo(c.g, { x: -14 }, { x: 0, duration: .45, ease: "elastic.out(1, .3)", immediateRender: false }, 5.06);
-          tl.fromTo(H.pct, { scale: 1 }, { scale: 1.15, duration: .15, yoyo: true, repeat: 1, transformOrigin: "100% 50%", immediateRender: false }, 5.06);
-          // « Et c'est une bonne nouvelle pour vous »
-          var bn = div(s, "Bonne nouvelle pour vous", "left:100px; top:1290px; padding:10px 26px 14px; background:" + VERT + "; color:#fff; font-size:46px; font-weight:800; letter-spacing:-.03em; opacity:0"); pop(bn, 6.3); out(bn, 8.6);
-          tl.set(src, { opacity: 0 }, 6.25); tl.set(src, { opacity: 1 }, 8.6);
-          // « En octobre, elle touchait 5,14 %, son plus haut depuis 24 ans »
-          tl.to(H.hd, { opacity: 0, duration: .2 }, 15.56); tl.set(c.S, { head: 0 }, 15.56);
-          c.cam(15.6, 0, OL + 8, -0.8, 6.0, 1.1, { ease: "power2.inOut" });
-          var t1 = T(s, "En octobre", 15.7);
-          c.dot(PEAK, INK, 16.85); c.tag(PEAK, "5,14 %", -220, -100, 16.89, INK);
-          out(t1, 18.4); var t2 = T(s, "Du jamais vu", 18.45, false, ROUGET), t3 = ST(s, "Depuis 2002", 18.9, false, ROUGET); out([t2, t3], 20.1);
-          c.hline(0, PEAK, OAT[PEAK][1], ROUGE, 18.5, .9);
+        // ===== 2. « qu'il vient de faire chuter cette courbe que vous voyez » (3,36 → 13,2) : la courbe, nommée seulement à « taux » =====
+        (function () { var s = sc(3.36, 13.2); s.style.background = "#fff";
+          var A = oi("2025-01"), X = function (i) { return 100 + (i - A) / (OL + 1.5 - A) * 760; }, Y = function (v) { return 1200 - (v - 2.8) / 2.8 * 640; };
+          var g = svg(s, 0, 0, 1080, 1920); axisY(g, [3, 4, 5], Y, function (v) { return v + " %"; });
+          OAT.forEach(function (r, i) { if (i > A && r[0].slice(5, 7) === "01") el(g, "text", { x: X(i), y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, r[0].slice(0, 4)); });
+          draw(el(g, "path", { d: pathOf(OAT, X, Y, A, PEAK), fill: "none", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }), 3.36, 1.0, "power1.in");
+          draw(el(g, "path", { d: pathOf(OAT, X, Y, PEAK, OL), fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 4.08, .6, "power2.out");
+          pop(el(g, "circle", { cx: X(OL), cy: Y(OAT[OL][1]), r: 13, fill: VERT, opacity: 0 }), 4.68);
+          NUM(s, "4,45 %", 4.7, VERTT);
+          T(s, "Taux d'emprunt", 9.93); ST(s, "France, à 10 ans", 10.6);
+          source(s, "Moyennes mensuelles (OCDE), plus haut d'octobre (CNBC), 8 décembre (ABC Bourse)"); })();
+
+        // ===== 3. « c'est sur elle que les banques calent le prix de votre crédit immobilier » =====
+        band(13.2, 15.56, "credit-maison.jpg", "50% 55%");
+
+        // ===== 4. « En octobre, elle touchait 5,14 %, son plus haut depuis 24 ans. Et aujourd'hui, 4,45 % » (15,56 → 23,2) =====
+        (function () { var s = sc(15.56, 23.2); s.style.background = "#fff";
+          var X = function (i) { return 100 + i / (OL + 6) * 760; }, Y = function (v) { return 1200 - (v + 0.8) / 6.8 * 640; };
+          var g = svg(s, 0, 0, 1080, 1920); axisY(g, [0, 2, 4], Y, function (v) { return v + " %"; });
+          [2005, 2010, 2015, 2020, 2025].forEach(function (y) { var i = oi(y + "-01"); el(g, "text", { x: X(i), y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, y); });
+          T(s, "Taux d'emprunt"); ST(s, "France, à 10 ans, depuis 2002");
+          draw(el(g, "path", { d: pathOf(OAT, X, Y, 0, PEAK), fill: "none", stroke: INK, "stroke-width": 4.5, "stroke-linejoin": "round" }), 15.6, 1.25, "power1.inOut");
+          pop(el(g, "circle", { cx: X(PEAK), cy: Y(OAT[PEAK][1]), r: 12, fill: INK, opacity: 0 }), 16.85);
+          note(s, g, X(PEAK), Y(OAT[PEAK][1]) - 18, 560, "5,14 %", "octobre 2026", "right", 16.89);
+          // « son plus haut depuis 24 ans » : le niveau tiré jusqu'en 2002
+          var lv = el(g, "line", { x1: X(PEAK), x2: X(PEAK), y1: Y(OAT[PEAK][1]), y2: Y(OAT[PEAK][1]), stroke: ROUGE, "stroke-width": 3.5, "stroke-dasharray": "12 9" });
+          tl.fromTo(lv, { attr: { x2: X(PEAK) } }, { attr: { x2: 100 }, duration: .8, ease: "power2.inOut", immediateRender: false }, 18.6);
           // « Et aujourd'hui, elle est retombée à 4,45 % »
-          tl.to([c.segs].concat(c.tags.map(function (d) { return d[0]; }), c.dots.map(function (d) { return d[0]; })), { opacity: 0, duration: .25 }, 20.1);
-          c.cam(20.15, oi("2025-01"), OL + 1.5, 2.8, 5.6, 1.0, { ease: "power2.inOut" });
-          tl.to(H.hd, { opacity: 1, duration: .25 }, 20.3); tl.set(c.S, { head: 1 }, 20.3);
-          tl.fromTo(H.pct, { scale: 1 }, { scale: 1.15, duration: .15, yoyo: true, repeat: 1, transformOrigin: "100% 50%", immediateRender: false }, 21.74);
-          })();
-        // « c'est sur elle que les banques calent le prix de votre crédit immobilier »
-        (function () { var s = sc(13.2, 15.56); s.style.background = "#000"; img(s, "credit-maison.jpg", "45% 50%"); veil(s);
-          T(s, "Votre crédit", 13.25, true); ST(s, "Les banques suivent ce taux", 13.7, true); })();
+          draw(el(g, "path", { d: pathOf(OAT, X, Y, PEAK, OL), fill: "none", stroke: VERT, "stroke-width": 7, "stroke-linecap": "round" }), 20.9, .5);
+          pop(el(g, "circle", { cx: X(OL), cy: Y(OAT[OL][1]), r: 13, fill: VERT, opacity: 0 }), 21.5);
+          NUM(s, "4,45 %", 21.74, VERTT);
+          source(s, "Moyennes mensuelles (OCDE), plus haut d'octobre (CNBC), 8 décembre (ABC Bourse)"); })();
 
-        // ================= 3. « Lisnard promet 200 milliards d'euros d'économies » =================
-        (function () { var s = still(23.2, 27.5, "lisnard-2026.jpg", "50% 30%");
-          T(s, "Son programme", 23.3, true);
-          pop(div(s, "200 Md€", "left:0; right:0; top:1110px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.05em; color:#fff; " + SHADOW + "; opacity:0; transform-origin:50% 50%"), 26.0);
-          fade(div(s, "d'économies promises", "left:0; right:0; top:1280px; text-align:center; font-size:52px; font-weight:800; letter-spacing:-.03em; color:#fff; " + SHADOW + "; opacity:0"), 26.9); })();
+        // ===== 5. « Lisnard promet 200 milliards d'euros d'économies » : photo fixe =====
+        still(23.2, 27.5, "lisnard-2026.jpg", "50% 30%");
 
-        // ================= 4. Les sondages =================
-        (function () { var s = sc(27.5, 34.08); bg(s);
-          T(s, "Les sondages", 27.55); ST(s, "Début décembre 2026", 28.3);
-          function card(y, inst, date, res, t) {
-            pop(div(s, "<div style='position:absolute; left:40px; top:34px; font-size:64px; font-weight:800; letter-spacing:-.04em; color:" + INK + "'>" + inst + "</div><div style='position:absolute; left:40px; top:116px; font-size:32px; font-weight:600; color:" + SOFT + "'>" + date + "</div>" +
-              "<div style='position:absolute; left:320px; right:40px; top:44px; font-size:50px; font-weight:800; letter-spacing:-.035em; line-height:1.1; color:" + VERTT + "'>" + res + "</div>", "left:100px; top:" + y + "px; width:880px; height:200px; border-radius:8px; background:#fff; box-shadow:0 18px 50px rgba(11,31,68,.12); opacity:0"), t); }
-          card(620, "Ifop", "1<sup>er</sup> décembre", "Qualifié pour le second tour", 29.2);
-          card(880, "Odoxa", "8 décembre", "Gagnant face au RN au second tour", 31.08);
-          source(s, "Sources : Ifop, Odoxa. Un sondage n'est pas une prévision."); })();
+        // ===== 6. Les sondages Ifop et Odoxa : urne =====
+        band(27.5, 34.11, "urne.jpg", "50% 50%");
 
-        // ================= 5. Le mécanisme =================
-        (function () { var s = sc(34.08, 40.3); bg(s);
-          T(s, "L'effet Lisnard", 34.12); ST(s, "Ce que voient les investisseurs", 34.7);
-          function meter(y, lab, col, dir, t) {
-            fade(div(s, lab, "left:100px; top:" + y + "px; font-size:46px; font-weight:800; letter-spacing:-.035em; color:" + INK + "; opacity:0"), t);
-            div(s, "", "left:100px; top:" + (y + 76) + "px; width:780px; height:70px; border-radius:8px; background:#e3e7ef");
-            var b = div(s, "", "left:100px; top:" + (y + 76) + "px; width:780px; height:70px; border-radius:8px; background:" + col + "; transform-origin:0 50%; transform:scaleX(" + (dir > 0 ? .25 : .85) + ")");
-            tl.fromTo(b, { scaleX: dir > 0 ? .25 : .85 }, { scaleX: dir > 0 ? .8 : .35, duration: 1.4, ease: "power2.inOut", immediateRender: false }, t + .1);
-            pop(div(s, dir > 0 ? "↑" : "↓", "left:900px; top:" + (y + 60) + "px; font-size:84px; font-weight:800; line-height:1; color:" + (dir > 0 ? VERTT : ROUGET) + "; opacity:0"), t + .4); }
-          meter(620, "Ses chances d'être président", VERT, 1, 34.64);
-          pop(div(s, "Prêteurs rassurés", "left:100px; top:900px; padding:14px 30px 18px; border-radius:8px; background:" + INK + "; color:#fff; font-size:56px; font-weight:800; letter-spacing:-.04em; opacity:0"), 37.5);
-          meter(1080, "Les intérêts qu'ils exigent", ROUGE, -1, 38.9); })();
+        // ===== 7. « plus ceux qui prêtent à la France sont rassurés » : salle de marché (vidéo), puis billets =====
+        band(36.51, 40.33, "euros.jpg", "50% 50%");
 
-        // ================= 6. Avril 2017 =================
-        (function () { var s = sc(40.3, 49.5); bg(s);
-          var t1 = T(s, "Déjà vu", 40.35); out(t1, 41.25);
-          T(s, "Avril 2017", 41.3); ST(s, "Écart de taux France – Allemagne", 41.9);
-          base(s, 1200);
-          vbar(s, 210, 280, 1200, 500, INK, 42.2, "Vendredi<br>21 avril", "0,66 pt", 42.4);
-          vbar(s, 590, 280, 1200, 303, VERT, 43.25, "Lundi 24 avril<br>(lendemain)", "0,40 pt", 43.5);
-          rise(div(s, "Macron qualifié", "left:540px; top:740px; width:380px; text-align:center; font-size:40px; font-weight:800; letter-spacing:-.03em; color:" + VERTT + "; opacity:0"), 44.5);
-          BIG(s, "≈ −40 %", 47.6, VERTT);
-          fade(div(s, "Aujourd'hui : 1,50 → 1,25 point", "left:100px; top:1325px; font-size:38px; font-weight:700; color:" + INK + "; opacity:0"), 48.6, .25);
-          div(s, "Source : Tradeweb, Idéal Investisseur", "top:1500px", "src"); })();
+        // ===== 8. Avril 2017 : l'écart de taux avec l'Allemagne (40,33 → 49,54) =====
+        (function () { var s = sc(40.33, 49.54); s.style.background = "#fff";
+          T(s, "Écart de taux", 40.4); ST(s, "France – Allemagne, avril 2017", 41.3);
+          var g = svg(s, 0, 0, 1080, 1920); el(g, "line", { x1: 100, x2: 980, y1: 1200, y2: 1200, stroke: INK, "stroke-width": 2.5 });
+          function bar(x, v, col, t, lab, val) { var h = v / .7 * 560;
+            var b = div(s, "", "left:" + x + "px; top:" + (1200 - h) + "px; width:280px; height:" + h + "px; background:" + col + "; transform:scaleY(0); transform-origin:50% 100%");
+            tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .55, ease: "power3.out", immediateRender: false }, t);
+            fade(div(s, val, "left:" + (x - 60) + "px; width:400px; text-align:center; top:" + (1200 - h - 76) + "px; font-size:56px; font-weight:800; letter-spacing:-.04em; color:" + (col === VERT ? VERTT : INK) + "; opacity:0"), t + .25);
+            fade(div(s, lab, "left:" + (x - 60) + "px; width:400px; text-align:center; top:1222px; font-size:32px; font-weight:600; line-height:1.2; color:" + SOFT + "; opacity:0"), t); return h; }
+          bar(200, .66, INK, 42.0, "21 avril", "0,66 pt");
+          var h2 = bar(600, .40, VERT, 43.22, "24 avril, au lendemain<br>du 1<sup>er</sup> tour", "0,40 pt");
+          note(s, g, 740, 1200 - h2 - 90, 560, "−40 %", "en une séance", "left", 47.6, VERTT);
+          source(s, "Écart entre les taux à 10 ans français et allemand · Source : Tradeweb"); })();
 
-        // ================= 7. Société Générale : cours en direct =================
-        (function () { var s = sc(49.5, 56.0); bg(s);
-          var G = window.GLE, ia = 0, ib = 0; G.forEach(function (p, i) { if (p[0] === "2026-11-30") ia = i; if (p[0] === "2026-12-07") ib = i; });
-          var c = chart(s, 2, G, { a: 0, b: G.length - 1 + .5, lo: 58, hi: 72, p: 0 }, { col: VERT, from: ia, unit: " €", step: function () { return 4; },
-            xlab: function (B, i) { var d = B[i][0], dd = +d.slice(8, 10); return (i === 0 || d === "2026-11-30" || d === "2026-12-07") ? dd + " " + MO[+d.slice(5, 7) - 1] : null; } });
-          var logo = "<svg width='52' height='52' viewBox='0 0 64 64' style='position:static; vertical-align:middle'><rect width='64' height='32' fill='#e9041e'/><rect y='32' width='64' height='32' fill='#000'/><rect x='14' y='29' width='36' height='6' fill='#fff'/></svg>";
-          var H = header(s, logo, "Société Générale", 49.6);
-          upds.push(function () { var v = c.val(c.S.p); H.tick.textContent = fr(v, 2) + " €"; var g = (v / G[ia][1] - 1) * 100; H.pct.textContent = (g >= 0 ? "+" : "−") + fr(Math.abs(g), 1) + " %"; });
-          H.sub.textContent = "depuis le 30 novembre";
-          tl.set(c.S, { head: 1 }, 49.6);
-          tl.fromTo(c.S, { p: 0 }, { p: ib, duration: 4.0, ease: "power1.inOut", immediateRender: false }, 49.9);
-          fade(H.pct, 52.4, .15); fade(H.sub, 52.5, .2);
-          c.dot(ia, INK, 52.4);
-          tl.fromTo(H.pct, { scale: 1 }, { scale: 1.15, duration: .15, yoyo: true, repeat: 1, transformOrigin: "100% 50%", immediateRender: false }, 53.92);
-          c.tag(ib, "+8 %", -60, -110, 53.92, VERTT);
-          tl.to(c.S, { p: c.LAST, duration: .9, ease: "power1.out" }, 54.6);
-          source(s, "Société Générale (GLE) · Clôtures quotidiennes · Source : Yahoo Finance"); })();
+        // ===== 9. « Et un deuxième signal le confirme » : La Défense =====
+        (function () { var s = still(49.54, 51.95, "defense.jpg", "50% 50%"); })();
 
-        // ================= 8. Attention =================
-        (function () { var s = sc(56.0, 60.4); bg(s);
-          T(s, "Attention", 56.05, false, ORT);
-          pop(div(s, "<div style='font-size:36px; font-weight:700; color:" + SOFT + "'>Présidentielle</div><div style='font-size:96px; font-weight:800; letter-spacing:-.045em; color:" + INK + "'>Avril 2027</div>", "left:100px; top:560px; opacity:0"), 56.6);
-          pop(div(s, "<div style='font-size:36px; font-weight:700; color:" + SOFT + "'>9 décembre, bataille du budget</div><div style='font-size:96px; font-weight:800; letter-spacing:-.045em; color:" + ROUGET + "'>4,45 % → 4,47 %</div>", "left:100px; top:860px; opacity:0"), 57.94);
-          fade(div(s, "Les taux remontent déjà un peu", "left:100px; top:1060px; font-size:44px; font-weight:800; letter-spacing:-.03em; color:" + ROUGET + "; opacity:0"), 58.9);
-          source(s, "Taux français à 10 ans. Sources : ABC Bourse, CNBC"); })();
+        // ===== 10. Société Générale : +8 % en une semaine (51,95 → 56,07) =====
+        (function () { var s = sc(51.95, 56.07); s.style.background = "#fff";
+          var G = window.GLE, n = G.length - 1, ia = 0, ib = 0; G.forEach(function (p, i) { if (p[0] === "2026-11-30") ia = i; if (p[0] === "2026-12-07") ib = i; });
+          var X = function (i) { return 100 + i / (n + 1) * 760; }, Y = function (v) { return 1200 - (v - 58) / 14 * 640; };
+          var g = svg(s, 0, 0, 1080, 1920); axisY(g, [60, 64, 68], Y, function (v) { return v + " €"; });
+          [[0, "2 nov."], [ia, "30 nov."], [n, "10 déc."]].forEach(function (a) { el(g, "text", { x: X(a[0]), y: 1250, "font-size": 28, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, a[1]); });
+          T(s, "Société Générale", 52.0); ST(s, "Cours de l'action", 52.4);
+          draw(el(g, "path", { d: pathOf(G, X, Y, 0, ia), fill: "none", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }), 51.98, .9);
+          draw(el(g, "path", { d: pathOf(G, X, Y, ia, ib), fill: "none", stroke: VERT, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }), 53.0, .7, "power2.out");
+          draw(el(g, "path", { d: pathOf(G, X, Y, ib, n), fill: "none", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }), 53.7, .3, "none");
+          pop(el(g, "circle", { cx: X(ib), cy: Y(G[ib][1]), r: 13, fill: VERT, opacity: 0 }), 53.7);
+          note(s, g, X(ib), Y(G[ib][1]) - 20, 560, "+8 %", "30 nov. → 7 déc.", "right", 53.92, VERTT);
+          source(s, "Clôtures quotidiennes · Source : Yahoo Finance"); })();
 
-        // ================= 9. Notre avis (sur la vidéo de bourse) =================
-        (function () { var s = sc(60.4, 67.48, top); s.style.background = "#0b1f44"; tl.set(s, { backgroundColor: "rgba(0,10,30,.35)" }, 60.88); veil(s);
-          T(s, "Notre avis", 60.45, true); ST(s, "Plutôt rassurant", 61.3, true);
-          var d = { v: 0 }, n = div(s, "", "left:0; right:0; top:700px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.05em; color:#fff; " + SHADOW + "; opacity:0");
-          upds.push(function () { n.textContent = "≈ " + fr(Math.round(d.v / 10) * 10) + " Md€"; });
-          fade(n, 62.6, .2); tl.fromTo(d, { v: 0 }, { v: 3600, duration: 1.3, ease: "power2.out", immediateRender: false }, 62.6);
-          fade(div(s, "de dette publique", "left:0; right:0; top:880px; text-align:center; font-size:48px; font-weight:700; color:rgba(255,255,255,.9); " + SHADOW + "; opacity:0"), 63.6);
-          rise(div(s, "Un peu d'air pour l'État", "left:0; right:0; top:1020px; text-align:center; font-size:62px; font-weight:800; letter-spacing:-.04em; color:#fff; " + SHADOW + "; opacity:0"), 65.0);
-          rise(div(s, "Et pour votre futur crédit", "left:0; right:0; top:1110px; text-align:center; font-size:62px; font-weight:800; letter-spacing:-.04em; color:" + VERT + "; " + SHADOW + "; opacity:0"), 66.4);
-          amf(s, true); })();
+        // ===== 11. « l'élection n'est qu'en avril » : drapeau ; « le 9 décembre, les taux sont déjà un peu remontés » : Assemblée nationale =====
+        band(56.07, 57.94, "drapeau.jpg", "50% 50%");
+        band(57.94, 60.42, "assemblee.jpg", "50% 45%");
+
+        // ===== 12. Avis (vidéos de bourse, piste 3), mention AMF =====
+        (function () { var s = sc(60.42, 67.48, top); amf(s, true); })();
 
         // ===== 10. CTA (67,48 → fin) : fond bleu sombre, halo, vrai bouton Instagram =====
         (function () { var t0 = 67.48, tA = 70.98, s = sc(t0, 999); s.style.background = "#030b1d";
