@@ -1,3 +1,5 @@
+Commentez "GO" pour recevoir notre analyse des marchés chaque mardi à 7h.
+
 L'or chute, le Bitcoin chute, les actions chutent… mais où va l'argent ? 💸
 
 📉 Le 10 décembre, en une seule séance :
@@ -18,4 +20,4 @@ Les investisseurs craignent un ralentissement de l'économie américaine. Ils ve
 Sources : Yahoo Finance, CNN. Clôtures du 10 décembre 2026.
 Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures. Les cryptoactifs sont très volatils.
 
-#bourse #investissement #sp500 #nasdaq #bitcoin #or #dollar #marchésfinanciers #finance #économie #wallstreet #crypto #financedata
+#bourse #investissement #sp500
