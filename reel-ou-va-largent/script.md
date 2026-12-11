@@ -1,4 +1,4 @@
-# Reel : l'or, le Bitcoin et les actions chutent… mais où va l'argent ? (v4, /script-viral, 11 décembre 2026)
+# Reel : l'or, le Bitcoin et les actions chutent… mais où va l'argent ? (v5, /script-viral, 11 décembre 2026)
 
 ## Voix off (≈ 205 mots, ≈ 72 s)
 
@@ -16,7 +16,7 @@ Et un deuxième signal le confirme. L'indice de la peur à Wall Street a bondi d
 
 Mais pour le moment, on reste prudent. Le S and P 500 et le Nasdaq sont passés sous leur moyenne des 200 derniers jours. Et tant qu'ils restent dessous, on est toujours dans une zone de turbulences.
 
-Et cet argent finira par revenir. Abonnez-vous pour savoir quand.
+Et pour savoir quand les marchés repasseront au-dessus de cette ligne, abonnez-vous.
 
 ## CTA, autres versions
 
