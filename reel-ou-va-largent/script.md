@@ -1,0 +1,77 @@
+# Reel : l'or, le Bitcoin et les actions chutent… mais où va l'argent ? (v1, /script-viral, 11 décembre 2026)
+
+## Voix off (≈ 205 mots, ≈ 73 s)
+
+L'or chute, le Bitcoin chute, et les actions chutent… mais où va l'argent en ce moment ?
+
+Hier, le S and P 500 a perdu près de 3 % en une seule séance. Seule une trentaine de ses 500 entreprises a fini dans le vert, comme Broadcom, portée par ses résultats.
+
+Les semi-conducteurs ont plongé de près de 5 %, le Bitcoin de 7 %, l'argent de 3 %, et même l'or a reculé.
+
+La cause, c'est la peur d'un ralentissement de l'économie américaine. Le crédit se resserre, et moins de croissance, c'est moins de demande pour le cuivre et l'argent.
+
+Sauf que cet argent ne disparaît pas. Il part d'abord vers le dollar, qui a pris 1 % hier, à son plus haut depuis un an. Puis vers la dette américaine, dont le prix a monté pendant que tout baissait. Et enfin vers le cash, avec des placements sans risque qui rapportent encore 4,2 % par an.
+
+Regardez, en mars 2020, c'était le même réflexe. En neuf jours, l'or a perdu 12 % pendant que le dollar grimpait de 8 %. Cinq mois plus tard, l'or battait son record, avec 40 % de hausse.
+
+Et un deuxième signal est là. L'indice de la peur, le VIX, a bondi de 27 % hier.
+
+Aujourd'hui, les investisseurs vendent tout pour se mettre à l'abri. Et historiquement, ces moments de panique ont souvent précédé un rebond.
+
+Pour nous, cette ruée vers le cash ressemble plus à un réflexe de peur qu'à un krach.
+
+Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
+
+## Vérification (Yahoo Finance, clôtures du 9 → 10 décembre 2026)
+
+| Chiffre | Valeur exacte | Source |
+|---|---|---|
+| S&P 500 | 7 258,07 → 7 046,57, −2,91 % | Yahoo (^GSPC) |
+| Semi-conducteurs (SOX) | −4,69 % | Yahoo (^SOX) |
+| Nasdaq 100 | −3,25 % | Yahoo (^NDX) |
+| Bitcoin | 50 420 → 46 877 $, −7,03 % (clôture UTC) | Yahoo (BTC-USD) |
+| Argent (métal) | 45,47 → 43,90 $, −3,45 % | Yahoo (SI=F) |
+| Or | 3 801,8 → 3 745,8 $, −1,47 % | Yahoo (GC=F) |
+| Cuivre | −1,97 % | Yahoo (HG=F) |
+| Broadcom | 316,37 → 322,66 $, +1,99 % | Yahoo (AVGO) |
+| Dollar (DXY) | 104,65 → 105,67, +0,97 %, plus haut sur un an | Yahoo (DX-Y.NYB) |
+| Dette américaine longue (TLT) | +0,59 %, taux à 10 ans 4,94 → 4,93 % | Yahoo (TLT, ^TNX) |
+| Placements sans risque | bons du Trésor à 3 mois : 4,24 % | Yahoo (^IRX) |
+| VIX | 20,73 → 26,23, +26,5 % | Yahoo (^VIX) |
+| « Une trentaine de hausses sur 500 » | non vérifié | Zonebourse (article fourni) |
+| Mars 2020 : or | 1 674,5 $ (9 mars) → 1 477,3 $ (18 mars), −11,8 % ; record 2 069,4 $ le 6 août, +40 % | Yahoo (GC=F) |
+| Mars 2020 : dollar | 94,90 (9 mars) → 102,82 (20 mars), +8,3 % | Yahoo (DX-Y.NYB) |
+
+## Plan visuel (style épuré : sous-titres, photos, graphiques animés et annotés)
+
+| Voix | Écran |
+|---|---|
+| Hook « l'or chute, le Bitcoin chute, les actions chutent » | Trois mini-courbes rouges qui plongent, l'une après l'autre (or, Bitcoin, S&P 500, sur un mois) |
+| « où va l'argent » | Photo de billets / salle de marché |
+| « S and P 500, près de 3 % » | Courbe S&P 500 sur 3 mois, dernier point rouge annoté « −2,9 % / 10 décembre » |
+| « une trentaine sur 500… Broadcom » | Grille de 500 petits carrés rouges, une trentaine en vert |
+| « semi-conducteurs, Bitcoin, argent, or » | Barres horizontales rouges de la séance : −4,7 / −7,0 / −3,5 / −1,5 % |
+| « ralentissement… crédit… cuivre » | Photo usine ou cuivre |
+| « le dollar… plus haut depuis un an » | Courbe du dollar sur un an, dernier point vert annoté |
+| « dette américaine » | Photo du Capitole / Trésor |
+| « cash… 4,2 % » | Photo billets |
+| « Regardez, mars 2020 » | Courbe or + dollar de février à août 2020, annotations « −12 % » puis « +40 % » |
+| « VIX +27 % » | Courbe du VIX, dernier point annoté |
+| Contre-courant + avis | Vidéo de bourse, « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
+| CTA | Logo rond, bouton s'abonner |
+
+## Points de vigilance
+
+- **Le hook est une question** : c'est votre demande, je l'ai gardée telle quelle (le skill déconseille les questions, à tester).
+- **« Une trentaine sur 500 »** vient de l'article Zonebourse, je n'ai pas pu le vérifier. À recouper ou à couper.
+- **« Rendements plus élevés »** (article) : sur la séance, le taux à 10 ans a en fait baissé (4,94 → 4,93 %), car les investisseurs achetaient de la dette américaine. Le script dit donc « le prix de la dette a monté », pas « les rendements montent ».
+- **Mars 2020** : le rebond de l'or s'explique aussi par les baisses de taux massives de la Fed. Contexte différent aujourd'hui. Et « historiquement… souvent » reste une lecture, pas une promesse.
+- **Bitcoin −7 %** : clôture UTC, la séance crypto ne correspond pas exactement à celle de Wall Street.
+- **Voix** : écrire « S and P 500 », vérifier « VIX » (dire « vix ») et « Broadcom ».
+- **AMF** : aucune incitation, « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » à l'écran pendant l'avis.
+
+## Écarté
+
+- Le CAC 40 (−1,4 %) : sujet américain, un chiffre de trop.
+- Le Bitcoin −64 % depuis son record : fort mais hors sujet de la séance.
+- La santé, la consommation et la finance : liste trop longue à l'oral.
