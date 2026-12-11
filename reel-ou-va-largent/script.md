@@ -1,4 +1,4 @@
-# Reel : l'or, le Bitcoin et les actions chutent… mais où va l'argent ? (v3, /script-viral, 11 décembre 2026)
+# Reel : l'or, le Bitcoin et les actions chutent… mais où va l'argent ? (v4, /script-viral, 11 décembre 2026)
 
 ## Voix off (≈ 205 mots, ≈ 72 s)
 
@@ -16,12 +16,12 @@ Et un deuxième signal le confirme. L'indice de la peur à Wall Street a bondi d
 
 Mais pour le moment, on reste prudent. Le S and P 500 et le Nasdaq sont passés sous leur moyenne des 200 derniers jours. Et tant qu'ils restent dessous, on est toujours dans une zone de turbulences.
 
-Et pour savoir avec nous quand les marchés repasseront au-dessus de cette ligne, abonnez-vous.
+Et cet argent finira par revenir. Abonnez-vous pour savoir quand.
 
 ## CTA, autres versions
 
-- « Abonnez-vous, on vous montrera le jour où les indices repasseront au-dessus de cette ligne. »
-- « Et si vous voulez comprendre où va l'argent avant tout le monde, abonnez-vous. »
+- « Abonnez-vous, et vous saurez avant tout le monde quand l'argent reviendra sur les marchés. »
+- « Et pour savoir avec nous quand les marchés repasseront au-dessus de cette ligne, abonnez-vous. »
 
 ## Vérification (Yahoo Finance, clôtures du 9 → 10 décembre 2026)
 
