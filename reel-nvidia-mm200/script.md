@@ -1,10 +1,10 @@
 # Reel épisode 20 — Nvidia revient sur sa moyenne 200 semaines (12 décembre 2026)
 
-## Voix off (v2, /script-viral) · épisode 20 du guide de la culture financière
+## Voix off (v3, hook plus tendu) · épisode 20 du guide de la culture financière
 
-Le retour de Jensen Huang n'a pas sauvé Nvidia, et l'action vient de retomber pile sur cette ligne. La dernière fois qu'elle l'a touchée, elle a ensuite été multipliée par 10 en deux ans.
+Nvidia vient de chuter de 47 % depuis octobre, et même le retour de Jensen Huang n'a pas suffi à faire rebondir l'action. Mais aujourd'hui, elle est revenue pile sur cette ligne. Et la dernière fois, l'action avait explosé de plus de 800 % en deux ans.
 Bienvenue dans le guide de la culture financière, épisode 20.
-Depuis son record d'octobre, Nvidia a perdu près de la moitié de sa valeur. Le 23 novembre, le retour de son fondateur faisait pourtant bondir l'action de 31 % en une séance.
+Le 23 novembre, le retour de son fondateur avait pourtant fait bondir l'action de 31 % en une séance.
 Sauf que tout a été effacé en moins de trois semaines. D'abord, Nvidia a retardé ses comptes, à cause de failles dans ses contrôles financiers. L'action a perdu près de 8 %. Ensuite, Jensen Huang a été interrogé par le Congrès sur des puces détournées vers la Chine. Et elle a encore lâché plus de 5 %.
 Résultat, elle est retombée à 127 dollars, pile sur sa moyenne mobile 200 semaines, le prix moyen de ses quatre dernières années.
 Et en dix ans, Nvidia ne l'a touchée que deux fois. Regardez, en 2019, l'action rebondit dessus, puis elle est multipliée par 9 en deux ans et demi. Pareil en 2022, après quelques semaines en dessous.
@@ -23,7 +23,7 @@ Et pour savoir de quel côté Nvidia va basculer, abonnez-vous.
 | Comptes retardés | 03/12 → 04/12 : 150,57 → 138,81 $ = −7,8 % ; « material weaknesses » | Axios, Yahoo |
 | Audition au Congrès | 09/12 → 10/12 : 132,82 → 125,57 $ = −5,5 % | TechCrunch, Yahoo |
 | 2019 | clôture hebdo 3,39 $ (25/05/2019) sur la moyenne (3,35) → 32,99 $ (13/11/2021) = ×9,7 | Yahoo, cours ajustés des divisions |
-| 2022 | 13,20 $ (10/09/2022) sur la moyenne → 131,88 $ (08/06/2024) = ×10 ; 5 clôtures hebdo dessous (jusqu'à −12 %) | Yahoo |
+| 2022 | 13,20 $ (10/09/2022) sur la moyenne → 131,88 $ (08/06/2024) = ×10, soit +899 % (« plus de 800 % ») ; 5 clôtures hebdo dessous (jusqu'à −12 %) | Yahoo |
 | 2008 | sous la moyenne dès juin 2008 (0,31 $) → 0,16 $ en novembre 2008 = −48 % ; repassée au-dessus en janvier 2011 | Yahoo |
 
 ## Plan visuel
