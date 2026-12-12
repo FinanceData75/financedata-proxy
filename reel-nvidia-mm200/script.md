@@ -4,12 +4,12 @@
 
 Le retour de Jensen Huang n'a pas sauvé Nvidia, et l'action vient de retomber pile sur cette ligne. La dernière fois qu'elle l'a touchée, elle a ensuite été multipliée par 10 en deux ans.
 Bienvenue dans le guide de la culture financière, épisode 20.
-Depuis son record d'octobre, Nvidia a perdu près de la moitié de sa valeur. Pourtant, le 23 novembre, Jensen Huang reprenait la tête du groupe, onze jours après sa démission. Et l'action bondissait de 31 % en une séance.
-Sauf que tout a été effacé en moins de trois semaines. D'abord, Nvidia a retardé ses comptes, après avoir découvert des failles dans ses contrôles financiers. L'action a perdu près de 8 % en une séance. Ensuite, Jensen Huang a été interrogé par le Congrès sur des puces détournées vers la Chine. Et elle a encore lâché plus de 5 %.
-Résultat, elle est retombée à 127 dollars, juste au-dessus de cette ligne, la moyenne mobile 200 semaines. C'est le prix moyen de l'action sur les quatre dernières années.
+Depuis son record d'octobre, Nvidia a perdu près de la moitié de sa valeur. Le 23 novembre, le retour de son fondateur faisait pourtant bondir l'action de 31 % en une séance.
+Sauf que tout a été effacé en moins de trois semaines. D'abord, Nvidia a retardé ses comptes, à cause de failles dans ses contrôles financiers. L'action a perdu près de 8 %. Ensuite, Jensen Huang a été interrogé par le Congrès sur des puces détournées vers la Chine. Et elle a encore lâché plus de 5 %.
+Résultat, elle est retombée à 127 dollars, pile sur sa moyenne mobile 200 semaines, le prix moyen de ses quatre dernières années.
 Et en dix ans, Nvidia ne l'a touchée que deux fois. Regardez, en 2019, l'action rebondit dessus, puis elle est multipliée par 9 en deux ans et demi. Pareil en 2022, après quelques semaines en dessous.
 Mais en 2008, elle était passée franchement dessous, et elle avait encore chuté de 48 %.
-Alors pour la suite, un rebond sur cette ligne serait le scénario idéal. Mais une clôture durable en dessous serait un vrai signal négatif.
+Alors pour la suite, un rebond sur cette ligne serait idéal. Mais une clôture durable en dessous serait un vrai signal négatif.
 Et pour savoir de quel côté Nvidia va basculer, abonnez-vous.
 
 ## Vérification (Yahoo Finance, clôtures)
