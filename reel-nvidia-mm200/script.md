@@ -1,16 +1,15 @@
-# Reel — Nvidia revient sur sa moyenne 200 semaines (12 décembre 2026)
+# Reel épisode 20 — Nvidia revient sur sa moyenne 200 semaines (12 décembre 2026)
 
-## Voix off (v1)
+## Voix off (v2, /script-viral) · épisode 20 du guide de la culture financière
 
-Nvidia a continué de chuter malgré le retour de Jensen Huang. Et aujourd'hui, l'action est revenue pile sur sa moyenne des 200 dernières semaines. La dernière fois, elle avait ensuite été multipliée par 10 en deux ans.
-Le 23 novembre, Jensen Huang reprenait la tête de Nvidia, onze jours après sa démission. L'action a bondi de 31 % en une séance. Mais tout a été effacé en moins de trois semaines.
-D'abord, Nvidia a retardé ses comptes, en reconnaissant des failles dans ses contrôles financiers. L'action a perdu près de 8 % en une séance.
-Ensuite, Jensen Huang a été interrogé par le Congrès sur des puces détournées vers la Chine. Et l'action a encore lâché plus de 5 %.
-Résultat, elle est retombée à 127 dollars, juste au-dessus de cette ligne.
-Cette moyenne, c'est le prix moyen de l'action sur les quatre dernières années. Et depuis dix ans, Nvidia ne l'a touchée que deux fois.
-Regardez, en 2019, elle rebondit dessus, et l'action est multipliée par 9 en deux ans et demi. Pareil en 2022, après quelques semaines en dessous.
-Mais en 2008, elle était passée franchement dessous, et elle avait encore perdu près de la moitié de sa valeur.
-Pour la suite, un rebond sur cette ligne serait idéal. Mais une clôture durable en dessous serait un vrai signal négatif.
+Le retour de Jensen Huang n'a pas sauvé Nvidia, et l'action vient de retomber pile sur cette ligne. La dernière fois qu'elle l'a touchée, elle a ensuite été multipliée par 10 en deux ans.
+Bienvenue dans le guide de la culture financière, épisode 20.
+Depuis son record d'octobre, Nvidia a perdu près de la moitié de sa valeur. Pourtant, le 23 novembre, Jensen Huang reprenait la tête du groupe, onze jours après sa démission. Et l'action bondissait de 31 % en une séance.
+Sauf que tout a été effacé en moins de trois semaines. D'abord, Nvidia a retardé ses comptes, après avoir découvert des failles dans ses contrôles financiers. L'action a perdu près de 8 % en une séance. Ensuite, Jensen Huang a été interrogé par le Congrès sur des puces détournées vers la Chine. Et elle a encore lâché plus de 5 %.
+Résultat, elle est retombée à 127 dollars, juste au-dessus de cette ligne, la moyenne mobile 200 semaines. C'est le prix moyen de l'action sur les quatre dernières années.
+Et en dix ans, Nvidia ne l'a touchée que deux fois. Regardez, en 2019, l'action rebondit dessus, puis elle est multipliée par 9 en deux ans et demi. Pareil en 2022, après quelques semaines en dessous.
+Mais en 2008, elle était passée franchement dessous, et elle avait encore chuté de 48 %.
+Alors pour la suite, un rebond sur cette ligne serait le scénario idéal. Mais une clôture durable en dessous serait un vrai signal négatif.
 Et pour savoir de quel côté Nvidia va basculer, abonnez-vous.
 
 ## Vérification (Yahoo Finance, clôtures)
@@ -42,3 +41,7 @@ Et pour savoir de quel côté Nvidia va basculer, abonnez-vous.
 - Biais du survivant : 2008 sert de contre-exemple.
 - Date de l'audition au Congrès à confirmer (≈ 9–10 décembre).
 - Mention AMF à l'écran pendant l'avis.
+
+## Écarts assumés au modèle /script-viral
+- La signature « Bienvenue dans le guide de la culture financière, épisode 20 » est gardée juste après le hook, à la demande de l'utilisateur (format du reel Netflix, épisode 17, qui a bien marché). Le modèle la déconseille (décrochage mesuré sur Bitcoin) : à surveiller dans la rétention à 15 s.
+- Pas de « deuxième signal » indépendant : remplacé par le contre-exemple de 2008, qui porte le scénario négatif demandé.
