@@ -129,11 +129,9 @@
         (function () { var s = sc(0, 4.73);
           div(s, "", "left:0; right:0; top:860px; height:640px; background:linear-gradient(180deg, rgba(0,10,30,0), rgba(0,10,30,.72) 35%, rgba(0,10,30,.72) 75%, rgba(0,10,30,0))");
           div(s, "Fortune de Bernard Arnault", "left:100px; top:950px; font-size:40px; font-weight:700; color:rgba(255,255,255,.9); " + SHADOW);
-          var tk = div(s, "191 Md€", "left:100px; top:1005px; font-size:150px; font-weight:800; letter-spacing:-.055em; line-height:1; color:#fff; white-space:nowrap; " + SHADOW);
+          var tk = div(s, "191 Md€", "left:100px; top:1020px; font-size:150px; font-weight:800; letter-spacing:-.055em; line-height:1; color:#fff; white-space:nowrap; " + SHADOW);
           var o = { v: 191 }; tl.fromTo(o, { v: 191 }, { v: 121, duration: 1.6, ease: "power2.in", immediateRender: false, onUpdate: function () { tk.textContent = Math.round(o.v) + " Md€"; } }, 1.84);
-          tl.to(tk, { color: "#ff5a76", duration: .3 }, 3.3);
-          pop(div(s, "−70 milliards d'euros", "left:100px; top:1180px; padding:6px 20px 10px; border-radius:8px; background:" + ROUGE + "; color:#fff; font-size:50px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; opacity:0; transform-origin:0 50%"), 2.84);
-          div(s, "Bloomberg · avril 2023 → décembre 2026", "left:100px; top:1275px; font-size:24px; font-weight:600; color:rgba(255,255,255,.55)"); })();
+          tl.to(tk, { color: "#ff5a76", duration: .3 }, 3.3); })();
 
         // ===== 2. « Et tout vient de LVMH, qui a perdu 57 % » : aire dégradée depuis le record (4,73 → 9,78) =====
         (function () { var t0 = 4.73, t1 = 9.78, s = sc(t0, t1); bg(s);
