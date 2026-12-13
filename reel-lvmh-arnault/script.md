@@ -55,3 +55,8 @@ Et pour savoir quand LVMH aura vraiment touché le fond, abonnez-vous.
 - « plus l'homme le plus riche d'Europe » : repose sur le classement Bloomberg du 4 déc. ; à revérifier le jour de la publication.
 - Les 380 € / 330 € et la lecture de valorisation = avis de la rédaction, AMF à l'écran.
 - « au plus bas depuis 2016 » = PER prévisionnel (BofA), pas le cours.
+
+## Images
+- Bernard Arnault : Pinterest (photos de presse, droits des agences/photographes d'origine), `arnault-pupitre.jpg` et `arnault-couloir.jpg` repris du reel LVMH du 6 déc., `arnault-2017-b.jpg` Wikimedia Commons, Jérémy Barande / École polytechnique, CC BY-SA 2.0.
+- Boutiques Louis Vuitton / Dior, bateau « The Louis » à Shanghai, foule devant LV : Pinterest.
+- `chine.mp4`, `shanghai.jpg`, `dubai-mall.jpg` : repris des reels précédents.
