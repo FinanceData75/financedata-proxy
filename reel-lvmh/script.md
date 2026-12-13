@@ -1,26 +1,26 @@
 # Reel LVMH / Bernard Arnault — épisode 21 (v1)
 
-## Voix off (v2)
+## Voix off (v3, grand public)
 
-La fortune de Bernard Arnault vient de chuter de près de 70 milliards d'euros. Et tout vient de l'action LVMH, qui a perdu 57 % depuis son record. Et il y a deux raisons qui expliquent cette chute.
+La fortune de Bernard Arnault vient de chuter de près de 70 milliards d'euros. Et tout vient de LVMH, qui a perdu 57 % de sa valeur depuis son record. Et il y a deux raisons qui expliquent cette chute.
 
 Bienvenue dans le guide de la culture financière, épisode 21.
 
-En avril 2023, l'action valait 902 euros, et Bernard Arnault était l'homme le plus riche du monde. Aujourd'hui, elle cote 388 euros, et rien qu'en 2026, elle a perdu 40 %.
+LVMH, c'est Louis Vuitton, Dior ou Sephora, et la famille Arnault en possède près de la moitié. En avril 2023, une part de LVMH valait 902 euros. Aujourd'hui, elle n'en vaut plus que 388.
 
-La première raison, c'est la Chine. Les clients chinois dépensent moins, et en Asie hors Japon, les ventes ont reculé de 5 % au troisième trimestre.
+La première raison de la chute, c'est la Chine. Les Chinois achètent moins de luxe, et en Asie, hors Japon, les ventes ont reculé de 5 % cet été.
 
-La deuxième raison, c'est la mode. Les ventes de Louis Vuitton, Dior et de la maroquinerie ont baissé de 5 %, alors que c'est le cœur du groupe.
+La deuxième raison de la chute, c'est la mode. Louis Vuitton et Dior rapportent le plus au groupe, et leurs ventes ont aussi baissé de 5 %.
 
-Résultat, les investisseurs n'attendent plus qu'une chose, le retour de la croissance. Elle devrait revenir en 2027, mais elle resterait faible, entre 3 et 5 % selon les analystes.
+Résultat, tout le monde attend que les ventes repartent. Elles devraient remonter en 2027, mais doucement, de 3 à 5 % seulement.
 
-Pour nous, à 380 euros, l'action semble avoir touché un plancher à court terme. Elle a déjà rebondi trois fois sur ce niveau depuis octobre. Et en cas de repli plus prononcé, nous surveillerions les 330 euros, son niveau de mai 2020, juste après le krach du Covid.
+Pour nous, LVMH semble avoir trouvé un point bas autour de 380 euros. Son prix est déjà remonté trois fois sur ce niveau depuis octobre. Et si la baisse continue, nous surveillerions les 330 euros.
 
-Mais la valorisation, elle, est au plus bas. LVMH vaut environ 17 fois ses bénéfices attendus, contre 20 à 25 fois d'habitude. Du jamais vu depuis 2016.
+Mais surtout, LVMH n'a jamais été aussi peu cher depuis 2016. Son prix vaut environ 17 années de bénéfices, contre 20 à 25 d'habitude.
 
 Et pour savoir quand LVMH aura vraiment touché le fond, abonnez-vous.
 
-(≈ 195 mots, ≈ 70 s)
+(≈ 68 s, calibré sur Nvidia : 243 mots → 72 s)
 
 ## Vérification
 
