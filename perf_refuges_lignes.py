@@ -144,6 +144,14 @@ bb = t_brand.get_window_extent()
 fig.text((bb.x0 - 6) / W, py(729), "créé par", color=WHITE, fontproperties=f_ital,
          fontsize=6.5, va="center", ha="right")
 
-fig.savefig("perf_refuges_lignes.png", dpi=DPI, facecolor=BG)
 from PIL import Image
-print("Taille PNG :", Image.open("perf_refuges_lignes.png").size)
+
+# Version au format demandé (1198 x 760) + version haute définition @2x + vectorielle
+plt.rcParams["svg.fonttype"] = "path"
+for name, dpi in [("perf_refuges_lignes.png", DPI), ("perf_refuges_lignes@2x.png", DPI * 2)]:
+    fig.savefig(name, dpi=dpi, facecolor=BG)
+    im = Image.open(name)
+    im.save(name, optimize=True)
+    print(f"{name} : {im.size}")
+fig.savefig("perf_refuges_lignes.svg", facecolor=BG)
+print("perf_refuges_lignes.svg : vectoriel")
