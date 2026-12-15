@@ -98,6 +98,7 @@
           var X = function (i) { return 100 + i / (n + 1.5) * 760; }, Y = function (v) { return 1200 - (v - vmin) / (vmax - vmin) * 640; };
           var g = svg(s, 0, 0, 1080, 1920); axisY(g, ticks, Y, fmt); xlab(g, R, X, labs); return { s: s, g: g, X: X, Y: Y, n: n }; }
         function usd(v) { return fr(v) + " $"; }
+        function cnt(d, a, b, t, dur, f) { var o = { v: a }; d.textContent = f(a); tl.fromTo(o, { v: a }, { v: b, duration: dur, ease: "power2.out", immediateRender: false, onUpdate: function () { d.textContent = f(o.v); } }, t); }
         function eur(v) { return fr(v) + " €"; }
         var AID = window.AID, AIW = window.AIW, GRIS = "#cdd2da";
         function dim(p, t, op) { tl.to(p, { attr: { stroke: GRIS }, opacity: op || 1, duration: .35, ease: "power1.out" }, t); return p; }
@@ -113,7 +114,7 @@
         (function () { var t0 = 0, t1 = 5.38, s = sc(t0, t1); bg(s);
           var B = AID, L = B.length - 1, PK = 0; B.forEach(function (r, i) { if (r[1] > B[PK][1]) PK = i; });
           var lo = 135, hi = 202, PX = 100, PY = 600, PW = 760, PH = 620, X = function (i) { return PX + i / (L + 6) * PW; }, Y = function (v) { return PY + PH - (v - lo) / (hi - lo) * PH; };
-          div(s, "Air Liquide", "left:100px; top:300px; font-size:56px; font-weight:800; letter-spacing:-.04em; line-height:1; color:#0d47a1");
+          div(s, "<img src='assets/img/air-liquide-logo.png' style='height:66px; display:block'>", "left:100px; top:304px");
           var tk = div(s, "", "left:100px; top:380px; font-size:100px; font-weight:700; letter-spacing:-.055em; line-height:1; white-space:nowrap");
           var pc = div(s, "", "right:100px; top:322px; padding:4px 16px 8px; border-radius:6px; background:rgba(2,187,146,.12); color:" + VERTT + "; font-size:46px; font-weight:700; letter-spacing:-.04em; white-space:nowrap");
           div(s, "depuis janvier", "right:100px; top:392px; font-size:24px; font-weight:600; color:" + SOFT);
@@ -140,7 +141,7 @@
           div(s, "AI.PA · Clôtures · Source : Yahoo Finance", "top:1300px", "src"); })();
 
         // ===== « Mais avant de vous précipiter à l'achat, un chiffre… » (5,38 → 10,15) =====
-        still(5.38, 6.58, "logo-mur.jpg", "30% 50%");
+        still(5.38, 6.58, "vanne-givre.jpg", "50% 50%");
         still(6.58, 7.78, "bouteille.jpg", "50% 50%");
         (function () { var s = sc(7.78, 10.15); s.style.background = INK;
           div(s, "Le chiffre à connaître", "left:0; right:0; top:520px; text-align:center; font-size:46px; font-weight:700; color:rgba(255,255,255,.75)");
@@ -153,8 +154,9 @@
         (function () { var R = AID, k = chart(13.6, 19.9, R, 135, 202, [150, 170, 190], eur, [["2026-01-02", "janv."], ["2026-04-01", "avr."], ["2026-07-01", "juil."], ["2026-10-01", "oct."]]);
           T(k.s, "Air Liquide"); ST(k.s, "Prix d'une action en 2026");
           var PK = 0, L = R.length - 1; R.forEach(function (r, i) { if (r[1] > R[PK][1]) PK = i; });
-          dot(k.g, k.X(0), k.Y(R[0][1]), INK, 13.7);
-          note(k.s, k.g, k.X(0), k.Y(R[0][1]) - 20, 820, "146 €", "début janvier", "left", 15.9, INK);
+          line(k.g, R, k.X, k.Y, 0, L, GRIS, 4, 13.62, .9, "power2.out");
+          dot(k.g, k.X(0), k.Y(R[0][1]), INK, 13.75);
+          note(k.s, k.g, k.X(0), k.Y(R[0][1]) - 20, 820, "146 €", "début janvier", "left", 14.1, INK);
           line(k.g, R, k.X, k.Y, 0, PK, VERT, 6, 16.9, 1.7, "power1.inOut"); dot(k.g, k.X(PK), k.Y(R[PK][1]), VERT, 18.55);
           note(k.s, k.g, k.X(PK), k.Y(R[PK][1]) - 20, 520, "195 €", "7 décembre", "right", 18.83, VERTT);
           NUM(k.s, "+34 %", 19.1, VERTT);
@@ -176,7 +178,8 @@
         still(27.55, 28.75, "datacenter-1.jpg", "50% 50%");
         still(28.75, 30.48, "datacenter-2.jpg", "50% 50%");
         tag(21.53, 25.15, 1, "Les puces électroniques");
-        (function () { var s = bigcard(30.48, 34.07, "+12 %", "ventes dans l'électronique<br><span style='font-size:36px; font-weight:600; color:" + SOFT + "'>juillet → septembre 2026, sur un an</span>", 32.6, VERTT);
+        (function () { var s = bigcard(30.48, 34.07, "+12 %", "ventes dans l'électronique<br><span style='font-size:36px; font-weight:600; color:" + SOFT + "'>juillet → septembre 2026, sur un an</span>", 30.52, VERTT);
+          cnt(s.children[0], 0, 12, 30.6, 2.2, function (v) { return "+" + Math.round(v) + " %"; });
           T(s, "Air Liquide", 30.5); source(s, "Source : Air Liquide, chiffre d'affaires du 3e trimestre 2026"); })();
 
         // ===== 5. Raison n°2 : la rentabilité (34,07 → 43,22) =====
@@ -185,7 +188,7 @@
         tag(34.07, 36.22, 2, "La rentabilité");
         (function () { var s = white(36.22, 39.24), g = svg(s, 0, 0, 1080, 1920);
           T(s, "Sur chaque euro vendu"); ST(s, "Objectif de marge d'Air Liquide");
-          var y0 = 1100, k = 260, items = [["2025", 1, INK, 36.4], ["2026", 2, VERT, 37.1], ["2027", 3, VERT, 37.8]];
+          var y0 = 1100, k = 260, items = [["2025", 1, INK, 36.25], ["2026", 2, VERT, 36.8], ["2027", 3, VERT, 37.5]];
           el(g, "line", { x1: 100, x2: 980, y1: y0, y2: y0, stroke: INK, "stroke-width": 2.5 });
           items.forEach(function (it, i) { var x = 170 + i * 270, h = 120 + it[1] * 110, r = el(g, "rect", { x: x, y: y0, width: 200, height: 0, fill: it[2], rx: 6, "fill-opacity": i ? 1 : .35 });
             tl.fromTo(r, { attr: { y: y0, height: 0 } }, { attr: { y: y0 - h, height: h }, duration: .5, ease: "power3.out", immediateRender: false }, it[3]);
@@ -194,8 +197,9 @@
           source(s, "Marge opérationnelle visée : +100 pb en 2026, puis en 2027 · Source : Air Liquide"); })();
         (function () { var s = still(39.24, 43.22, "reservoir.jpg", "40% 50%"); veil(s);
           div(s, "", "left:0; right:0; top:560px; height:560px; background:rgba(0,10,30,.55)");
-          pop(div(s, "4 milliards €", "left:0; right:0; top:660px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.055em; line-height:1; color:#fff; opacity:0; " + SHADOW), 40.3);
-          rise(div(s, "de rachats de ses propres actions", "left:0; right:0; top:850px; text-align:center; font-size:46px; font-weight:700; color:rgba(255,255,255,.9); opacity:0; " + SHADOW), 41.66, .3); })();
+          var mm = div(s, "", "left:0; right:0; top:660px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.055em; line-height:1; color:#fff; opacity:0; " + SHADOW); pop(mm, 39.3);
+          cnt(mm, 0, 4, 39.35, 1.1, function (v) { return fr(Math.min(4, Math.floor(v * 10) / 10)) + " milliards €"; });
+          rise(div(s, "de rachats de ses propres actions", "left:0; right:0; top:850px; text-align:center; font-size:46px; font-weight:700; color:rgba(255,255,255,.9); opacity:0; " + SHADOW), 39.5, .3); })();
 
         // ===== 6. « les investisseurs s'arrachent l'action » (43,22 → 45,83) =====
         still(43.22, 44.52, "terminal-bloomberg.jpg", "50% 50%");
@@ -206,11 +210,14 @@
           T(s, "Le chiffre à connaître"); ST(s, "Le prix d'Air Liquide, en années de bénéfices");
           var XV = function (v) { return 100 + v / 40 * 760; };
           function hbar(y, v, col, t, lab, sub) { var r = el(g, "rect", { x: 100, y: y, width: 0, height: 110, fill: col, rx: 8 });
-            tl.fromTo(r, { attr: { width: 0 } }, { attr: { width: XV(v) - 100 }, duration: .6, ease: "power3.out", immediateRender: false }, t);
-            fade(div(s, fr(v) + " ans", "left:" + (XV(v) + 20) + "px; top:" + (y + 18) + "px; font-size:64px; font-weight:800; letter-spacing:-.04em; color:" + col + "; opacity:0; white-space:nowrap"), t + .3);
+            var dur = typeof sub === "number" ? sub : .6;
+            tl.fromTo(r, { attr: { width: 0 } }, { attr: { width: XV(v) - 100 }, duration: dur, ease: "power2.out", immediateRender: false }, t);
+            var vd = div(s, "", "left:" + (XV(v) + 20) + "px; top:" + (y + 18) + "px; font-size:64px; font-weight:800; letter-spacing:-.04em; color:" + col + "; opacity:0; white-space:nowrap"); fade(vd, t, .2);
+            var o = { x: 0 }; vd.textContent = "0 ans"; vd.style.left = "120px";
+            tl.fromTo(o, { x: 0 }, { x: v, duration: dur, ease: "power2.out", immediateRender: false, onUpdate: function () { vd.textContent = Math.round(o.x) + " ans"; vd.style.left = (XV(o.x) + 20) + "px"; } }, t);
             fade(div(s, lab, "left:100px; top:" + (y - 52) + "px; font-size:34px; font-weight:700; color:" + INK + "; opacity:0"), t); }
-          hbar(700, 33, ROUGE, 47.7, "Aujourd'hui");
-          hbar(960, 26, GRIS, 49.7, "Moyenne des 10 dernières années");
+          hbar(700, 33, ROUGE, 45.9, "Aujourd'hui", 1.97);
+          hbar(960, 26, GRIS, 48.6, "Moyenne des 10 dernières années", 1.24);
           source(s, "Cours ÷ bénéfices des 12 derniers mois (P/E) · moyenne sur 10 ans"); })();
 
         // ===== 8. « la plupart de ses autres ratios sont au-dessus de leur moyenne » (52,13 → 55,59) =====
