@@ -1,4 +1,4 @@
-# Reel Air Liquide — épisode 22 (v2)
+# Reel Air Liquide — épisode 22 (v3)
 
 ## Voix off
 
@@ -12,13 +12,9 @@ La première raison de cette hausse, ce sont les puces électroniques. Air Liqui
 
 La deuxième raison, c'est la rentabilité. Air Liquide gagne de plus en plus sur chaque euro vendu. Et le groupe a annoncé 4 milliards d'euros de rachats de ses propres actions.
 
-Résultat, les investisseurs s'arrachent l'action. Sauf que pour nous, elle est devenue chère.
+Résultat, les investisseurs s'arrachent l'action. Sauf qu'aujourd'hui, son prix représente 33 années de bénéfices, contre 26 en moyenne sur les dix dernières années. Et la plupart de ses autres ratios sont aussi au-dessus de leur moyenne.
 
-Aujourd'hui, son prix représente plus de 30 années de bénéfices, contre 27 en moyenne sur les dix dernières années.
-
-Et surtout, il y a le PEG. Ce ratio compare ce prix à la croissance des bénéfices. Au-dessus de 1, une action est considérée comme chère. Air Liquide est au-dessus de 2, avec des bénéfices qui ne devraient grimper que d'environ 10 % par an.
-
-Pour nous, une grande partie des bonnes nouvelles est déjà dans le prix.
+Pour nous, Air Liquide n'est pas encore hors de prix, mais l'action est loin d'être à un prix attractif.
 
 Et pour savoir quand Air Liquide redeviendra raisonnable, abonnez-vous.
 
@@ -32,8 +28,8 @@ Et pour savoir quand Air Liquide redeviendra raisonnable, abonnez-vous.
 | Électronique +12 % | T3 2026, croissance des ventes Électronique | Investing.com, abcbourse |
 | Rachats 4 Md€ | programme du plan BEYOND, 1re tranche 1 Md€ d'ici fin décembre | Investing.com |
 | Marge | +100 pb visés en 2026 puis en 2027 | Air Liquide, Investing.com |
-| PER > 30 | 30 à 34× selon les sources (nov. 2026) | GuruFocus, Wisesheets |
-| 27 en moyenne sur 10 ans | médiane 10 ans 27,5× | GuruFocus |
+| PER 33 vs 26 | P/E LTM 33,3× ; moyenne 10 ans 26,4× | capture fournie par l'utilisateur |
+| Autres ratios | P/FCF 66,7× (moy. 30,3×) ; EV/EBITDA 16,0× (moy. 13,6×) ; PEG NTM 2,42 (moy. 2,79, donc SOUS sa moyenne) | capture fournie |
 | PEG > 2 | PEG attendu à 5 ans 2,18 (août 2026, cours ~170 €) ; PER ~30 / croissance ~10 % ≈ 3 | ad-hoc-news ; calcul |
 | Bénéfices +10 %/an | objectif du plan BEYOND (≈ 10 %/an d'ici 2030) | Air Liquide via presse |
 
