@@ -1,8 +1,8 @@
-# Reel Air Liquide — épisode 22 (v1)
+# Reel Air Liquide — épisode 22 (v2)
 
 ## Voix off
 
-Air Liquide, l'action préférée des Français, vient de battre son record historique. Elle a grimpé de 34 % en moins d'un an, une hausse énorme pour une entreprise qui vend de l'oxygène. Mais un chiffre devrait vous faire réfléchir avant de vous emballer.
+Air Liquide vient de battre son record historique en grimpant de 34 % en moins d'un an. Mais avant de vous précipiter à l'achat, il y a un chiffre que vous devez absolument connaître.
 
 Bienvenue dans le guide de la culture financière, épisode 22.
 
