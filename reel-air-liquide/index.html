@@ -141,8 +141,8 @@
           div(s, "AI.PA · Clôtures · Source : Yahoo Finance", "top:1300px", "src"); })();
 
         // ===== « Mais avant de vous précipiter à l'achat, un chiffre… » (5,38 → 10,15) =====
-        still(5.38, 6.58, "vanne-givre.jpg", "50% 50%");
-        still(6.58, 7.78, "bouteille.jpg", "50% 50%");
+        [[5.38, 6.58, "appli-1.jpg", "50% 30%"], [6.58, 7.78, "appli-2.jpg", "60% 28%"]].forEach(function (a) { var q = still(a[0], a[1], a[2]).firstChild;
+          tl.fromTo(q, { scale: 1.45, transformOrigin: a[3] }, { scale: 1.6, duration: a[1] - a[0], ease: "none", immediateRender: false }, a[0]); });
         (function () { var s = sc(7.78, 10.15); s.style.background = INK;
           div(s, "Le chiffre à connaître", "left:0; right:0; top:520px; text-align:center; font-size:46px; font-weight:700; color:rgba(255,255,255,.75)");
           var n = div(s, "33×", "left:0; right:0; top:620px; text-align:center; font-size:300px; font-weight:800; letter-spacing:-.06em; line-height:1; color:#fff; filter:blur(34px); opacity:0");
