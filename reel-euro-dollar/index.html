@@ -124,37 +124,42 @@
           tl.fromTo(o, { x: 0 }, { x: v, duration: dur, ease: "power2.out", immediateRender: false, onUpdate: function () { vd.textContent = "+" + fr(o.x, dec) + " %"; vd.style.left = (Math.max(108, XV(o.x)) + 20) + "px"; } }, t);
           div(s, lab, "left:100px; top:" + (y - 56) + "px; font-size:36px; font-weight:700; color:" + INK); }
 
-        // ===== 1. Hook : l'euro sur 2 ans, de son pic au plus bas (0 → 3,85) =====
+        // ===== 1. Hook : la chute seule, puis dézoom sur 2 ans (0 → 3,85) =====
         (function () { var t0 = 0, t1 = 3.85, s = sc(t0, t1); bg(s);
           var B = EU, L = B.length - 1, PK = 0; B.forEach(function (r, i) { if (r[1] > B[PK][1]) PK = i; });
-          var lo = 1.01, hi = 1.22, PX = 100, PY = 640, PW = 760, PH = 600, X = function (i) { return PX + i / (L + 6) * PW; }, Y = function (v) { return PY + PH - (v - lo) / (hi - lo) * PH; };
+          var lo = 1.01, hi = 1.22, PX = 100, PY = 640, PW = 760, PH = 600, z = { v: 0, p: .12 };
+          function X(i) { var i0 = PK * (1 - z.v); return PX + (i - i0) / (L - i0 + 6) * PW; }
+          function Y(v) { return PY + PH - (v - lo) / (hi - lo) * PH; }
           euflag(s, 100, 300, 64); div(s, "Euro", "left:184px; top:302px; font-size:52px; font-weight:800; letter-spacing:-.04em; line-height:1.15");
-          var tk = div(s, "", "left:100px; top:390px; font-size:100px; font-weight:700; letter-spacing:-.055em; line-height:1; white-space:nowrap");
+          var tk = div(s, "", "left:100px; top:390px; font-size:100px; font-weight:700; letter-spacing:-.055em; line-height:1; white-space:nowrap; color:" + ROUGET);
           var bd = div(s, "Plus bas depuis près de 2 ans", "left:100px; top:510px; padding:4px 16px 8px; border-radius:6px; background:rgba(255,23,68,.1); color:" + ROUGET + "; font-size:40px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; opacity:0");
           var g = svg(s, 0, 0, 1080, 1920); g.setAttribute("data-layout-allow-overflow", ""); var defs = el(g, "defs", {}), gr = el(defs, "linearGradient", { id: "feu", x1: 0, y1: 0, x2: 0, y2: 1 });
           el(gr, "stop", { offset: 0, "stop-color": ROUGE, "stop-opacity": .22 }); el(gr, "stop", { offset: 1, "stop-color": ROUGE, "stop-opacity": 0 });
+          var cp = el(defs, "clipPath", { id: "ceu" }); el(cp, "rect", { x: PX - 10, y: 0, width: PW + 20, height: 1920 });
           [1.05, 1.10, 1.15, 1.20].forEach(function (v) { el(g, "line", { x1: PX, x2: PX + PW, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) + 8, "font-size": 24, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v, 2) + " $"); });
           el(g, "line", { x1: PX, x2: PX + PW, y1: PY + PH, y2: PY + PH, stroke: SOFT, "stroke-opacity": .5, "stroke-width": 2 });
-          [["2025-01-02", "2025"], ["2026-01-02", "2026"]].forEach(function (a) { el(g, "text", { x: X(idx(B, a[0])), y: PY + PH + 46, "font-size": 26, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, a[1]); });
-          function path(i0, i1) { var d = ""; for (var i = i0; i <= i1; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][1]).toFixed(1); return d; }
-          var cp = el(defs, "clipPath", { id: "ceu" }), cr = el(cp, "rect", { x: X(0) - 6, y: 0, width: 0, height: 1920 }), ta = .05, dd = 2.9;
-          el(g, "path", { d: path(PK, L) + "L" + X(L) + " " + (PY + PH) + "L" + X(PK) + " " + (PY + PH) + "Z", fill: "url(#feu)", "clip-path": "url(#ceu)" });
-          tl.fromTo(cr, { attr: { width: 0 } }, { attr: { width: X(L) - X(0) + 12 }, duration: dd, ease: "power1.in", immediateRender: false }, ta);
-          el(g, "path", { d: path(0, PK), fill: "none", stroke: GRIS, "stroke-width": 5, "stroke-linejoin": "round", "clip-path": "url(#ceu)" });
-          el(g, "path", { d: path(PK, L), fill: "none", stroke: ROUGE, "stroke-width": 5, "stroke-linejoin": "round", "clip-path": "url(#ceu)" });
-          var hd = el(g, "circle", { cx: X(0), cy: Y(B[0][1]), r: 9, fill: INK });
-          var o = { p: 0 }; tl.fromTo(o, { p: 0 }, { p: 1, duration: dd, ease: "power1.in", immediateRender: false, onUpdate: function () {
-            var f = L * o.p, i = Math.floor(f), v = B[i][1] + (B[Math.min(i + 1, L)][1] - B[i][1]) * (f - i);
-            hd.setAttribute("cx", X(f)); hd.setAttribute("cy", Y(v)); hd.setAttribute("fill", i >= PK ? ROUGE : INK); tk.textContent = "1 € = " + fr(v, 2) + " $"; tk.style.color = i >= PK ? ROUGET : INK; } }, ta);
-          tk.textContent = "1 € = " + fr(B[0][1], 2) + " $";
-          tl.set(hd, { opacity: 0 }, ta + dd); pop(el(g, "circle", { cx: X(L), cy: Y(B[L][1]), r: 12, fill: "#fff", stroke: ROUGE, "stroke-width": 5, opacity: 0 }), ta + dd);
-          rise(bd, ta + dd + .05, .3);
-          tl.fromTo(g, { scale: 1.03, transformOrigin: "50% 50%" }, { scale: 1, duration: t1 - t0, ease: "power1.out", immediateRender: false }, t0);
+          var gc = el(g, "g", { "clip-path": "url(#ceu)" });
+          var ar = el(gc, "path", { fill: "url(#feu)" }), pg = el(gc, "path", { fill: "none", stroke: GRIS, "stroke-width": 5, "stroke-linejoin": "round" }), pr = el(gc, "path", { fill: "none", stroke: ROUGE, "stroke-width": 5, "stroke-linejoin": "round" });
+          var hd = el(g, "circle", { r: 10, fill: ROUGE }), lbl = [["2025-01-02", "2025"], ["2026-01-02", "2026"], ["2026-07-01", "juil. 2026"]].map(function (a) { return [idx(B, a[0]), el(g, "text", { y: PY + PH + 46, "font-size": 26, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, a[1])]; });
+          var lowI = idx(B, "2025-03-05"), dl = el(g, "line", { stroke: ROUGE, "stroke-width": 2.5, "stroke-dasharray": "8 8", opacity: 0 });
+          function path(i0, i1) { var d = ""; for (var i = Math.max(0, i0); i <= i1; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][1]).toFixed(1); return d; }
+          function upd() { var e = Math.round(PK + (L - PK) * z.p); pg.setAttribute("d", path(Math.floor(PK * (1 - z.v)) - 1, PK)); pr.setAttribute("d", path(PK, e));
+            ar.setAttribute("d", path(PK, e) + "L" + X(e) + " " + (PY + PH) + "L" + X(PK) + " " + (PY + PH) + "Z");
+            hd.setAttribute("cx", X(e)); hd.setAttribute("cy", Y(B[e][1])); tk.textContent = "1 € = " + fr(B[e][1], 2) + " $";
+            lbl.forEach(function (l) { var x = X(l[0]); l[1].setAttribute("x", x); l[1].setAttribute("opacity", x < PX + 20 ? 0 : 1); });
+            dl.setAttribute("x1", X(lowI)); dl.setAttribute("x2", X(L)); dl.setAttribute("y1", Y(B[L][1])); dl.setAttribute("y2", Y(B[L][1])); }
+          upd(); onUp.push(upd);
+          tl.fromTo(z, { p: .12 }, { p: 1, duration: 1.55, ease: "power1.inOut", immediateRender: false }, 0);
+          tl.fromTo(z, { v: 0 }, { v: 1, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 1.6);
+          rise(bd, 1.75, .3);
+          tl.fromTo(dl, { opacity: 0 }, { opacity: .8, duration: .4, immediateRender: false }, 2.75);
           div(s, "EUR/USD · Clôtures quotidiennes · Source : Yahoo Finance", "top:1340px", "src"); })();
 
-        // ===== « un placement qui en profite directement » (3,85 → 6,68) =====
-        [[3.85, 5.25, "appli-1.jpg", "50% 30%"], [5.25, 6.68, "appli-2.jpg", "60% 28%"]].forEach(function (a) { var q = still(a[0], a[1], a[2]).firstChild;
-          tl.fromTo(q, { scale: 1.45, transformOrigin: a[3] }, { scale: 1.6, duration: a[1] - a[0], ease: "none", immediateRender: false }, a[0]); });
+        // ===== « un placement qui en profite directement » : courbe verte non nommée (3,85 → 6,68) =====
+        (function () { var R = window.SPE, L = R.length - 1, k = chart(3.85, 6.68, R, 5300, 7200, [5500, 6000, 6500, 7000], function (v) { return fr(v); }, [["2026-01-02", "janv."], ["2026-04-01", "avr."], ["2026-07-01", "juil."], ["2026-10-01", "oct."]]);
+          T(k.s, "Un placement…"); ST(k.s, "Sa valeur en euros, en 2026");
+          line(k.g, R, k.X, k.Y, 0, L, VERT, 6, 3.87, 2.2, "power1.inOut"); dot(k.g, k.X(L), k.Y(R[L][1]), VERT, 6.05);
+          var n = NUM(k.s, "", 3.9, VERTT); cnt(n, 0, 10, 3.95, 2.2, function (v) { return "+" + Math.round(v) + " %"; }); })();
 
         // ===== 3. 1,17 $ → 1,07 $ : −9 % (10,03 → 18,66) =====
         (function () { var R = sub(EU, "2025-12-31"), L = R.length - 1, k = chart(10.03, 18.66, R, 1.03, 1.22, [1.05, 1.10, 1.15, 1.20], usd2, [["2026-01-02", "janv."], ["2026-04-01", "avr."], ["2026-07-01", "juil."], ["2026-10-01", "oct."]]);
@@ -213,8 +218,8 @@
           source(s, "3 000 $ ÷ 1,1747 (31/12/2025) et ÷ 1,07 (16/12/2026)"); })();
 
         // ===== 7. Le pétrole (46,48 → 52,89) =====
-        still(46.48, 47.5, "petrole.jpg", "40% 50%");
-        still(47.5, 48.49, "prix.jpg", "50% 40%");
+        (function () { var q = still(46.48, 47.6, "tanker.jpg", "50% 50%").firstChild; tl.fromTo(q, { scale: 1.0 }, { scale: 1.12, duration: 1.12, ease: "none", immediateRender: false }, 46.48); })();
+        still(47.6, 48.49, "prix.jpg", "50% 40%");
         (function () { var s = white(48.49, 52.89), g = svg(s, 0, 0, 1080, 1920);
           T(s, "Le pétrole"); ST(s, "Le baril de Brent, en 2026");
           hbar(s, g, 720, 36.7, 60, INK, 48.9, 1, "Payé en dollars");
@@ -222,12 +227,11 @@
           source(s, "Brent 60,85 $ → 83,17 $ · en euros 51,8 € → 77,7 € · au 15/12/2026 · Source : Yahoo Finance"); })();
 
         // ===== 8. L'ETF S&P 500 en euros (52,89 → 62,41) =====
-        still(52.89, 54.0, "nyse.jpg", "50% 40%");
-        still(54.0, 55.2, "trader-00.jpg", "50% 40%");
-        (function () { var q = still(55.2, 56.9, "appli-1.jpg").firstChild; tl.fromTo(q, { scale: 1.5, transformOrigin: "50% 60%" }, { scale: 1.65, duration: 1.7, ease: "none", immediateRender: false }, 55.2); })();
-        (function () { var s = white(56.9, 62.41), g = svg(s, 0, 0, 1080, 1920);
+        still(52.89, 54.25, "nyse.jpg", "50% 40%");
+        still(54.25, 55.6, "trader-00.jpg", "50% 40%");
+        (function () { var s = white(55.6, 62.41), g = svg(s, 0, 0, 1080, 1920);
           T(s, "S&P 500 en 2026"); ST(s, "Les 500 plus grandes entreprises américaines");
-          hbar(s, g, 720, .7, 14, GRIS, 57.0, 2.3, "En dollars");
+          hbar(s, g, 720, .7, 14, GRIS, 55.7, 3.6, "En dollars");
           hbar(s, g, 980, 10.6, 14, VERT, 61.45, .9, "En euros");
           source(s, "^GSPC hors dividendes, du 31/12/2025 au 15/12/2026 · Source : Yahoo Finance"); })();
 
@@ -247,9 +251,9 @@
         (function () { var s = sc(70.64, 999); s.style.background = INK;
           div(s, "", "left:-160px; top:200px; width:1400px; height:1100px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.45) 0%, rgba(11,31,68,0) 70%)");
           rise(div(s, "Notre partenaire", "left:0; right:0; top:560px; text-align:center; font-size:46px; font-weight:700; color:rgba(255,255,255,.75)"), 70.66, .3);
-          pop(div(s, "XTB", "left:0; right:0; top:640px; text-align:center; font-size:230px; font-weight:800; letter-spacing:-.04em; line-height:1; color:#fff; opacity:0"), 70.7);
-          var c = div(s, "0 % de commission", "left:0; right:0; top:920px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; color:#7ff0d4; opacity:0"); rise(c, 72.2, .35);
-          rise(div(s, "Lien en bio", "left:390px; width:300px; top:1060px; text-align:center; padding:14px 0 18px; border-radius:14px; background:#fff; font-size:40px; font-weight:800; color:" + INK + "; opacity:0"), 75.6, .3);
+          pop(div(s, "<img src='assets/img/xtb-logo.png' style='width:600px; display:block; margin:auto'>", "left:0; right:0; top:660px; opacity:0"), 70.7);
+          var c = div(s, "0 % de commission", "left:0; right:0; top:960px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.04em; color:#7ff0d4; opacity:0"); rise(c, 72.2, .35);
+          rise(div(s, "Lien en bio", "left:390px; width:300px; top:1090px; text-align:center; padding:14px 0 18px; border-radius:14px; background:#fff; font-size:40px; font-weight:800; color:" + INK + "; opacity:0"), 75.6, .3);
           div(s, "Collaboration commerciale avec XTB. Ceci n'est pas un conseil en investissement. 0 % de commission dans la limite de 100 000 € investis par mois. Des frais de conversion de 0,5 % peuvent s'appliquer.", "left:100px; right:100px; top:1580px; font-size:28px; line-height:1.3; color:rgba(255,255,255,.8)", "src"); })();
 
         // ===== 2. Générique « épisode 23 » (6,68 → 10,03) =====
