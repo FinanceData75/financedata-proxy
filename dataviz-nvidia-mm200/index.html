@@ -21,10 +21,16 @@
   var R = window.NV.filter(function (r) { return r[0] >= "2018-01-01"; }), N = R.length - 1, NS = "http://www.w3.org/2000/svg";
   function el(p, n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
   function ix(d) { for (var i = 0; i < R.length; i++) if (R[i][0] >= d) return i; return N; }
+  // en-tête : logo, nom de l'action, sous-titre (comme dans les reels)
+  var CARD = document.getElementById("card");
+  function div(html, css) { var d = document.createElement("div"); d.style.cssText = "position:absolute;" + css; d.innerHTML = html; CARD.appendChild(d); return d; }
+  div("<img src='assets/nvidia-logo.svg' style='height:44px; display:block'>", "left:80px; top:96px");
+  div("Nvidia", "left:80px; top:170px; font-family:Display, Arial, sans-serif; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
+  div("et sa moyenne des 200 dernières semaines", "left:80px; top:282px; font-family:Display, Arial, sans-serif; font-size:36px; font-weight:500; color:#6b7280");
   var S = el(document.getElementById("card"), "svg", { width: W, height: H }), g = el(S, "g", {});
 
   // échelle log, graphique sur toute la hauteur
-  var L = 80, Rt = 1000, T = 140, B = 1180, lo = 1.25, hi = 320, la = Math.log(lo), lh = Math.log(hi);
+  var L = 80, Rt = 1000, T = 400, B = 1180, lo = 1.25, hi = 320, la = Math.log(lo), lh = Math.log(hi);
   var X = function (i) { return L + i / (N + 4) * (Rt - L); }, Y = function (v) { return B - (Math.log(v) - la) / (lh - la) * (B - T); };
   [10, 100].forEach(function (v) {
     el(g, "line", { x1: L, x2: Rt, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 });
@@ -34,7 +40,7 @@
 
   function pp(k) { var d = ""; R.forEach(function (r, i) { if (r[k]) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[k]).toFixed(1); }); return d; }
   el(g, "path", { d: pp(2), fill: "none", stroke: OR2, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" });
-  el(g, "path", { d: pp(1), fill: "none", stroke: INK, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el(g, "path", { d: pp(1), fill: "none", stroke: "#b9bfc9", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" });
   var iL = ix("2020-10-01");
   el(g, "text", { x: X(iL), y: Y(R[iL][2]) + 62, "font-size": 32, fill: ORT, "font-weight": 700 }, "moyenne 200 semaines");
 
