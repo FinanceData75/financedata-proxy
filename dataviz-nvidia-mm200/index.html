@@ -7,7 +7,7 @@
   @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: #fff; }
-  #card { position: relative; overflow: hidden; background: #fff; width: 1080px; height: 1350px; }
+  #card { position: relative; overflow: hidden; background: #fff; }
   svg text { font-family: "Display", Arial, sans-serif; }
 </style>
 </head>
@@ -17,57 +17,61 @@
 <script>
   // Format Instagram / Facebook : 1080×1350 (4:5). Seuls restent le cours, la moyenne 200 semaines,
   // les rebonds entourés en vert et le point actuel entouré en rouge.
-  var W = 1080, H = 1350, INK = "#0b1f44", SOFT = "#9aa1ad", VERT = "#02BB92", ROUGE = "#ff1744", OR2 = "#ffab00", ORT = "#c47c00";
+  // ?f=x → format Twitter 1200×675 (16:9) ; sinon Instagram / Facebook 1080×1350
+  var Q = new URLSearchParams(location.search), XF = Q.get("f") === "x";
+  var P = XF ? { W: 1200, H: 675, m: 60, logo: 26, logoT: 44, ttl: 62, ttlT: 86, sub: 24, subT: 160, T: 250, B: 590, tick: 18, yr: 30, mmW: 5, pW: 3, mmF: 22, mmDy: 40, ring: 24, ringW: 4.5, segW: 4.5, tag: 40, up: 82, down: 62, src: 14, srcT: 640, qh: 38 }
+             : { W: 1080, H: 1350, m: 80, logo: 44, logoT: 96, ttl: 96, ttlT: 170, sub: 36, subT: 282, T: 400, B: 1180, tick: 26, yr: 48, mmW: 8, pW: 4, mmF: 32, mmDy: 62, ring: 38, ringW: 6, segW: 6, tag: 56, up: 120, down: 100, src: 20, srcT: 1284, qh: 52 };
+  var W = P.W, H = P.H, INK = "#0b1f44", SOFT = "#9aa1ad", VERT = "#02BB92", ROUGE = "#ff1744", OR2 = "#ffab00", ORT = "#c47c00";
   var R = window.NV.filter(function (r) { return r[0] >= "2018-01-01"; }), N = R.length - 1, NS = "http://www.w3.org/2000/svg";
   function el(p, n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
   function ix(d) { for (var i = 0; i < R.length; i++) if (R[i][0] >= d) return i; return N; }
   // en-tête : logo, nom de l'action, sous-titre (comme dans les reels)
-  var CARD = document.getElementById("card");
+  var CARD = document.getElementById("card"); CARD.style.width = W + "px"; CARD.style.height = H + "px";
   function div(html, css) { var d = document.createElement("div"); d.style.cssText = "position:absolute;" + css; d.innerHTML = html; CARD.appendChild(d); return d; }
-  div("<img src='assets/nvidia-logo.svg' style='height:44px; display:block'>", "left:80px; top:96px");
-  div("Nvidia", "left:80px; top:170px; font-family:Display, Arial, sans-serif; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
+  div("<img src='assets/nvidia-logo.svg' style='height:" + P.logo + "px; display:block'>", "left:" + P.m + "px; top:" + P.logoT + "px");
+  div("Nvidia", "left:" + P.m + "px; top:" + P.ttlT + "px; font-family:Display, Arial, sans-serif; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
   // le prix sur la même ligne que le nom, même couleur
-  if (new URLSearchParams(location.search).get("a")) div("119 $", "right:80px; top:170px; font-family:Display, Arial, sans-serif; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
-  div("et sa moyenne des 200 dernières semaines", "left:80px; top:282px; font-family:Display, Arial, sans-serif; font-size:36px; font-weight:500; color:#6b7280");
+  if (new URLSearchParams(location.search).get("a")) div("119 $", "right:" + P.m + "px; top:" + P.ttlT + "px; font-family:Display, Arial, sans-serif; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
+  div("et sa moyenne des 200 dernières semaines", "left:" + P.m + "px; top:" + P.subT + "px; font-family:Display, Arial, sans-serif; font-size:" + P.sub + "px; font-weight:500; color:#6b7280");
   var S = el(document.getElementById("card"), "svg", { width: W, height: H }), g = el(S, "g", {});
 
   // échelle log, graphique sur toute la hauteur
-  var L = 80, Rt = 1000, T = 400, B = 1180, lo = 1.25, hi = 320, la = Math.log(lo), lh = Math.log(hi);
+  var L = P.m, Rt = W - P.m, T = P.T, B = P.B, lo = 1.25, hi = 320, la = Math.log(lo), lh = Math.log(hi);
   var X = function (i) { return L + i / (N + 4) * (Rt - L); }, Y = function (v) { return B - (Math.log(v) - la) / (lh - la) * (B - T); };
   [10, 100].forEach(function (v) {
     el(g, "line", { x1: L, x2: Rt, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 });
-    el(g, "text", { x: L, y: Y(v) - 12, "font-size": 26, fill: SOFT, "font-weight": 600 }, v + " $"); });
+    el(g, "text", { x: L, y: Y(v) - (XF ? 8 : 12), "font-size": P.tick, fill: SOFT, "font-weight": 600 }, v + " $"); });
   el(g, "line", { x1: L, x2: Rt, y1: B, y2: B, stroke: INK, "stroke-width": 2.5 });
-  [2018, 2020, 2022, 2024, 2026].forEach(function (y) { el(g, "text", { x: X(ix(y + "-01-01")), y: B + 48, "font-size": 26, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, y); });
+  [2018, 2020, 2022, 2024, 2026].forEach(function (y) { el(g, "text", { x: X(ix(y + "-01-01")), y: B + P.yr, "font-size": P.tick, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, y); });
 
   function pp(k) { var d = ""; R.forEach(function (r, i) { if (r[k]) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[k]).toFixed(1); }); return d; }
-  el(g, "path", { d: pp(2), fill: "none", stroke: OR2, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" });
-  el(g, "path", { d: pp(1), fill: "none", stroke: "#b9bfc9", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el(g, "path", { d: pp(2), fill: "none", stroke: OR2, "stroke-width": P.mmW, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el(g, "path", { d: pp(1), fill: "none", stroke: "#b9bfc9", "stroke-width": P.pW, "stroke-linejoin": "round", "stroke-linecap": "round" });
   var iL = ix("2020-10-01");
-  el(g, "text", { x: X(iL), y: Y(R[iL][2]) + 62, "font-size": 32, fill: ORT, "font-weight": 700 }, "moyenne 200 semaines");
+  el(g, "text", { x: X(iL), y: Y(R[iL][2]) + P.mmDy, "font-size": P.mmF, fill: ORT, "font-weight": 700 }, "moyenne 200 semaines");
 
   // les retours sur la ligne entourés en vert, le dernier en rouge
-  function ring(i, col) { el(g, "circle", { cx: X(i), cy: Y(R[i][1]), r: 38, fill: "none", stroke: col, "stroke-width": 6 }); }
+  function ring(i, col) { el(g, "circle", { cx: X(i), cy: Y(R[i][1]), r: P.ring, fill: "none", stroke: col, "stroke-width": P.ringW }); }
   ring(ix("2019-05-25"), VERT); ring(ix("2022-10-08"), VERT); ring(N, ROUGE);
 
   // ----- version annotée (?a=1) : comme dans les vidéos -----
   if (new URLSearchParams(location.search).get("a")) {
     // la hausse qui suit chaque rebond, en vert
     function seg(a, b, col) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(R[i][1]).toFixed(1);
-      el(g, "path", { d: d, fill: "none", stroke: col, "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" }); }
+      el(g, "path", { d: d, fill: "none", stroke: col, "stroke-width": P.segW, "stroke-linejoin": "round", "stroke-linecap": "round" }); }
     var a1 = ix("2019-05-25"), b1 = ix("2021-11-13"), a2 = ix("2022-09-10"), b2 = ix("2024-11-02");
     seg(a1, b1, VERT); seg(a2, b2, VERT);
     // étiquettes minimales : seulement le chiffre, sans trait ni précision
-    function tag(x, y, txt, col, align) { div(txt, "left:" + (align === "right" ? x - 400 : x) + "px; width:400px; text-align:" + (align || "left") + "; top:" + y + "px; font-family:Display, Arial, sans-serif; font-size:56px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col); }
+    function tag(x, y, txt, col, align) { div(txt, "left:" + (align === "right" ? x - 400 : x) + "px; width:400px; text-align:" + (align || "left") + "; top:" + y + "px; font-family:Display, Arial, sans-serif; font-size:" + P.tag + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col); }
     // trait fin vertical qui relie le chiffre au graphique, comme dans les vidéos
     function link(i, yLabel, y0, col) { var x = X(i);
       el(g, "line", { x1: x, x2: x, y1: y0, y2: yLabel, stroke: col, "stroke-width": 2, "stroke-opacity": .7 }); }
-    var y1 = Y(R[b1][1]) - 120, y2 = Y(R[b2][1]) - 120, y3 = Y(R[N][1]) + 100;
+    var y1 = Y(R[b1][1]) - P.up, y2 = Y(R[b2][1]) - P.up, y3 = Y(R[N][1]) + P.down;
     tag(X(b1) - 16, y1, "×9,7", "#00a37f", "right"); link(b1, y1 + 6, Y(R[b1][1]) - 12, "#00a37f");
     tag(X(b2) - 16, y2, "×11", "#00a37f", "right"); link(b2, y2 + 6, Y(R[b2][1]) - 12, "#00a37f");
-    tag(X(N) - 16, y3, "?", ROUGE, "right"); link(N, y3 + 52, Y(R[N][1]) + 40, ROUGE);
+    tag(X(N) - 16, y3, "?", ROUGE, "right"); link(N, y3 + P.qh, Y(R[N][1]) + P.ring + 2, ROUGE);
     div("Échelle log · Cours hebdomadaires ajustés des divisions, au 15/12/2026 · Source : Yahoo Finance",
-      "left:80px; top:1284px; font-family:Display, Arial, sans-serif; font-size:20px; font-weight:500; color:#c4c9d1");
+      "left:" + P.m + "px; top:" + P.srcT + "px; font-family:Display, Arial, sans-serif; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
   }
 </script>
 </body>
