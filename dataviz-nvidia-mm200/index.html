@@ -20,7 +20,9 @@
   // ?f=x → format Twitter 1200×675 (16:9) ; sinon Instagram / Facebook 1080×1350
   var Q = new URLSearchParams(location.search), XF = Q.get("f") === "x";
   var SQ = Q.get("f") === "c";   // ?f=c → carré 800×800
-  var P = SQ ? { W: 800, H: 800, m: 52, logo: 28, logoT: 48, ttl: 64, ttlT: 94, sub: 24, subT: 170, T: 270, B: 690, tick: 17, yr: 30, mmW: 5.5, pW: 3, mmF: 21, mmDy: 42, ring: 25, ringW: 4.5, segW: 4.5, tag: 38, up: 80, down: 66, src: 13, srcT: 744, qh: 36 }
+  var Q43 = Q.get("f") === "q";  // ?f=q → 4:3, 1600×1200 (format des captures de graphiques sur X)
+  var P = Q43 ? { W: 1600, H: 1200, m: 90, logo: 40, logoT: 70, ttl: 92, ttlT: 134, sub: 34, subT: 244, T: 370, B: 1040, tick: 24, yr: 44, mmW: 7.5, pW: 4, mmF: 30, mmDy: 56, ring: 34, ringW: 6, segW: 6, tag: 54, up: 110, down: 92, src: 19, srcT: 1124, qh: 50 }
+        : SQ ? { W: 800, H: 800, m: 52, logo: 28, logoT: 48, ttl: 64, ttlT: 94, sub: 24, subT: 170, T: 270, B: 690, tick: 17, yr: 30, mmW: 5.5, pW: 3, mmF: 21, mmDy: 42, ring: 25, ringW: 4.5, segW: 4.5, tag: 38, up: 80, down: 66, src: 13, srcT: 744, qh: 36 }
         : XF ? { W: 1200, H: 675, m: 60, logo: 26, logoT: 44, ttl: 62, ttlT: 86, sub: 24, subT: 160, T: 250, B: 590, tick: 18, yr: 30, mmW: 5, pW: 3, mmF: 22, mmDy: 40, ring: 24, ringW: 4.5, segW: 4.5, tag: 40, up: 82, down: 62, src: 14, srcT: 640, qh: 38 }
              : { W: 1080, H: 1350, m: 80, logo: 44, logoT: 96, ttl: 96, ttlT: 170, sub: 36, subT: 282, T: 400, B: 1180, tick: 26, yr: 48, mmW: 8, pW: 4, mmF: 32, mmDy: 62, ring: 38, ringW: 6, segW: 6, tag: 56, up: 120, down: 100, src: 20, srcT: 1284, qh: 52 };
   var W = P.W, H = P.H, INK = "#0b1f44", SOFT = "#9aa1ad", VERT = "#02BB92", ROUGE = "#ff1744", OR2 = "#ffab00", ORT = "#c47c00";
