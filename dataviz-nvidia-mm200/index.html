@@ -57,9 +57,13 @@
     seg(a1, b1, VERT); seg(a2, b2, VERT);
     // étiquettes minimales : seulement le chiffre, sans trait ni précision
     function tag(x, y, txt, col, align) { div(txt, "left:" + (align === "right" ? x - 400 : x) + "px; width:400px; text-align:" + (align || "left") + "; top:" + y + "px; font-family:Display, Arial, sans-serif; font-size:56px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col); }
-    tag(X(b1) - 14, Y(R[b1][1]) - 74, "×9,7", "#00a37f", "right");
-    tag(X(b2) - 14, Y(R[b2][1]) - 74, "×11", "#00a37f", "right");
-    tag(Rt, Y(R[N][1]) + 54, "119 $", ROUGE, "right");
+    // trait fin vertical qui relie le chiffre au graphique, comme dans les vidéos
+    function link(i, yLabel, y0, col) { var x = X(i);
+      el(g, "line", { x1: x, x2: x, y1: y0, y2: yLabel, stroke: col, "stroke-width": 2, "stroke-opacity": .7 }); }
+    var y1 = Y(R[b1][1]) - 120, y2 = Y(R[b2][1]) - 120, y3 = Y(R[N][1]) + 100;
+    tag(X(b1) - 16, y1, "×9,7", "#00a37f", "right"); link(b1, y1 + 6, Y(R[b1][1]) - 12, "#00a37f");
+    tag(X(b2) - 16, y2, "×11", "#00a37f", "right"); link(b2, y2 + 6, Y(R[b2][1]) - 12, "#00a37f");
+    tag(X(N) - 16, y3, "119 $", ROUGE, "right"); link(N, y3 + 52, Y(R[N][1]) + 40, ROUGE);
     div("Échelle log · Cours hebdomadaires ajustés des divisions, au 15/12/2026 · Source : Yahoo Finance",
       "left:80px; top:1284px; font-family:Display, Arial, sans-serif; font-size:20px; font-weight:500; color:#c4c9d1");
   }
