@@ -47,6 +47,25 @@
   // les retours sur la ligne entourés en vert, le dernier en rouge
   function ring(i, col) { el(g, "circle", { cx: X(i), cy: Y(R[i][1]), r: 38, fill: "none", stroke: col, "stroke-width": 6 }); }
   ring(ix("2019-05-25"), VERT); ring(ix("2022-10-08"), VERT); ring(N, ROUGE);
+
+  // ----- version annotée (?a=1) : comme dans les vidéos -----
+  if (new URLSearchParams(location.search).get("a")) {
+    // la hausse qui suit chaque rebond, en vert
+    function seg(a, b, col) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(R[i][1]).toFixed(1);
+      el(g, "path", { d: d, fill: "none", stroke: col, "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" }); }
+    var a1 = ix("2019-05-25"), b1 = ix("2021-11-13"), a2 = ix("2022-09-10"), b2 = ix("2024-11-02");
+    seg(a1, b1, VERT); seg(a2, b2, VERT);
+    // notes façon FT : trait vertical fin, chiffre en gras, précision en gris
+    function note(i, y, num, sub, col, from) { var x = X(i), yp = from != null ? from : Y(R[i][1]) - 16;
+      el(g, "line", { x1: x, x2: x, y1: yp, y2: y < yp ? y + 92 : y - 8, stroke: col, "stroke-width": 2, "stroke-opacity": .7 });
+      div("<div style='font-size:58px; font-weight:800; letter-spacing:-.04em; color:" + col + "'>" + num + "</div><div style='font-size:28px; font-weight:600; color:#6b7280'>" + sub + "</div>",
+        "left:" + (x - 616) + "px; width:600px; text-align:right; top:" + y + "px; line-height:1.08; white-space:nowrap; font-family:Display, Arial, sans-serif"); }
+    note(b1, Y(R[b1][1]) - 130, "×9,7", "mai 2019 → nov. 2021", "#00a37f");
+    note(b2, 372, "×11", "sept. 2022 → nov. 2024", "#00a37f");
+    note(N, 720, "119 $", "6 % sous la ligne", ROUGE, Y(R[N][1]) + 40);
+    div("Échelle log · Cours hebdomadaires ajustés des divisions, au 15/12/2026 · Source : Yahoo Finance",
+      "left:80px; top:1284px; font-family:Display, Arial, sans-serif; font-size:20px; font-weight:500; color:#c4c9d1");
+  }
 </script>
 </body>
 </html>
