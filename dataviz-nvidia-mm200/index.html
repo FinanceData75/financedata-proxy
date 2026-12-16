@@ -26,6 +26,8 @@
   function div(html, css) { var d = document.createElement("div"); d.style.cssText = "position:absolute;" + css; d.innerHTML = html; CARD.appendChild(d); return d; }
   div("<img src='assets/nvidia-logo.svg' style='height:44px; display:block'>", "left:80px; top:96px");
   div("Nvidia", "left:80px; top:170px; font-family:Display, Arial, sans-serif; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
+  // le prix sur la même ligne que le nom, même couleur
+  if (new URLSearchParams(location.search).get("a")) div("119 $", "right:80px; top:170px; font-family:Display, Arial, sans-serif; font-size:96px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + INK);
   div("et sa moyenne des 200 dernières semaines", "left:80px; top:282px; font-family:Display, Arial, sans-serif; font-size:36px; font-weight:500; color:#6b7280");
   var S = el(document.getElementById("card"), "svg", { width: W, height: H }), g = el(S, "g", {});
 
@@ -63,7 +65,7 @@
     var y1 = Y(R[b1][1]) - 120, y2 = Y(R[b2][1]) - 120, y3 = Y(R[N][1]) + 100;
     tag(X(b1) - 16, y1, "×9,7", "#00a37f", "right"); link(b1, y1 + 6, Y(R[b1][1]) - 12, "#00a37f");
     tag(X(b2) - 16, y2, "×11", "#00a37f", "right"); link(b2, y2 + 6, Y(R[b2][1]) - 12, "#00a37f");
-    tag(X(N) - 16, y3, "119 $", ROUGE, "right"); link(N, y3 + 52, Y(R[N][1]) + 40, ROUGE);
+    tag(X(N) - 16, y3, "?", ROUGE, "right"); link(N, y3 + 52, Y(R[N][1]) + 40, ROUGE);
     div("Échelle log · Cours hebdomadaires ajustés des divisions, au 15/12/2026 · Source : Yahoo Finance",
       "left:80px; top:1284px; font-family:Display, Arial, sans-serif; font-size:20px; font-weight:500; color:#c4c9d1");
   }
