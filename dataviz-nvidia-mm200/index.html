@@ -19,7 +19,9 @@
   // les rebonds entourés en vert et le point actuel entouré en rouge.
   // ?f=x → format Twitter 1200×675 (16:9) ; sinon Instagram / Facebook 1080×1350
   var Q = new URLSearchParams(location.search), XF = Q.get("f") === "x";
-  var P = XF ? { W: 1200, H: 675, m: 60, logo: 26, logoT: 44, ttl: 62, ttlT: 86, sub: 24, subT: 160, T: 250, B: 590, tick: 18, yr: 30, mmW: 5, pW: 3, mmF: 22, mmDy: 40, ring: 24, ringW: 4.5, segW: 4.5, tag: 40, up: 82, down: 62, src: 14, srcT: 640, qh: 38 }
+  var SQ = Q.get("f") === "c";   // ?f=c → carré 800×800
+  var P = SQ ? { W: 800, H: 800, m: 52, logo: 28, logoT: 48, ttl: 64, ttlT: 94, sub: 24, subT: 170, T: 270, B: 690, tick: 17, yr: 30, mmW: 5.5, pW: 3, mmF: 21, mmDy: 42, ring: 25, ringW: 4.5, segW: 4.5, tag: 38, up: 80, down: 66, src: 13, srcT: 744, qh: 36 }
+        : XF ? { W: 1200, H: 675, m: 60, logo: 26, logoT: 44, ttl: 62, ttlT: 86, sub: 24, subT: 160, T: 250, B: 590, tick: 18, yr: 30, mmW: 5, pW: 3, mmF: 22, mmDy: 40, ring: 24, ringW: 4.5, segW: 4.5, tag: 40, up: 82, down: 62, src: 14, srcT: 640, qh: 38 }
              : { W: 1080, H: 1350, m: 80, logo: 44, logoT: 96, ttl: 96, ttlT: 170, sub: 36, subT: 282, T: 400, B: 1180, tick: 26, yr: 48, mmW: 8, pW: 4, mmF: 32, mmDy: 62, ring: 38, ringW: 6, segW: 6, tag: 56, up: 120, down: 100, src: 20, srcT: 1284, qh: 52 };
   var W = P.W, H = P.H, INK = "#0b1f44", SOFT = "#9aa1ad", VERT = "#02BB92", ROUGE = "#ff1744", OR2 = "#ffab00", ORT = "#c47c00";
   var R = window.NV.filter(function (r) { return r[0] >= "2018-01-01"; }), N = R.length - 1, NS = "http://www.w3.org/2000/svg";
@@ -40,7 +42,7 @@
   var X = function (i) { return L + i / (N + 4) * (Rt - L); }, Y = function (v) { return B - (Math.log(v) - la) / (lh - la) * (B - T); };
   [10, 100].forEach(function (v) {
     el(g, "line", { x1: L, x2: Rt, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 });
-    el(g, "text", { x: L, y: Y(v) - (XF ? 8 : 12), "font-size": P.tick, fill: SOFT, "font-weight": 600 }, v + " $"); });
+    el(g, "text", { x: L, y: Y(v) - (XF || SQ ? 8 : 12), "font-size": P.tick, fill: SOFT, "font-weight": 600 }, v + " $"); });
   el(g, "line", { x1: L, x2: Rt, y1: B, y2: B, stroke: INK, "stroke-width": 2.5 });
   [2018, 2020, 2022, 2024, 2026].forEach(function (y) { el(g, "text", { x: X(ix(y + "-01-01")), y: B + P.yr, "font-size": P.tick, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, y); });
 
