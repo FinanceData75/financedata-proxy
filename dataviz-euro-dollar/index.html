@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<script src="assets/data.js"></script>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script>
+  // L'euro en dollars depuis 2025 · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram) ; ?a=1 → annotations
+  var Q = new URLSearchParams(location.search), A = Q.get("a") === "1", Q43 = Q.get("f") === "q";
+  var P = Q43 ? { W: 1600, H: 1200, m: 90, fl: 64, flT: 72, ttl: 92, ttlT: 134, sub: 34, subT: 244, T: 360, B: 1040, tick: 24, yr: 30, pW: 5, ring: 26, tag: 58, src: 19, srcT: 1124 }
+              : { W: 1080, H: 1350, m: 80, fl: 58, flT: 56, ttl: 84, ttlT: 134, sub: 32, subT: 236, T: 380, B: 1180, tick: 24, yr: 28, pW: 4.5, ring: 24, tag: 54, src: 18, srcT: 1290 };
+  var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
+  var INK = "#0b1f44", SOFT = "#6b7280", GR = "#b9bfc9", RED = "#ff1744", REDT = "#d50f35";
+  function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
+  function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
+  function fr(v, d) { return v.toFixed(d).replace(".", ","); }
+  var B = window.EU, L = B.length - 1, PK = 0; B.forEach(function (r, i) { if (r[1] > B[PK][1]) PK = i; });
+  var m = P.m, R = P.W - m - 70, lo = 1.00, hi = 1.23;
+  function X(i) { return m + i / L * (R - m); } function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
+  // en-tête : drapeau, « Euro » et le prix sur la même ligne
+  var fl = el(document.createElementNS(NS, "svg"), "g", {}).ownerSVGElement || null;
+  var hs = document.createElementNS(NS, "svg"); hs.setAttribute("width", P.fl); hs.setAttribute("height", P.fl); hs.setAttribute("style", "position:absolute; left:" + m + "px; top:" + P.flT + "px"); card.appendChild(hs);
+  el(hs, "circle", { cx: P.fl / 2, cy: P.fl / 2, r: P.fl / 2, fill: "#003399" });
+  for (var i = 0; i < 12; i++) { var a = i / 12 * 2 * Math.PI; el(hs, "circle", { cx: P.fl / 2 + Math.cos(a) * P.fl * .3, cy: P.fl / 2 + Math.sin(a) * P.fl * .3, r: P.fl * .045, fill: "#ffcc00" }); }
+  div("Euro" + (A ? "<span style='margin-left:" + (P.ttl * .35) + "px'>1,07 $</span>" : ""), "left:" + m + "px; top:" + P.ttlT + "px; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.045em; line-height:1.05; white-space:nowrap");
+  div("Ce que vaut 1 euro en dollars", "left:" + m + "px; top:" + P.subT + "px; font-size:" + P.sub + "px; font-weight:500; color:" + SOFT);
+  var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
+  [1.05, 1.10, 1.15, 1.20].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
+    el(g, "text", { x: P.W - m, y: Y(v) + P.tick * .35, "font-size": P.tick, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "end" }, fr(v, 2) + " $"); });
+  el(g, "line", { x1: m, x2: R, y1: P.B, y2: P.B, stroke: INK, "stroke-width": 2 });
+  [["2025-01-02", "2025"], ["2026-01-02", "2026"]].forEach(function (a) { var k = B.findIndex(function (r) { return r[0] >= a[0]; });
+    el(g, "text", { x: X(k), y: P.B + P.yr * 1.6, "font-size": P.yr, fill: SOFT, "font-weight": 600, "text-anchor": k ? "middle" : "start" }, a[1]); });
+  function path(a, b) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][1]).toFixed(1); return d; }
+  el(g, "path", { d: path(0, L), fill: "none", stroke: GR, "stroke-width": P.pW, "stroke-linejoin": "round" });
+  if (A) {
+    // la chute depuis le pic, en rouge
+    el(g, "path", { d: path(PK, L), fill: "none", stroke: RED, "stroke-width": P.pW + 1.5, "stroke-linejoin": "round" });
+    // le même niveau, la dernière fois : mars 2025
+    var lw = B.findIndex(function (r) { return r[0] >= "2025-03-05"; });
+    el(g, "line", { x1: X(lw), x2: X(L), y1: Y(B[L][1]), y2: Y(B[L][1]), stroke: RED, "stroke-width": 2.5, "stroke-dasharray": "9 9", "stroke-opacity": .8 });
+    el(g, "circle", { cx: X(L), cy: Y(B[L][1]), r: P.ring, fill: "none", stroke: RED, "stroke-width": 5 });
+    // « −11 % » relié au milieu de la chute
+    var mid = Math.round((PK + L) / 2), ty = Y(1.205);
+    el(g, "line", { x1: X(mid), x2: X(mid), y1: Y(B[mid][1]) - 18, y2: ty + 14, stroke: REDT, "stroke-width": 2, "stroke-opacity": .7 });
+    el(g, "text", { x: X(mid) + 14, y: ty, "font-size": P.tag, fill: REDT, "font-weight": 800, "letter-spacing": "-0.03em" }, "−11 %");
+  }
+  div("EUR/USD · Clôtures quotidiennes, au 16/12/2026 · Source : Yahoo Finance", "left:" + m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
+</script></body></html>
