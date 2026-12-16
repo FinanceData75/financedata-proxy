@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nvidia et sa moyenne 200 semaines</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; font-family: "Display", "Helvetica Neue", Arial, sans-serif; color: #0b1f44; }
+  #card { position: relative; overflow: hidden; background: #fff; }
+  svg text { font-family: "Display", Arial, sans-serif; }
+  .a { position: absolute; }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="assets/data.js"></script>
+<script>
+  // Même DA que les reels : fond blanc, titre en gras, cours grisé, la ligne orange,
+  // seuls les rebonds (en vert) et aujourd'hui (en rouge) ressortent.
+  // ?f=wide → 1600×900 (Twitter, Facebook) · ?f=tall → 1080×1350
+  var F = new URLSearchParams(location.search).get("f") || "wide", TALL = F === "tall";
+  var W = TALL ? 1080 : 1600, H = TALL ? 1350 : 900;
+  var INK = "#0b1f44", SOFT = "#6b7280", GRIS = "#cdd2da", SRC = "#c4c9d1", VERT = "#02BB92", ROUGE = "#ff1744", OR2 = "#ffab00", ORT = "#c47c00";
+  var C = document.getElementById("card"); C.style.width = W + "px"; C.style.height = H + "px";
+  var R = window.NV.filter(function (r) { return r[0] >= "2016-01-01"; }), N = R.length - 1, NS = "http://www.w3.org/2000/svg";
+  function div(txt, css) { var d = document.createElement("div"); d.className = "a"; d.style.cssText = css; d.innerHTML = txt; C.appendChild(d); return d; }
+  function el(p, n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+  function ix(d) { for (var i = 0; i < R.length; i++) if (R[i][0] >= d) return i; return N; }
+
+  // ----- mise en page -----
+  var M = TALL ? { l: 80, r: 1000, t: 300, b: 1100, title: 96, ttop: 100, sub: 32, tick: 28, year: 28, src: 1180, num: 64, sub2: 28 }
+               : { l: 90, r: 1510, t: 250, b: 770, title: 84, ttop: 72, sub: 32, tick: 26, year: 26, src: 828, num: 56, sub2: 26 };
+  var ttl = div("Nvidia", "left:" + M.l + "px; top:" + M.ttop + "px; font-size:" + M.title + "px; font-weight:800; letter-spacing:-.045em; line-height:1");
+  div("et sa moyenne des 200 dernières semaines", "left:" + M.l + "px; top:" + (M.ttop + M.title + 14) + "px; font-size:" + M.sub + "px; font-weight:500; color:" + SOFT);
+  // le chiffre du jour, en haut à droite (comme le NUM des reels)
+  div("119 $", "right:" + (W - M.r) + "px; top:" + (M.ttop + 6) + "px; font-size:" + Math.round(M.title * .92) + "px; font-weight:800; letter-spacing:-.045em; line-height:1; color:" + ROUGE);
+  div(TALL ? "15 déc. 2026" : "au 15 décembre 2026", "right:" + (W - M.r) + "px; top:" + (M.ttop + M.title + 14) + "px; font-size:" + M.sub + "px; font-weight:500; color:" + SOFT);
+
+  // ----- échelle log -----
+  var lo = 0.35, hi = TALL ? 600 : 900, la = Math.log(lo), lh = Math.log(hi), PW = (M.r - M.l);
+  var X = function (i) { return M.l + i / (N + 6) * PW; }, Y = function (v) { return M.b - (Math.log(v) - la) / (lh - la) * (M.b - M.t); };
+  var S = document.createElementNS(NS, "svg"); S.setAttribute("width", W); S.setAttribute("height", H); S.style.cssText = "position:absolute; left:0; top:0"; C.appendChild(S);
+  var g = el(S, "g", {});
+  [1, 10, 100].forEach(function (v) {
+    el(g, "line", { x1: M.l, x2: M.r, y1: Y(v), y2: Y(v), stroke: "#eceef2", "stroke-width": 1.5 });
+    el(g, "text", { x: M.l, y: Y(v) - 12, "font-size": M.tick, fill: SOFT, "font-weight": 600 }, v + " $"); });
+  el(g, "line", { x1: M.l, x2: M.r, y1: M.b, y2: M.b, stroke: INK, "stroke-width": 2.5 });
+  (TALL ? [2016, 2018, 2020, 2022, 2024, 2026] : [2016, 2018, 2020, 2022, 2024, 2026]).forEach(function (y) { var i = ix(y + "-01-01");
+    el(g, "text", { x: X(i), y: M.b + 50, "font-size": M.year, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, y); });
+
+  function pp(a, b, k) { var d = ""; for (var i = a; i <= b; i++) if (R[i][k]) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(R[i][k]).toFixed(1); return d; }
+  function path(a, b, k, col, w) { return el(g, "path", { d: pp(a, b, k), fill: "none", stroke: col, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round" }); }
+  path(0, N, 1, GRIS, TALL ? 4 : 3.5);                       // le cours, grisé
+  path(0, N, 2, OR2, TALL ? 7 : 6.5);                        // la moyenne 200 semaines
+
+  // rebonds : le point de contact entouré d'orange, la hausse qui suit en vert
+  var a1 = ix("2019-05-25"), b1 = ix("2021-11-13"), a2 = ix("2022-09-10"), b2 = ix("2024-11-02");
+  path(a1, b1, 1, VERT, TALL ? 7 : 6); path(a2, b2, 1, VERT, TALL ? 7 : 6);
+  [a1, a2].forEach(function (i) { el(g, "circle", { cx: X(i), cy: Y(R[i][1]), r: TALL ? 30 : 26, fill: "none", stroke: OR2, "stroke-width": 5 }); });
+
+  // notes façon FT : trait vertical fin, chiffre en gras, précision en gris
+  function note(i, num, sub, col) { var x = X(i), y = Y(R[i][1]) - (TALL ? 118 : 104), align = "right";
+    div("<div style='font-size:" + M.num + "px; font-weight:800; letter-spacing:-.04em; color:" + col + "'>" + num + "</div><div style='font-size:" + M.sub2 + "px; font-weight:600; color:" + SOFT + "'>" + sub + "</div>",
+      (align === "right" ? "left:" + (x - 616) + "px; width:600px; text-align:right" : "left:" + (x + 16) + "px") + "; top:" + y + "px; line-height:1.1; white-space:nowrap"); }
+  note(b1, "×9,7", "mai 2019 → nov. 2021", VERT);
+  note(b2, "×11", "sept. 2022 → nov. 2024", VERT);
+
+  // aujourd'hui : point rouge sous la ligne
+  var xN = X(N), yN = Y(R[N][1]);
+  el(g, "circle", { cx: xN, cy: yN, r: TALL ? 13 : 12, fill: ROUGE });
+  div("6 % sous la ligne", "left:" + (xN - 400) + "px; width:" + (400 + 14) + "px; text-align:right; top:" + (yN + (TALL ? 64 : 58)) + "px; text-shadow:0 0 6px #fff, 0 0 6px #fff, 0 0 10px #fff; font-size:" + (TALL ? 32 : 28) + "px; font-weight:800; letter-spacing:-.02em; color:" + ROUGE);
+  // étiquette de la ligne orange
+  var iL = ix(TALL ? "2020-09-01" : "2020-03-01");
+  el(g, "text", { x: X(iL), y: Y(R[iL][2]) + (TALL ? 60 : 54), "font-size": TALL ? 30 : 28, fill: ORT, "font-weight": 700 }, "moyenne 200 semaines");
+
+  // source en gris très clair + signature discrète
+  div("Échelle log · Cours hebdomadaires ajustés des divisions · Source : Yahoo Finance<br>Les performances passées ne préjugent pas des performances futures.",
+    "left:" + M.l + "px; top:" + M.src + "px; font-size:" + (TALL ? 22 : 20) + "px; font-weight:500; line-height:1.4; color:" + SRC);
+  div("<img src='assets/logo-financedata.png' style='width:" + (TALL ? 44 : 40) + "px; height:" + (TALL ? 44 : 40) + "px; border-radius:50%; display:block'><span>@financedatafr</span>",
+    "right:" + (W - M.r) + "px; top:" + (TALL ? M.src + 84 : M.src + 2) + "px; display:flex; align-items:center; gap:12px; font-size:" + (TALL ? 26 : 24) + "px; font-weight:700; color:" + INK);
+</script>
+</body>
+</html>
