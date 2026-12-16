@@ -1,6 +1,6 @@
 # Reel épisode 23 · L'euro tombe à 1,07 dollar (16 décembre 2026)
 
-## Voix off (v2, texte de l'utilisateur + passage XTB)
+## Voix off (v3, fin sur XTB)
 
 L'euro vient de tomber à son plus bas depuis près de deux ans face au dollar. Et il y a un placement qui en profite directement.
 Bienvenue dans le guide de la culture financière, épisode 23.
@@ -10,9 +10,7 @@ Et ça, vous le payez déjà. Un voyage à New York à 3 000 dollars coûtait 2 
 Pareil pour le pétrole, qui s'achète en dollars. Il a pris 37 % cette année en dollars, mais 50 % en euros.
 Sauf que si vous avez un ETF S and P 500 en euros, c'est l'inverse. En dollars, l'indice américain a pris moins de 1 % cette année. Mais en euros, plus de 10 %.
 Attention, l'an dernier, c'était l'inverse. L'euro avait grimpé de 13 %, et ce même placement n'avait pris que 3 %, contre 16 % en dollars.
-Et si vous voulez investir dans un ETF S and P 500, vous pouvez le faire avec X T B, notre partenaire. Vous y achetez des ETF cotés en euros, sans frais de commission.
-Pour nous, l'euro peut encore baisser tant que les taux américains restent plus hauts.
-Et pour savoir quand l'euro aura touché le fond, abonnez-vous.
+Et si vous voulez investir sans frais de commission, vous pouvez ouvrir un compte chez notre partenaire X T B, le lien est en bio.
 
 À l'écran pendant le passage XTB (mention obligatoire) :
 « Collaboration commerciale avec XTB. Ceci n'est pas un conseil en investissement. 0 % de commission dans la limite de 100 000 € investis par mois. Des frais de conversion de 0,5 % peuvent s'appliquer. »
@@ -44,7 +42,7 @@ Et pour savoir quand l'euro aura touché le fond, abonnez-vous.
 
 ## Vigilance
 - XTB : le passage vient APRÈS le rappel de 2025, pour ne pas présenter le +10 % comme un argument commercial. Mention « Collaboration commerciale » à l'écran et en description. « X T B » écrit séparé pour la voix : écouter la prononciation. Faire valider le texte par XTB si le contrat le prévoit.
-- « Cotés en euros » : un ETF coté en euros acheté depuis un compte en euros ne devrait pas subir les 0,5 % de conversion. À confirmer auprès de XTB avant publication.
+- La vidéo se termine sur XTB : plus d'avis de la rédaction ni d'appel à s'abonner.
 - La BCE décide le 17/12 : si elle surprend, l'euro peut rebondir avant la publication. Revérifier le cours le jour J et adapter « 1,07 ».
 - « Près de 5 % » : c'est le taux à 10 ans de l'État américain, pas le taux de la Fed.
 - ETF « couverts contre le change » (mention « EUR Hedged ») : ils n'ont PAS profité de la hausse du dollar. À préciser en description.
