@@ -15,7 +15,16 @@
   var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 30, fd: 34, T: 290, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
               : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 76, name: 50, tk: 27, fd: 30, T: 290, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 18, srcT: 1286 };
   var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
-  var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00D964", VERTT = "#00B852", FDB = "#021B4A", GR = "#b9bfc9";
+  // thème sombre façon bannière FinanceData par défaut ; ?t=c → fond blanc
+  var DK = Q.get("t") !== "c";
+  var INK = DK ? "#ffffff" : "#0b1f44", SOFT = DK ? "#8a93a8" : "#6b7280", VERT = "#00D964", VERTT = DK ? "#00E36A" : "#00B852", FDB = DK ? "#ffffff" : "#021B4A", GR = "#b9bfc9";
+  var MUTE = DK ? "#7d879c" : "#9aa1ad", DOT = DK ? "rgba(255,255,255,.13)" : "#d9dde4", SEP = DK ? "rgba(255,255,255,.08)" : "#eceef2", SRC = DK ? "#4f586c" : "#c4c9d1";
+  card.style.color = INK;
+  if (DK) card.style.background = "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(22,64,200,.55), rgba(22,64,200,0) 70%)," +
+    "radial-gradient(ellipse 45% 45% at 100% 0%, rgba(22,64,200,.30), rgba(22,64,200,0) 70%)," +
+    "radial-gradient(ellipse 40% 40% at 100% 100%, rgba(22,64,200,.22), rgba(22,64,200,0) 70%)," +
+    "repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 16 + "px)," +
+    "repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 16 + "px), #05070d";
   function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
   function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
   function eu(v) { return v.toFixed(2).replace(".", ",") + "\u00a0$"; }
@@ -29,7 +38,7 @@
   div(eu(px) + "<span style='color:" + VERTT + "; margin-left:" + P.name * .4 + "px'>↗\u00a0+" + pc.toFixed(1).replace(".", ",") + "\u00a0%</span>",
       "right:" + P.m + "px; top:" + hy + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.03em; line-height:1; white-space:nowrap");
   // FinanceData en bas à droite, en bleu, sans fond
-  div("<img src='assets/logo-financedata-bleu.png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .35 + "px'><span style='vertical-align:middle'>FinanceData</span>",
+  div("<img src='assets/logo-financedata-" + (DK ? "blanc" : "bleu") + ".png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .35 + "px'><span style='vertical-align:middle'>FinanceData</span>",
       "right:" + P.m + "px; top:" + (P.srcT + P.src * .5 - P.fd / 2) + "px; font-size:" + P.fd * .95 + "px; font-weight:800; letter-spacing:-.02em; color:" + FDB + "; line-height:" + P.fd + "px; white-space:nowrap");
   // le graphique : la veille puis aujourd'hui, de 9h30 à 16h (heure de New York), la fin de journée reste vide
   var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
@@ -40,26 +49,26 @@
   function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
   // grille en pointillés, comme dans les applis
   for (var gx = 0; gx <= 12; gx++) for (var gy = 0; gy <= 8; gy++)
-    el(g, "circle", { cx: L + gx * (R - L) / 12, cy: P.T + gy * (P.B - P.T) / 8, r: 2.2, fill: "#d9dde4" });
+    el(g, "circle", { cx: L + gx * (R - L) / 12, cy: P.T + gy * (P.B - P.T) / 8, r: 2.2, fill: DOT });
   function path(day) { var d = ""; D.forEach(function (r) { if (!day || r[0] === day) d += (d ? "L" : "M") + X(r).toFixed(1) + " " + Y(r[2]).toFixed(1); }); return d; }
   // aire douce sous la journée, puis les deux courbes
-  el(g, "line", { x1: L + half, x2: L + half, y1: P.T - 10, y2: P.B + 10, stroke: "#eceef2", "stroke-width": 2 });
+  el(g, "line", { x1: L + half, x2: L + half, y1: P.T - 10, y2: P.B + 10, stroke: SEP, "stroke-width": 2 });
   var d1 = path(I.days[1]), f = D.filter(function (r) { return r[0] === I.days[1]; }), e = D.filter(function (r) { return r[0] === I.days[0]; });
   var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gv", x1: 0, x2: 0, y1: P.T, y2: P.B, gradientUnits: "userSpaceOnUse" });
-  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": .42 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": .03 });
+  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": DK ? .5 : .42 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": DK ? 0 : .03 });
   function area(a) { el(g, "path", { d: path(a[0][0]) + "L" + X(a[a.length - 1]).toFixed(1) + " " + P.B + "L" + X(a[0]).toFixed(1) + " " + P.B + "Z", fill: "url(#gv)" }); }
   el(g, "path", { d: path() + "L" + X(last).toFixed(1) + " " + P.B + "L" + X(D[0]).toFixed(1) + " " + P.B + "Z", fill: "url(#gv)" });
   el(g, "path", { d: path(), fill: "none", stroke: VERT, "stroke-width": P.lw + 1, "stroke-linejoin": "round", "stroke-linecap": "round" });
-  el(g, "line", { x1: L, x2: R, y1: Y(I.prev), y2: Y(I.prev), stroke: "#9aa1ad", "stroke-width": 2.5, "stroke-dasharray": "8 8" });
-  el(g, "text", { x: R, y: Y(I.prev) - P.lab * .6, "font-size": P.lab, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "end" }, "clôture d'hier " + eu(I.prev));
+  el(g, "line", { x1: L, x2: R, y1: Y(I.prev), y2: Y(I.prev), stroke: MUTE, "stroke-width": 2.5, "stroke-dasharray": "8 8" });
+  el(g, "text", { x: R, y: Y(I.prev) - P.lab * .6, "font-size": P.lab, fill: MUTE, "font-weight": 600, "text-anchor": "end" }, "clôture d'hier " + eu(I.prev));
   el(g, "circle", { cx: X(last), cy: Y(last[2]), r: P.dot * 2.2, fill: VERT, "fill-opacity": .18 });
   el(g, "circle", { cx: X(last), cy: Y(last[2]), r: P.dot, fill: VERT });
-  el(g, "text", { x: X(last), y: Y(last[2]) - P.dot * 3.4, "font-size": P.lab, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "middle" }, eu(last[2]));
+  el(g, "text", { x: X(last), y: Y(last[2]) - P.dot * 3.4, "font-size": P.lab, fill: MUTE, "font-weight": 600, "text-anchor": "middle" }, eu(last[2]));
   // jours sous l'axe
   var JR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   I.days.forEach(function (dy, k) { var dt = new Date(dy + "T12:00:00Z"), t = k ? "aujourd'hui" : JR[dt.getUTCDay()] + " " + dt.getUTCDate();
     el(g, "text", { x: L + k * half + half / 2, y: P.B + P.day * 1.8, "font-size": P.day, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, t); });
   var hm = I.time.slice(11).split(":"), paris = (+hm[0] + 6) + "h" + hm[1];
   div("Cours toutes les 5 min, le " + I.time.slice(8, 10) + "/" + I.time.slice(5, 7) + "/" + I.time.slice(0, 4) + " à " + paris + " (Paris) · Yahoo Finance",
-      "left:" + P.m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
+      "left:" + P.m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:" + SRC);
 </script></body></html>
