@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Nvidia rebondit sur LA ligne</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/data.js"></script>
+<script>
+  // Nvidia depuis septembre 2026, cours quotidiens et moyenne 200 semaines · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram) ; ?a=1 → annotations
+  var Q = new URLSearchParams(location.search), A = Q.get("a") === "1", Q43 = Q.get("f") === "q";
+  var P = Q43 ? { W: 1600, H: 1200, m: 90, logo: 40, logoT: 266, ttl: 92, ttlT: 76, sub: 34, subT: 186, T: 380, B: 1040, tick: 24, yr: 28, pW: 4.5, mmW: 7, ring: 28, tag: 64, lab: 30, src: 19, srcT: 1124, padR: 120 }
+              : { W: 1080, H: 1350, m: 80, logo: 34, logoT: 250, ttl: 70, ttlT: 76, sub: 30, subT: 166, T: 390, B: 1180, tick: 24, yr: 26, pW: 4, mmW: 6, ring: 24, tag: 56, lab: 27, src: 18, srcT: 1290, padR: 90 };
+  var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
+  var INK = "#0b1f44", SOFT = "#6b7280", GR = "#b9bfc9", RED = "#ff1744", REDT = "#d50f35", VERT = "#02BB92", VERTT = "#00a37f", OR2 = "#ffab00", ORT = "#c47c00";
+  function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
+  function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
+  var D = window.DY.filter(function (r) { return r[0] >= "2026-09-01"; }), L = D.length - 1, PK = 0, LO;
+  D.forEach(function (r, i) { if (r[1] > D[PK][1]) PK = i; }); LO = PK; for (var i = PK; i <= L; i++) if (D[i][1] < D[LO][1]) LO = i;
+  function ix(d) { return D.findIndex(function (r) { return r[0] >= d; }); }
+  var m = P.m, R = P.W - m - P.padR, lo = 95, hi = 255;
+  function X(i) { return m + i / L * (R - m); } function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
+  div("<img src='assets/nvidia-logo.svg' style='height:" + P.logo + "px; display:block; margin:auto'>", "left:0; width:" + P.W + "px; top:" + P.logoT + "px");
+  div("Nvidia rebondit sur LA ligne", "left:" + m + "px; top:" + P.ttlT + "px; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.045em; line-height:1.05; white-space:nowrap");
+  div("Prix d'une action et sa moyenne des 200 dernières semaines", "left:" + m + "px; top:" + P.subT + "px; font-size:" + P.sub + "px; font-weight:500; color:" + SOFT);
+  var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
+  [100, 150, 200, 250].forEach(function (v) { el(g, "line", { x1: m, x2: P.W - m, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
+    el(g, "text", { x: P.W - m, y: Y(v) - P.tick * .45, "font-size": P.tick, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "end" }, v + " $"); });
+  el(g, "line", { x1: m, x2: P.W - m, y1: P.B, y2: P.B, stroke: INK, "stroke-width": 2 });
+  [["2026-09-01", "sept."], ["2026-10-01", "oct."], ["2026-11-02", "nov."], ["2026-12-01", "déc."]].forEach(function (a) { var k = ix(a[0]);
+    el(g, "text", { x: X(k), y: P.B + P.yr * 1.7, "font-size": P.yr, fill: SOFT, "font-weight": 600, "text-anchor": k ? "middle" : "start" }, a[1]); });
+  function path(a, b, k) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(2) + " " + Y(D[i][k || 1]).toFixed(2); return d; }
+  // la moyenne 200 semaines
+  el(g, "path", { d: path(0, L, 2), fill: "none", stroke: OR2, "stroke-width": P.mmW, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  var iL = ix("2026-09-08");
+  el(g, "text", { x: X(iL), y: Y(D[iL][2]) + P.lab * 1.9, "font-size": P.lab, fill: ORT, "font-weight": 700 }, "moyenne 200 semaines");
+  el(g, "path", { d: path(0, L), fill: "none", stroke: GR, "stroke-width": P.pW, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  if (A) {
+    // la chute depuis le record en rouge, le rebond en vert
+    el(g, "path", { d: path(PK, LO), fill: "none", stroke: RED, "stroke-width": P.pW + 1.5, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    el(g, "path", { d: path(LO, L), fill: "none", stroke: VERT, "stroke-width": P.pW + 3, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    el(g, "circle", { cx: X(PK), cy: Y(D[PK][1]), r: 7, fill: RED });
+    el(g, "circle", { cx: X(LO), cy: Y(D[LO][1]), r: P.ring, fill: "none", stroke: VERT, "stroke-width": 5 });
+    el(g, "circle", { cx: X(L), cy: Y(D[L][1]), r: 8, fill: VERT });
+    // « −50 % » relié au milieu de la chute
+    var mid = ix("2026-11-09"), ty = Y(235);
+    el(g, "line", { x1: X(mid), x2: X(mid), y1: Y(D[mid][1]) - 18, y2: ty + 14, stroke: REDT, "stroke-width": 2, "stroke-opacity": .7 });
+    el(g, "text", { x: X(mid) + 14, y: ty, "font-size": P.tag, fill: REDT, "font-weight": 800, "letter-spacing": "-0.03em" }, "−" + Math.round((1 - D[LO][1] / D[PK][1]) * 100) + " %");
+    // « +14 % » au-dessus du dernier point
+    var ty2 = Y(D[L][1]) - P.tag * (Q43 ? 1.6 : 2.5);
+    el(g, "line", { x1: X(L), x2: X(L), y1: Y(D[L][1]) - 16, y2: ty2 + 12, stroke: VERTT, "stroke-width": 2, "stroke-opacity": .7 });
+    el(g, "text", { x: X(L) + P.padR - 4, y: ty2, "font-size": P.tag, fill: VERTT, "font-weight": 800, "letter-spacing": "-0.03em", "text-anchor": "end" }, "+" + Math.round((D[L][1] / D[LO][1] - 1) * 100) + " %");
+  }
+  div("NVDA · Clôtures quotidiennes, cours du 17/12/2026 en séance · Source : Yahoo Finance", "left:" + m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
+</script></body></html>
