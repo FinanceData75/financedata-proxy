@@ -1,8 +1,8 @@
 # Reel épisode 24 · Hermès : la chute sans fin (17 décembre 2026)
 
-## Voix off (v2, hook « meilleure action du CAC 40 »)
+## Voix off (v3, sans « CAC 40 »)
 
-Hermès a été la meilleure action du CAC 40 ces vingt dernières années, avec plus de 5 000 % de hausse. Avant de connaître une chute historique de près de 60 %. Et aujourd'hui, une raison vient encore d'accélérer cette chute.
+Hermès a été la meilleure action des grandes entreprises françaises ces vingt dernières années, avec plus de 5 000 % de hausse, mais elle vient de connaître une chute historique de près de 60 %. Et aujourd'hui, une raison vient encore d'accélérer cette chute.
 Bienvenue dans le guide de la culture financière, épisode 24.
 En février 2025, une action Hermès valait 2 839 euros. Hier soir, elle n'en valait plus que 1 165. C'est sa pire chute depuis au moins 26 ans.
 Et la raison qui accélère la chute, ce sont les analystes. Lundi, la banque Barclays a conseillé d'alléger l'action. Et pour elle, le prix peut encore descendre à 1 090 euros. Résultat, l'action a encore perdu 5 % en trois jours.
@@ -14,7 +14,7 @@ Et si vous voulez savoir quand Hermès arrêtera de tomber, abonnez-vous.
 ## Vérification (Yahoo Finance RMS.PA, clôtures quotidiennes)
 | Chiffre | Valeur exacte | Source / date |
 |---|---|---|
-| Meilleure action du CAC 40 sur 20 ans, plus de 5 000 % | 54,17 € le 14/02/2005 → 2 839 € le 14/02/2025 = ×52,4 (+5 141 %), hors dividendes ; n°2 Eurofins ×24,9, n°3 Safran ×15,8 (composition actuelle du CAC 40 ; ArcelorMittal, Edenred, Legrand, URW, Bureau Veritas non comparables sur 20 ans) | RMS.PA et membres du CAC 40, Yahoo Finance |
+| Meilleure action des grandes entreprises françaises (CAC 40) sur 20 ans, plus de 5 000 % | 54,17 € le 14/02/2005 → 2 839 € le 14/02/2025 = ×52,4 (+5 141 %), hors dividendes ; n°2 Eurofins ×24,9, n°3 Safran ×15,8 (composition actuelle du CAC 40 ; ArcelorMittal, Edenred, Legrand, URW, Bureau Veritas non comparables sur 20 ans) | RMS.PA et membres du CAC 40, Yahoo Finance |
 | Près de 60 % | 2 839 € le 14/02/2025 → 1 165 € le 16/12/2026 = −59,0 % (22 mois) | RMS.PA |
 | Pire chute depuis au moins 26 ans | plus forte baisse depuis un record sur toutes les données (depuis 2000) ; avant : −44,9 % en 2008-2009, −42,1 % en 2021-2022 | RMS.PA |
 | 5 % en trois jours | 1 230 € le 11/12 → 1 165 € le 16/12 = −5,3 % (3 séances) ; hier seul : −2,8 % | RMS.PA |
@@ -35,6 +35,7 @@ Et si vous voulez savoir quand Hermès arrêtera de tomber, abonnez-vous.
 - CTA : logo rond, bouton « S'abonner ».
 
 ## Vigilance
+- « Grandes entreprises françaises » = les 40 du CAC 40 actuel. On ne dit pas « meilleure action française » : des petites valeurs ont pu faire mieux, ce n'est pas vérifié.
 - « Hier soir » : vrai pour une publication le 17/12. Si la vidéo sort plus tard, dire « mercredi » et revérifier le cours.
 - La chute d'hier (−2,8 %) n'a pas d'article dédié : on l'explique par la série de dégradations des 14 et 15 décembre, sans dire qu'une nouvelle note est tombée le 16.
 - « La Chine » : c'est la raison la plus citée, mais la phrase n'a pas de chiffre vérifié. Si vous en voulez un, il faut les chiffres de ventes Asie d'Hermès.
