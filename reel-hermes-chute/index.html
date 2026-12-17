@@ -138,21 +138,19 @@
 
         // ===== 1. Hook : classement, Hermès passe devant (0 → 4,62) =====
         (function () { var t0 = 0, t1 = 4.62, s = sc(t0, t1); s.style.background = "#fff";
-          var box = div(s, "", "inset:0");
+          var OR = "#ff6a00", box = div(s, "", "inset:0");
           div(box, "La plus forte hausse", "left:100px; top:290px; font-size:88px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap");
-          div(box, "Grandes entreprises françaises, de 2005 à 2025", "left:100px; top:395px; font-size:40px; font-weight:500; color:" + SOFT);
-          var L = [["hermes-logo.svg", 40, 5141, 0, 3.4, "power2.in"], ["eurofins-logo.png", 46, 2395, .1, 2.5, "power2.out"], ["safran-logo.png", 46, 1482, .15, 2.2, "power2.out"], ["lvmh-logo.png", 48, 1170, .2, 2.0, "power2.out"]];
-          var rows = L.map(function (a, k) { var y = 560 + k * 200, h = k === 0;
-            var r = div(box, "", "left:0; top:" + y + "px; width:1080px; height:180px");
-            div(r, "<img src='assets/img/" + a[0] + "' style='height:" + a[1] + "px; display:block'>", "left:100px; top:" + (52 - a[1]) / 2 + "px");
-            el(svg(r, 100, 70, 640, 74), "rect", { x: 0, y: 0, width: 640, height: 74, rx: 8, fill: "#f1f3f6" });
-            var b = div(r, "", "left:100px; top:70px; height:74px; width:0; border-radius:8px; background:" + (h ? "#f37021" : INK));
-            var v = div(r, "+0 %", "left:120px; top:76px; font-size:56px; font-weight:800; letter-spacing:-.04em; white-space:nowrap; color:" + (h ? "#d2560f" : INK));
+          var L = [["hermes-logo-orange.svg", 36, 5141, 0, 3.4, "power2.in"], ["eurofins-logo.png", 40, 2395, .1, 2.5, "power2.out"], ["safran-logo.png", 42, 1482, .15, 2.2, "power2.out"], ["lvmh-logo.png", 46, 1170, .2, 2.0, "power2.out"]];
+          var rows = L.map(function (a, k) { var y = 520 + k * 190, h = k === 0;
+            var r = div(box, "", "left:0; top:" + y + "px; width:1080px; height:90px");
+            div(r, "<img src='assets/img/" + a[0] + "' style='height:" + a[1] + "px; max-width:210px; object-fit:contain; display:block'>", "left:100px; top:" + (45 - a[1] / 2) + "px");
+            var b = div(r, "", "left:340px; top:5px; height:80px; width:0; border-radius:8px; background:" + (h ? OR : INK));
+            var v = div(r, "+0 %", "left:358px; top:12px; font-size:54px; font-weight:800; letter-spacing:-.04em; white-space:nowrap; color:" + (h ? OR : INK));
             var o = { x: 0 };
-            tl.fromTo(o, { x: 0 }, { x: a[2], duration: a[4], ease: a[5], immediateRender: false, onUpdate: function () { var w = Math.max(0, o.x / 5141 * 520); b.style.width = w.toFixed(1) + "px"; v.style.left = (100 + w + 18).toFixed(1) + "px"; v.textContent = "+" + fr(Math.round(o.x)) + " %"; } }, a[3]);
+            tl.fromTo(o, { x: 0 }, { x: a[2], duration: a[4], ease: a[5], immediateRender: false, onUpdate: function () { var w = Math.max(0, o.x / 5141 * 400); b.style.width = w.toFixed(1) + "px"; v.style.left = (340 + w + 18).toFixed(1) + "px"; v.textContent = "+" + fr(Math.round(o.x)) + " %"; } }, a[3]);
             return r; });
           rows.slice(1).forEach(function (r) { tl.to(r, { opacity: .3, duration: .4, ease: "power1.inOut" }, 3.55); });
-          var n1 = div(box, "N°1", "left:380px; top:556px; padding:2px 16px 6px; border-radius:8px; background:#f37021; color:#fff; font-size:40px; font-weight:800; letter-spacing:-.03em; opacity:0; transform-origin:0 50%"); pop(n1, 3.5);
+          var n1 = div(box, "N°1", "left:100px; top:452px; padding:2px 16px 6px; border-radius:8px; background:" + OR + "; color:#fff; font-size:40px; font-weight:800; letter-spacing:-.03em; opacity:0; transform-origin:0 50%"); pop(n1, 3.5);
           div(box, "Hausse du prix de l'action hors dividendes, du 14/02/2005 au 14/02/2025 · Source : Yahoo Finance", "top:1560px", "src");
           tl.to(box, { opacity: 0, duration: .2, ease: "power1.in" }, 4.42); })();
 
