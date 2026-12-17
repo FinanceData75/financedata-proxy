@@ -12,26 +12,25 @@
 <script>
   // Cours de Nvidia toutes les 5 minutes, la veille et aujourd'hui (style appli de courtage) · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram)
   var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q";
-  var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 34, fd: 60, px: 150, pxT: 260, ch: 76, T: 500, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
-              : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 80, name: 56, tk: 30, fd: 52, px: 128, pxT: 240, ch: 60, T: 470, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 18, srcT: 1290 };
+  var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 30, fd: 34, T: 290, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
+              : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 76, name: 50, tk: 27, fd: 30, T: 290, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 18, srcT: 1286 };
   var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
   var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00D964", VERTT = "#00B852", FDB = "#021B4A", GR = "#b9bfc9";
   function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
   function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
   function eu(v) { return v.toFixed(2).replace(".", ",") + "\u00a0$"; }
   var I = window.INFO, D = window.ID, last = D[D.length - 1], px = I.price, dv = px - I.prev, pc = dv / I.prev * 100;
-  // en-tête : pastille verte avec le logo, nom, ticker ; FinanceData à droite
-  div("<div style='width:" + P.ico + "px;height:" + P.ico + "px;border-radius:50%;background:#76b900;overflow:hidden;position:relative'>" +
-      "<img src='assets/nvidia-logo.svg' style='position:absolute;height:" + P.ico * .34 + "px;left:" + P.ico * .2 + "px;top:" + P.ico * .33 + "px;filter:brightness(0) invert(1);clip-path:inset(0 76% 0 0)'></div>",
-      "left:" + P.m + "px; top:" + P.icoT + "px");
-  var nx = P.m + P.ico + P.ico * .28;
-  div("NVIDIA", "left:" + nx + "px; top:" + (P.icoT + P.ico * .1) + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.02em; line-height:1");
-  div("NVDA", "left:" + nx + "px; top:" + (P.icoT + P.ico * .1 + P.name * 1.2) + "px; font-size:" + P.tk + "px; font-weight:500; color:" + SOFT + "; line-height:1");
-  div("<img src='assets/logo-financedata.png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .3 + "px'><span style='vertical-align:middle'>FinanceData</span>",
-      "right:" + P.m + "px; top:" + (P.icoT + P.ico / 2 - P.fd / 2) + "px; font-size:" + P.fd * .8 + "px; font-weight:800; letter-spacing:-.02em; color:" + FDB + "; line-height:" + P.fd + "px; white-space:nowrap");
-  // le prix et la variation du jour
-  div(eu(px) + "<span style='font-size:" + P.ch + "px; color:" + VERTT + "; letter-spacing:-.03em; margin-left:" + P.ch * .45 + "px'>↗\u00a0+" + pc.toFixed(1).replace(".", ",") + "\u00a0%</span>",
-      "left:" + (P.m - 4) + "px; top:" + P.pxT + "px; font-size:" + P.px + "px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap");
+  // en-tête : l'œil Nvidia sans fond, le nom, puis le prix et la variation à droite, même taille ; le ticker dessous
+  var hy = P.icoT, eh = P.name * 1.05;
+  div("<img src='assets/nvidia-oeil.svg' style='height:" + eh + "px; display:block'>", "left:" + P.m + "px; top:" + (hy - eh * .02) + "px");
+  var nx = P.m + eh * 4 / 3 + P.name * .3;
+  div("NVIDIA", "left:" + nx + "px; top:" + hy + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.02em; line-height:1");
+  div("NVDA", "left:" + nx + "px; top:" + (hy + P.name * 1.25) + "px; font-size:" + P.tk + "px; font-weight:500; color:" + SOFT + "; line-height:1");
+  div(eu(px) + "<span style='color:" + VERTT + "; margin-left:" + P.name * .4 + "px'>↗\u00a0+" + pc.toFixed(1).replace(".", ",") + "\u00a0%</span>",
+      "right:" + P.m + "px; top:" + hy + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.03em; line-height:1; white-space:nowrap");
+  // FinanceData en bas à droite, en bleu, sans fond
+  div("<img src='assets/logo-financedata-bleu.png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .35 + "px'><span style='vertical-align:middle'>FinanceData</span>",
+      "right:" + P.m + "px; top:" + (P.srcT + P.src * .5 - P.fd / 2) + "px; font-size:" + P.fd * .95 + "px; font-weight:800; letter-spacing:-.02em; color:" + FDB + "; line-height:" + P.fd + "px; white-space:nowrap");
   // le graphique : la veille puis aujourd'hui, de 9h30 à 16h (heure de New York), la fin de journée reste vide
   var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
   var L = P.m, R = P.W - P.m, half = (R - L) / 2;
@@ -61,6 +60,6 @@
   I.days.forEach(function (dy, k) { var dt = new Date(dy + "T12:00:00Z"), t = k ? "aujourd'hui" : JR[dt.getUTCDay()] + " " + dt.getUTCDate();
     el(g, "text", { x: L + k * half + half / 2, y: P.B + P.day * 1.8, "font-size": P.day, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, t); });
   var hm = I.time.slice(11).split(":"), paris = (+hm[0] + 6) + "h" + hm[1];
-  div("NVDA · Cours toutes les 5 minutes, le " + I.time.slice(8, 10) + "/" + I.time.slice(5, 7) + "/" + I.time.slice(0, 4) + " à " + paris + " (heure de Paris) · Source : Yahoo Finance",
+  div("Cours toutes les 5 min, le " + I.time.slice(8, 10) + "/" + I.time.slice(5, 7) + "/" + I.time.slice(0, 4) + " à " + paris + " (Paris) · Yahoo Finance",
       "left:" + P.m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
 </script></body></html>
