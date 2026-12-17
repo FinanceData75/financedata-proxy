@@ -2,7 +2,7 @@
 
 Visuel : `visuel-x-hd.png` (4096×3072). Version Instagram : `visuel-insta-hd.png`.
 
-## Post (267 caractères)
+## Post (269 caractères comptés comme X)
 ```
 🚨 Hermès : la chute sans fin
 
