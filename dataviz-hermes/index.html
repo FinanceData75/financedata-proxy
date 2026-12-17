@@ -12,8 +12,8 @@
 <script>
   // Hermès depuis 2020, cours hebdomadaires · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram) ; ?a=1 → annotations
   var Q = new URLSearchParams(location.search), A = Q.get("a") === "1", Q43 = Q.get("f") === "q";
-  var P = Q43 ? { W: 1600, H: 1200, m: 90, logo: 46, logoT: 70, ttl: 92, ttlT: 134, sub: 34, subT: 244, T: 380, B: 1040, tick: 24, yr: 28, pW: 4.5, ring: 26, tag: 58, lab: 30, src: 19, srcT: 1124 }
-              : { W: 1080, H: 1350, m: 80, logo: 40, logoT: 70, ttl: 84, ttlT: 128, sub: 32, subT: 230, T: 400, B: 1180, tick: 24, yr: 26, pW: 4, ring: 24, tag: 54, lab: 27, src: 18, srcT: 1290 };
+  var P = Q43 ? { W: 1600, H: 1200, m: 90, logo: 40, logoT: 1076, ttl: 92, ttlT: 76, sub: 34, subT: 186, T: 330, B: 990, tick: 24, yr: 28, pW: 4.5, ring: 26, tag: 58, lab: 30, src: 19, srcT: 1150 }
+              : { W: 1080, H: 1350, m: 80, logo: 36, logoT: 1214, ttl: 72, ttlT: 76, sub: 32, subT: 168, T: 330, B: 1120, tick: 24, yr: 26, pW: 4, ring: 24, tag: 54, lab: 27, src: 18, srcT: 1300 };
   var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
   var INK = "#0b1f44", SOFT = "#6b7280", GR = "#b9bfc9", RED = "#ff1744", REDT = "#d50f35";
   function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
@@ -23,9 +23,10 @@
   function ix(d) { return B.findIndex(function (r) { return r[0] >= d; }); }
   var m = P.m, R = P.W - m - 90, lo = 400, hi = 3000;
   function X(i) { return m + i / L * (R - m); } function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
-  // en-tête : logo, nom et prix sur la même ligne, sous-titre
-  div("<img src='assets/hermes-logo.svg' style='height:" + P.logo + "px; display:block'>", "left:" + m + "px; top:" + P.logoT + "px");
-  div("Hermès" + (A ? "<span style='margin-left:" + (P.ttl * .35) + "px'>1 198 €</span>" : ""), "left:" + m + "px; top:" + P.ttlT + "px; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.045em; line-height:1.05; white-space:nowrap");
+  // en-tête : titre et sous-titre
+  // logo centré sous le graphique
+  div("<img src='assets/hermes-logo.svg' style='height:" + P.logo + "px; display:block; margin:auto'>", "left:" + m + "px; width:" + (R - m) + "px; top:" + P.logoT + "px");
+  div("Hermès\u00a0: la chute sans fin", "left:" + m + "px; top:" + P.ttlT + "px; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.045em; line-height:1.05; white-space:nowrap");
   div("Prix d'une action, depuis 2020", "left:" + m + "px; top:" + P.subT + "px; font-size:" + P.sub + "px; font-weight:500; color:" + SOFT);
   var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
   [1000, 2000, 3000].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
