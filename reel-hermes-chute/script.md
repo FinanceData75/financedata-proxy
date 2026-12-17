@@ -1,20 +1,21 @@
 # Reel épisode 24 · Hermès : la chute sans fin (17 décembre 2026)
 
-## Voix off (v1)
+## Voix off (v2, hook « meilleure action du CAC 40 »)
 
-Hermès, la marque du sac Birkin, n'arrête plus de chuter en bourse. Son action a perdu près de 60 % en moins de deux ans. Et selon une grande banque, ce n'est peut-être pas fini.
+Hermès a été la meilleure action du CAC 40 ces vingt dernières années, avec plus de 5 000 % de hausse. Avant de connaître une chute historique de près de 60 %. Et aujourd'hui, une raison vient encore d'accélérer cette chute.
 Bienvenue dans le guide de la culture financière, épisode 24.
 En février 2025, une action Hermès valait 2 839 euros. Hier soir, elle n'en valait plus que 1 165. C'est sa pire chute depuis au moins 26 ans.
-Et rien qu'en trois jours, elle a encore perdu 5 %. Les analystes la lâchent les uns après les autres. Lundi, la banque Barclays a conseillé d'alléger l'action. Et elle estime qu'elle peut encore descendre à 1 090 euros.
-Ce qui les inquiète, c'est la Chine. Les clients chinois achètent moins de luxe, et la croissance d'Hermès ralentit. Le 29 juillet, ses résultats avaient déjà fait plonger l'action de 11 % en une seule journée.
-Et si la chute continue, elle pourrait aller chercher la zone des 1 000 euros. C'est là qu'elle avait touché le fond en juin 2022, à 970 euros.
-Pour nous, il est encore trop tôt. Comme on dit en bourse, on n'attrape pas un couteau qui tombe. On préfère attendre que la chute s'arrête.
+Et la raison qui accélère la chute, ce sont les analystes. Lundi, la banque Barclays a conseillé d'alléger l'action. Et pour elle, le prix peut encore descendre à 1 090 euros. Résultat, l'action a encore perdu 5 % en trois jours.
+Si les analystes s'inquiètent, c'est à cause de la Chine. Les clients chinois achètent moins de luxe, donc la croissance d'Hermès ralentit. D'ailleurs, le 29 juillet, ses résultats avaient déjà fait plonger l'action de 11 % en une seule journée.
+Alors si la chute continue, l'action pourrait aller chercher la zone des 1 000 euros. C'est là qu'elle avait touché le fond en juin 2022, à 970 euros.
+C'est pour ça que, pour nous, il est encore trop tôt. Comme on dit en bourse, on n'attrape pas un couteau qui tombe. Donc on préfère attendre que la chute s'arrête.
 Et si vous voulez savoir quand Hermès arrêtera de tomber, abonnez-vous.
 
 ## Vérification (Yahoo Finance RMS.PA, clôtures quotidiennes)
 | Chiffre | Valeur exacte | Source / date |
 |---|---|---|
-| Près de 60 % en moins de deux ans | 2 839 € le 14/02/2025 → 1 165 € le 16/12/2026 = −59,0 % (22 mois) | RMS.PA |
+| Meilleure action du CAC 40 sur 20 ans, plus de 5 000 % | 54,17 € le 14/02/2005 → 2 839 € le 14/02/2025 = ×52,4 (+5 141 %), hors dividendes ; n°2 Eurofins ×24,9, n°3 Safran ×15,8 (composition actuelle du CAC 40 ; ArcelorMittal, Edenred, Legrand, URW, Bureau Veritas non comparables sur 20 ans) | RMS.PA et membres du CAC 40, Yahoo Finance |
+| Près de 60 % | 2 839 € le 14/02/2025 → 1 165 € le 16/12/2026 = −59,0 % (22 mois) | RMS.PA |
 | Pire chute depuis au moins 26 ans | plus forte baisse depuis un record sur toutes les données (depuis 2000) ; avant : −44,9 % en 2008-2009, −42,1 % en 2021-2022 | RMS.PA |
 | 5 % en trois jours | 1 230 € le 11/12 → 1 165 € le 16/12 = −5,3 % (3 séances) ; hier seul : −2,8 % | RMS.PA |
 | Barclays | 14/12/2026 : de « Equal Weight » à « Underweight » (alléger), objectif de 1 570 € à 1 090 € | Bloomberg, Investing.com, finanzen.net |
