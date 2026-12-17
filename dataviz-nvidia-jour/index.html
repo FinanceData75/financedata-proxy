@@ -12,8 +12,8 @@
 <script>
   // Cours de Nvidia toutes les 5 minutes, la veille et aujourd'hui (style appli de courtage) · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram)
   var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q";
-  var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 30, fd: 34, T: 290, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
-              : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 76, name: 50, tk: 27, fd: 30, T: 290, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 18, srcT: 1286 };
+  var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 30, fd: 46, T: 290, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
+              : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 76, name: 50, tk: 27, fd: 40, T: 290, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 16, srcT: 1288 };
   var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
   // thème sombre façon bannière FinanceData par défaut ; ?t=c → fond blanc
   var DK = Q.get("t") !== "c";
@@ -48,8 +48,6 @@
   var pad = (hi - lo) * .06; lo -= pad; hi += pad;
   function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
   // grille en pointillés, comme dans les applis
-  for (var gx = 0; gx <= 6; gx++) for (var gy = 0; gy <= 4; gy++)
-    el(g, "circle", { cx: L + gx * (R - L) / 6, cy: P.T + gy * (P.B - P.T) / 4, r: 2.2, fill: DOT });
   function path(day) { var d = ""; D.forEach(function (r) { if (!day || r[0] === day) d += (d ? "L" : "M") + X(r).toFixed(1) + " " + Y(r[2]).toFixed(1); }); return d; }
   // aire douce sous la journée, puis les deux courbes
   el(g, "line", { x1: L + half, x2: L + half, y1: P.T - 10, y2: P.B + 10, stroke: SEP, "stroke-width": 2 });
