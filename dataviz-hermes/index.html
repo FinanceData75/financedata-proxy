@@ -39,16 +39,16 @@
   if (A) {
     // la chute depuis le record de février 2025, en rouge
     el(g, "path", { d: path(PK, L), fill: "none", stroke: RED, "stroke-width": P.pW + 1.5, "stroke-linejoin": "round", "stroke-linecap": "round" });
-    // le même niveau, la dernière fois : septembre 2022
-    var lw = ix("2022-09-23"), yl = Y(B[L][1]);
+    // le même niveau, la dernière fois : juillet 2022
+    var lw = ix("2022-07-18"), yl = Y(B[L][1]);
     el(g, "line", { x1: X(lw), x2: X(L), y1: yl, y2: yl, stroke: RED, "stroke-width": 2.5, "stroke-dasharray": "9 9", "stroke-opacity": .85 });
     el(g, "circle", { cx: X(lw), cy: yl, r: 7, fill: RED });
     el(g, "text", { x: X(lw), y: yl + P.lab * 1.6, "font-size": P.lab, fill: REDT, "font-weight": 800, "letter-spacing": "-0.02em" }, "Plus bas depuis 4 ans");
     el(g, "circle", { cx: X(L), cy: yl, r: P.ring, fill: "none", stroke: RED, "stroke-width": 5 });
-    // « −58 % » relié au milieu de la chute
+    // « −59 % » relié au milieu de la chute
     var mid = ix("2025-11-01"), ty = Y(2780);
     el(g, "line", { x1: X(mid), x2: X(mid), y1: Y(B[mid][1]) - 18, y2: ty + 14, stroke: REDT, "stroke-width": 2, "stroke-opacity": .7 });
-    el(g, "text", { x: X(mid) + 14, y: ty, "font-size": P.tag, fill: REDT, "font-weight": 800, "letter-spacing": "-0.03em" }, "−58 %");
+    el(g, "text", { x: X(mid) + 14, y: ty, "font-size": P.tag, fill: REDT, "font-weight": 800, "letter-spacing": "-0.03em" }, "−59 %");
   }
-  div("RMS.PA · Clôtures hebdomadaires, au 15/12/2026 · Source : Yahoo Finance", "left:" + m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
+  div("RMS.PA · Clôtures hebdomadaires, cours du 17/12/2026 · Source : Yahoo Finance", "left:" + m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
 </script></body></html>
