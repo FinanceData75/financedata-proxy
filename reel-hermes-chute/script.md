@@ -1,0 +1,42 @@
+# Reel épisode 24 · Hermès : la chute sans fin (17 décembre 2026)
+
+## Voix off (v1)
+
+Hermès, la marque du sac Birkin, n'arrête plus de chuter en bourse. Son action a perdu près de 60 % en moins de deux ans. Et selon une grande banque, ce n'est peut-être pas fini.
+Bienvenue dans le guide de la culture financière, épisode 24.
+En février 2025, une action Hermès valait 2 839 euros. Hier soir, elle n'en valait plus que 1 165. C'est sa pire chute depuis au moins 26 ans.
+Et rien qu'en trois jours, elle a encore perdu 5 %. Les analystes la lâchent les uns après les autres. Lundi, la banque Barclays a conseillé d'alléger l'action. Et elle estime qu'elle peut encore descendre à 1 090 euros.
+Ce qui les inquiète, c'est la Chine. Les clients chinois achètent moins de luxe, et la croissance d'Hermès ralentit. Le 29 juillet, ses résultats avaient déjà fait plonger l'action de 11 % en une seule journée.
+Et si la chute continue, elle pourrait aller chercher la zone des 1 000 euros. C'est là qu'elle avait touché le fond en juin 2022, à 970 euros.
+Pour nous, il est encore trop tôt. Comme on dit en bourse, on n'attrape pas un couteau qui tombe. On préfère attendre que la chute s'arrête.
+Et si vous voulez savoir quand Hermès arrêtera de tomber, abonnez-vous.
+
+## Vérification (Yahoo Finance RMS.PA, clôtures quotidiennes)
+| Chiffre | Valeur exacte | Source / date |
+|---|---|---|
+| Près de 60 % en moins de deux ans | 2 839 € le 14/02/2025 → 1 165 € le 16/12/2026 = −59,0 % (22 mois) | RMS.PA |
+| Pire chute depuis au moins 26 ans | plus forte baisse depuis un record sur toutes les données (depuis 2000) ; avant : −44,9 % en 2008-2009, −42,1 % en 2021-2022 | RMS.PA |
+| 5 % en trois jours | 1 230 € le 11/12 → 1 165 € le 16/12 = −5,3 % (3 séances) ; hier seul : −2,8 % | RMS.PA |
+| Barclays | 14/12/2026 : de « Equal Weight » à « Underweight » (alléger), objectif de 1 570 € à 1 090 € | Bloomberg, Investing.com, finanzen.net |
+| La Chine, la croissance | inquiétude principale citée par les analystes (Barclays, RBC) ; pas de chiffre vérifié | presse, à préciser |
+| 29 juillet −11 % | 1 695,50 € le 28/07 → 1 508,50 € le 29/07/2026 = −11,0 % (résultats du 1er semestre) | RMS.PA, XTB |
+| Zone des 1 000 € | plus bas de 2022 : 970,20 € le 16/06/2022 (clôture) ; objectif Barclays 1 090 € | RMS.PA |
+
+## Plan visuel
+- Hook (0–9 s) : logo Hermès en haut, photo d'un sac Birkin ou boutique Hermès, puis le graphique 2020-2026 en gris, la chute en rouge qui se dessine avec un compteur 2 839 € → 1 165 € et « −59 % ».
+- Carte de série « épisode 24 ».
+- Contexte : note « 2 839 € février 2025 » puis « 1 165 € hier » sur le graphique, étiquette « pire chute depuis au moins 26 ans ».
+- Trois jours : zoom sur décembre, barre « −5 % en 3 séances ».
+- Analystes : photos de traders / écrans, puis carte Barclays « Alléger » avec l'objectif « 1 090 € » en pointillé rouge sous le cours.
+- Chine : photo d'une boutique Hermès en Chine ou de Shanghai, puis le 29 juillet : la bougie « −11 % en un jour » sur le graphique.
+- Zone des 1 000 € : bande rouge pâle entre 970 et 1 090 € sur le graphique, point « 970 € juin 2022 ».
+- Avis : photo d'un couteau qui tombe (ou animation), « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » à l'écran.
+- CTA : logo rond, bouton « S'abonner ».
+
+## Vigilance
+- « Hier soir » : vrai pour une publication le 17/12. Si la vidéo sort plus tard, dire « mercredi » et revérifier le cours.
+- La chute d'hier (−2,8 %) n'a pas d'article dédié : on l'explique par la série de dégradations des 14 et 15 décembre, sans dire qu'une nouvelle note est tombée le 16.
+- « La Chine » : c'est la raison la plus citée, mais la phrase n'a pas de chiffre vérifié. Si vous en voulez un, il faut les chiffres de ventes Asie d'Hermès.
+- « Zone des 1 000 € » : présenté comme une possibilité (« pourrait »), pas comme une prévision. L'objectif de Barclays est une opinion d'analyste.
+- AMF : l'avis dit d'attendre, ce n'est ni un conseil d'achat ni de vente. Mention à l'écran pendant l'avis.
+- Durée : 211 mots, environ 75 s une fois les pauses coupées.
