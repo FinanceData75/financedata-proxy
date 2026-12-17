@@ -20,11 +20,11 @@
   var INK = DK ? "#ffffff" : "#0b1f44", SOFT = DK ? "#8a93a8" : "#6b7280", VERT = "#00D964", VERTT = DK ? "#00E36A" : "#00B852", FDB = DK ? "#ffffff" : "#021B4A", GR = "#b9bfc9";
   var MUTE = DK ? "#7d879c" : "#9aa1ad", DOT = DK ? "rgba(255,255,255,.13)" : "#d9dde4", SEP = DK ? "rgba(255,255,255,.08)" : "#eceef2", SRC = DK ? "#4f586c" : "#c4c9d1";
   card.style.color = INK;
-  if (DK) card.style.background = "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(22,64,200,.55), rgba(22,64,200,0) 70%)," +
-    "radial-gradient(ellipse 45% 45% at 100% 0%, rgba(22,64,200,.30), rgba(22,64,200,0) 70%)," +
-    "radial-gradient(ellipse 40% 40% at 100% 100%, rgba(22,64,200,.22), rgba(22,64,200,0) 70%)," +
-    "repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 16 + "px)," +
-    "repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 16 + "px), #05070d";
+  if (DK) card.style.background = "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(22,64,200,.26), rgba(22,64,200,0) 70%)," +
+    "radial-gradient(ellipse 45% 45% at 100% 0%, rgba(22,64,200,.12), rgba(22,64,200,0) 70%)," +
+    "radial-gradient(ellipse 40% 40% at 100% 100%, rgba(22,64,200,.08), rgba(22,64,200,0) 70%)," +
+    "repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 8 + "px)," +
+    "repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 8 + "px), #05070d";
   function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
   function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
   function eu(v) { return v.toFixed(2).replace(".", ",") + "\u00a0$"; }
@@ -48,8 +48,8 @@
   var pad = (hi - lo) * .06; lo -= pad; hi += pad;
   function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
   // grille en pointillés, comme dans les applis
-  for (var gx = 0; gx <= 12; gx++) for (var gy = 0; gy <= 8; gy++)
-    el(g, "circle", { cx: L + gx * (R - L) / 12, cy: P.T + gy * (P.B - P.T) / 8, r: 2.2, fill: DOT });
+  for (var gx = 0; gx <= 6; gx++) for (var gy = 0; gy <= 4; gy++)
+    el(g, "circle", { cx: L + gx * (R - L) / 6, cy: P.T + gy * (P.B - P.T) / 4, r: 2.2, fill: DOT });
   function path(day) { var d = ""; D.forEach(function (r) { if (!day || r[0] === day) d += (d ? "L" : "M") + X(r).toFixed(1) + " " + Y(r[2]).toFixed(1); }); return d; }
   // aire douce sous la journée, puis les deux courbes
   el(g, "line", { x1: L + half, x2: L + half, y1: P.T - 10, y2: P.B + 10, stroke: SEP, "stroke-width": 2 });
