@@ -2,7 +2,7 @@
 
 ## Voix off (v3, sans « CAC 40 »)
 
-Hermès a été la meilleure action des grandes entreprises françaises ces vingt dernières années, avec plus de 5 000 % de hausse, mais elle vient de connaître une chute historique de près de 60 %. Et aujourd'hui, une raison vient encore d'accélérer cette chute.
+Hermès a été la meilleure action française entre 2005 et 2025, avec plus de 5 000 % de hausse. Mais aujourd'hui, elle vient de connaître une chute historique de près de 60 %. Et maintenant, une raison vient encore d'accélérer cette chute.
 Bienvenue dans le guide de la culture financière, épisode 24.
 En février 2025, une action Hermès valait 2 839 euros. Hier soir, elle n'en valait plus que 1 165. C'est sa pire chute depuis au moins 26 ans.
 Et la raison qui accélère la chute, ce sont les analystes. Lundi, la banque Barclays a conseillé d'alléger l'action. Et pour elle, le prix peut encore descendre à 1 090 euros. Résultat, l'action a encore perdu 5 % en trois jours.
@@ -35,7 +35,7 @@ Et si vous voulez savoir quand Hermès arrêtera de tomber, abonnez-vous.
 - CTA : logo rond, bouton « S'abonner ».
 
 ## Vigilance
-- « Grandes entreprises françaises » = les 40 du CAC 40 actuel. On ne dit pas « meilleure action française » : des petites valeurs ont pu faire mieux, ce n'est pas vérifié.
+- « Meilleure action française entre 2005 et 2025 » : vérifié sur les 40 du CAC 40 actuel (Hermès ×52,4, du 14/02/2005 au record du 14/02/2025, cours hors dividendes ; 2e Eurofins ×24,9). Non vérifié sur toutes les petites valeurs françaises : un contradicteur pourrait en trouver une qui a fait mieux.
 - « Hier soir » : vrai pour une publication le 17/12. Si la vidéo sort plus tard, dire « mercredi » et revérifier le cours.
 - La chute d'hier (−2,8 %) n'a pas d'article dédié : on l'explique par la série de dégradations des 14 et 15 décembre, sans dire qu'une nouvelle note est tombée le 16.
 - « La Chine » : c'est la raison la plus citée, mais la phrase n'a pas de chiffre vérifié. Si vous en voulez un, il faut les chiffres de ventes Asie d'Hermès.
