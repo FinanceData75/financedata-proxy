@@ -8,7 +8,7 @@ En février 2025, une action Hermès valait 2 839 euros. Hier soir, elle n'en va
 Et la raison qui accélère la chute, ce sont les analystes. Lundi, la banque Barclays a conseillé d'alléger l'action. Et pour elle, le prix peut encore descendre à 1 090 euros. Résultat, l'action a encore perdu 5 % en trois jours.
 Si les analystes s'inquiètent, c'est à cause de la Chine. Les clients chinois achètent moins de luxe, donc la croissance d'Hermès ralentit. D'ailleurs, le 29 juillet, ses résultats avaient déjà fait plonger l'action de 11 % en une seule journée.
 Alors si la chute continue, l'action pourrait aller chercher la zone des 1 000 euros. C'est là qu'elle avait touché le fond en juin 2022, à 970 euros.
-C'est pour ça que, pour nous, il est encore trop tôt. Comme on dit en bourse, on n'attrape pas un couteau qui tombe. Donc on préfère attendre que la chute s'arrête.
+C'est pour ça qu'on préfère être patient, comme on dit en bourse, on n'attrape pas un couteau qui tombe.
 Et si vous voulez savoir quand Hermès arrêtera de tomber, abonnez-vous.
 
 ## Vérification (Yahoo Finance RMS.PA, clôtures quotidiennes)
