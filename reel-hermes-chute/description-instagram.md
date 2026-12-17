@@ -1,10 +1,10 @@
 Commentez "GO" pour recevoir notre analyse des marchés chaque mardi à 7h.
 ⠀
-Hermès a perdu 59 % depuis son record, sa pire chute depuis au moins 26 ans 📉
+Hermès a été la meilleure action des grandes entreprises françaises entre 2005 et 2025, avec plus de 5 000 % de hausse. Mais depuis son record, elle a perdu 59 % 📉
 ⠀
-📍 Pourquoi elle accélère : lundi, Barclays a conseillé d'alléger l'action, avec un objectif à 1 090 €
+📍 Pourquoi la chute accélère : lundi, Barclays a conseillé d'alléger l'action, avec un objectif à 1 090 €
 ⠀
-1️⃣ De 2 839 € en février 2025 à 1 165 € aujourd'hui, dont −5 % en trois jours.
+1️⃣ De 2 839 € en février 2025 à 1 165 € aujourd'hui, sa pire chute depuis au moins 26 ans.
 ⠀
 2️⃣ En cause, la Chine : les clients chinois achètent moins de luxe, donc la croissance ralentit.
 ⠀
