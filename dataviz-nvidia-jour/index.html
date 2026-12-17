@@ -12,10 +12,10 @@
 <script>
   // Cours de Nvidia toutes les 5 minutes, la veille et aujourd'hui (style appli de courtage) · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram)
   var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q";
-  var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 34, fd: 44, px: 150, pxT: 250, ch: 46, chT: 432, T: 590, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
-              : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 80, name: 56, tk: 30, fd: 38, px: 128, pxT: 236, ch: 40, chT: 396, T: 600, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 18, srcT: 1290 };
+  var P = Q43 ? { W: 1600, H: 1200, m: 96, ico: 120, icoT: 80, name: 64, tk: 34, fd: 60, px: 150, pxT: 260, ch: 76, T: 500, B: 1040, lab: 28, dot: 11, lw: 5, day: 28, src: 19, srcT: 1124 }
+              : { W: 1080, H: 1350, m: 72, ico: 104, icoT: 80, name: 56, tk: 30, fd: 52, px: 128, pxT: 240, ch: 60, T: 470, B: 1180, lab: 26, dot: 10, lw: 4.5, day: 26, src: 18, srcT: 1290 };
   var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
-  var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#02BB92", VERTT = "#00a37f", GR = "#b9bfc9";
+  var INK = "#0b1f44", SOFT = "#6b7280", VERT = "#00D964", VERTT = "#00B852", FDB = "#021B4A", GR = "#b9bfc9";
   function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
   function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
   function eu(v) { return v.toFixed(2).replace(".", ",") + "\u00a0$"; }
@@ -28,11 +28,10 @@
   div("NVIDIA", "left:" + nx + "px; top:" + (P.icoT + P.ico * .1) + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.02em; line-height:1");
   div("NVDA", "left:" + nx + "px; top:" + (P.icoT + P.ico * .1 + P.name * 1.2) + "px; font-size:" + P.tk + "px; font-weight:500; color:" + SOFT + "; line-height:1");
   div("<img src='assets/logo-financedata.png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .3 + "px'><span style='vertical-align:middle'>FinanceData</span>",
-      "right:" + P.m + "px; top:" + (P.icoT + P.ico / 2 - P.fd / 2) + "px; font-size:" + P.fd * .8 + "px; font-weight:800; letter-spacing:-.02em; line-height:" + P.fd + "px; white-space:nowrap");
+      "right:" + P.m + "px; top:" + (P.icoT + P.ico / 2 - P.fd / 2) + "px; font-size:" + P.fd * .8 + "px; font-weight:800; letter-spacing:-.02em; color:" + FDB + "; line-height:" + P.fd + "px; white-space:nowrap");
   // le prix et la variation du jour
-  div(eu(px), "left:" + (P.m - 4) + "px; top:" + P.pxT + "px; font-size:" + P.px + "px; font-weight:800; letter-spacing:-.045em; line-height:1");
-  div("<span style='font-weight:800'>↗ +" + eu(dv) + " (+" + pc.toFixed(1).replace(".", ",") + "\u00a0%)</span> <span style='color:" + SOFT + "; font-weight:500'>aujourd'hui</span>",
-      "left:" + P.m + "px; top:" + P.chT + "px; font-size:" + P.ch + "px; color:" + VERTT + "; line-height:1");
+  div(eu(px) + "<span style='font-size:" + P.ch + "px; color:" + VERTT + "; letter-spacing:-.03em; margin-left:" + P.ch * .45 + "px'>↗\u00a0+" + pc.toFixed(1).replace(".", ",") + "\u00a0%</span>",
+      "left:" + (P.m - 4) + "px; top:" + P.pxT + "px; font-size:" + P.px + "px; font-weight:800; letter-spacing:-.045em; line-height:1; white-space:nowrap");
   // le graphique : la veille puis aujourd'hui, de 9h30 à 16h (heure de New York), la fin de journée reste vide
   var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
   var L = P.m, R = P.W - P.m, half = (R - L) / 2;
@@ -43,20 +42,17 @@
   // grille en pointillés, comme dans les applis
   for (var gx = 0; gx <= 12; gx++) for (var gy = 0; gy <= 8; gy++)
     el(g, "circle", { cx: L + gx * (R - L) / 12, cy: P.T + gy * (P.B - P.T) / 8, r: 2.2, fill: "#d9dde4" });
-  // la clôture d'hier en pointillés
-  el(g, "line", { x1: L, x2: R, y1: Y(I.prev), y2: Y(I.prev), stroke: GR, "stroke-width": 2.5, "stroke-dasharray": "8 8" });
-  el(g, "text", { x: R, y: Y(I.prev) + P.lab * 1.3, "font-size": P.lab, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "end" }, "clôture d'hier " + eu(I.prev));
-  function path(day) { var d = ""; D.forEach(function (r) { if (r[0] === day) d += (d ? "L" : "M") + X(r).toFixed(1) + " " + Y(r[2]).toFixed(1); }); return d; }
+  function path(day) { var d = ""; D.forEach(function (r) { if (!day || r[0] === day) d += (d ? "L" : "M") + X(r).toFixed(1) + " " + Y(r[2]).toFixed(1); }); return d; }
   // aire douce sous la journée, puis les deux courbes
-  var d1 = path(I.days[1]), f = D.filter(function (r) { return r[0] === I.days[1]; });
-  var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gv", x1: 0, x2: 0, y1: 0, y2: 1 });
-  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": .18 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": 0 });
-  el(g, "path", { d: d1 + "L" + X(f[f.length - 1]).toFixed(1) + " " + P.B + "L" + X(f[0]).toFixed(1) + " " + P.B + "Z", fill: "url(#gv)" });
-  // le saut d'ouverture relié en pointillés
-  var y0 = D.filter(function (r) { return r[0] === I.days[0]; }).pop();
-  el(g, "line", { x1: X(y0), y1: Y(y0[2]), x2: X(f[0]), y2: Y(f[0][2]), stroke: VERT, "stroke-width": P.lw - 1, "stroke-dasharray": "4 8", "stroke-linecap": "round" });
-  el(g, "path", { d: path(I.days[0]), fill: "none", stroke: GR, "stroke-width": P.lw, "stroke-linejoin": "round", "stroke-linecap": "round" });
-  el(g, "path", { d: d1, fill: "none", stroke: VERT, "stroke-width": P.lw + 1, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el(g, "line", { x1: L + half, x2: L + half, y1: P.T - 10, y2: P.B + 10, stroke: "#eceef2", "stroke-width": 2 });
+  var d1 = path(I.days[1]), f = D.filter(function (r) { return r[0] === I.days[1]; }), e = D.filter(function (r) { return r[0] === I.days[0]; });
+  var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gv", x1: 0, x2: 0, y1: P.T, y2: P.B, gradientUnits: "userSpaceOnUse" });
+  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": .42 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": .03 });
+  function area(a) { el(g, "path", { d: path(a[0][0]) + "L" + X(a[a.length - 1]).toFixed(1) + " " + P.B + "L" + X(a[0]).toFixed(1) + " " + P.B + "Z", fill: "url(#gv)" }); }
+  el(g, "path", { d: path() + "L" + X(last).toFixed(1) + " " + P.B + "L" + X(D[0]).toFixed(1) + " " + P.B + "Z", fill: "url(#gv)" });
+  el(g, "path", { d: path(), fill: "none", stroke: VERT, "stroke-width": P.lw + 1, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el(g, "line", { x1: L, x2: R, y1: Y(I.prev), y2: Y(I.prev), stroke: "#9aa1ad", "stroke-width": 2.5, "stroke-dasharray": "8 8" });
+  el(g, "text", { x: R, y: Y(I.prev) - P.lab * .6, "font-size": P.lab, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "end" }, "clôture d'hier " + eu(I.prev));
   el(g, "circle", { cx: X(last), cy: Y(last[2]), r: P.dot * 2.2, fill: VERT, "fill-opacity": .18 });
   el(g, "circle", { cx: X(last), cy: Y(last[2]), r: P.dot, fill: VERT });
   el(g, "text", { x: X(last), y: Y(last[2]) - P.dot * 3.4, "font-size": P.lab, fill: "#9aa1ad", "font-weight": 600, "text-anchor": "middle" }, eu(last[2]));
@@ -64,7 +60,6 @@
   var JR = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   I.days.forEach(function (dy, k) { var dt = new Date(dy + "T12:00:00Z"), t = k ? "aujourd'hui" : JR[dt.getUTCDay()] + " " + dt.getUTCDate();
     el(g, "text", { x: L + k * half + half / 2, y: P.B + P.day * 1.8, "font-size": P.day, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, t); });
-  el(g, "line", { x1: L + half, x2: L + half, y1: P.T - 10, y2: P.B + 10, stroke: "#eceef2", "stroke-width": 2 });
   var hm = I.time.slice(11).split(":"), paris = (+hm[0] + 6) + "h" + hm[1];
   div("NVDA · Cours toutes les 5 minutes, le " + I.time.slice(8, 10) + "/" + I.time.slice(5, 7) + "/" + I.time.slice(0, 4) + " à " + paris + " (heure de Paris) · Source : Yahoo Finance",
       "left:" + P.m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:#c4c9d1");
