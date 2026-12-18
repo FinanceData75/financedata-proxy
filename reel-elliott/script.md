@@ -22,11 +22,16 @@ Voir `audio/texte-tts.txt`.
 
 - `nyse-1930.jpg` (Berenice Abbott, Wall Street), `ticker-tape.jpg`, `foule-wall-street.jpg` : Pinterest, photos d'archive réelles
 - `trader-ecrans.jpg` : repris du reel Hermès
-- Aucun portrait d'Elliott trouvé : l'homme au ruban de cotation n'est pas Elliott, d'où la mention « Photo d'archive » à l'écran
+- Aucun portrait d'Elliott trouvé (Pinterest, Wikimedia) : la carte d'ouverture montre un employé de bourse des années 1930 (pas Elliott), avec la mention « Photo d'archive ». À remplacer par `assets/img/ticker-tape.jpg` si une vraie photo est fournie.
+- `logo-fd-story.jpg` : logo FinanceData fourni par l'utilisateur, dans la bulle de story du CTA
+- Prévision de Prechter : tracé illustratif (pont brownien à graine fixe) de 10 466 à 1 000 points entre juillet 2010 et juillet 2016, signalé dans la source à l'écran
+
+## v2 (retours utilisateur)
+Début plus dynamique (carte photo qui glisse, « 1938 »), moins de texte à l'écran, courbe rouge naturelle pour la prévision, CTA seulement sur « abonnez-vous » (70,85 s), vidéo de 73,2 s.
 
 ## Rendu
 
 ```
 npx -y hyperframes@0.8.137 render -o renders/raw.mp4 .
-ffmpeg -i renders/raw.mp4 -i assets/voix.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t 71.47 reel-elliott-final.mp4
+ffmpeg -i renders/raw.mp4 -i assets/voix.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af apad -t 73.2 reel-elliott-final.mp4
 ```
