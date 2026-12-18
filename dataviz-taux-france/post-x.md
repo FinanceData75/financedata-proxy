@@ -16,7 +16,7 @@ Et vous, le pire est passé pour la dette française ?
 
 ## Réponse sous le post
 ```
-Attention, rien n'est réglé : le taux reste plus haut qu'en début d'année (3,6 % en janvier), et il est déjà remonté de 4,41 % à 4,52 % cette semaine.
+Attention, rien n'est réglé : le taux reste plus haut qu'en début d'année (3,5 % en moyenne en janvier), et il est déjà remonté de 4,41 % à 4,52 % cette semaine.
 
 Ceci n'est pas un conseil en investissement.
 ```
