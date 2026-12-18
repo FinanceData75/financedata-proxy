@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le taux français à 10 ans recule</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #05070d; }
+  #card { position: relative; overflow: hidden; font-family: "Display", sans-serif; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/data.js"></script>
+<script>
+  // Taux d'emprunt de la France à 10 ans, un point par jour · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram) ; ?t=c → fond blanc
+  var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q", DK = Q.get("t") !== "c";
+  var P = Q43 ? { W: 1600, H: 1200, m: 96, top: 80, name: 64, tk: 30, T: 300, B: 1010, tick: 24, yr: 28, lw: 5, ring: 26, tag: 54, lab: 28, fd: 46, src: 19, srcT: 1124, padR: 150 }
+              : { W: 1080, H: 1350, m: 72, top: 76, name: 50, tk: 27, T: 310, B: 1160, tick: 22, yr: 26, lw: 4.5, ring: 22, tag: 46, lab: 25, fd: 40, src: 16, srcT: 1288, padR: 120 };
+  var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
+  var INK = DK ? "#ffffff" : "#0b1f44", SOFT = DK ? "#8a93a8" : "#6b7280", LINE = DK ? "#c9d1e0" : "#b9bfc9", VERT = "#00D964", VERTT = DK ? "#00E36A" : "#00B852",
+      RED = "#ff1744", REDT = DK ? "#ff4d6a" : "#d50f35", MUTE = DK ? "#7d879c" : "#9aa1ad", GRID = DK ? "rgba(255,255,255,.07)" : "rgba(11,31,68,.07)", SRC = DK ? "#4f586c" : "#c4c9d1";
+  card.style.color = INK;
+  card.style.background = DK ? "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(22,64,200,.26), rgba(22,64,200,0) 70%)," +
+    "radial-gradient(ellipse 45% 45% at 100% 0%, rgba(22,64,200,.12), rgba(22,64,200,0) 70%)," +
+    "repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 8 + "px)," +
+    "repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 8 + "px), #05070d" : "#fff";
+  function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
+  function el(p, t, a, tx) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; p.appendChild(e); return e; }
+  function pc(v) { return v.toFixed(2).replace(".", ",") + "\u00a0%"; }
+  var D = window.OAT, L = D.length - 1, PK = 0; D.forEach(function (r, i) { if (r[1] > D[PK][1]) PK = i; });
+  function ix(d) { return D.findIndex(function (r) { return r[0] >= d; }); }
+  // en-tête : drapeau, titre, puis le taux et la baisse depuis le record à droite, même taille
+  var fh = P.name * .74, fw = fh * 1.5;
+  div("<div style='display:flex;width:" + fw + "px;height:" + fh + "px;border-radius:6px;overflow:hidden'><i style='flex:1;background:#0055A4'></i><i style='flex:1;background:#fff'></i><i style='flex:1;background:#EF4135'></i></div>",
+      "left:" + P.m + "px; top:" + (P.top + P.name * .16) + "px");
+  var nx = P.m + fw + P.name * .32;
+  div("France 10 ans", "left:" + nx + "px; top:" + P.top + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.03em; line-height:1; white-space:nowrap");
+  div("Taux d'emprunt de l'État", "left:" + nx + "px; top:" + (P.top + P.name * 1.25) + "px; font-size:" + P.tk + "px; font-weight:500; color:" + SOFT + "; line-height:1");
+  var dv = D[L][1] - D[PK][1];
+  div(pc(D[L][1]) + "<span style='color:" + VERTT + "; margin-left:" + P.name * .4 + "px'>↘\u00a0" + (dv.toFixed(2).replace(".", ",").replace("-", "−")) + "\u00a0pt</span>",
+      "right:" + P.m + "px; top:" + P.top + "px; font-size:" + P.name + "px; font-weight:800; letter-spacing:-.03em; line-height:1; white-space:nowrap");
+  // le graphique
+  var g = document.createElementNS(NS, "svg"); g.setAttribute("width", P.W); g.setAttribute("height", P.H); g.setAttribute("style", "position:absolute; left:0; top:0; overflow:visible"); card.appendChild(g);
+  var m = P.m, R = P.W - m - P.padR, lo = 3.2, hi = 5.25;
+  function X(i) { return m + i / L * (R - m); } function Y(v) { return P.B - (v - lo) / (hi - lo) * (P.B - P.T); }
+  // repères à gauche, là où la courbe est basse (à droite, ils gêneraient le dernier chiffre)
+  [3.5, 4, 4.5, 5].forEach(function (v) { el(g, "line", { x1: m, x2: P.W - m, y1: Y(v), y2: Y(v), stroke: GRID, "stroke-width": 1.5 });
+    if (v > 3.6) el(g, "text", { x: m, y: Y(v) - P.tick * .45, "font-size": P.tick, fill: MUTE, "font-weight": 600 }, v.toFixed(1).replace(".", ",") + " %"); });
+  [["2025-09-01", Q43 ? "sept. 2025" : "sept. 25"], ["2026-01-02", Q43 ? "janv. 2026" : "janv. 26"], ["2026-05-01", "mai"], ["2026-09-01", "sept."]].forEach(function (a) { var k = ix(a[0]);
+    el(g, "text", { x: X(k), y: P.B + P.yr * 1.7, "font-size": P.yr, fill: SOFT, "font-weight": 600, "text-anchor": k ? "middle" : "start" }, a[1]); });
+  function path(a, b) { var d = ""; for (var i = a; i <= b; i++) d += (d ? "L" : "M") + X(i).toFixed(2) + " " + Y(D[i][1]).toFixed(2); return d; }
+  // aire verte sous la baisse depuis le record
+  var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gv", x1: 0, x2: 0, y1: P.T, y2: P.B, gradientUnits: "userSpaceOnUse" });
+  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": DK ? .45 : .35 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": 0 });
+  el(g, "path", { d: path(PK, L) + "L" + X(L).toFixed(1) + " " + P.B + "L" + X(PK).toFixed(1) + " " + P.B + "Z", fill: "url(#gv)" });
+  el(g, "path", { d: path(0, PK), fill: "none", stroke: LINE, "stroke-width": P.lw, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  el(g, "path", { d: path(PK, L), fill: "none", stroke: VERT, "stroke-width": P.lw + 1, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  // le record entouré en rouge, avec son chiffre
+  el(g, "circle", { cx: X(PK), cy: Y(D[PK][1]), r: P.ring, fill: "none", stroke: RED, "stroke-width": 5 });
+  var ty = Y(D[PK][1]) - P.ring - P.tag * .55;
+  el(g, "text", { x: X(PK) - P.ring - 14, y: ty + P.tag * .35, "font-size": P.tag, fill: REDT, "font-weight": 800, "letter-spacing": "-0.03em", "text-anchor": "end" }, pc(D[PK][1]));
+  el(g, "text", { x: X(PK) - P.ring - 14, y: ty + P.tag * .35 + P.lab * 1.35, "font-size": P.lab, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, "plus haut depuis 2002");
+  // le dernier point en vert, avec son chiffre
+  el(g, "circle", { cx: X(L), cy: Y(D[L][1]), r: 20, fill: VERT, "fill-opacity": .18 });
+  el(g, "circle", { cx: X(L), cy: Y(D[L][1]), r: 9, fill: VERT });
+  el(g, "text", { x: X(L) + 26, y: Y(D[L][1]) + P.tag * .35, "font-size": P.tag * .8, fill: VERTT, "font-weight": 800, "letter-spacing": "-0.03em" }, pc(D[L][1]));
+  // FinanceData en bas à droite, source en bas à gauche
+  div("<img src='assets/logo-financedata-" + (DK ? "blanc" : "bleu") + ".png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .35 + "px'><span style='vertical-align:middle'>FinanceData</span>",
+      "right:" + P.m + "px; top:" + (P.srcT + P.src * .5 - P.fd / 2) + "px; font-size:" + P.fd * .95 + "px; font-weight:800; letter-spacing:-.02em; color:" + (DK ? "#fff" : "#021B4A") + "; line-height:" + P.fd + "px; white-space:nowrap");
+  var dd = D[L][0];
+  div("Fixing de fin de journée, au " + dd.slice(8) + "/" + dd.slice(5, 7) + "/" + dd.slice(0, 4) + " · Source : Euronext MTS, Yahoo Finance",
+      "left:" + P.m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:" + SRC);
+</script></body></html>
