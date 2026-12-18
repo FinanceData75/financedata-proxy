@@ -84,13 +84,6 @@
             el(g, "text", { x: CX + CW + 14, y: cY(v) + 9, "font-size": 26, "font-weight": 600, fill: SOFT }, v ? (v / 1000) + " 000" : "0"); });
           [["2010-07", "2010"], ["2016-07", "2016"], ["2021-07", "2021"], ["2026-07", "2026"]].forEach(function (m) { var i = 0; while (DJ[i][0] < m[0]) i++; el(g, "text", { x: cX(i), y: CT + CH + 46, "font-size": 28, "font-weight": 600, fill: SOFT, "text-anchor": "middle" }, m[1]); }); }
         function djPath(i0, i1) { var d = ""; for (var i = i0; i <= i1; i++) d += (d ? "L" : "M") + cX(i).toFixed(1) + " " + cY(DJ[i][1]).toFixed(1); return d; }
-        function prev(s, g, t, big) { var x0 = cX(0), y0 = cY(DJ[0][1]), x1 = CX + CW * .42, y1 = cY(1000);
-          var pr = el(g, "path", { d: "M" + x0 + " " + y0 + "L" + x1 + " " + y1, fill: "none", stroke: DN, "stroke-width": 7, "stroke-dasharray": "18 14", "stroke-linecap": "round" });
-          tl.fromTo(pr, { opacity: 0 }, { opacity: 1, duration: .01, immediateRender: false }, t);
-          var L = Math.hypot(x1 - x0, y1 - y0); tl.fromTo(pr, { attr: { "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: .01, immediateRender: false }, t);
-          var cl = el(g, "rect", { x: x0 - 10, y: y0 - 10, width: 0, height: y1 - y0 + 40, fill: "none" });
-          var mk = el(g, "circle", { cx: x1, cy: y1, r: 14, fill: DN, opacity: 0 }); fade(mk, t + .7, .2);
-          return { x1: x1, y1: y1, pr: pr }; }
         (function () { var s = sc(7.75, 12.5), g = svg(s, 0, 0, 1080, 1920);
           var t = div(s, "Le Dow Jones<br><span style='color:" + SOFT + "; font-size:40px; font-weight:700'>juillet 2010</span>", "top:360px; opacity:0", "ttl"); fade(t, 7.8);
           djAxes(s, g);
@@ -103,10 +96,10 @@
         // ===== 4. Ralph Nelson Elliott, 75 ans de cours (12,5 → 18,65) =====
         (function () { var s = sc(12.5, 18.65); photo(s, "ticker-tape.jpg", .3, "50% 40%"); zoom(s, 12.5, 18.8);
           var n = div(s, "Ralph Nelson Elliott", "left:0; right:0; top:330px; text-align:center; font-size:76px; font-weight:800; letter-spacing:-.05em; color:#fff; opacity:0"); rise(n, 13.45);
-          var r = div(s, "Comptable américain · 1871 – 1948", "left:0; right:0; top:425px; text-align:center; font-size:38px; font-weight:700; letter-spacing:-.02em; color:" + GOLD + "; opacity:0"); fade(r, 13.9);
-          var big = div(s, "<span id='c75'>0</span> ans", "left:0; right:0; top:1030px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0"); fade(big, 16.7, .2);
+          div(s, "Photo d'archive · Wall Street, années 1930", "top:1340px; text-align:center", "src"); var r = div(s, "Comptable américain · 1871 – 1948", "left:0; right:0; top:425px; text-align:center; font-size:38px; font-weight:700; letter-spacing:-.02em; color:" + GOLD + "; opacity:0"); fade(r, 13.9);
+          var big = div(s, "<span id='c75'>0</span> ans", "left:0; right:0; top:1030px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0"); fade(big, 16.7, .2); var c75 = big.querySelector("#c75");
           var sub = div(s, "de cours de bourse étudiés", "left:0; right:0; top:1225px; text-align:center; font-size:44px; font-weight:700; letter-spacing:-.03em; color:#dfe5f2; opacity:0"); fade(sub, 17.0);
-          var o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 75, duration: .8, ease: "power2.out", immediateRender: false, onUpdate: function () { var e = document.getElementById("c75"); if (e) e.textContent = Math.round(o.v); } }, 16.75); })();
+          tl.fromTo(c75, { innerText: 0 }, { innerText: 75, snap: { innerText: 1 }, duration: .8, ease: "power2.out", immediateRender: false }, 16.75); })();
 
         // ===== 5. 5 vagues puis 3, la psychologie de chaque vague (18,65 → 35,05) =====
         (function () { var s = sc(18.65, 35.05), w = wave(s, 110, 640, 860, 640, { sw: 11 });
@@ -179,15 +172,15 @@
           var dot = el(g, "circle", { cx: cX(0), cy: cY(DJ[0][1]), r: 14, fill: "#fff", opacity: 0 }); fade(dot, 50.7, .2);
           pill(s, "Juillet 2010", "#fff", "#05070d", cX(0) - 10, cY(DJ[0][1]) - 86, 50.75, 32);
           var pr = el(g, "path", { d: "M" + cX(0) + " " + cY(DJ[0][1]) + "L" + (CX + CW * .42) + " " + cY(1000), fill: "none", stroke: DN, "stroke-width": 7, "stroke-dasharray": "18 14", "stroke-linecap": "round", opacity: 0 }); fade(pr, 54.7, .4);
-          var pv = div(s, "Prévision : sous 1 000 points", "left:" + (CX + 40) + "px; top:" + (cY(1000) + 18) + "px; font-size:40px; font-weight:800; letter-spacing:-.03em; color:" + DN + "; opacity:0"); rise(pv, 55.1);
+          var pv = div(s, "Prévision : sous 1 000 points", "left:" + (CX + CW * .42 + 26) + "px; top:" + (cY(1000) - 72) + "px; font-size:40px; font-weight:800; letter-spacing:-.03em; color:" + DN + "; opacity:0"); rise(pv, 55.1);
           var i16 = 72, iN = nD - 1;
           var a = el(g, "path", { d: djPath(0, i16), fill: "none", stroke: UP, "stroke-width": 7, "stroke-linejoin": "round" }); draw(a, 58.0, 1.6, "power1.inOut");
           var d16 = el(g, "circle", { cx: cX(i16), cy: cY(DJ[i16][1]), r: 12, fill: UP, opacity: 0 }); fade(d16, 59.5, .15);
-          pill(s, "2016 : 18 000", "rgba(0,217,100,.16)", UP, cX(i16) - 120, cY(DJ[i16][1]) - 90, 59.55, 34);
+          pill(s, "2016 : 18 000", "rgba(0,217,100,.16)", UP, cX(i16) + 24, cY(DJ[i16][1]) + 14, 59.55, 34);
           var b = el(g, "path", { d: djPath(i16, iN), fill: "none", stroke: UP, "stroke-width": 7, "stroke-linejoin": "round" }); draw(b, 60.3, 1.4, "power1.inOut");
           var dN = el(g, "circle", { cx: cX(iN), cy: cY(DJ[iN][1]), r: 14, fill: UP, opacity: 0 }); fade(dN, 61.7, .15);
-          var big = div(s, "≈ 49 000", "right:120px; top:" + (cY(DJ[iN][1]) - 150) + "px; font-size:92px; font-weight:800; letter-spacing:-.05em; color:" + UP + "; opacity:0"); pop(big, 61.75);
-          div(s, "Clôtures mensuelles, 17/12/2026 pour le dernier point · Source : Yahoo Finance", "top:1340px", "src"); })();
+          var big = div(s, "≈ 49 000", "left:140px; top:600px; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + UP + "; opacity:0"); pop(big, 61.75);
+          div(s, "Clôtures mensuelles · Source : Yahoo Finance", "top:1340px", "src"); })();
 
         // ===== 10. Avis (62,6 → 67,35) =====
         (function () { var s = sc(62.6, 67.35);
