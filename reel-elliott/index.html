@@ -21,7 +21,7 @@
       .src { position: absolute; left: 100px; right: 100px; font-size: 24px; font-weight: 600; color: #8b93a7; }
       .cap-line { position: absolute; left: 80px; right: 80px; top: 1440px; text-align: center; opacity: 0; }
       .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 6px; background: rgba(20,24,34,.82); font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
-      .card { position: absolute; overflow: hidden; border-radius: 28px; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08); }
+      .card { position: absolute; overflow: hidden; border-radius: 0; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08); }
       .card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08); }
       #avatar { position: absolute; left: 380px; top: 520px; width: 320px; height: 320px; opacity: 0; }
       #avatar .pic { position: absolute; left: 20px; top: 20px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 8px solid #05070d; background: #05070d; box-shadow: 0 0 80px rgba(61,123,255,.35); }
@@ -83,23 +83,28 @@
           return out; })();
         function fcPath() { var d = ""; FC.forEach(function (v, i) { d += (d ? "L" : "M") + cX(i).toFixed(1) + " " + cY(v).toFixed(1); }); return d; }
 
-        // ===== 1. Hook (0 → 4,75) : le comptable, carte photo qui glisse sur le fond =====
-        (function () { var s = sc(0, 4.75);
-          var c = div(s, "<img src='assets/img/elliott.jpg'>", "left:220px; top:360px; width:640px; height:752px", "card");
-          tl.fromTo(c, { x: 900, rotation: 8, opacity: 1 }, { x: 0, rotation: -2, duration: .7, ease: "power4.out", immediateRender: false }, 0);
-          tl.fromTo(c, { x: 0 }, { x: -70, rotation: 1.5, duration: 4.1, ease: "none", immediateRender: false }, .7);
-          tl.fromTo(c.querySelector("img"), { scale: 1.15 }, { scale: 1.0, duration: 4.75, ease: "none", immediateRender: false }, 0);
-          tl.set(c, { x: 900, rotation: 8 }, 0);
-          var y = div(s, "1938", "left:0; right:0; top:120px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0; text-shadow:0 12px 40px rgba(0,0,0,.6)"); pop(y, .35);
-          tl.to(c, { scale: 1.05, duration: .25, ease: "power2.out" }, 3.5); tl.to(c, { scale: 1, duration: .4 }, 3.75);
-          fade(div(s, "Ralph Nelson Elliott", "left:0; right:0; top:1150px; text-align:center; font-size:44px; font-weight:700; letter-spacing:-.03em; color:#dfe5f2; opacity:0"), .6);
-          tl.to(c, { x: -1100, rotation: -10, duration: .35, ease: "power3.in" }, 4.45); })();
-
-        // ===== 2. « des traders du monde entier l'utilisent » (4,75 → 7,75) =====
-        (function () { var s = sc(4.75, 7.75); photo(s, "trader-ecrans.jpg", .45); zoom(s, 4.75, 7.9);
-          var w = wave(s, 120, 600, 840, 520, { sw: 12 });
-          w.seg.forEach(function (p, i) { draw(p, 4.85 + i * .22, .24, "none"); });
-          w.lab.forEach(function (l, i) { pop(l, 5.05 + i * .22); }); })();
+        // ===== Début rythmé : une scène toutes les ~1,3 s (0 → 7,75) =====
+        function card(s, t0, t1, from) { var c = div(s, "<img src='assets/img/elliott.jpg'>", "left:220px; top:420px; width:640px; height:752px", "card");
+          tl.fromTo(c, { x: from, rotation: from > 0 ? 6 : -6 }, { x: 0, rotation: 0, duration: .45, ease: "power4.out", immediateRender: false }, t0);
+          tl.fromTo(c.querySelector("img"), { scale: 1.18 }, { scale: 1.0, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return c; }
+        function snapPhoto(src, t0, t1, dark, z) { var s = sc(t0, t1); photo(s, src, dark); var im = s.querySelector("img");
+          tl.fromTo(im, { scale: 1.0 }, { scale: z || 1.16, duration: t1 - t0 + .2, ease: "none", immediateRender: false }, t0); return s; }
+        // 0 → 1,3 : Elliott, la photo glisse sur le fond
+        (function () { var s = sc(0, 1.3); card(s, 0, 1.45, 900);
+          var y = div(s, "1938", "left:0; right:0; top:180px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0"); pop(y, .3); })();
+        // 1,3 → 2,7 : Wall Street, années 1930
+        snapPhoto("nyse-1930.jpg", 1.3, 2.7, .2, 1.2);
+        // 2,7 → 4,0 : « le code secret de la bourse » : les vagues se dessinent d'un trait
+        (function () { var s = sc(2.7, 4.0), w = wave(s, 110, 620, 860, 640, { sw: 14, nolab: true }); w.g.style.filter = "drop-shadow(0 0 18px rgba(0,217,100,.45))";
+          w.seg.forEach(function (p, i) { draw(p, 2.75 + i * .1, .11, "none"); }); })();
+        // 4,0 → 4,75 : le ruban de cotation
+        snapPhoto("ticker-tape.jpg", 4.0, 4.75, .25, 1.12);
+        // 4,75 → 6,1 : les écrans des traders
+        snapPhoto("trader-ecrans.jpg", 4.75, 6.1, .35, 1.18);
+        // 6,1 → 7,75 : la foule de Wall Street, les vagues par-dessus
+        (function () { var s = snapPhoto("foule-wall-street.jpg", 6.1, 7.75, .45, 1.12), w = wave(s, 120, 620, 840, 520, { sw: 12 });
+          w.seg.forEach(function (p, i) { draw(p, 6.15 + i * .14, .15, "none"); });
+          w.lab.forEach(function (l, i) { pop(l, 6.25 + i * .14); }); })();
 
         // ===== 3. Teasing : « un krach de 90 % qui n'est jamais arrivé » (7,75 → 12,5) =====
         (function () { var s = sc(7.75, 12.5), g = svg(s); djAxes(g);
@@ -107,12 +112,15 @@
           pill(s, "Dow Jones · 10 000", "#fff", "#05070d", cX(0) - 10, cY(DJ[0][1]) - 90, 7.9, 34);
           var pr = el(g, "path", { d: fcPath(), fill: "none", stroke: DN, "stroke-width": 6, "stroke-linejoin": "round", "stroke-linecap": "round" }); draw(pr, 9.3, 1.1, "power1.in");
           var k = div(s, "−90 %", "left:" + (cX(I16) + 30) + "px; top:" + (cY(1000) - 120) + "px; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + DN + "; opacity:0"); pop(k, 10.4);
-          var x = div(s, "✕", "left:" + (cX(I16 * .55) - 60) + "px; top:" + (cY(5000) - 230) + "px; font-size:300px; font-weight:800; line-height:1; color:" + UP + "; opacity:0"); pop(x, 11.85); })();
+          // « qui n'est jamais arrivé » : la prévision s'efface
+          tl.to([pr, k], { opacity: .2, duration: .4 }, 11.85); })();
 
-        // ===== 4. Ralph Nelson Elliott, 75 ans de cours (12,5 → 18,65) =====
-        (function () { var s = sc(12.5, 18.65); photo(s, "nyse-1930.jpg", .35); zoom(s, 12.5, 18.8);
-          var n = div(s, "Ralph Nelson Elliott", "left:0; right:0; top:360px; text-align:center; font-size:80px; font-weight:800; letter-spacing:-.05em; color:#fff; opacity:0"); rise(n, 13.45);
-          var big = div(s, "<span class='c75'>0</span> ans", "left:0; right:0; top:900px; text-align:center; font-size:210px; font-weight:800; letter-spacing:-.06em; color:" + GOLD + "; opacity:0"); pop(big, 16.7);
+        // ===== 4. « Ce comptable, c'est Ralph Nelson Elliott » (12,5 → 16,6) : on réutilise sa photo =====
+        (function () { var s = sc(12.5, 16.6); card(s, 12.5, 16.8, -900);
+          var n = div(s, "Ralph Nelson Elliott", "left:0; right:0; top:1215px; text-align:center; font-size:64px; font-weight:800; letter-spacing:-.05em; color:#fff; opacity:0"); rise(n, 13.45); })();
+        // 16,6 → 18,65 : 75 ans de cours de bourse
+        (function () { var s = snapPhoto("ticker-tape.jpg", 16.6, 18.65, .45, 1.1);
+          var big = div(s, "<span class='c75'>0</span> ans", "left:0; right:0; top:820px; text-align:center; font-size:230px; font-weight:800; letter-spacing:-.06em; color:" + GOLD + "; opacity:0"); pop(big, 16.7);
           tl.fromTo(big.querySelector(".c75"), { innerText: 0 }, { innerText: 75, snap: { innerText: 1 }, duration: .8, ease: "power2.out", immediateRender: false }, 16.75); })();
 
         // ===== 5. 5 vagues puis 3, la psychologie de chaque vague (18,65 → 35,05) =====
@@ -180,8 +188,8 @@
 
         // ===== 10. Avis (62,6 → 67,35) =====
         (function () { var s = sc(62.6, 67.35);
-          var a = div(s, "✓ Une carte", "left:0; right:0; top:640px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + UP + "; opacity:0"); pop(a, 64.55);
-          var b = div(s, "✕ Pas une boussole", "left:0; right:0; top:800px; text-align:center; font-size:90px; font-weight:800; letter-spacing:-.05em; color:" + DN + "; opacity:0"); pop(b, 66.4);
+          var a = div(s, "Une carte", "left:0; right:0; top:640px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.05em; color:" + UP + "; opacity:0"); pop(a, 64.55);
+          var b = div(s, "Pas une boussole", "left:0; right:0; top:800px; text-align:center; font-size:90px; font-weight:800; letter-spacing:-.05em; color:" + DN + "; opacity:0"); pop(b, 66.4);
           div(s, "Avis de la rédaction. Ceci n'est pas un conseil en investissement.", "top:1340px; text-align:center", "src"); })();
 
         // ===== 11. « comprendre les mécanismes invisibles des marchés » (67,35 → 70,85) : les vagues redessinées =====
