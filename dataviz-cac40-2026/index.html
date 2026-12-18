@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>CAC 40 : le bilan 2026</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #05070d; }
+  #card { position: relative; overflow: hidden; font-family: "Display", sans-serif; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/data.js"></script>
+<script>
+  // Les 5 meilleures et les 5 pires actions du CAC 40 en 2026 · ?f=q → 1600×1200 (X, deux colonnes), sinon 1080×1350 (Instagram, l'une sous l'autre) ; ?t=c → fond blanc
+  var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q", DK = Q.get("t") !== "c";
+  var P = Q43 ? { W: 1600, H: 1200, m: 96, ttl: 72, ttlT: 76, sub: 30, subT: 170, hd: 34, nm: 34, val: 44, bar: 14, row: 136, colT: 290, gap: 96, fd: 46, src: 19, srcT: 1124 }
+              : { W: 1080, H: 1350, m: 72, ttl: 60, ttlT: 70, sub: 25, subT: 150, hd: 28, nm: 28, val: 36, bar: 12, row: 84, colT: 236, gap: 0, fd: 40, src: 16, srcT: 1288 };
+  var card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
+  var INK = DK ? "#ffffff" : "#0b1f44", SOFT = DK ? "#8a93a8" : "#6b7280", MUTE = DK ? "#5d667a" : "#9aa1ad", VERT = DK ? "#00E36A" : "#00B852", RED = DK ? "#ff4d6a" : "#e0153a",
+      TRACK = DK ? "rgba(255,255,255,.06)" : "rgba(11,31,68,.06)", SRC = DK ? "#4f586c" : "#c4c9d1";
+  card.style.color = INK;
+  card.style.background = DK ? "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(22,64,200,.26), rgba(22,64,200,0) 70%)," +
+    "radial-gradient(ellipse 45% 45% at 100% 0%, rgba(22,64,200,.12), rgba(22,64,200,0) 70%)," +
+    "repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 8 + "px)," +
+    "repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1.5px, transparent 1.5px " + P.W / 8 + "px), #05070d" : "#fff";
+  function div(h, st) { var d = document.createElement("div"); d.innerHTML = h; d.setAttribute("style", "position:absolute;" + st); card.appendChild(d); return d; }
+  function pc(v) { return (v > 0 ? "+" : "−") + Math.abs(v).toFixed(1).replace(".", ",").replace(",0", "") + "\u00a0%"; }
+  var C = window.CAC, top5 = C.slice(0, 5), flop5 = C.slice(-5).reverse(), MAX = Math.max(Math.abs(C[0].pc), Math.abs(C[C.length - 1].pc));
+  div("CAC 40\u00a0: le bilan 2026", "left:" + P.m + "px; top:" + P.ttlT + "px; font-size:" + P.ttl + "px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap");
+  div("Les 5 plus fortes hausses et les 5 plus fortes baisses depuis le 1<sup>er</sup> janvier", "left:" + P.m + "px; top:" + P.subT + "px; font-size:" + P.sub + "px; font-weight:500; color:" + SOFT + "; white-space:nowrap");
+  // une colonne : titre, puis 5 lignes (rang, nom, chiffre, barre)
+  function col(list, x, y, w, title, color) {
+    div(title, "left:" + x + "px; top:" + y + "px; font-size:" + P.hd + "px; font-weight:800; letter-spacing:-.02em; color:" + color + "; text-transform:uppercase; letter-spacing:.06em");
+    list.forEach(function (s, i) {
+      var ry = y + P.hd * 1.9 + i * P.row, rk = P.nm * 1.4;
+      div(String(i + 1), "left:" + x + "px; top:" + ry + "px; width:" + rk + "px; font-size:" + P.nm + "px; font-weight:700; color:" + MUTE + "; line-height:1");
+      div(s.n, "left:" + (x + rk) + "px; top:" + ry + "px; font-size:" + P.nm + "px; font-weight:700; letter-spacing:-.02em; line-height:1; white-space:nowrap");
+      div(pc(s.pc), "left:" + x + "px; width:" + w + "px; text-align:right; top:" + (ry - (P.val - P.nm) * .7) + "px; font-size:" + P.val + "px; font-weight:800; letter-spacing:-.03em; color:" + color + "; line-height:1");
+      var by = ry + P.val * 1.05, bw = w - rk;
+      div("", "left:" + (x + rk) + "px; top:" + by + "px; width:" + bw + "px; height:" + P.bar + "px; border-radius:" + P.bar + "px; background:" + TRACK);
+      div("", "left:" + (x + rk) + "px; top:" + by + "px; width:" + Math.max(P.bar, bw * Math.abs(s.pc) / MAX) + "px; height:" + P.bar + "px; border-radius:" + P.bar + "px; background:" + color);
+    });
+  }
+  if (Q43) { var w = (P.W - 2 * P.m - P.gap) / 2; col(top5, P.m, P.colT, w, "Les gagnants", VERT); col(flop5, P.m + w + P.gap, P.colT, w, "Les perdants", RED); }
+  else { var w = P.W - 2 * P.m; col(top5, P.m, P.colT, w, "Les gagnants", VERT); col(flop5, P.m, P.colT + P.hd * 1.9 + 5 * P.row + 40, w, "Les perdants", RED); }
+  div("<img src='assets/logo-financedata-" + (DK ? "blanc" : "bleu") + ".png' style='height:" + P.fd + "px; display:inline-block; vertical-align:middle; margin-right:" + P.fd * .35 + "px'><span style='vertical-align:middle'>FinanceData</span>",
+      "right:" + P.m + "px; top:" + (P.srcT + P.src * .5 - P.fd / 2) + "px; font-size:" + P.fd * .95 + "px; font-weight:800; letter-spacing:-.02em; color:" + (DK ? "#fff" : "#021B4A") + "; line-height:" + P.fd + "px; white-space:nowrap");
+  var d1 = C[0].d1;
+  div((Q43 ? "Évolution du cours du " : "Du ") + "31/12/2025 au " + d1.slice(8) + "/" + d1.slice(5, 7) + "/" + d1.slice(0, 4) + ", hors dividendes · " + (Q43 ? "Source : " : "") + "Yahoo Finance",
+      "left:" + P.m + "px; top:" + P.srcT + "px; font-size:" + P.src + "px; font-weight:500; color:" + SRC);
+</script></body></html>
