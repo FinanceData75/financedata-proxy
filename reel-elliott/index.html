@@ -85,14 +85,14 @@
 
         // ===== 1. Hook (0 → 4,75) : le comptable, carte photo qui glisse sur le fond =====
         (function () { var s = sc(0, 4.75);
-          var c = div(s, "<img src='assets/img/ticker-tape.jpg'>", "left:160px; top:300px; width:760px; height:980px", "card");
+          var c = div(s, "<img src='assets/img/elliott.jpg'>", "left:220px; top:360px; width:640px; height:752px", "card");
           tl.fromTo(c, { x: 900, rotation: 8, opacity: 1 }, { x: 0, rotation: -2, duration: .7, ease: "power4.out", immediateRender: false }, 0);
           tl.fromTo(c, { x: 0 }, { x: -70, rotation: 1.5, duration: 4.1, ease: "none", immediateRender: false }, .7);
           tl.fromTo(c.querySelector("img"), { scale: 1.15 }, { scale: 1.0, duration: 4.75, ease: "none", immediateRender: false }, 0);
           tl.set(c, { x: 900, rotation: 8 }, 0);
-          var y = div(s, "1938", "left:0; right:0; top:170px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0; text-shadow:0 12px 40px rgba(0,0,0,.6)"); pop(y, .35);
+          var y = div(s, "1938", "left:0; right:0; top:120px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0; text-shadow:0 12px 40px rgba(0,0,0,.6)"); pop(y, .35);
           tl.to(c, { scale: 1.05, duration: .25, ease: "power2.out" }, 3.5); tl.to(c, { scale: 1, duration: .4 }, 3.75);
-          fade(div(s, "Photo d'archive · années 1930", "top:1300px; text-align:center; opacity:0", "src"), .6);
+          fade(div(s, "Ralph Nelson Elliott", "left:0; right:0; top:1150px; text-align:center; font-size:44px; font-weight:700; letter-spacing:-.03em; color:#dfe5f2; opacity:0"), .6);
           tl.to(c, { x: -1100, rotation: -10, duration: .35, ease: "power3.in" }, 4.45); })();
 
         // ===== 2. « des traders du monde entier l'utilisent » (4,75 → 7,75) =====

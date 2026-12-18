@@ -22,7 +22,7 @@ Voir `audio/texte-tts.txt`.
 
 - `nyse-1930.jpg` (Berenice Abbott, Wall Street), `ticker-tape.jpg`, `foule-wall-street.jpg` : Pinterest, photos d'archive réelles
 - `trader-ecrans.jpg` : repris du reel Hermès
-- Aucun portrait d'Elliott trouvé (Pinterest, Wikimedia) : la carte d'ouverture montre un employé de bourse des années 1930 (pas Elliott), avec la mention « Photo d'archive ». À remplacer par `assets/img/ticker-tape.jpg` si une vraie photo est fournie.
+- `elliott.jpg` : portrait de R. N. Elliott fourni par l'utilisateur (240×282, agrandi ×3), carte d'ouverture
 - `logo-fd-story.jpg` : logo FinanceData fourni par l'utilisateur, dans la bulle de story du CTA
 - Prévision de Prechter : tracé illustratif (pont brownien à graine fixe) de 10 466 à 1 000 points entre juillet 2010 et juillet 2016, signalé dans la source à l'écran
 
