@@ -48,7 +48,7 @@
         function pop(n, t) { tl.fromTo(n, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.2)", immediateRender: false }, t); return n; }
         function out(n, t, d) { tl.to(n, { opacity: 0, duration: d || .15 }, t); return n; }
         // chaque scène entre avec un léger zoom (punch) pour garder du rythme
-        function sc(t0, t1) { var s = div(st, "", "", "scene"); tl.fromTo(s, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: .28, ease: "power3.out", immediateRender: false }, t0); tl.set(s, { opacity: 0 }, t1 + .12); return s; }
+        function sc(t0, t1) { var s = div(st, "", "", "scene"); tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .12, ease: "power1.out", immediateRender: false }, t0); tl.set(s, { opacity: 0 }, t1 + .12); return s; }
         function draw(p, t, d, ease) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; p.style.opacity = 0; tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: .01, immediateRender: false }, t); tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: ease || "power1.inOut", immediateRender: false }, t); return p; }
         function pill(p, txt, bg, fg, x, y, t, size) { var d = div(p, txt, "left:" + x + "px; top:" + y + "px; padding:4px 18px 9px; border-radius:8px; background:" + bg + "; color:" + fg + "; font-size:" + (size || 38) + "px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; opacity:0"); pop(d, t); return d; }
         function photo(s, src, dark) { div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; display:block; filter:grayscale(1) contrast(1.05)'>", "inset:0"); div(s, "", "inset:0; background:linear-gradient(180deg, rgba(5,7,13," + dark + "), rgba(5,7,13," + (dark + .25) + ") 70%, rgba(5,7,13,.9))"); }
@@ -85,15 +85,25 @@
 
         // ===== Début rythmé : une scène toutes les ~1,3 s (0 → 7,75) =====
         function card(s, t0, t1, from) { var c = div(s, "<img src='assets/img/elliott.jpg'>", "left:220px; top:420px; width:640px; height:752px", "card");
-          tl.fromTo(c, { x: from, rotation: from > 0 ? 6 : -6 }, { x: 0, rotation: 0, duration: .45, ease: "power4.out", immediateRender: false }, t0);
-          tl.fromTo(c.querySelector("img"), { scale: 1.18 }, { scale: 1.0, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return c; }
+          tl.fromTo(c, { x: from }, { x: 0, duration: .45, ease: "power4.out", immediateRender: false }, t0);
+          return c; }
         function snapPhoto(src, t0, t1, dark, z) { var s = sc(t0, t1); photo(s, src, dark); var im = s.querySelector("img");
-          tl.fromTo(im, { scale: 1.0 }, { scale: z || 1.16, duration: t1 - t0 + .2, ease: "none", immediateRender: false }, t0); return s; }
-        // 0 → 1,3 : Elliott, la photo glisse sur le fond
-        (function () { var s = sc(0, 1.3); card(s, 0, 1.45, 900);
-          var y = div(s, "1938", "left:0; right:0; top:180px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.06em; color:#fff; opacity:0"); pop(y, .3); })();
-        // 1,3 → 2,7 : Wall Street, années 1930
-        snapPhoto("nyse-1930.jpg", 1.3, 2.7, .2, 1.2);
+          return s; }
+        // 0 → 1,4 : « Il y a 88 ans » : frise verticale qu'on remonte de 2026 à 1938
+        (function () { var s = sc(0, 1.4), PXY = 18, CY = 900;
+          var mask = div(s, "", "left:0; right:0; top:0; height:1920px; -webkit-mask-image:linear-gradient(180deg, transparent 18%, #000 40%, #000 60%, transparent 82%); mask-image:linear-gradient(180deg, transparent 18%, #000 40%, #000 60%, transparent 82%)");
+          var rail = div(mask, "", "left:300px; top:" + CY + "px; width:0; height:0");
+          div(mask, "", "left:298px; top:0; width:3px; height:1920px; background:rgba(255,255,255,.18)");
+          for (var y = 1930; y <= 2030; y++) { var dec = y % 10 === 0, top = (y - 2026) * PXY;
+            div(rail, "", "left:" + (dec ? -40 : -18) + "px; top:" + top + "px; width:" + (dec ? 80 : 36) + "px; height:" + (dec ? 4 : 2) + "px; background:rgba(255,255,255," + (dec ? .7 : .3) + ")");
+            if (dec) div(rail, String(y), "left:-210px; top:" + (top - 22) + "px; width:150px; text-align:right; font-size:40px; font-weight:700; color:" + SOFT); }
+          tl.fromTo(rail, { y: 0 }, { y: (2026 - 1938) * PXY, duration: 1.15, ease: "power2.inOut", immediateRender: false }, .05);
+          div(s, "", "left:250px; top:" + (CY - 2) + "px; width:180px; height:5px; background:" + GOLD);
+          var n = div(s, "<span class='yr'>2026</span>", "left:440px; top:" + (CY - 120) + "px; font-size:220px; font-weight:800; letter-spacing:-.06em; line-height:1; color:#fff");
+          tl.fromTo(n.querySelector(".yr"), { innerText: 2026 }, { innerText: 1938, snap: { innerText: 1 }, duration: 1.15, ease: "power2.inOut", immediateRender: false }, .05);
+          tl.to(n, { color: GOLD, duration: .1 }, 1.2); })();
+        // 1,4 → 2,7 : « un comptable américain » : la photo d'Elliott arrive en glissant
+        (function () { var s = sc(1.4, 2.7); card(s, 1.4, 2.7, 900); })();
         // 2,7 → 4,0 : « le code secret de la bourse » : les vagues se dessinent d'un trait
         (function () { var s = sc(2.7, 4.0), w = wave(s, 110, 620, 860, 640, { sw: 14, nolab: true }); w.g.style.filter = "drop-shadow(0 0 18px rgba(0,217,100,.45))";
           w.seg.forEach(function (p, i) { draw(p, 2.75 + i * .1, .11, "none"); }); })();
@@ -197,7 +207,7 @@
           var g2 = w.g; g2.style.filter = "drop-shadow(0 0 18px rgba(0,217,100,.45))";
           w.seg.forEach(function (p, i) { draw(p, 67.45 + i * .3, .32, "power1.out"); });
           w.lab.forEach(function (l, i) { pop(l, 67.7 + i * .3); });
-          tl.fromTo(g2, { scale: 1 }, { scale: 1.08, transformOrigin: "50% 50%", duration: 3.5, ease: "none", immediateRender: false }, 67.35); })();
+          })();
 
         // ===== 12. CTA tout à la fin (70,85 → 73) =====
         (function () { var t0 = 70.85, s = sc(t0, 999);
