@@ -39,15 +39,13 @@
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="76.20" data-track-index="1"></audio>
       <div id="bgs" class="clip" data-start="0" data-duration="77.80" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div><div class="vig"></div></div></div>
       <div id="stage" class="clip" data-start="0" data-duration="77.80" data-track-index="3" style="position:absolute; inset:0"></div>
-      <video id="v-wall-street-13-85" class="clip" src="assets/video/wall-street.mp4" data-start="13.85" data-duration="1.75" data-track-index="5" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <video id="v-chiffres-20-95" class="clip" src="assets/video/chiffres.mp4" data-start="20.95" data-duration="1.9" data-track-index="6" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <video id="v-dario-27-5" class="clip" src="assets/video/dario.mp4" data-start="27.5" data-duration="1.7" data-track-index="7" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <video id="v-serveurs-29-2" class="clip" src="assets/video/serveurs.mp4" data-start="29.2" data-duration="1.65" data-track-index="8" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <video id="v-nyse-salle-32-1" class="clip" src="assets/video/nyse-salle.mp4" data-start="32.1" data-duration="1.3" data-track-index="9" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-datacenter-52-55" class="clip" src="assets/video/datacenter.mp4" data-start="52.55" data-duration="3.65" data-track-index="10" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-datacenter-53" class="clip" src="assets/video/datacenter.mp4" data-start="53.0" data-duration="3.2" data-track-index="10" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <video id="v-trader-57-3" class="clip" src="assets/video/trader.mp4" data-start="57.3" data-duration="1.3" data-track-index="11" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-wall-street-nuit-72-0" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="72.0" data-duration="1.7" data-track-index="12" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
-      <video id="v-bourse-73-7" class="clip" src="assets/video/bourse.mp4" data-start="73.7" data-duration="1.9" data-track-index="13" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-wall-street-nuit-72-0" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="72.0" data-duration="3.6" data-track-index="12" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <div id="top" class="clip" data-start="0" data-duration="77.80" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -150,7 +148,13 @@
 
         // ===== 11,1 → 27,5 : la MM200 expliquée, puis zoom sur la chute, 119 $, +12 % =====
         (function () { var s = sc(11.1, 25.1), c = stock(s, { k: "NVDA", R: NV8, lo: 0, hi: 260, maT: 12.1, maD: 1.3 });
-          var bx0 = c.X("2022-12-16"), bx1 = c.X("2026-12-18"), band = el(c.g, "rect", { x: bx0, y: 540, width: bx1 - bx0, height: 640, fill: GOLD, "fill-opacity": .12, opacity: 0 }); fade(band, 15.6, .25); tl.set(band, { opacity: 0 }, 18.5);
+          var bx0 = c.X("2022-12-16"), bx1 = c.X("2026-12-18"), band = el(c.g, "rect", { x: bx0, y: 540, width: bx1 - bx0, height: 640, fill: GOLD, "fill-opacity": .12, opacity: 0 }); tl.set(band, { opacity: 0 }, 18.5);
+          // « le prix moyen sur presque 4 ans » : une fenêtre de 4 ans glisse sur le cours, le point suit la moyenne
+          var xs = c.X(c.R[0][0]); fade(band, 13.85, .2); tl.fromTo(band, { attr: { x: xs } }, { attr: { x: bx0 }, duration: 1.7, ease: "none", immediateRender: false }, 13.9);
+          var kf = [], ds = c.R.filter(function (r) { return r[0] >= "2022-12-16"; }).filter(function (r, i, a) { return i % 4 === 0 || i === a.length - 1; });
+          ds.forEach(function (r) { kf.push({ attr: { cx: c.X(r[0]), cy: c.Y(r[2]) }, duration: 1.7 / ds.length, ease: "none" }); });
+          var md = el(c.g, "circle", { cx: c.X(ds[0][0]), cy: c.Y(ds[0][2]), r: 13, fill: GOLD, stroke: "#fff", "stroke-width": 4, opacity: 0 });
+          fade(md, 13.85, .15); tl.to(md, { keyframes: kf, immediateRender: false }, 13.9); tl.set(md, { opacity: 0 }, 18.5);
           var b4 = div(s, "4 ans", "left:" + bx0 + "px; width:" + (bx1 - bx0) + "px; top:560px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.03em; color:#b77400; opacity:0"); pop(b4, 15.65); tl.set(b4, { opacity: 0 }, 18.5);
           var lab = div(s, "Moyenne mobile 200 semaines", "left:100px; top:470px; padding:4px 16px 8px; border-radius:6px; background:rgba(242,161,0,.14); color:#b77400; font-size:36px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; opacity:0"); pop(lab, 12.9);
           tl.set(lab, { opacity: 0 }, 18.5);
