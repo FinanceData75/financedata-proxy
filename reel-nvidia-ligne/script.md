@@ -2,7 +2,7 @@
 
 Hook repris d'un script fourni par l'utilisateur, texte adapté (pas une copie à 100 %).
 
-## Voix off (v1, ~245 mots, ~80 s)
+## Voix off (v2, validée : avis et CTA habituel)
 
 Regardez bien cette ligne. Nvidia vient de rebondir pile dessus, et ce n'est pas un hasard. Elle a déjà arrêté la chute d'Apple, de Microsoft, et deux fois celle de Nvidia. Mais elle cache aussi un piège.
 Cette ligne, c'est la moyenne mobile 200 semaines, le prix moyen de l'action sur presque 4 ans. Pour Nvidia, elle passe autour de 127 dollars.
@@ -10,8 +10,8 @@ En 10 semaines, l'action avait perdu la moitié de sa valeur. Mardi, elle a fini
 Et c'est la deuxième fois en un mois. Le 20 novembre déjà, Nvidia avait fini sur cette ligne, avant de bondir de 31 % au retour de Jensen Huang. Un rebond effacé en 3 semaines.
 Regardez, Nvidia en 2019 et en 2022, Apple en 2018, Microsoft en 2022. À chaque fois, la chute s'est arrêtée autour de cette ligne, parfois juste en dessous. Sur une entreprise solide, c'est souvent le prix qui a trop baissé, pas l'entreprise.
 Le piège, c'est que ce n'est pas un plancher magique. En 2022, Meta est passée dessous et a encore perdu près de 60 %. Et LVMH l'a cassée à l'été 2024, avant de perdre encore plus de 40 %.
-Pour nous, c'est un repère à surveiller sur les actions de qualité, pas un signal d'achat.
-Et si vous voulez éviter les mauvaises actions, il y a 3 filtres à connaître. Commentez « méthode » et on vous les envoie.
+Pour nous, c'est exactement ce type de repère qu'on surveille sur les actions de qualité.
+Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abonnez-vous.
 
 ## Vérification (Yahoo Finance, clôtures ; moyenne sur 200 clôtures hebdomadaires)
 
