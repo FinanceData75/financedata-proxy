@@ -39,6 +39,15 @@
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="76.20" data-track-index="1"></audio>
       <div id="bgs" class="clip" data-start="0" data-duration="77.80" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div><div class="vig"></div></div></div>
       <div id="stage" class="clip" data-start="0" data-duration="77.80" data-track-index="3" style="position:absolute; inset:0"></div>
+      <video id="v-wall-street-13-85" class="clip" src="assets/video/wall-street.mp4" data-start="13.85" data-duration="1.75" data-track-index="5" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-chiffres-20-95" class="clip" src="assets/video/chiffres.mp4" data-start="20.95" data-duration="1.9" data-track-index="6" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-dario-27-5" class="clip" src="assets/video/dario.mp4" data-start="27.5" data-duration="1.7" data-track-index="7" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-serveurs-29-2" class="clip" src="assets/video/serveurs.mp4" data-start="29.2" data-duration="1.65" data-track-index="8" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-nyse-salle-32-1" class="clip" src="assets/video/nyse-salle.mp4" data-start="32.1" data-duration="1.3" data-track-index="9" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-datacenter-52-55" class="clip" src="assets/video/datacenter.mp4" data-start="52.55" data-duration="3.65" data-track-index="10" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-trader-57-3" class="clip" src="assets/video/trader.mp4" data-start="57.3" data-duration="1.3" data-track-index="11" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-wall-street-nuit-72-0" class="clip" src="assets/video/wall-street-nuit.mp4" data-start="72.0" data-duration="1.7" data-track-index="12" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
+      <video id="v-bourse-73-7" class="clip" src="assets/video/bourse.mp4" data-start="73.7" data-duration="1.9" data-track-index="13" muted playsinline style="position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover"></video>
       <div id="top" class="clip" data-start="0" data-duration="77.80" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -140,7 +149,9 @@
         (function () { var s = sc(9.3, 11.1), c = stock(s, { k: "META", R: D.META, lo: 0, hi: 400, until: "2022-02-07" }); c.dot("2022-02-07", 9.6, GOLD); c.seg("2022-02-07", "2022-11-04", DN, 9.75, 1.2); })();
 
         // ===== 11,1 → 27,5 : la MM200 expliquée, puis zoom sur la chute, 119 $, +12 % =====
-        (function () { var s = sc(11.1, 27.5), c = stock(s, { k: "NVDA", R: NV8, lo: 0, hi: 260, maT: 12.1, maD: 1.3 });
+        (function () { var s = sc(11.1, 25.1), c = stock(s, { k: "NVDA", R: NV8, lo: 0, hi: 260, maT: 12.1, maD: 1.3 });
+          var bx0 = c.X("2022-12-16"), bx1 = c.X("2026-12-18"), band = el(c.g, "rect", { x: bx0, y: 540, width: bx1 - bx0, height: 640, fill: GOLD, "fill-opacity": .12, opacity: 0 }); fade(band, 15.6, .25); tl.set(band, { opacity: 0 }, 18.5);
+          var b4 = div(s, "4 ans", "left:" + bx0 + "px; width:" + (bx1 - bx0) + "px; top:560px; text-align:center; font-size:44px; font-weight:800; letter-spacing:-.03em; color:#b77400; opacity:0"); pop(b4, 15.65); tl.set(b4, { opacity: 0 }, 18.5);
           var lab = div(s, "Moyenne mobile 200 semaines", "left:100px; top:470px; padding:4px 16px 8px; border-radius:6px; background:rgba(242,161,0,.14); color:#b77400; font-size:36px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; opacity:0"); pop(lab, 12.9);
           tl.set(lab, { opacity: 0 }, 18.5);
           num(s, "127 $", "#b77400", 17.6, 18.5);
@@ -148,16 +159,20 @@
           c.dot("2026-10-06", 19.5); c.seg("2026-10-06", "2026-12-15", DN, 19.6, 1.1);
           num(s, "−50 %", DN, 20.7, 25.9);
           c.dot("2026-12-15", 22.9, DN); c.label("2026-12-15", "119 $", DN, 22.95, -170, 10);
-          c.seg("2026-12-15", "2026-12-17", UP, 26.0, .45); c.dot("2026-12-17", 26.4, UP);
+          })();
+        // ===== 25,1 → 27,5 : jeudi +12 %, vu de près =====
+        (function () { var s = sc(25.1, 27.5), c = stock(s, { k: "NVDA", R: wnd(D.NVDAd, "2026-11-01", "2026-12-17"), lo: 100, hi: 180, until: "2026-12-15" });
+          c.dot("2026-12-15", 25.15, DN); c.seg("2026-12-15", "2026-12-17", UP, 26.0, .45); c.dot("2026-12-17", 26.4, UP);
           num(s, "+12 %", UP, 26.6); })();
         // ===== 27,5 → 32,1 : Anthropic, 17 milliards de dollars de puces =====
-        (function () { var s = sc(27.5, 32.1, 1); card(s, "dario-portrait.jpg", 27.5, 900, 640, 860, 420);
-          var lg = div(s, "<img src='assets/img/anthropic.svg' style='height:120px'>", "left:0; right:0; top:250px; text-align:center; opacity:0"); fade(lg, 27.7);
-          pill(s, "17 Md$ de puces Nvidia", "#fff", "#05070d", 270, 1180, 28.8, 46); })();
+        (function () { var s = sc(27.5, 32.1, 1); card(s, "dario-portrait.jpg", 30.85, 900, 640, 860, 420);
+          var lg = div(s, "<img src='assets/img/anthropic.svg' style='height:120px'>", "left:0; right:0; top:250px; text-align:center; opacity:0"); fade(lg, 30.9);
+          })();
+        (function () { var q = pill(top, "17 Md$ de puces Nvidia", "#fff", "#00194b", 270, 1180, 29.25, 46); tl.set(q, { opacity: 0 }, 32.1); })();
 
         // ===== 32,1 → 42,5 : le 20 novembre sur la ligne, +31 %, puis effacé (Jensen Huang par-dessus à 39,2) =====
         (function () { var s = sc(32.1, 42.5), c = stock(s, { k: "NVDA", R: wnd(D.NVDAd, "2026-09-15", "2026-12-10"), lo: 100, hi: 250, until: "2026-11-20" });
-          c.ring("2026-11-20", 34.3); c.label("2026-11-20", "20 nov.", "#b77400", 34.35, -70, 40);
+          c.ring("2026-11-20", 36.0); c.label("2026-11-20", "20 nov.", "#b77400", 34.35, -70, 40);
           c.seg("2026-11-20", "2026-11-23", UP, 37.55, .4); c.dot("2026-11-23", 37.9, UP); num(s, "+31 %", UP, 38.05, 40.45);
           c.seg("2026-11-23", "2026-12-10", DN, 40.6, 1.3); c.dot("2026-12-10", 41.85, DN); })();
         (function () { var s = sc(39.2, 40.45, 1); card(s, "jensen-portrait.jpg", 39.2, -900, 640, 852, 420); })();
@@ -189,9 +204,7 @@
         (function () { var s = sc(68.0, 72.0), c = stock(s, { k: "NVDA", R: NV8, lo: 0, hi: 260, maT: 68.05, maD: 1.0 }); c.dot("2026-12-18", 69.0, INK);
           div(s, "Avis de la rédaction. Ceci n'est pas un conseil en investissement.", "top:1330px; font-size:28px", "src"); })();
         // ===== 72,0 → 75,6 : « comprendre les mécanismes invisibles des marchés » =====
-        (function () { var s = sc(72.0, 73.7); photo(s, "datacenter-1.jpg", .2); })();
-        (function () { var s = sc(73.7, 75.6); photo(s, "trader-ecrans.jpg", .25); })();
-
+                
         // ===== 75,6 → fin : CTA =====
         (function () { var t0 = 75.6, s = sc(t0, 999, 1);
           var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-fd-story.jpg'></div>", "", "");
