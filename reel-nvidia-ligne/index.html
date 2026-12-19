@@ -10,30 +10,34 @@
       /* Reel « Nvidia rebondit sur cette ligne » (moyenne mobile 200 semaines). Fond sombre FinanceData, peu de texte, pas de zoom. */
       @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05070d; }
-      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #fff; background: #05070d; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
-      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 45% at 8% 92%, rgba(22,64,200,.26) 0%, rgba(22,64,200,0) 70%), radial-gradient(ellipse 60% 35% at 95% 6%, rgba(22,64,200,.12) 0%, rgba(22,64,200,0) 70%), #05070d; }
-      #bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 135px 135px; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f8fc; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #00194b; background: #f6f8fc; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      #bg { position: absolute; inset: 0; background: #f6f8fc; }
+      #bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,25,75,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,25,75,.05) 1px, transparent 1px); background-size: 48px 48px; background-position: 12px 0;
+        -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); }
+      #bg .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 65% at 50% 46%, rgba(255,255,255,0) 55%, rgba(0,25,75,.06) 100%); }
+      .blue { background: #030b1d; color: #fff; }
+      .dk { filter: brightness(0) saturate(100%) invert(9%) sepia(60%) saturate(4000%) hue-rotate(215deg) brightness(70%); }
       .a { position: absolute; }
       .scene { position: absolute; inset: 0; opacity: 0; }
       svg { position: absolute; overflow: visible; }
       svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
-      .src { position: absolute; left: 100px; right: 100px; font-size: 24px; font-weight: 600; color: #8b93a7; }
+      .src { position: absolute; left: 100px; right: 100px; font-size: 24px; font-weight: 600; color: #5b6b8a; }
       .cap-line { position: absolute; left: 80px; right: 80px; top: 1440px; text-align: center; opacity: 0; }
-      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 6px; background: rgba(20,24,34,.82); font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
-      .card { position: absolute; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08); }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 6px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+      .card { position: absolute; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
       .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .head { position: absolute; left: 100px; top: 400px; display: flex; align-items: center; gap: 22px; font-size: 58px; font-weight: 800; letter-spacing: -.045em; }
       .head img, .head svg { height: 62px; width: auto; position: static; }
       #avatar { position: absolute; left: 380px; top: 520px; width: 320px; height: 320px; opacity: 0; }
-      #avatar .pic { position: absolute; left: 20px; top: 20px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 8px solid #05070d; background: #05070d; }
+      #avatar .pic { position: absolute; left: 20px; top: 20px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 8px solid #030b1d; background: #030b1d; }
       #avatar .pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="77.80" data-width="1080" data-height="1920">
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="76.20" data-track-index="1"></audio>
-      <div id="bgs" class="clip" data-start="0" data-duration="77.80" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div></div></div>
+      <div id="bgs" class="clip" data-start="0" data-duration="77.80" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div><div class="vig"></div></div></div>
       <div id="stage" class="clip" data-start="0" data-duration="77.80" data-track-index="3" style="position:absolute; inset:0"></div>
       <div id="top" class="clip" data-start="0" data-duration="77.80" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
@@ -41,17 +45,17 @@
       (function () {
         var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 77.8;
         var st = document.getElementById("stage"), top = document.getElementById("top");
-        var INK = "#fff", SOFT = "#8b93a7", UP = "#00D964", DN = "#ff4d6a", GOLD = "#ffb020";
+        var INK = "#00194b", SOFT = "#5b6b8a", UP = "#00b85c", DN = "#ff1744", GOLD = "#f2a100";
         var MSFT = "<svg viewBox='0 0 23 23'><rect x='0' y='0' width='11' height='11' fill='#f25022'/><rect x='12' y='0' width='11' height='11' fill='#7fba00'/><rect x='0' y='12' width='11' height='11' fill='#00a4ef'/><rect x='12' y='12' width='11' height='11' fill='#ffb900'/></svg>";
-        var LOGO = { NVDA: "<img src='assets/img/nvidia.svg'>", AAPL: "<img src='assets/img/apple.svg'>", MSFT: MSFT, META: "<img src='assets/img/meta.svg'>",
-          LVMH: "<span style='display:inline-flex; align-items:center; background:#fff; border-radius:8px; padding:8px 14px; height:62px'><img src='assets/img/lvmh.png' style='height:40px'></span>" };
+        var LOGO = { NVDA: "<img class='dk' src='assets/img/nvidia.svg'>", AAPL: "<img class='dk' src='assets/img/apple.svg'>", MSFT: MSFT, META: "<img class='dk' src='assets/img/meta.svg'>",
+          LVMH: "<span style='display:inline-flex; align-items:center; background:#fff; border:2px solid rgba(0,25,75,.12); border-radius:8px; padding:8px 14px; height:62px'><img src='assets/img/lvmh.png' style='height:40px'></span>" };
         var NAME = { NVDA: "Nvidia", AAPL: "Apple", MSFT: "Microsoft", META: "Meta", LVMH: "LVMH" };
         function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
         function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
         function svg(p) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", 1080); g.setAttribute("height", 1920); g.style.left = "0px"; g.style.top = "0px"; p.appendChild(g); return g; }
         function fade(n, t, d) { tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .2, ease: "power1.out", immediateRender: false }, t); return n; }
         function pop(n, t) { tl.fromTo(n, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out", immediateRender: false }, t); return n; }
-        function sc(t0, t1) { var s = div(st, "", "", "scene"); tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .1, ease: "power1.out", immediateRender: false }, t0); tl.set(s, { opacity: 0 }, t1 + .08); return s; }
+        function sc(t0, t1, blue) { var s = div(st, "", "", "scene" + (blue ? " blue" : "")); if (blue) div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%)"); tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: .1, ease: "power1.out", immediateRender: false }, t0); tl.set(s, { opacity: 0 }, t1 + .08); return s; }
         function draw(p, t, d, ease) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; p.style.opacity = 0; tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: .01, immediateRender: false }, t); tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: ease || "power1.inOut", immediateRender: false }, t); return p; }
         function pill(p, txt, bg, fg, x, y, t, size) { var d = div(p, txt, "left:" + x + "px; top:" + y + "px; padding:4px 18px 9px; border-radius:8px; background:" + bg + "; color:" + fg + "; font-size:" + (size || 40) + "px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; opacity:0"); pop(d, t); return d; }
         function head(s, k, t, extra) { var h = div(s, LOGO[k] + "<span>" + NAME[k] + (extra || "") + "</span>", "opacity:0", "head"); fade(h, t, .15); return h; }
@@ -66,13 +70,13 @@
           var hi = Math.max.apply(0, rows.map(function (r) { return Math.max(r[1], r[2]); })) * 1.05;
           var X = function (i) { return X0 + i / (n - 1) * W; }, Y = function (v) { return T + H - (v - lo) / (hi - lo) * H; };
           var g = svg(s), id = "g" + Math.round(Math.random() * 1e9);
-          var dfs = el(g, "defs", {}); var lg = el(dfs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(lg, "stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .14 }); el(lg, "stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 });
+          var dfs = el(g, "defs", {}); var lg = el(dfs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(lg, "stop", { offset: 0, "stop-color": INK, "stop-opacity": .10 }); el(lg, "stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 });
           function path(k, i0, i1) { var d = ""; for (var i = i0 || 0; i <= (i1 == null ? n - 1 : i1); i++) d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(rows[i][k]).toFixed(1); return d; }
           function at(day) { for (var i = 0; i < n; i++) if (rows[i][0] >= day) return i; return n - 1; }
           return { g: g, X: X, Y: Y, path: path, at: at, n: n, rows: rows, T: T, H: H,
             area: function (i0, i1, t, d) { var a = el(g, "path", { d: path(1, i0, i1) + "L" + X(i1 == null ? n - 1 : i1) + " " + (T + H) + "L" + X(i0 || 0) + " " + (T + H) + "Z", fill: "url(#" + id + ")", opacity: 0 }); fade(a, t + (d || 0), .3); return a; },
             price: function (i0, i1, t, d, col, sw) { return draw(el(g, "path", { d: path(1, i0, i1), fill: "none", stroke: col || INK, "stroke-width": sw || 5, "stroke-linejoin": "round", "stroke-linecap": "round" }), t, d); },
-            ma: function (i0, i1, t, d) { return draw(el(g, "path", { d: path(2, i0, i1), fill: "none", stroke: GOLD, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round", style: "filter:drop-shadow(0 0 12px rgba(255,176,32,.55))" }), t, d); },
+            ma: function (i0, i1, t, d) { return draw(el(g, "path", { d: path(2, i0, i1), fill: "none", stroke: GOLD, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round", style: "filter:drop-shadow(0 0 8px rgba(242,161,0,.35))" }), t, d); },
             ring: function (i, t, col) { var r = el(g, "circle", { cx: X(i), cy: Y(rows[i][1]), r: 30, fill: "none", stroke: col || INK, "stroke-width": 6, opacity: 0 }); fade(r, t, .15); return r; },
             dot: function (i, t, col) { var r = el(g, "circle", { cx: X(i), cy: Y(rows[i][1]), r: 13, fill: col || INK, opacity: 0 }); fade(r, t, .12); return r; },
             years: function (list) { list.forEach(function (m) { el(g, "text", { x: X(at(m[0])), y: T + H + 50, "font-size": 30, "font-weight": 600, fill: SOFT, "text-anchor": "middle" }, m[1]); }); } };
@@ -84,14 +88,14 @@
         // ===== 1,44 → 3,73 : Nvidia rebondit pile dessus =====
         (function () { var s = sc(1.44, 3.73), c = chart(s, ND, { lo: 90 }); head(s, "NVDA", 1.45);
           c.ma(0, null, 1.44, .01); c.price(0, null, 1.5, 1.6); c.area(0, null, 1.5, 1.4);
-          var i15 = c.at("2026-12-15"); c.ring(i15, 2.9, GOLD); c.dot(c.n - 1, 3.1, UP); pill(s, "141 $", UP, "#05070d", c.X(c.n - 1) - 150, c.Y(c.rows[c.n - 1][1]) - 90, 3.15, 40); })();
+          var i15 = c.at("2026-12-15"); c.ring(i15, 2.9, GOLD); c.dot(c.n - 1, 3.1, UP); pill(s, "141 $", UP, "#fff", c.X(c.n - 1) - 150, c.Y(c.rows[c.n - 1][1]) - 90, 3.15, 40); })();
         // ===== 3,73 → 4,89 : « ce n'est pas un hasard » =====
         (function () { var s = sc(3.73, 4.89); photo(s, "puce.jpg", .25); })();
         // ===== 4,89 → 9,3 : Apple, Microsoft, Nvidia ×2 =====
         function big(s, html, t) { var d = div(s, html, "left:0; right:0; top:620px; height:420px; display:flex; align-items:center; justify-content:center; gap:40px; opacity:0"); pop(d, t); return d; }
-        (function () { var s = sc(4.89, 6.77); big(s, "<img src='assets/img/apple.svg' style='height:300px'>", 5.9); })();
-        (function () { var s = sc(6.77, 7.69); big(s, "<div style='width:300px; height:300px'>" + MSFT + "</div>", 6.8); })();
-        (function () { var s = sc(7.69, 9.3); big(s, "<img src='assets/img/nvidia.svg' style='height:260px'><span style='font-size:200px; font-weight:800; letter-spacing:-.05em; color:" + GOLD + "'>×2</span>", 8.15); })();
+        (function () { var s = sc(4.89, 6.77, 1); big(s, "<img src='assets/img/apple.svg' style='height:300px'>", 5.9); })();
+        (function () { var s = sc(6.77, 7.69, 1); big(s, "<div style='width:300px; height:300px'>" + MSFT + "</div>", 6.8); })();
+        (function () { var s = sc(7.69, 9.3, 1); big(s, "<img src='assets/img/nvidia.svg' style='height:260px'><span style='font-size:200px; font-weight:800; letter-spacing:-.05em; color:" + GOLD + "'>×2</span>", 8.15); })();
         // ===== 9,3 → 11,1 : « Mais elle cache aussi un piège » : le cours casse la ligne =====
         (function () { var s = sc(9.3, 11.1), r = D.META.filter(function (x) { return x[0] >= "2021-06-01" && x[0] <= "2022-11-15"; }), c = chart(s, r, { lo: 0 });
           c.ma(0, null, 9.3, .01); var ib = c.at("2022-02-07"); c.price(0, ib, 9.35, .5); c.price(ib, null, 9.85, .9, DN, 6); })();
@@ -99,7 +103,7 @@
         // ===== 11,1 → 18,6 : la moyenne 200 semaines, Nvidia 2016 → 2026 =====
         (function () { var s = sc(11.1, 18.6), c = chart(s, D.NVDA, { lo: 0 }); head(s, "NVDA", 11.15);
           c.price(0, null, 11.2, 1.0); c.area(0, null, 11.2, .9); c.ma(0, null, 12.1, 1.4);
-          pill(s, "200 semaines ≈ 4 ans", "rgba(255,176,32,.16)", GOLD, 100, 490, 13.0, 40);
+          pill(s, "200 semaines ≈ 4 ans", "rgba(242,161,0,.14)", "#b77400", 100, 490, 13.0, 40);
           c.years([["2017-01-01", "2017"], ["2020-01-01", "2020"], ["2023-01-01", "2023"], ["2026-01-01", "2026"]]);
           pill(s, "127 $", GOLD, "#05070d", c.X(c.n - 1) - 140, c.Y(c.rows[c.n - 1][2]) + 30, 17.6, 40); })();
 
@@ -113,9 +117,9 @@
         // ===== 25,1 → 27,5 : jeudi +12 % =====
         (function () { var s = sc(25.1, 27.5), c = chart(s, DD, { lo: 90 }); head(s, "NVDA", 25.1);
           c.ma(0, null, 25.1, .01); var i15 = c.at("2026-12-15"), i17 = c.at("2026-12-17"); c.price(0, i15, 25.1, .01); c.price(i15, i17, 25.9, .5, UP, 7);
-          pill(s, "+12 %", UP, "#05070d", 640, 560, 26.6, 64); })();
+          pill(s, "+12 %", UP, "#fff", 640, 560, 26.6, 64); })();
         // ===== 27,5 → 32,1 : Anthropic, 17 milliards de dollars de puces =====
-        (function () { var s = sc(27.5, 32.1); card(s, "dario-portrait.jpg", 27.5, 900, 640, 860, 420);
+        (function () { var s = sc(27.5, 32.1, 1); card(s, "dario-portrait.jpg", 27.5, 900, 640, 860, 420);
           var lg = div(s, "<img src='assets/img/anthropic.svg' style='height:120px'>", "left:0; right:0; top:250px; text-align:center; opacity:0"); fade(lg, 27.7);
           pill(s, "17 Md$ de puces Nvidia", "#fff", "#05070d", 270, 1180, 28.8, 46); })();
 
@@ -124,9 +128,9 @@
         (function () { var s = sc(32.1, 39.2), c = chart(s, DN2, { lo: 90 }); head(s, "NVDA", 32.1);
           c.ma(0, null, 32.1, .01); var i20 = c.at("2026-11-20"), i23 = c.at("2026-11-23");
           c.price(0, i20, 32.2, 1.6); c.ring(i20, 34.3, GOLD); pill(s, "20 nov.", GOLD, "#05070d", c.X(i20) - 90, c.Y(c.rows[i20][1]) + 50, 34.35, 36);
-          c.price(i20, i23, 37.6, .35, UP, 7); pill(s, "+31 %", UP, "#05070d", c.X(i23) + 20, c.Y(c.rows[i23][1]) - 40, 38.0, 56); })();
+          c.price(i20, i23, 37.6, .35, UP, 7); pill(s, "+31 %", UP, "#fff", c.X(i23) + 20, c.Y(c.rows[i23][1]) - 40, 38.0, 56); })();
         // ===== 39,2 → 40,45 : Jensen Huang =====
-        (function () { var s = sc(39.2, 40.45); card(s, "jensen-portrait.jpg", 39.2, -900, 640, 852, 420); })();
+        (function () { var s = sc(39.2, 40.45, 1); card(s, "jensen-portrait.jpg", 39.2, -900, 640, 852, 420); })();
         // ===== 40,45 → 42,5 : effacé en 3 semaines =====
         (function () { var s = sc(40.45, 42.5), c = chart(s, DN2, { lo: 90 }); head(s, "NVDA", 40.45);
           c.ma(0, null, 40.45, .01); var i23 = c.at("2026-11-23"), i10 = c.at("2026-12-10"); c.price(0, i23, 40.45, .01); c.price(i23, i10, 40.6, 1.2, DN, 6); })();
@@ -149,7 +153,7 @@
             c.price(0, null, 48.6 + k * .15, .7, INK, 4); c.ma(0, null, 48.7 + k * .15, .7); c.ring(c.at(q[2]), 50.3 + k * .12, GOLD); }); })();
 
         // ===== 56,2 → 58,6 : « Le piège » =====
-        (function () { var s = sc(56.2, 58.6); var t = div(s, "Le piège", "left:0; right:0; top:760px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.06em; color:" + DN + "; opacity:0"); pop(t, 56.3); })();
+        (function () { var s = sc(56.2, 58.6, 1); var t = div(s, "Le piège", "left:0; right:0; top:760px; text-align:center; font-size:150px; font-weight:800; letter-spacing:-.06em; color:" + DN + "; opacity:0"); pop(t, 56.3); })();
         // ===== 58,6 → 63,2 : Meta 2022 =====
         (function () { var s = sc(58.6, 63.2), r = D.META.filter(function (x) { return x[0] >= "2020-09-01" && x[0] <= "2023-03-31"; }), c = chart(s, r, { lo: 0 }); head(s, "META", 58.6, " · 2022");
           c.ma(0, null, 58.6, .01); var ib = c.at("2022-02-07"), il = c.at("2022-10-31");
@@ -170,7 +174,7 @@
         (function () { var s = sc(73.7, 75.6); photo(s, "trader-ecrans.jpg", .25); })();
 
         // ===== 75,6 → fin : CTA =====
-        (function () { var t0 = 75.6, s = sc(t0, 999);
+        (function () { var t0 = 75.6, s = sc(t0, 999, 1);
           var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-fd-story.jpg'></div>", "", "");
           avt.id = "avatar"; fade(avt, t0 + .02, .25);
           var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
