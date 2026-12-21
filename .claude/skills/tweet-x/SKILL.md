@@ -1,6 +1,6 @@
 ---
 name: tweet-x
-description: Écrit un post X (Twitter) viral FinanceData et fabrique son visuel (graphique, classement en barres, tableau) sur fond sombre bleu, exporté en HD (4096×3072 pour X, 2160×2700 pour Instagram). Titre choc qui arrête le scroll et donne envie de liker ou partager, faits chiffrés qui apportent de la vraie valeur, emojis bien placés, question directe au public, $TICKER, moins de 280 caractères, plus la réponse à poster dessous (nuance et mention AMF). À utiliser quand l'utilisateur demande un tweet, un post X ou Twitter, un post viral, des idées de tweets, un visuel ou une data-viz à poster sur X, Instagram ou Facebook, ou dit « fais le texte du post », « fais le visuel », « un tweet sur <action> », « titre punchy ».
+description: Écrit un post X (Twitter) viral FinanceData et fabrique son visuel (graphique, classement en barres, tableau) sur fond blanc, exporté en HD (4096×3072 pour X, 2160×2700 pour Instagram). Titre choc qui arrête le scroll et donne envie de liker ou partager, faits chiffrés qui apportent de la vraie valeur, emojis bien placés, question directe au public, $TICKER, moins de 280 caractères, plus la réponse à poster dessous (nuance et mention AMF). À utiliser quand l'utilisateur demande un tweet, un post X ou Twitter, un post viral, des idées de tweets, un visuel ou une data-viz à poster sur X, Instagram ou Facebook, ou dit « fais le texte du post », « fais le visuel », « un tweet sur <action> », « titre punchy ».
 argument-hint: "<sujet ou actu> [actif] [visuel existant]"
 ---
 
@@ -96,7 +96,7 @@ Elle répond d'avance aux contradicteurs. Exemples : « Renault et Stellantis so
 ## Le visuel
 
 Détails et modèles dans [references/visuel.md](references/visuel.md). Les règles qui viennent des retours de l'utilisateur :
-- **Fond sombre bleu par défaut**, comme les derniers tweets (`assets/common.js`, `?t=c` pour le fond blanc).
+- **Fond blanc par défaut**, la DA des reels (`assets/common.js`). Le fond sombre bleu existe (`?t=s`) mais l'utilisateur préfère le clair.
 - **Le titre du visuel = le titre du post**, sans emoji. Un sous-titre gris qui dit ce que montre le graphique. **Rien d'autre sous le sous-titre** : pas de chiffres clés, pas de ventes, pas de marge (ils vont dans le post).
 - **Un seul message par visuel.** Le sujet seul, sans concurrent ajouté, sauf si la comparaison est le sujet (GTT contre le CAC 40).
 - **Le bon graphique** :
@@ -107,7 +107,7 @@ Détails et modèles dans [references/visuel.md](references/visuel.md). Les règ
   - une valeur hors norme → barre **coupée** par une diagonale (Ferrari) ;
   - un sondage ou un bilan → lignes numérotées, chiffres en vert ou rouge.
 - **Barres carrées, jamais arrondies, et sans fond grisé derrière.**
-- **Les logos** sur Pinterest (`scripts/pin.py`), npm `simple-icons` ou dans le dépôt. **Jamais d'image générée par IA.** Sur fond sombre, les logos monochromes passent en blanc automatiquement (`.svg` dans `assets/logos/`).
+- **Les logos** sur Pinterest (`scripts/pin.py`), npm `simple-icons` ou dans le dépôt. **Jamais d'image générée par IA.** En version sombre (`?t=s`), les logos monochromes passent en blanc automatiquement.
 - **La source** en tout petit en bas à gauche, le logo FinanceData en bas à droite. Elle ne doit pas toucher le logo : la raccourcir en version Instagram.
 
 ## Vérifier avant de livrer
@@ -131,7 +131,7 @@ Détails et modèles dans [references/visuel.md](references/visuel.md). Les règ
 - Il faut apporter de la valeur : le pourquoi, des chiffres qu'on ne trouve pas ailleurs.
 - Les faits s'écrivent en toutes lettres (« 2019 → ×9,7 » n'est pas clair).
 - La fin s'adresse directement aux gens.
-- Visuels : fond sombre bleu, minimalistes, rien sous le sous-titre, barres carrées sans fond gris, pas de concurrent ajouté au visuel.
+- Visuels : fond blanc (le sombre a été essayé puis abandonné), minimalistes, rien sous le sous-titre, barres carrées sans fond gris, pas de concurrent ajouté au visuel.
 - Export en qualité maximale. Pas d'image IA.
 
 **À tester :** titre en question contre titre en affirmation ; question fermée (« Vous la connaissiez ? ») contre question ouverte (« Vous les mettez où ? ») ; post avec ou sans comparaison à un concurrent connu.

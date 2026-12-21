@@ -1,5 +1,5 @@
-// Base commune des visuels FinanceData · fond sombre bleu par défaut (?t=c → fond blanc) · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram)
-var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q", DK = Q.get("t") !== "c";
+// Base commune des visuels FinanceData · fond blanc par défaut (?t=s → fond sombre bleu) · ?f=q → 1600×1200 (X), sinon 1080×1350 (Instagram)
+var Q = new URLSearchParams(location.search), Q43 = Q.get("f") === "q", DK = Q.get("t") === "s";
 var P = Q43 ? { W: 1600, H: 1200, m: 90, ttl: 80, ttlT: 70, sub: 32, subT: 172, src: 19, srcT: 1124, fd: 44, k: 1 }
             : { W: 1080, H: 1350, m: 72, ttl: 62, ttlT: 70, sub: 27, subT: 150, src: 16, srcT: 1288, fd: 38, k: .78 };
 var NS = "http://www.w3.org/2000/svg", card = document.getElementById("card"); card.style.width = P.W + "px"; card.style.height = P.H + "px";
