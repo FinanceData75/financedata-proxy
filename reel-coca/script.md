@@ -18,7 +18,7 @@ Mais ses bénéfices, eux, ne montent que d'environ 11 % cette année. L'action 
 
 Résultat, fin 2025, les investisseurs payaient Coca 23 fois ses bénéfices. Aujourd'hui, 28 fois.
 
-Dans les années 90, Coca avait suivi le même chemin, en bien pire. Après deux années à plus de 40 %, en 1995 et 1996, on payait Coca près de 50 fois ses bénéfices. L'action a ensuite perdu plus de la moitié de sa valeur. Et il lui a fallu 17 ans pour retrouver son record de 1998.
+Dans les années 90, Coca avait suivi le même chemin, en bien pire. Après deux années à plus de 40 %, en 1995 et 1996, on payait Coca près de 50 fois ses bénéfices. L'action a ensuite perdu plus de la moitié de sa valeur. Et il lui a fallu 16 ans pour retrouver son record de 1998.
 
 On n'en est pas là aujourd'hui. Mais notre avis est clair. Coca est une superbe entreprise, mais à ce prix, on préfère passer notre tour.
 
@@ -35,7 +35,7 @@ Et si vous voulez savoir quand Coca redeviendra raisonnable, abonnez-vous.
 | 5 | Raison 2 : les chiffres | « Ensuite… 5 % de bouteilles en plus. » | ~5 s | Vidéo de chaîne d'embouteillage (Pexels), « +5 % de volumes » |
 | 6 | Le problème | « Mais ses bénéfices… trois fois plus vite. » | ~7 s | Deux barres côte à côte, carrées : « Bénéfices +11 % » contre « Action +34 % », la seconde trois fois plus haute |
 | 7 | Le prix sur l'échelle | « Résultat… Aujourd'hui, 28 fois. » | ~6 s | **Échelle de prix** (voir plus bas) : le curseur Coca part de « 23× fin 2025 » dans *Juste prix* et glisse jusqu'à « 28× aujourd'hui » dans *Cher*, la zone *Cher* s'allume en orange |
-| 8 | Le précédent des années 90 | « Dans les années 90… record de 1998. » | ~12 s | Même échelle : un second curseur gris « 1998 · ~48× » tout au bout, dans *Très cher* en rouge. Puis le graphique KO 1994-2016 : 1995 et 1996 en vert « +44 % » « +42 % », le pic d'avril 1998 entouré en rouge, la chute « −53 % » jusqu'en 2004, et le compteur « 17 ans » jusqu'au retour au record en octobre 2015 |
+| 8 | Le précédent des années 90 | « Dans les années 90… record de 1998. » | ~12 s | Même échelle : un second curseur gris « 1998 · ~48× » tout au bout, dans *Très cher* en rouge. Puis le graphique KO 1994-2016 : 1995 et 1996 en vert « +44 % » « +42 % », le pic d'juillet 1998 entouré en rouge, la chute « −58 % » jusqu'en 2003, et le compteur « 16 ans » jusqu'au retour au record en octobre 2014 |
 | 9 | Avis | « On n'en est pas là… passer notre tour. » | ~8 s | Retour à l'échelle : Coca à 28× dans *Cher*, loin des 48× de 1998 (« on n'en est pas là ») ; puis « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
 | 10 | CTA | « Et si vous voulez savoir quand Coca redeviendra raisonnable, abonnez-vous. » | ~4 s | Le curseur Coca fait mine de revenir vers *Juste prix* (pointillé), puis logo rond FinanceData en bulle de story, bouton S'abonner |
 | **Total** | | | **~76 s** | |
@@ -67,8 +67,8 @@ Repères : « 23× fin 2025 », « 28× aujourd'hui », « ~48× en 1998 ». Les
 | 28 fois aujourd'hui | 93,38 $ ÷ 3,33 $ (3,00 × 1,11, objectif 2026) = 28,0 ; Wisesheets 28,4 au 12/12, FullRatio 27,7 au 11/12 | Calcul, Wisesheets, FullRatio |
 | Deux années à plus de 40 % | 1995 : +44,2 % ; 1996 : +41,8 % (clôtures de fin d'année) | Yahoo Finance, KO |
 | Près de 50 fois en 1998 | PER moyen de 48 sur 1998 (41 en février 1998) | Motley Fool, 2001 et 1998 |
-| Plus de la moitié | 42,75 $ (avril 1998, clôture mensuelle ajustée des divisions) → 20,02 $ (juillet 2004) = −53 % | Yahoo Finance, KO |
-| 17 ans pour retrouver son record | Première clôture mensuelle au-dessus de 42,75 $ : octobre 2015 (42,96 $) | Yahoo Finance, KO |
+| Plus de la moitié | 43,97 $ (record du 14/07/1998, clôture quotidienne ajustée des divisions) → 18,53 $ (10/03/2003) = −58 % | Yahoo Finance, KO |
+| 16 ans pour retrouver son record | Première clôture au-dessus de 43,97 $ : 08/10/2014 (44,55 $), soit 16 ans et 3 mois | Yahoo Finance, KO (clôtures quotidiennes) |
 | Nvidia en chute | NVDA −24,3 % en 2026 (186,50 $ → 141,22 $) | Yahoo Finance |
 | Plus de 200 pays | Coca-Cola vendu dans plus de 200 pays et territoires | Site Coca-Cola |
 
@@ -81,7 +81,7 @@ Repères : « 23× fin 2025 », « 28× aujourd'hui », « ~48× en 1998 ». Les
 - **La peur liée à l'IA** est l'explication donnée par la presse (rotation vers les valeurs défensives). C'est une lecture, pas un chiffre.
 - **Le hook** : ne pas dire « plus de 34 % » : c'est 33,6 % au 18/12.
 - **Conclusion** : le deux-points de « notre avis est clair : » est remplacé par un point dans la voix (les deux-points créent des pauses bizarres chez ElevenLabs).
-- **1998** : « 17 ans » se mesure sur le cours seul. Dividendes réinvestis, le retour au record est arrivé plus tôt (vers 2011-2012) : un contradicteur peut le relever. « Près de 50 fois » arrondit le PER moyen de 48 de 1998.
+- **1998** : « 16 ans » (et non 17 : le premier calcul sur clôtures mensuelles était faux) se mesure sur le cours seul. Dividendes réinvestis, le retour au record est arrivé plus tôt (vers 2011-2012) : un contradicteur peut le relever. « Près de 50 fois » arrondit le PER moyen de 48 de 1998.
 - **AMF** : l'avis dit d'attendre, ce n'est ni un conseil d'achat ni de vente. Mention à l'écran pendant l'avis.
 - **Prononciation** : « 64e » s'écrit « soixante-quatrième » si la voix bute. « Coca » et « Nvidia » passent bien avec Hugo.
 - **Signature de série** : ajoutée juste après le hook, comme Netflix et Hermès. Épisode 25 = celui qui suit Hermès (épisode 24) : à corriger si un autre épisode est sorti entre-temps. Garder la carte courte (3 s) et sur une image, pour ne pas créer de temps mort.
