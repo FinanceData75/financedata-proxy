@@ -1,4 +1,4 @@
-👉 Pour investir, cliquez sur le lien en bio avec XTB.
+👉 Pour investir sans frais de commission*, cliquez sur le lien en bio avec XTB.
 ⠀
 Coca-Cola vient de signer sa meilleure année en Bourse depuis 1996 : +34 % en 2026 🥤
 ⠀
@@ -11,6 +11,8 @@ Coca-Cola vient de signer sa meilleure année en Bourse depuis 1996 : +34 % en 2
 3️⃣ Le précédent : en 1998, on la payait près de 50 fois ses bénéfices. L'action a ensuite perdu 58 % et il lui a fallu 16 ans pour retrouver son record.
 ⠀
 Le guide de la culture financière, épisode 25.
+⠀
+*Conditions sur le site d'XTB.
 ⠀
 Collaboration commerciale avec XTB. Avis de la rédaction, ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Sources : Yahoo Finance, Coca-Cola.
 ⠀
