@@ -98,6 +98,7 @@ Elle répond d'avance aux contradicteurs. Exemples : « Renault et Stellantis so
 Détails et modèles dans [references/visuel.md](references/visuel.md). Les règles qui viennent des retours de l'utilisateur :
 - **Fond blanc par défaut**, la DA des reels (`assets/common.js`). Le fond sombre bleu existe (`?t=s`) mais l'utilisateur préfère le clair.
 - **Le titre du visuel = le titre du post**, sans emoji. Un sous-titre gris qui dit ce que montre le graphique. **Rien d'autre sous le sous-titre** : pas de chiffres clés, pas de ventes, pas de marge (ils vont dans le post).
+- **Graphique d'une action : le logo de l'entreprise centré, juste sous le sous-titre, au-dessus du graphique** (comme Hermès, Kri Kri, GTT). Pas de logo au bout de la courbe.
 - **Un seul message par visuel.** Le sujet seul, sans concurrent ajouté, sauf si la comparaison est le sujet (GTT contre le CAC 40).
 - **Le bon graphique** :
   - une évolution → une courbe avec l'aire, le chiffre final en gros au bout ;
@@ -131,7 +132,7 @@ Détails et modèles dans [references/visuel.md](references/visuel.md). Les règ
 - Il faut apporter de la valeur : le pourquoi, des chiffres qu'on ne trouve pas ailleurs.
 - Les faits s'écrivent en toutes lettres (« 2019 → ×9,7 » n'est pas clair).
 - La fin s'adresse directement aux gens.
-- Visuels : fond blanc (le sombre a été essayé puis abandonné), minimalistes, rien sous le sous-titre, barres carrées sans fond gris, pas de concurrent ajouté au visuel.
+- Visuels : fond blanc (le sombre a été essayé puis abandonné), logo centré au-dessus du graphique d'une action, minimalistes, rien sous le sous-titre, barres carrées sans fond gris, pas de concurrent ajouté au visuel.
 - Export en qualité maximale. Pas d'image IA.
 
 **À tester :** titre en question contre titre en affirmation ; question fermée (« Vous la connaissiez ? ») contre question ouverte (« Vous les mettez où ? ») ; post avec ou sans comparaison à un concurrent connu.

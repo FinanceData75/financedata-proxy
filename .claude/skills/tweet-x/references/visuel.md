@@ -8,8 +8,8 @@ On part toujours du modèle le plus proche : copier tout le dossier, puis change
 
 | Sujet | Modèle | Ce qu'il montre |
 |---|---|---|
-| Une action qui s'envole | `dataviz-kri-kri/` | Courbe rebasée avec aire, logo et +121 % au bout |
-| Une action contre son indice | `dataviz-gtt/` | Deux courbes rebasées : GTT en vert, CAC 40 en gris |
+| Une action qui s'envole | `dataviz-kri-kri/` | Logo centré au-dessus, courbe rebasée avec aire, +121 % au bout |
+| Une action contre son indice | `dataviz-gtt/` | Logo centré au-dessus, deux courbes rebasées : GTT en vert, CAC 40 en gris |
 | Un classement | `dataviz-sp500-2026/` | Barres horizontales carrées, logo + nom au-dessus de chaque barre |
 | Des gains et des pertes, une valeur hors norme | `dataviz-constructeurs/` | Barres divergentes autour de zéro, barre Ferrari coupée |
 | Un bilan ou un sondage | `dataviz-placements-2026/` | Lignes numérotées, chiffres verts ou rouges |

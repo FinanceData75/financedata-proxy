@@ -13,9 +13,11 @@
 <script>
   // Kri Kri contre Nvidia, performance 2026 (clôtures quotidiennes, base 31/12/2025)
   head("Le yaourt grec qui a fait +121\u00a0%", "Kri Kri en Bourse depuis le 1<sup>er</sup> janvier 2026");
-  var K = window.KRI, T = Q43 ? 300 : 300, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -15, hi = 140;
+  var K = window.KRI, T = Q43 ? 380 : 380, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -15, hi = 140;
   var PL = m + (Q43 ? 96 : 84), d0 = Date.parse(K[0][0]), d1 = Date.parse(K[K.length - 1][0]);
   function X(d) { return PL + (Date.parse(d) - d0) / (d1 - d0) * (R - PL); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
+  // logo centré, juste sous le sous-titre, au-dessus du graphique (comme Hermès)
+  div("<img src='assets/logos/krikri.png' style='height:" + (Q43 ? 78 : 64) + "px; display:block; margin:auto'>", "left:0; width:" + P.W + "px; top:" + (Q43 ? 245 : 232) + "px");
   var g = svg(), tk = Q43 ? 24 : 23;
   [50, 100].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
     el(g, "text", { x: m, y: Y(v) - 10, "font-size": tk, fill: MUTE, "font-weight": 600 }, pc(v)); });
@@ -32,9 +34,8 @@
   el(g, "circle", { cx: X(K[0][0]) + 1, cy: Y(0), r: 10, fill: INK, stroke: BG, "stroke-width": 4 });
   el(g, "circle", { cx: xe, cy: Y(kE), r: 12, fill: VERT, stroke: BG, "stroke-width": 4 });
   el(g, "text", { x: X(K[0][0]), y: Y(0) + 46, "font-size": tk * 1.3, fill: INK, "font-weight": 800 }, fr(b0, 2) + " €");
-  var lx = xe + (Q43 ? 30 : 22), lh = Q43 ? 62 : 50;
-  div("<img src='assets/logos/krikri.png' style='height:" + lh + "px; display:block'>", "left:" + lx + "px; top:" + (Y(kE) - lh - 4) + "px");
-  div(pc(kE), "left:" + lx + "px; top:" + (Y(kE) + 10) + "px; font-size:" + (Q43 ? 66 : 54) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + VERTT + "; white-space:nowrap");
-  div(fr(K[K.length - 1][1], 2) + " €", "left:" + lx + "px; top:" + (Y(kE) + 10 + (Q43 ? 72 : 60)) + "px; font-size:" + tk * 1.3 + "px; font-weight:800; color:" + INK + "; white-space:nowrap");
+  var lx = xe + (Q43 ? 30 : 22);
+  div(pc(kE), "left:" + lx + "px; top:" + (Y(kE) - (Q43 ? 36 : 30)) + "px; font-size:" + (Q43 ? 66 : 54) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + VERTT + "; white-space:nowrap");
+  div(fr(K[K.length - 1][1], 2) + " €", "left:" + lx + "px; top:" + (Y(kE) - (Q43 ? 36 : 30) + (Q43 ? 72 : 60)) + "px; font-size:" + tk * 1.3 + "px; font-weight:800; color:" + INK + "; white-space:nowrap");
   foot(Q43 ? "KRI.AT · Clôtures du 31/12/2025 au 18/12/2026, hors dividendes · Source : Yahoo Finance" : "Du 31/12/2025 au 18/12/2026 · Source : Yahoo Finance");
 </script></body></html>
