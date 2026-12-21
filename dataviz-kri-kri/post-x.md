@@ -1,7 +1,7 @@
 # Post X — Kri Kri
 
 ```
-🥛 Une entreprise de yaourts a écrasé Nvidia en Bourse cette année.
+🥛 Un yaourt grec a écrasé Nvidia en Bourse cette année.
 
 Kri Kri : +121 % en 2026.
 Nvidia : −24 %.

@@ -1,13 +1,13 @@
 # Post X — GTT
 
 ```
-🇫🇷 La plupart des méthaniers du monde transportent leur gaz grâce à une entreprise française.
+🇫🇷 La plupart des méthaniers du monde transportent leur gaz grâce à une pépite française.
 
-Elle ne construit aucun bateau. Elle vend sa technologie.
+Elle ne construit aucun bateau : elle vend sa technologie.
 
 💰 68 % de marge d'EBITDA
 📦 1,9 Md€ de commandes en carnet
-📈 ×2,5 en Bourse en 5 ans
+📈 +148 % en 5 ans (CAC 40 : +15 %)
 
 Vous connaissiez GTT ? $GTT
 ```
@@ -22,6 +22,7 @@ Ceci n'est pas un conseil en investissement.
 
 ## Vérification
 
-- GTT.PA : 80,45 € (déc. 2021, hebdo) → 199,60 € (18/12/2026) = ×2,48
+- CAC 40 (^FCHI) : 7 086,58 → 8 154,31 = +15,1 % (même période, hebdo)
+- GTT.PA : 80,45 € (déc. 2021, hebdo) → 199,60 € (18/12/2026) = ×2,48 soit +148 %
 - Marge d'EBITDA S1 2026 : 68,1 % ; carnet : 1,9 Md€ (résultats semestriels GTT)
 - « La plupart des méthaniers » : à confirmer (GTT revendique la grande majorité des méthaniers en service)

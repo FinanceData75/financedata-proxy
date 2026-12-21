@@ -14,14 +14,34 @@
   head("Ferrari\u00a0: 117\u202f000\u00a0€ par voiture", "Ce que chaque constructeur a gagné par voiture vendue en 2025");
   var ROWS = [["ferrari.svg", "Ferrari", 117300], ["bmw.svg", "BMW", 3020], ["mercedes.svg", "Mercedes-Benz", 2470], ["toyota.svg", "Toyota", 2290], ["tesla.svg", "Tesla", 2050],
               ["porsche.svg", "Porsche", 1110], ["volkswagen.svg", "Volkswagen", 770], ["stellantis.png", "Stellantis", -4070], ["renault.svg", "Renault", -4680]];
-  var T = Q43 ? 250 : 240, H = Q43 ? 94 : 112, w = P.W - 2 * P.m, lg = Q43 ? 54 : 50;
-  ROWS.forEach(function (r, i) { var y = T + i * H, cy = y + H / 2, nm = Q43 ? 38 : 32, val = i ? (Q43 ? 46 : 40) : (Q43 ? 60 : 52), col = r[2] < 0 ? REDT : i ? INK : VERTT;
+  var T = Q43 ? 250 : 240, H = Q43 ? 94 : 112, lg = Q43 ? 50 : 46, nm = Q43 ? 32 : 28, bh = Q43 ? 40 : 42;
+  var LW = Q43 ? 400 : 330, xa = P.m + LW, VW = Q43 ? 290 : 0, xb = P.W - P.m - VW, neg = Q43 ? .4 : .5, z = xa + (xb - xa) * neg * .62, k = (z - xa - 10) / 4680;
+  var g = svg(), defs = el(g, "defs", {});
+  function grad(id, a, b) { var q = el(defs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 1, y2: 0 }); el(q, "stop", { offset: 0, "stop-color": a }); el(q, "stop", { offset: 1, "stop-color": b }); }
+  grad("gp", "#7ee3c8", VERTT); grad("gn", REDT, "#ff7a90"); grad("gf", VERT, "#007a5e");
+  var sh = el(defs, "filter", { id: "sh", x: "-10%", y: "-50%", width: "120%", height: "220%" }); el(sh, "feDropShadow", { dx: 0, dy: 5, stdDeviation: 6, "flood-color": INK, "flood-opacity": .14 });
+  el(g, "line", { x1: z, x2: z, y1: T - 14, y2: T + ROWS.length * H + 6, stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
+  ROWS.forEach(function (r, i) { var y = T + i * H, cy = y + H / 2, v = r[2], col = v < 0 ? REDT : VERTT, by = cy - bh / 2;
     var img = r[0] === "stellantis.png" ? "<span style='display:flex; align-items:center; justify-content:center; width:" + lg * 1.9 + "px; height:" + lg * .75 + "px; border-radius:8px; background:#20347d'><img src='assets/logos/stellantis.png' style='width:" + lg * 1.7 + "px; display:block'></span>"
                                          : "<img src='assets/logos/" + r[0] + "' style='height:" + lg + "px; width:" + lg + "px; display:block'>";
     div(img, "left:" + P.m + "px; top:" + (cy - lg / 2) + "px; width:" + lg * 1.9 + "px; height:" + lg + "px; display:flex; align-items:center; justify-content:center");
-    div(r[1], "left:" + (P.m + lg * 1.9 + 28) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:" + (i ? 700 : 800) + "; letter-spacing:-.02em; line-height:1; white-space:nowrap");
-    div((r[2] > 0 ? "+" : "") + fr(r[2]) + "\u00a0€", "right:" + P.m + "px; top:" + (cy - val * .55) + "px; font-size:" + val + "px; font-weight:800; letter-spacing:-.035em; line-height:1; color:" + col + "; white-space:nowrap");
-    if (i < 8) div("", "left:" + P.m + "px; top:" + (y + H) + "px; width:" + w + "px; height:1.5px; background:" + (i === 6 ? "rgba(213,15,53,.35)" : LINE)); });
+    div(r[1], "left:" + (P.m + lg * 1.9 + (Q43 ? 24 : 16)) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:" + (i ? 700 : 800) + "; letter-spacing:-.02em; line-height:1; white-space:nowrap");
+    if (i % 2 === 0) el(g, "rect", { x: P.m - 16, y: y + 4, width: P.W - 2 * P.m + 32, height: H - 8, rx: 14, fill: INK, "fill-opacity": .025 });
+    var txt = (v > 0 ? "+" : "") + fr(v) + "\u00a0€", vs = i ? (Q43 ? 36 : 30) : (Q43 ? 52 : 40);
+    if (!i) { // Ferrari : barre coupée, hors d'échelle
+      var xe = xb - (Q43 ? 0 : 0), cut = z + (xe - z) * (Q43 ? .62 : .84);
+      el(g, "rect", { x: z, y: by - 6, width: xe - z, height: bh + 12, rx: (bh + 12) / 2, fill: "url(#gf)", filter: "url(#sh)" });
+      el(g, "rect", { x: z, y: by - 6, width: 14, height: bh + 12, fill: VERT });
+      el(g, "path", { d: "M" + (cut - 8) + " " + (by - 12) + "L" + (cut - 20) + " " + (by + bh + 12) + "L" + (cut - 4) + " " + (by + bh + 12) + "L" + (cut + 8) + " " + (by - 12) + "Z", fill: "#fff" });
+      if (Q43) el(g, "text", { x: xe + 18, y: cy + vs * .36, "font-size": vs, fill: VERTT, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
+      else el(g, "text", { x: z + 22, y: cy + vs * .36, "font-size": vs, fill: "#fff", "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
+      return; }
+    var w = Math.abs(v) * k, x = v > 0 ? z : z - w;
+    el(g, "path", { d: v > 0 ? "M" + z + " " + by + "H" + (z + w - bh / 2) + "a" + bh / 2 + " " + bh / 2 + " 0 0 1 0 " + bh + "H" + z + "Z"
+                            : "M" + z + " " + by + "H" + (z - w + bh / 2) + "a" + bh / 2 + " " + bh / 2 + " 0 0 0 0 " + bh + "H" + z + "Z", fill: v > 0 ? "url(#gp)" : "url(#gn)" });
+    if (v > 0) el(g, "text", { x: z + w + 14, y: cy + vs * .36, "font-size": vs, fill: col, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
+    else el(g, "text", { x: z + 14, y: cy + vs * .36, "font-size": vs, fill: col, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
+  });
   foot(Q43 ? "Bénéfice net 2025 ÷ voitures livrées · Toyota : exercice clos fin mars 2026 · Sources : rapports annuels"
            : "Bénéfice net ÷ voitures livrées · Toyota : exercice à mars 2026");
 </script></body></html>
