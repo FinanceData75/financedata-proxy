@@ -248,10 +248,14 @@
 
         // ===== 42,75 → 51,87 : les années 90, 1995 et 1996 =====
         var KO90 = wnd(D.KOW, "1993-01-01", "2016-12-30");
-        (function () { var s = sc(42.75, 51.87), c = stock(s, { k: "KO", R: KO90, lo: 0, hi: 50, every: 3, until: "1994-12-30" });
+        // « Dans les années 90… » : trois vraies pubs Coca de l'époque, en cartes
+        [["pub-1990-a.jpg", 42.75, 44.0, 900], ["pub-ours-1993.jpg", 44.0, 45.39, -900], ["pub-1990-b.jpg", 45.39, 46.83, 900]].forEach(function (q) {
+          var s = sc(q[1], q[2]), c = div(s, "<img src='assets/img/" + q[0] + "' style='width:100%; height:100%; object-fit:cover; display:block'>", "left:150px; top:330px; width:780px; height:1060px; overflow:hidden; box-shadow:0 30px 70px rgba(0,25,75,.28)");
+          tl.fromTo(c, { x: q[3] }, { x: 0, duration: .35, ease: "power4.out", immediateRender: false }, q[1]); });
+        (function () { var s = sc(46.83, 51.87), c = stock(s, { k: "KO", R: wnd(D.KOW, "1993-01-01", "1998-12-31"), lo: 5, hi: 50, until: "1994-12-30" });
           c.seg("1994-12-30", "1996-12-27", UP, 47.0, 1.0);
           c.dot("1995-12-29", 48.95, UP); c.label("1995-12-29", "+44 %", UP, 49.0, -170, -40);
-          c.dot("1996-12-27", 49.45, UP); c.label("1996-12-27", "+42 %", UP, 49.5, -60, -110);
+          c.dot("1996-12-27", 49.45, UP); c.label("1996-12-27", "+42 %", UP, 49.5, 30, 0);
           c.seg("1996-12-27", "1998-07-10", INK, 50.4, .7); })();
 
         // ===== 51,87 → 54,65 : 1998, près de 50 fois les bénéfices =====
