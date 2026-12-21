@@ -43,7 +43,8 @@
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="71.39" data-track-index="1"></audio>
       <div id="bgs" class="clip" data-start="0" data-duration="73.00" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div><div class="vig"></div></div></div>
       <div id="stage" class="clip" data-start="0" data-duration="73.00" data-track-index="3" style="position:absolute; inset:0"></div>
-      <video id="v-canette-0" class="clip vid" src="assets/video/canette.mp4" data-start="0" data-duration="1.3" data-track-index="6" muted playsinline></video>
+      <video id="v-canette-0" class="clip vid" src="assets/video/canette.mp4" data-start="0" data-duration="0.85" data-track-index="6" muted playsinline></video>
+      <video id="v-bourse-5" class="clip vid" src="assets/video/bourse.mp4" data-start="4.98" data-duration="1.55" data-track-index="12" muted playsinline></video>
       <video id="v-baisse-16" class="clip vid" src="assets/video/baisse.mp4" data-start="16.09" data-duration="1.15" data-track-index="7" muted playsinline></video>
       <video id="v-ecrans-20" class="clip vid" src="assets/video/ecrans.mp4" data-start="20.51" data-duration="2.05" data-track-index="8" muted playsinline></video>
       <video id="v-versement-22" class="clip vid" src="assets/video/versement.mp4" data-start="22.56" data-duration="1.2" data-track-index="9" muted playsinline></video>
@@ -126,12 +127,60 @@
           var lb = div(s, "<div style='font-size:72px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col + "'>" + big + "</div><div style='margin-top:10px; font-size:32px; font-weight:600; color:" + SOFT + "'>" + small + "</div>", "left:" + (x - 150) + "px; width:300px; top:" + (ZY + ZH + 70) + "px; text-align:center; white-space:nowrap");
           if (t != null) { pop(m, t); pop(lb, t); } return { m: m, lb: lb, x: x }; }
 
-        // ===== 0 → 9,5 : Coca sur 10 ans, 2026 en vert, +34 % =====
-        (function () { var s = sc(0, 9.5), c = stock(s, { k: "KO", R: D.KO, lo: 30, hi: 105, until: "2025-12-31" });
-          c.seg("2025-12-31", "2026-12-18", UP, 1.4, 1.3);
-          pill(s, "Meilleure année depuis 1996", "rgba(0,184,92,.12)", "#00894a", 100, 580, 2.2, 40);
-          num(s, "+34 %", UP, 3.8);
-          c.ring("2026-12-18", 6.7, OR); c.dot("2026-12-18", 8.95, OR); })();
+        // ===== 0 → 9,5 : area chart vert animé, zoom sur 2026, compteur +34 %, puis passage à l'orange =====
+        (function () { var s = sc(0.8, 9.5, 0, 1), R = D.KO, n = R.length, PX = 100, PY = 520, PW = 800, PH = 720, G = "#00c45a";
+          div(s, LOGO.KO + "<span>Coca-Cola</span>", "", "head");
+          var t0 = ms(R[0][0]), t1 = ms(R[n - 1][0]), LO = 30, HI = 105;
+          var X = function (d) { return PX + (ms(d) - t0) / (t1 - t0) * PW; }, Y = function (v) { return PY + PH - (v - LO) / (HI - LO) * PH; };
+          var g = svg(s), defs = el(g, "defs", {});
+          function grad(id, col) { var lg = el(defs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(lg, "stop", { offset: 0, "stop-color": col, "stop-opacity": .6 }); el(lg, "stop", { offset: .45, "stop-color": col, "stop-opacity": .22 }); el(lg, "stop", { offset: 1, "stop-color": col, "stop-opacity": 0 }); }
+          grad("agG", "#00d26a"); grad("agO", OR);
+          el(el(defs, "clipPath", { id: "acP" }), "rect", { x: PX - 10, y: PY - 80, width: PW + 50, height: PH + 80 });
+          var rv = el(el(defs, "clipPath", { id: "acR" }), "rect", { x: PX - 10, y: 0, width: 0, height: 1920 });
+          tl.fromTo(rv, { attr: { width: 0 } }, { attr: { width: PW + 50 }, duration: 1.5, ease: "power2.inOut", immediateRender: false }, 0.85);
+          function ticks(lo, hi, a, b, Xf, Yf) { var gr = el(g, "g", {}), lx = -1e9;
+            nice(lo, hi).forEach(function (v) { var y = Yf(v); el(gr, "line", { x1: PX, x2: 980, y1: y, y2: y, stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 }); el(gr, "text", { x: 980, y: y - 10, "font-size": 26, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, fr(v) + " $"); });
+            if ((ms(b) - ms(a)) / 864e5 > 900) { for (var yy = +a.slice(0, 4) + 1; yy <= +b.slice(0, 4); yy++) { var x = Xf(yy + "-01-01"); if (x - lx > 140) { lx = x; el(gr, "text", { x: x, y: PY + PH + 44, "font-size": 26, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, String(yy)); } } }
+            else { var d = new Date(ms(a)); d.setUTCDate(1); for (var k = 0; k < 20; k++) { d.setUTCMonth(d.getUTCMonth() + 1); var iso = d.toISOString().slice(0, 10); if (iso > b) break; var x2 = Xf(iso); if (x2 - lx > 110 && x2 > PX + 20) { lx = x2; el(gr, "text", { x: x2, y: PY + PH + 44, "font-size": 26, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, MOS[d.getUTCMonth()]); } } }
+            return gr; }
+          var T0 = ticks(LO, HI, R[0][0], R[n - 1][0], X, Y);
+          el(g, "line", { x1: PX, x2: 980, y1: PY + PH, y2: PY + PH, stroke: SOFT, "stroke-opacity": .5, "stroke-width": 2 });
+          var dd = ""; R.forEach(function (r) { dd += (dd ? "L" : "M") + X(r[0]).toFixed(1) + " " + Y(r[1]).toFixed(1); });
+          var area = dd + "L" + X(R[n - 1][0]) + " " + (PY + PH + 3000) + "L" + PX + " " + (PY + PH + 3000) + "Z";
+          var mg = el(defs, "linearGradient", { id: "acMg", gradientUnits: "userSpaceOnUse", x1: 0, y1: PY - 40, x2: 0, y2: PY + PH }); el(mg, "stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .9 }); el(mg, "stop", { offset: .5, "stop-color": "#fff", "stop-opacity": .4 }); el(mg, "stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 });
+          el(el(defs, "mask", { id: "acM", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1080, height: 1920 }), "rect", { x: 0, y: PY - 80, width: 1080, height: PH + 80, fill: "url(#acMg)" });
+          var outer = el(el(g, "g", { "clip-path": "url(#acP)" }), "g", { "clip-path": "url(#acR)" });
+          var camA = el(el(outer, "g", { mask: "url(#acM)" }), "g", { transform: "translate(0 0) scale(1 1)" }), camL = el(outer, "g", { transform: "translate(0 0) scale(1 1)" }), cam = [camA, camL];
+          var gA = el(camA, "path", { d: area, fill: "#00d26a" }), oA = el(camA, "path", { d: area, fill: OR, opacity: 0 });
+          var gl = el(camL, "g", {});
+          el(gl, "path", { d: dd, fill: "none", stroke: G, "stroke-opacity": .2, "stroke-width": 20, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
+          el(gl, "path", { d: dd, fill: "none", stroke: G, "stroke-width": 6, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
+          var og = el(camL, "g", { opacity: 0 });
+          el(og, "path", { d: dd, fill: "none", stroke: OR, "stroke-opacity": .2, "stroke-width": 20, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
+          el(og, "path", { d: dd, fill: "none", stroke: OR, "stroke-width": 6, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
+          var last = R[n - 1], dot = el(g, "circle", { cx: X(last[0]), cy: Y(last[1]), r: 13, fill: G, stroke: "#fff", "stroke-width": 5, opacity: 0 }); fade(dot, 2.3, .15);
+          var prevT = "translate(0 0) scale(1 1)", prevG = T0;
+          function zoom(a, b, lo2, hi2, t, d) { var kx = PW / (X(b) - X(a)), tx = PX - X(a) * kx, ky = PH / (Y(lo2) - Y(hi2)), ty = PY - Y(hi2) * ky, tr = "translate(" + tx + " " + ty + ") scale(" + kx + " " + ky + ")";
+            tl.fromTo(cam, { attr: { transform: prevT } }, { attr: { transform: tr }, duration: d, ease: "power3.inOut", immediateRender: false }, t); prevT = tr;
+            tl.to(prevG, { opacity: 0, duration: .2 }, t);
+            var Y2 = function (v) { return PY + PH - (v - lo2) / (hi2 - lo2) * PH; }, X2 = function (dt) { return X(dt) * kx + tx; };
+            var ng = ticks(lo2, hi2, a, R[n - 1][0], X2, Y2); ng.setAttribute("opacity", 0); fade(ng, t + d - .25, .25); prevG = ng;
+            tl.to(dot, { attr: { cx: X2(last[0]), cy: Y2(last[1]) }, duration: d, ease: "power3.inOut" }, t);
+            return [X2(last[0]), Y2(last[1])]; }
+          var bp = pill(s, "Meilleure année depuis 1996", "rgba(0,184,92,.12)", "#00894a", 100, 420, 1.5, 40); tl.to(bp, { opacity: 0, duration: .2 }, 6.55);
+          zoom("2025-12-10", "2026-12-18", 62, 102, 2.45, .9);
+          // compteur +0 → +34 %
+          var cnt = div(s, "+0 %", "right:100px; top:290px; font-size:92px; font-weight:800; letter-spacing:-.04em; line-height:1; white-space:nowrap; color:" + UP + "; opacity:0"); fade(cnt, 3.25, .1);
+          for (var k = 1; k <= 16; k++) { var f = 1 - Math.pow(1 - k / 16, 2.2); tl.set(cnt, { textContent: "+" + Math.round(34 * f) + " %" }, 3.25 + k * .05); }
+          tl.fromTo(cnt, { scale: 1 }, { scale: 1.12, duration: .12, ease: "power2.out", immediateRender: false }, 4.06); tl.to(cnt, { scale: 1, duration: .2, ease: "power2.inOut" }, 4.18);
+          // « Mais aujourd'hui » : le vert vire à l'orange, zoom sur les derniers mois
+          tl.to([og, oA], { opacity: 1, duration: .5, ease: "power1.inOut" }, 6.6); tl.to([gl, gA], { opacity: 0, duration: .5, ease: "power1.inOut" }, 6.6);
+          tl.to(dot, { attr: { fill: OR }, duration: .3 }, 6.7);
+          tl.to(cnt, { color: OR, duration: .4 }, 6.7);
+          var e = zoom("2026-08-20", "2026-12-18", 82, 102, 7.3, .9);
+          [8.3, 8.9].forEach(function (tp) { var c = el(g, "circle", { cx: e[0], cy: e[1], r: 14, fill: "none", stroke: OR, "stroke-width": 6, opacity: 0 });
+            tl.fromTo(c, { attr: { r: 14 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: .7, ease: "power2.out", immediateRender: false }, tp); });
+          div(s, "Source : Yahoo Finance", "top:1310px; font-size:24px", "src"); })();
 
         // ===== 9,5 → 12,95 : générique « épisode 25 » =====
         (function () { var t0 = 9.5, s = sc(t0, 12.95); s.style.background = "#f2f2f4";
