@@ -1,15 +1,15 @@
 # Post X — GTT
 
 ```
-🇫🇷 La plupart des méthaniers du monde transportent leur gaz grâce à une pépite française.
+🇫🇷 GTT : la pépite française cachée dans la plupart des méthaniers du monde.
 
-Elle ne construit aucun bateau : elle vend sa technologie.
+Elle ne construit aucun bateau : elle vend la technologie de leurs cuves.
 
-💰 68 % de marge d'EBITDA
+💰 68 % de marge
 📦 1,9 Md€ de commandes en carnet
 📈 +148 % en 5 ans (CAC 40 : +15 %)
 
-Vous connaissiez GTT ? $GTT
+Vous connaissiez ? $GTT
 ```
 
 ## Réponse sous le post
