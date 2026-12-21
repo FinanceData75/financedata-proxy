@@ -13,11 +13,11 @@
 <script>
   // GTT depuis fin 2021, clôtures hebdomadaires, plus deux chiffres clés du 1er semestre 2026
   head("GTT\u00a0: la pépite française du gaz", "Le français derrière la plupart des méthaniers du monde");
-  var G = window.GTT, C = window.CAC, L = G.length - 1, T = Q43 ? 380 : 380, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -40, hi = 190;
+  var G = window.GTT, C = window.CAC, L = G.length - 1, T = Q43 ? 345 : 335, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -40, hi = 182;
   var PL = m + (Q43 ? 96 : 84); function X(i) { return PL + i / L * (R - PL); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
   function rb(S, i) { return (S[i][1] / S[0][1] - 1) * 100; }
   // logo centré, juste sous le sous-titre, au-dessus du graphique (comme Hermès)
-  div("<img src='assets/logos/gtt.png' style='height:" + (Q43 ? 74 : 62) + "px; display:block; margin:auto'>", "left:0; width:" + P.W + "px; top:" + (Q43 ? 245 : 232) + "px");
+  div("<img src='assets/logos/gtt.png' style='height:" + (Q43 ? 74 : 62) + "px; display:block; margin:auto'>", "left:0; width:" + P.W + "px; top:" + (Q43 ? 262 : 250) + "px");
   var g = svg(), tk = Q43 ? 24 : 23;
   [-25, 50, 100, 150].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
     el(g, "text", { x: m, y: Y(v) - 10, "font-size": tk, fill: MUTE, "font-weight": 600 }, pc(v)); });

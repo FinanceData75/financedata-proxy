@@ -13,11 +13,11 @@
 <script>
   // Kri Kri contre Nvidia, performance 2026 (clôtures quotidiennes, base 31/12/2025)
   head("Le yaourt grec qui a fait +121\u00a0%", "Kri Kri en Bourse depuis le 1<sup>er</sup> janvier 2026");
-  var K = window.KRI, T = Q43 ? 380 : 380, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -15, hi = 140;
+  var K = window.KRI, T = Q43 ? 345 : 335, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -15, hi = 132;
   var PL = m + (Q43 ? 96 : 84), d0 = Date.parse(K[0][0]), d1 = Date.parse(K[K.length - 1][0]);
   function X(d) { return PL + (Date.parse(d) - d0) / (d1 - d0) * (R - PL); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
   // logo centré, juste sous le sous-titre, au-dessus du graphique (comme Hermès)
-  div("<img src='assets/logos/krikri.png' style='height:" + (Q43 ? 78 : 64) + "px; display:block; margin:auto'>", "left:0; width:" + P.W + "px; top:" + (Q43 ? 245 : 232) + "px");
+  div("<img src='assets/logos/krikri.png' style='height:" + (Q43 ? 78 : 64) + "px; display:block; margin:auto'>", "left:0; width:" + P.W + "px; top:" + (Q43 ? 262 : 250) + "px");
   var g = svg(), tk = Q43 ? 24 : 23;
   [50, 100].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
     el(g, "text", { x: m, y: Y(v) - 10, "font-size": tk, fill: MUTE, "font-weight": 600 }, pc(v)); });
