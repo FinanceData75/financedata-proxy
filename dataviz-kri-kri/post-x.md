@@ -1,15 +1,25 @@
 # Post X — Kri Kri
 
 ```
-🥛 Un yaourt grec a écrasé Nvidia en Bourse cette année.
+🥛 Un yaourt grec a fait +121 % en Bourse cette année.
 
-Kri Kri : +121 % en 2026.
-Nvidia : −24 %.
+Kri Kri : de 19 € à 42 € en moins d'un an.
 
 Son secret ? L'export 🚀
-Ses ventes de yaourt à l'étranger ont bondi de 46 % en 2025, et de 63 % au Royaume-Uni.
+📈 Ventes 2025 : +28 %
+🌍 Yaourt vendu à l'étranger : +46 %
+🇬🇧 Royaume-Uni : +63 %
 
-Vous l'aviez repérée ? $KRI
+Vous la connaissiez ? $KRI
+```
+
+## Autres titres
+
+```
+🥛 Ce yaourt grec a plus que doublé en Bourse en 2026.
+```
+```
+🥛 +121 % : l'action de l'année vend des yaourts.
 ```
 
 ## Réponse sous le post
@@ -23,5 +33,5 @@ Ceci n'est pas un conseil en investissement.
 ## Vérification
 
 - KRI.AT : 19,00 € (31/12/2025) → 42,05 € (18/12/2026) = +121,3 % (clôtures Yahoo)
-- NVDA : 186,50 $ → 141,22 $ = −24,3 %
-- Ventes 2025 : 328,8 M€ (+28,2 %) ; export yaourt +45,7 % ; Royaume-Uni +63 % (communiqué Kri Kri)
+- Clôture du 21/12/2026 : 41,30 € (+117 %) : revérifier le jour de la publication
+- Ventes 2025 : 328,8 M€ (+28,2 %) ; yaourt à l'export +45,7 % ; Royaume-Uni +63 % (communiqué Kri Kri)
