@@ -25,7 +25,6 @@
     var st = { "moderna.png": "width:" + lg * 3.6 + "px; height:auto", "sandisk.svg": "width:" + lg * 3.6 + "px; height:auto", "micron.png": "width:" + lg * 3.2 + "px; height:auto" }[r[0]] || "height:" + lg * .95 + "px; width:auto";
     div("<span style='display:inline-flex; align-items:center; height:" + lg + "px; margin-right:" + (Q43 ? 16 : 14) + "px'><img src='assets/logos/" + r[0] + "' style='" + st + "; display:block'></span><span style='font-size:" + nm + "px; font-weight:700; letter-spacing:-.02em; vertical-align:middle'>" + r[1] + "</span>",
         "left:" + x0 + "px; top:" + y + "px; height:" + lg + "px; display:flex; align-items:center; white-space:nowrap");
-    el(g, "rect", { x: x0, y: by, width: W, height: bh, fill: INK, "fill-opacity": .045 });
     el(g, "rect", { x: x0, y: by, width: w, height: bh, fill: first ? "url(#bar1)" : "url(#bar)", filter: "url(#sh)" });
     var vs = first ? (Q43 ? 40 : 40) : (Q43 ? 40 : 40);
     if (first) el(g, "text", { x: x0 + w - 24, y: by + bh / 2 + vs * .36, "font-size": vs, fill: "#fff", "font-weight": 800, "text-anchor": "end", "letter-spacing": "-0.03em" }, pc(r[2]));
