@@ -26,19 +26,18 @@
                                          : "<img src='assets/logos/" + r[0] + "' style='height:" + lg + "px; width:" + lg + "px; display:block'>";
     div(img, "left:" + P.m + "px; top:" + (cy - lg / 2) + "px; width:" + lg * 1.9 + "px; height:" + lg + "px; display:flex; align-items:center; justify-content:center");
     div(r[1], "left:" + (P.m + lg * 1.9 + (Q43 ? 24 : 16)) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:" + (i ? 700 : 800) + "; letter-spacing:-.02em; line-height:1; white-space:nowrap");
-    if (i % 2 === 0) el(g, "rect", { x: P.m - 16, y: y + 4, width: P.W - 2 * P.m + 32, height: H - 8, rx: 14, fill: INK, "fill-opacity": .025 });
+    if (i % 2 === 0) el(g, "rect", { x: P.m - 16, y: y + 4, width: P.W - 2 * P.m + 32, height: H - 8, fill: INK, "fill-opacity": .025 });
     var txt = (v > 0 ? "+" : "") + fr(v) + "\u00a0€", vs = i ? (Q43 ? 36 : 30) : (Q43 ? 52 : 40);
     if (!i) { // Ferrari : barre coupée, hors d'échelle
       var xe = xb - (Q43 ? 0 : 0), cut = z + (xe - z) * (Q43 ? .62 : .84);
-      el(g, "rect", { x: z, y: by - 6, width: xe - z, height: bh + 12, rx: (bh + 12) / 2, fill: "url(#gf)", filter: "url(#sh)" });
+      el(g, "rect", { x: z, y: by - 6, width: xe - z, height: bh + 12, fill: "url(#gf)", filter: "url(#sh)" });
       el(g, "rect", { x: z, y: by - 6, width: 14, height: bh + 12, fill: VERT });
       el(g, "path", { d: "M" + (cut - 8) + " " + (by - 12) + "L" + (cut - 20) + " " + (by + bh + 12) + "L" + (cut - 4) + " " + (by + bh + 12) + "L" + (cut + 8) + " " + (by - 12) + "Z", fill: "#fff" });
       if (Q43) el(g, "text", { x: xe + 18, y: cy + vs * .36, "font-size": vs, fill: VERTT, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
       else el(g, "text", { x: z + 22, y: cy + vs * .36, "font-size": vs, fill: "#fff", "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
       return; }
     var w = Math.abs(v) * k, x = v > 0 ? z : z - w;
-    el(g, "path", { d: v > 0 ? "M" + z + " " + by + "H" + (z + w - bh / 2) + "a" + bh / 2 + " " + bh / 2 + " 0 0 1 0 " + bh + "H" + z + "Z"
-                            : "M" + z + " " + by + "H" + (z - w + bh / 2) + "a" + bh / 2 + " " + bh / 2 + " 0 0 0 0 " + bh + "H" + z + "Z", fill: v > 0 ? "url(#gp)" : "url(#gn)" });
+    el(g, "rect", { x: x, y: by, width: w, height: bh, fill: v > 0 ? "url(#gp)" : "url(#gn)" });
     if (v > 0) el(g, "text", { x: z + w + 14, y: cy + vs * .36, "font-size": vs, fill: col, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
     else el(g, "text", { x: z + 14, y: cy + vs * .36, "font-size": vs, fill: col, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
   });

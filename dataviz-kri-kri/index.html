@@ -13,11 +13,7 @@
 <script>
   // Kri Kri contre Nvidia, performance 2026 (clôtures quotidiennes, base 31/12/2025)
   head("Le yaourt grec qui a fait +121\u00a0%", "Kri Kri en Bourse depuis le 1<sup>er</sup> janvier 2026");
-  var kT = Q43 ? 250 : 222;
-  [["+28\u00a0%", "de ventes en 2025"], ["+63\u00a0%", "d'export au Royaume-Uni"]].forEach(function (s, i) {
-    div("<div style='font-size:" + (Q43 ? 58 : 50) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + INK + "'>" + s[0] + "</div><div style='font-size:" + (Q43 ? 26 : 23) + "px; font-weight:600; color:" + SOFT + "; margin-top:6px'>" + s[1] + "</div>",
-        "left:" + (P.m + i * (Q43 ? 380 : 400)) + "px; top:" + kT + "px; white-space:nowrap"); });
-  var K = window.KRI, T = Q43 ? 440 : 460, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -15, hi = 140;
+  var K = window.KRI, T = Q43 ? 300 : 300, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -15, hi = 140;
   var PL = m + (Q43 ? 96 : 84), d0 = Date.parse(K[0][0]), d1 = Date.parse(K[K.length - 1][0]);
   function X(d) { return PL + (Date.parse(d) - d0) / (d1 - d0) * (R - PL); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
   var g = svg(), tk = Q43 ? 24 : 23;
@@ -40,5 +36,5 @@
   div("<img src='assets/logos/krikri.png' style='height:" + lh + "px; display:block'>", "left:" + lx + "px; top:" + (Y(kE) - lh - 4) + "px");
   div(pc(kE), "left:" + lx + "px; top:" + (Y(kE) + 10) + "px; font-size:" + (Q43 ? 66 : 54) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + VERTT + "; white-space:nowrap");
   div(fr(K[K.length - 1][1], 2) + " €", "left:" + lx + "px; top:" + (Y(kE) + 10 + (Q43 ? 72 : 60)) + "px; font-size:" + tk * 1.3 + "px; font-weight:800; color:" + INK + "; white-space:nowrap");
-  foot(Q43 ? "KRI.AT · Clôtures du 31/12/2025 au 18/12/2026, hors dividendes · Sources : Yahoo Finance, Kri Kri" : "Du 31/12/2025 au 18/12/2026 · Sources : Yahoo Finance, Kri Kri");
+  foot(Q43 ? "KRI.AT · Clôtures du 31/12/2025 au 18/12/2026, hors dividendes · Source : Yahoo Finance" : "Du 31/12/2025 au 18/12/2026 · Source : Yahoo Finance");
 </script></body></html>

@@ -13,12 +13,7 @@
 <script>
   // GTT depuis fin 2021, clôtures hebdomadaires, plus deux chiffres clés du 1er semestre 2026
   head("GTT\u00a0: la pépite française du gaz", "Le français derrière la plupart des méthaniers du monde");
-  // deux chiffres clés sous le sous-titre
-  var kT = Q43 ? 250 : 222;
-  [["68\u00a0%", "de marge d'EBITDA"], ["1,9\u00a0Md€", "de commandes en carnet"]].forEach(function (s, i) {
-    div("<div style='font-size:" + (Q43 ? 58 : 50) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + INK + "'>" + s[0] + "</div><div style='font-size:" + (Q43 ? 26 : 23) + "px; font-weight:600; color:" + SOFT + "; margin-top:6px'>" + s[1] + "</div>",
-        "left:" + (P.m + i * (Q43 ? 380 : 400)) + "px; top:" + kT + "px; white-space:nowrap"); });
-  var G = window.GTT, C = window.CAC, L = G.length - 1, T = Q43 ? 440 : 460, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -40, hi = 190;
+  var G = window.GTT, C = window.CAC, L = G.length - 1, T = Q43 ? 300 : 300, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 250 : 200), lo = -40, hi = 190;
   var PL = m + (Q43 ? 96 : 84); function X(i) { return PL + i / L * (R - PL); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
   function rb(S, i) { return (S[i][1] / S[0][1] - 1) * 100; }
   var g = svg(), tk = Q43 ? 24 : 23;
@@ -40,5 +35,5 @@
   function lab(y, nm, v, col) { div("<div style='font-size:" + ns + "px; font-weight:700; color:" + SOFT + "; margin-bottom:4px'>" + nm + "</div><div style='font-size:" + vs + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col + "'>" + v + "</div>",
       "left:" + lx + "px; top:" + (y - ns - vs * .55) + "px; white-space:nowrap"); }
   lab(yg + 10, "GTT", pc(rb(G, L)), VERTT); lab(yc + 10, "CAC 40", pc(rb(C, L)), "#6b7280");
-  foot((Q43 ? "Clôtures hebdo. de fin 2021 au 18/12/2026, hors dividendes · Chiffres clés : S1 2026 · " : "Depuis fin 2021, hors dividendes · Chiffres : S1 2026 · ") + "Sources : Yahoo Finance, GTT");
+  foot((Q43 ? "Clôtures hebdo. de fin 2021 au 18/12/2026, hors dividendes · " : "Clôtures hebdo. de fin 2021 au 18/12/2026, hors dividendes · ") + "Source : Yahoo Finance");
 </script></body></html>
