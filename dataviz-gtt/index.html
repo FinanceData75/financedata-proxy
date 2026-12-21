@@ -27,13 +27,13 @@
   var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gg", x1: 0, y1: 0, x2: 0, y2: 1 });
   el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": .22 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": 0 });
   el(g, "path", { d: pth(G) + "L" + X(L) + " " + Y(0) + "L" + X(0) + " " + Y(0) + "Z", fill: "url(#gg)" });
-  el(g, "path", { d: pth(C), fill: "none", stroke: "#8b93a3", "stroke-width": 4, "stroke-linejoin": "round" });
+  el(g, "path", { d: pth(C), fill: "none", stroke: GREY, "stroke-width": 4, "stroke-linejoin": "round" });
   el(g, "path", { d: pth(G), fill: "none", stroke: VERT, "stroke-width": 6, "stroke-linejoin": "round" });
   var yg = Y(rb(G, L)), yc = Y(rb(C, L)), xe = X(L), lx = xe + (Q43 ? 30 : 22), vs = Q43 ? 60 : 50, ns = Q43 ? 26 : 23;
-  el(g, "circle", { cx: xe, cy: yg, r: 12, fill: VERT, stroke: "#fff", "stroke-width": 4 });
-  el(g, "circle", { cx: xe, cy: yc, r: 10, fill: "#8b93a3", stroke: "#fff", "stroke-width": 4 });
+  el(g, "circle", { cx: xe, cy: yg, r: 12, fill: VERT, stroke: BG, "stroke-width": 4 });
+  el(g, "circle", { cx: xe, cy: yc, r: 10, fill: GREY, stroke: BG, "stroke-width": 4 });
   function lab(y, nm, v, col) { div("<div style='font-size:" + ns + "px; font-weight:700; color:" + SOFT + "; margin-bottom:4px'>" + nm + "</div><div style='font-size:" + vs + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col + "'>" + v + "</div>",
       "left:" + lx + "px; top:" + (y - ns - vs * .55) + "px; white-space:nowrap"); }
-  lab(yg + 10, "GTT", pc(rb(G, L)), VERTT); lab(yc + 10, "CAC 40", pc(rb(C, L)), "#6b7280");
+  lab(yg + 10, "GTT", pc(rb(G, L)), VERTT); lab(yc + 10, "CAC 40", pc(rb(C, L)), SOFT);
   foot((Q43 ? "Clôtures hebdo. de fin 2021 au 18/12/2026, hors dividendes · " : "Clôtures hebdo. de fin 2021 au 18/12/2026, hors dividendes · ") + "Source : Yahoo Finance");
 </script></body></html>

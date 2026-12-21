@@ -20,7 +20,7 @@
   var T = Q43 ? 300 : 280, H = Q43 ? 172 : 190, w = P.W - 2 * P.m;
   ROWS.forEach(function (r, i) { var y = T + i * H, col = r[2] >= 0 ? VERTT : REDT, big = Q43 ? 54 : 46, val = Q43 ? 76 : 64;
     // médaille : le rang
-    div(String(i + 1), "left:" + P.m + "px; top:" + (y + H / 2 - big * .62) + "px; width:" + big * 1.25 + "px; height:" + big * 1.25 + "px; border-radius:50%; background:" + (i ? "#eef1f6" : "#fff4d6") + "; color:" + (i ? SOFT : ORT) + "; font-size:" + big * .6 + "px; font-weight:800; display:flex; align-items:center; justify-content:center");
+    div(String(i + 1), "left:" + P.m + "px; top:" + (y + H / 2 - big * .62) + "px; width:" + big * 1.25 + "px; height:" + big * 1.25 + "px; border-radius:50%; background:" + (i ? MEDAL : MEDAL1) + "; color:" + (i ? SOFT : ORT) + "; font-size:" + big * .6 + "px; font-weight:800; display:flex; align-items:center; justify-content:center");
     var tx = P.m + big * 1.25 + (Q43 ? 34 : 24);
     div(r[0], "left:" + tx + "px; top:" + (y + H / 2 - big * 1.02) + "px; font-size:" + big + "px; font-weight:800; letter-spacing:-.035em; line-height:1; white-space:nowrap");
     div(r[1], "left:" + tx + "px; top:" + (y + H / 2 + big * .12) + "px; font-size:" + (Q43 ? 25 : 22) + "px; font-weight:500; color:" + SOFT + "; white-space:nowrap");

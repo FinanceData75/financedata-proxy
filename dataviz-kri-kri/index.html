@@ -29,8 +29,8 @@
   var xe = X(K[K.length - 1][0]), kE = (K[K.length - 1][1] / b0 - 1) * 100;
   el(g, "path", { d: d + "L" + xe + " " + B + "L" + X(K[0][0]) + " " + B + "Z", fill: "url(#gk)" });
   el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 6, "stroke-linejoin": "round" });
-  el(g, "circle", { cx: X(K[0][0]) + 1, cy: Y(0), r: 10, fill: INK, stroke: "#fff", "stroke-width": 4 });
-  el(g, "circle", { cx: xe, cy: Y(kE), r: 12, fill: VERT, stroke: "#fff", "stroke-width": 4 });
+  el(g, "circle", { cx: X(K[0][0]) + 1, cy: Y(0), r: 10, fill: INK, stroke: BG, "stroke-width": 4 });
+  el(g, "circle", { cx: xe, cy: Y(kE), r: 12, fill: VERT, stroke: BG, "stroke-width": 4 });
   el(g, "text", { x: X(K[0][0]), y: Y(0) + 46, "font-size": tk * 1.3, fill: INK, "font-weight": 800 }, fr(b0, 2) + " €");
   var lx = xe + (Q43 ? 30 : 22), lh = Q43 ? 62 : 50;
   div("<img src='assets/logos/krikri.png' style='height:" + lh + "px; display:block'>", "left:" + lx + "px; top:" + (Y(kE) - lh - 4) + "px");

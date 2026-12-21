@@ -18,8 +18,8 @@
   var LW = Q43 ? 400 : 330, xa = P.m + LW, VW = Q43 ? 290 : 0, xb = P.W - P.m - VW, neg = Q43 ? .4 : .5, z = xa + (xb - xa) * neg * .62, k = (z - xa - 10) / 4680;
   var g = svg(), defs = el(g, "defs", {});
   function grad(id, a, b) { var q = el(defs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 1, y2: 0 }); el(q, "stop", { offset: 0, "stop-color": a }); el(q, "stop", { offset: 1, "stop-color": b }); }
-  grad("gp", "#7ee3c8", VERTT); grad("gn", REDT, "#ff7a90"); grad("gf", VERT, "#007a5e");
-  var sh = el(defs, "filter", { id: "sh", x: "-10%", y: "-50%", width: "120%", height: "220%" }); el(sh, "feDropShadow", { dx: 0, dy: 5, stdDeviation: 6, "flood-color": INK, "flood-opacity": .14 });
+  grad("gp", DK ? "#0b6b43" : "#7ee3c8", VERTT); grad("gn", REDT, DK ? "#7a1a2b" : "#ff7a90"); grad("gf", VERT, "#007a5e");
+  var sh = el(defs, "filter", { id: "sh", x: "-10%", y: "-50%", width: "120%", height: "220%" }); el(sh, "feDropShadow", { dx: 0, dy: 5, stdDeviation: 6, "flood-color": SHD || INK, "flood-opacity": .14 });
   el(g, "line", { x1: z, x2: z, y1: T - 14, y2: T + ROWS.length * H + 6, stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
   ROWS.forEach(function (r, i) { var y = T + i * H, cy = y + H / 2, v = r[2], col = v < 0 ? REDT : VERTT, by = cy - bh / 2;
     var img = r[0] === "stellantis.png" ? "<span style='display:flex; align-items:center; justify-content:center; width:" + lg * 1.9 + "px; height:" + lg * .75 + "px; border-radius:8px; background:#20347d'><img src='assets/logos/stellantis.png' style='width:" + lg * 1.7 + "px; display:block'></span>"
@@ -32,7 +32,7 @@
       var xe = xb - (Q43 ? 0 : 0), cut = z + (xe - z) * (Q43 ? .62 : .84);
       el(g, "rect", { x: z, y: by - 6, width: xe - z, height: bh + 12, fill: "url(#gf)", filter: "url(#sh)" });
       el(g, "rect", { x: z, y: by - 6, width: 14, height: bh + 12, fill: VERT });
-      el(g, "path", { d: "M" + (cut - 8) + " " + (by - 12) + "L" + (cut - 20) + " " + (by + bh + 12) + "L" + (cut - 4) + " " + (by + bh + 12) + "L" + (cut + 8) + " " + (by - 12) + "Z", fill: "#fff" });
+      el(g, "path", { d: "M" + (cut - 8) + " " + (by - 12) + "L" + (cut - 20) + " " + (by + bh + 12) + "L" + (cut - 4) + " " + (by + bh + 12) + "L" + (cut + 8) + " " + (by - 12) + "Z", fill: BG });
       if (Q43) el(g, "text", { x: xe + 18, y: cy + vs * .36, "font-size": vs, fill: VERTT, "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
       else el(g, "text", { x: z + 22, y: cy + vs * .36, "font-size": vs, fill: "#fff", "font-weight": 800, "letter-spacing": "-0.035em" }, txt);
       return; }
