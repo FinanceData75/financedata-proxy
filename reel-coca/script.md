@@ -1,10 +1,12 @@
 # Reel — Coca-Cola : sa meilleure année depuis 30 ans… et c'est le problème (v1, à valider)
 
-Format : même construction que Hermès (« héros » + raisons + leçon sur le prix) et Netflix (bénéfices contre prix, « X fois ses bénéfices »). Hook paradoxe sans signature de série · ~70 s · ~210 mots.
+Format : même construction que Hermès (« héros » + raisons + leçon sur le prix) et Netflix (bénéfices contre prix, « X fois ses bénéfices »). Hook paradoxe, puis la signature de série · ~74 s · ~222 mots.
 
 ## Voix off (à coller dans ElevenLabs)
 
 Coca-Cola vient de signer sa meilleure année en Bourse depuis 30 ans. Plus 34 % en 2026. Et c'est justement ça, le problème.
+
+Bienvenue dans le guide de la culture financière, épisode 25.
 
 Pendant des décennies, Coca, c'était l'action ennuyeuse. Celle qu'on garde pour ses dividendes, qui monte un peu chaque année, sans surprise.
 
@@ -29,6 +31,7 @@ Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abon
 | # | Bloc | Voix off | Durée | Visuel |
 |---|---|---|---|---|
 | 1 | Hook paradoxe | « Coca-Cola vient de signer… le problème. » | ~8 s | Vraie photo canette / bouteille Coca (Pinterest), puis le graphique KO 2016-2026 sur fond clair, l'année 2026 qui s'allume en vert avec le compteur « +34 % » ; étiquette « meilleure année depuis 1996 » |
+| 1b | Série | « Bienvenue dans le guide de la culture financière, épisode 25. » | ~3 s | Carte de série « Le guide de la culture financière · épisode 25 », sur la photo Coca (pas de coupure longue) |
 | 2 | L'action ennuyeuse | « Pendant des décennies… sans surprise. » | ~8 s | Même graphique : les années 2017-2025 en gris, petites hausses (barres annuelles +11 %, +3 %, +17 %, −1 %…) |
 | 3 | Bascule | « Sauf que cette année… deux raisons. » | ~4 s | Fond bleu, « 2 raisons » |
 | 4 | Raison 1 : la peur | « D'abord, la peur… 200 pays ? » | ~11 s | Logo Nvidia + « −24 % » en rouge, puis vidéo / photos de rayons Coca dans le monde |
@@ -38,7 +41,7 @@ Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abon
 | 8 | Leçon | « Et c'est ça, la leçon… trop chère. » | ~5 s | Bouteille Coca en gros plan, phrase-leçon en 3 mots max à l'écran (« Excellente ≠ bon prix ») |
 | 9 | Avis | « Pour nous… attendre. » | ~4 s | « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
 | 10 | CTA | « Et si vous voulez… abonnez-vous. » | ~4 s | Logo rond FinanceData en bulle de story, bouton S'abonner |
-| **Total** | | | **~72 s** | |
+| **Total** | | | **~75 s** | |
 
 ## Vérification
 
@@ -64,7 +67,7 @@ Et si vous voulez enfin comprendre les mécanismes invisibles des marchés, abon
 - **La peur liée à l'IA** est l'explication donnée par la presse (rotation vers les valeurs défensives). C'est une lecture, pas un chiffre.
 - **AMF** : l'avis dit d'attendre, ce n'est ni un conseil d'achat ni de vente. Mention à l'écran pendant l'avis.
 - **Prononciation** : « 64e » s'écrit « soixante-quatrième » si la voix bute. « Coca » et « Nvidia » passent bien avec Hugo.
-- **Signature de série** : retirée (elle faisait décrocher sur le reel Bitcoin). Si vous voulez la garder comme sur Netflix, la mettre après le hook.
+- **Signature de série** : ajoutée juste après le hook, comme Netflix et Hermès. Épisode 25 = celui qui suit Hermès (épisode 24) : à corriger si un autre épisode est sorti entre-temps. Garder la carte courte (3 s) et sur une image, pour ne pas créer de temps mort.
 
 ## Sources
 
