@@ -155,10 +155,9 @@
           var d26 = "", a26 = null; R.forEach(function (r) { if (r[0] >= "2025-12-31") { if (!a26) a26 = r[0]; d26 += (d26 ? "L" : "M") + X(r[0]).toFixed(1) + " " + Y(r[1]).toFixed(1); } });
           var dOld = ""; R.forEach(function (r) { if (r[0] <= "2025-12-31") dOld += (dOld ? "L" : "M") + X(r[0]).toFixed(1) + " " + Y(r[1]).toFixed(1); });
           var ar26 = d26 + "L" + X(R[n - 1][0]) + " " + (PY + PH + 3000) + "L" + X(a26) + " " + (PY + PH + 3000) + "Z";
-          var gA = el(camA, "path", { d: ar26, fill: UP }), oA = el(camA, "path", { d: ar26, fill: DN, opacity: 0 });
-          el(camL, "path", { d: dOld, fill: "none", stroke: INK, "stroke-width": 4.5, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
-          var gl = el(camL, "path", { d: d26, fill: "none", stroke: UP, "stroke-width": 5, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
-          var og = el(camL, "path", { d: d26, fill: "none", stroke: DN, "stroke-width": 5, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke", opacity: 0 });
+          var gA = el(camA, "path", { d: area, fill: UP }), oA = el(camA, "path", { d: area, fill: DN, opacity: 0 });
+          var gl = el(camL, "path", { d: dd, fill: "none", stroke: UP, "stroke-width": 5, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
+          var og = el(camL, "path", { d: dd, fill: "none", stroke: DN, "stroke-width": 5, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke", opacity: 0 });
           var last = R[n - 1], dot = el(g, "circle", { cx: X(last[0]), cy: Y(last[1]), r: 11, fill: "#fff", stroke: UP, "stroke-width": 5, opacity: 0 }); fade(dot, 2.5, .15);
           var prevT = "translate(0 0) scale(1 1)", prevG = T0;
           function zoom(a, b, lo2, hi2, t, d) { var kx = PW / (X(b) - X(a)), tx = PX - X(a) * kx, ky = PH / (Y(lo2) - Y(hi2)), ty = PY - Y(hi2) * ky, tr = "translate(" + tx + " " + ty + ") scale(" + kx + " " + ky + ")";
