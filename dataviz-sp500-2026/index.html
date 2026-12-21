@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>S&P 500 : les 5 fusées de 2026</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/common.js"></script>
+<script>
+  // Les 5 plus fortes hausses du S&P 500 en 2026 (membres actuels, clôtures 31/12/2025 → 18/12/2026)
+  head("S&P 500\u00a0: les 5 fusées de 2026", "Les plus fortes hausses depuis le 1<sup>er</sup> janvier");
+  var ROWS = [["moderna.png", "Moderna", 716.4], ["sandisk.svg", "Sandisk", 211.1], ["micron.png", "Micron", 182.5], ["dell.svg", "Dell", 181.4], ["paloalto.svg", Q43 ? "Palo Alto Networks" : "Palo Alto", 164.6]];
+  var T = Q43 ? 270 : 260, H = Q43 ? 140 : 160, w = P.W - 2 * P.m, chW = Q43 ? 190 : 150, chH = Q43 ? 70 : 62;
+  ROWS.forEach(function (r, i) { var y = T + i * H, cy = y + H / 2, nm = Q43 ? 44 : 32, val = i ? (Q43 ? 64 : 54) : (Q43 ? 84 : 70);
+    div(String(i + 1), "left:" + P.m + "px; top:" + (cy - nm * .5) + "px; font-size:" + nm + "px; font-weight:700; color:" + MUTE + "; line-height:1");
+    var lx = P.m + nm * 1.3, sq = /dell|paloalto/.test(r[0]), st = sq ? "height:" + chH * .85 + "px; width:auto" : "width:" + chW * (r[0] === "sandisk.svg" ? .95 : .9) + "px; height:auto";
+    div("<img src='assets/logos/" + r[0] + "' style='" + st + "; display:block'>", "left:" + lx + "px; top:" + (cy - chH / 2) + "px; width:" + chW + "px; height:" + chH + "px; display:flex; align-items:center");
+    div(r[1], "left:" + (lx + chW + (Q43 ? 30 : 20)) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:700; letter-spacing:-.02em; line-height:1; white-space:nowrap");
+    div(pc(r[2]), "right:" + P.m + "px; top:" + (cy - val * .55) + "px; font-size:" + val + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + VERTT + "; white-space:nowrap");
+    if (i < 4) div("", "left:" + P.m + "px; top:" + (y + H) + "px; width:" + w + "px; height:1.5px; background:" + LINE); });
+  // le repère : l'indice et Nvidia
+  var by = T + 5 * H + (Q43 ? 40 : 60), fs = Q43 ? 36 : 32;
+  div("<span style='color:" + SOFT + "; font-weight:600'>Le S&P 500\u00a0: </span><span style='color:" + VERTT + "'>+6,7\u00a0%</span><span style='color:" + MUTE + "'>\u2003·\u2003</span><span style='color:" + SOFT + "; font-weight:600'>Nvidia\u00a0: </span><span style='color:" + REDT + "'>−24\u00a0%</span>",
+      "left:" + P.m + "px; top:" + by + "px; font-size:" + fs + "px; font-weight:800; letter-spacing:-.02em; white-space:nowrap");
+  foot((Q43 ? "Membres actuels du S&P 500 · " : "") + "Clôtures du 31/12/2025 au 18/12/2026, hors dividendes · Source : Yahoo Finance");
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>GTT : la pépite cachée du gaz</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+  // GTT depuis fin 2021, clôtures hebdomadaires, plus deux chiffres clés du 1er semestre 2026
+  head("GTT\u00a0: la pépite cachée du gaz", "Le français derrière la plupart des méthaniers du monde");
+  // deux chiffres clés sous le sous-titre
+  var kT = Q43 ? 250 : 222;
+  [["68\u00a0%", "de marge d'EBITDA"], ["1,9\u00a0Md€", "de commandes en carnet"]].forEach(function (s, i) {
+    div("<div style='font-size:" + (Q43 ? 58 : 50) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + INK + "'>" + s[0] + "</div><div style='font-size:" + (Q43 ? 26 : 23) + "px; font-weight:600; color:" + SOFT + "; margin-top:6px'>" + s[1] + "</div>",
+        "left:" + (P.m + i * (Q43 ? 380 : 400)) + "px; top:" + kT + "px; white-space:nowrap"); });
+  var G = window.GTT, L = G.length - 1, T = Q43 ? 440 : 460, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 120 : 90), lo = 50, hi = 230;
+  var PL = m + (Q43 ? 90 : 76); function X(i) { return PL + i / L * (R - PL); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
+  var g = svg(), tk = Q43 ? 24 : 23;
+  [100, 150, 200].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 });
+    el(g, "text", { x: m, y: Y(v) - 10, "font-size": tk, fill: MUTE, "font-weight": 600 }, v + " €"); });
+  el(g, "line", { x1: m, x2: R, y1: B, y2: B, stroke: INK, "stroke-width": 2 });
+  ["2022", "2023", "2024", "2025", "2026"].forEach(function (y) { var i = G.findIndex(function (r) { return r[0] >= y + "-01-01"; });
+    el(g, "text", { x: X(i), y: B + tk * 1.9, "font-size": tk * 1.1, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, y); });
+  var d = ""; G.forEach(function (r, i) { d += (d ? "L" : "M") + X(i).toFixed(1) + " " + Y(r[1]).toFixed(1); });
+  var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gg", x1: 0, y1: 0, x2: 0, y2: 1 });
+  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": .2 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": 0 });
+  el(g, "path", { d: d + "L" + X(L) + " " + B + "L" + X(0) + " " + B + "Z", fill: "url(#gg)" });
+  el(g, "path", { d: d, fill: "none", stroke: VERT, "stroke-width": 5, "stroke-linejoin": "round" });
+  el(g, "circle", { cx: X(0) + 1, cy: Y(G[0][1]), r: 10, fill: INK, stroke: "#fff", "stroke-width": 4 });
+  el(g, "circle", { cx: X(L), cy: Y(G[L][1]), r: 12, fill: VERT, stroke: "#fff", "stroke-width": 4 });
+  el(g, "text", { x: X(0), y: Y(G[0][1]) + 46, "font-size": tk * 1.3, fill: INK, "font-weight": 800 }, fr(G[0][1]) + " €");
+  el(g, "text", { x: X(L) + 24, y: Y(G[L][1]) + tk * .45, "font-size": tk * 1.3, fill: VERTT, "font-weight": 800 }, fr(G[L][1]) + " €");
+  // ×2,5 relié au milieu de la courbe
+  var xm = X(Math.round(L * .45)), ym = Y(G[Math.round(L * .45)][1]), ty = Y(215);
+  el(g, "line", { x1: xm, x2: xm, y1: ym - 18, y2: ty + 14, stroke: VERTT, "stroke-width": 2, "stroke-opacity": .7 });
+  el(g, "text", { x: xm + 14, y: ty, "font-size": Q43 ? 66 : 56, fill: VERTT, "font-weight": 800, "letter-spacing": "-0.03em" }, "×2,5 en 5 ans");
+  foot((Q43 ? "GTT.PA · Clôtures hebdo. jusqu'au 18/12/2026 · Chiffres clés : 1er semestre 2026 · " : "Clôtures jusqu'au 18/12/2026 · Chiffres clés : S1 2026 · ") + "Sources : Yahoo Finance, GTT");
+</script></body></html>

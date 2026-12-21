@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Ferrari : 117 000 € par voiture</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/common.js"></script>
+<script>
+  // Bénéfice net 2025 ÷ voitures livrées (Toyota : exercice avril 2025 → mars 2026)
+  head("Ferrari\u00a0: 117\u202f000\u00a0€ par voiture", "Ce que chaque constructeur a gagné par voiture vendue en 2025");
+  var ROWS = [["ferrari.svg", "Ferrari", 117300], ["bmw.svg", "BMW", 3020], ["mercedes.svg", "Mercedes-Benz", 2470], ["toyota.svg", "Toyota", 2290], ["tesla.svg", "Tesla", 2050],
+              ["porsche.svg", "Porsche", 1110], ["volkswagen.svg", "Volkswagen", 770], ["stellantis.png", "Stellantis", -4070], ["renault.svg", "Renault", -4680]];
+  var T = Q43 ? 250 : 240, H = Q43 ? 94 : 112, w = P.W - 2 * P.m, lg = Q43 ? 54 : 50;
+  ROWS.forEach(function (r, i) { var y = T + i * H, cy = y + H / 2, nm = Q43 ? 38 : 32, val = i ? (Q43 ? 46 : 40) : (Q43 ? 60 : 52), col = r[2] < 0 ? REDT : i ? INK : VERTT;
+    var img = r[0] === "stellantis.png" ? "<span style='display:flex; align-items:center; justify-content:center; width:" + lg * 1.9 + "px; height:" + lg * .75 + "px; border-radius:8px; background:#20347d'><img src='assets/logos/stellantis.png' style='width:" + lg * 1.7 + "px; display:block'></span>"
+                                         : "<img src='assets/logos/" + r[0] + "' style='height:" + lg + "px; width:" + lg + "px; display:block'>";
+    div(img, "left:" + P.m + "px; top:" + (cy - lg / 2) + "px; width:" + lg * 1.9 + "px; height:" + lg + "px; display:flex; align-items:center; justify-content:center");
+    div(r[1], "left:" + (P.m + lg * 1.9 + 28) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:" + (i ? 700 : 800) + "; letter-spacing:-.02em; line-height:1; white-space:nowrap");
+    div((r[2] > 0 ? "+" : "") + fr(r[2]) + "\u00a0€", "right:" + P.m + "px; top:" + (cy - val * .55) + "px; font-size:" + val + "px; font-weight:800; letter-spacing:-.035em; line-height:1; color:" + col + "; white-space:nowrap");
+    if (i < 8) div("", "left:" + P.m + "px; top:" + (y + H) + "px; width:" + w + "px; height:1.5px; background:" + (i === 6 ? "rgba(213,15,53,.35)" : LINE)); });
+  foot(Q43 ? "Bénéfice net 2025 ÷ voitures livrées · Toyota : exercice clos fin mars 2026 · Sources : rapports annuels"
+           : "Bénéfice net ÷ voitures livrées · Toyota : exercice à mars 2026");
+</script></body></html>

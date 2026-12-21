@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>2026 : qui a vraiment gagné ?</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/common.js"></script>
+<script>
+  // Bilan 2026 en euros : S&P 500, immobilier coté, or, bitcoin (31/12/2025 → 18/12/2026)
+  head("2026\u00a0: qui a vraiment gagné\u00a0?", "Ce qu'est devenu un placement fait le 1<sup>er</sup> janvier, en euros");
+  var ROWS = [
+    ["S&P 500", "+6,7\u00a0% en dollars, dopé par la hausse du dollar", 16.8],
+    ["Immobilier coté", "Foncières européennes, loyers réinvestis", 0.9],
+    ["Or", "−15,3\u00a0% en dollars", -7.3],
+    ["Bitcoin", "Son pire bilan annuel depuis 2022", -42.6]];
+  var T = Q43 ? 300 : 280, H = Q43 ? 172 : 190, w = P.W - 2 * P.m;
+  ROWS.forEach(function (r, i) { var y = T + i * H, col = r[2] >= 0 ? VERTT : REDT, big = Q43 ? 54 : 46, val = Q43 ? 76 : 64;
+    // médaille : le rang
+    div(String(i + 1), "left:" + P.m + "px; top:" + (y + H / 2 - big * .62) + "px; width:" + big * 1.25 + "px; height:" + big * 1.25 + "px; border-radius:50%; background:" + (i ? "#eef1f6" : "#fff4d6") + "; color:" + (i ? SOFT : ORT) + "; font-size:" + big * .6 + "px; font-weight:800; display:flex; align-items:center; justify-content:center");
+    var tx = P.m + big * 1.25 + (Q43 ? 34 : 24);
+    div(r[0], "left:" + tx + "px; top:" + (y + H / 2 - big * 1.02) + "px; font-size:" + big + "px; font-weight:800; letter-spacing:-.035em; line-height:1; white-space:nowrap");
+    div(r[1], "left:" + tx + "px; top:" + (y + H / 2 + big * .12) + "px; font-size:" + (Q43 ? 25 : 22) + "px; font-weight:500; color:" + SOFT + "; white-space:nowrap");
+    div(pc(r[2], 1), "right:" + P.m + "px; top:" + (y + H / 2 - val * .55) + "px; font-size:" + val + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col + "; white-space:nowrap");
+    if (i < 3) div("", "left:" + P.m + "px; top:" + (y + H) + "px; width:" + w + "px; height:1.5px; background:" + LINE); });
+  div("Et pour 2027, vous misez sur quoi\u00a0?", "left:" + P.m + "px; top:" + (T + 4 * H + (Q43 ? 40 : 60)) + "px; font-size:" + (Q43 ? 46 : 42) + "px; font-weight:800; letter-spacing:-.035em; color:" + INK + "; white-space:nowrap");
+  foot((Q43 ? "Du 31/12/2025 au 18/12/2026 · Immobilier : ETF Amundi FTSE EPRA Europe · " : "Du 31/12/2025 au 18/12/2026 · ") + "Source : Yahoo Finance");
+</script></body></html>

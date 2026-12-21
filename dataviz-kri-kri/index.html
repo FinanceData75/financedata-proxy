@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Kri Kri a écrasé Nvidia</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head>
+<body><div id="card"></div>
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+  // Kri Kri contre Nvidia, performance 2026 (clôtures quotidiennes, base 31/12/2025)
+  head("Le yaourt qui a écrasé Nvidia", "Performance de l'action depuis le 1<sup>er</sup> janvier 2026");
+  var K = window.KRI, N = window.NV, T = Q43 ? 300 : 300, B = Q43 ? 1030 : 1170, m = P.m, R = P.W - m - (Q43 ? 300 : 230), lo = -50, hi = 140;
+  var d0 = Date.parse(K[0][0]), d1 = Date.parse(K[K.length - 1][0]);
+  function X(d) { return m + (Date.parse(d) - d0) / (d1 - d0) * (R - m); } function Y(v) { return B - (v - lo) / (hi - lo) * (B - T); }
+  var g = svg(), tk = 24 * (Q43 ? 1 : .95);
+  [-50, 0, 50, 100].forEach(function (v) { el(g, "line", { x1: m, x2: R, y1: Y(v), y2: Y(v), stroke: v ? INK : INK, "stroke-opacity": v ? .07 : .35, "stroke-width": v ? 1.5 : 2, "stroke-dasharray": v ? "" : "8 8" });
+    if (v) el(g, "text", { x: m, y: Y(v) - 10, "font-size": tk, fill: MUTE, "font-weight": 600 }, pc(v)); });
+  var MO = { "2026-01-02": "janv.", "2026-04-01": "avr.", "2026-07-01": "juil.", "2026-10-01": "oct." };
+  for (var dd in MO) el(g, "text", { x: X(dd), y: B + tk * 1.9, "font-size": tk * 1.1, fill: SOFT, "font-weight": 600, "text-anchor": dd < "2026-02" ? "start" : "middle" }, MO[dd]);
+  el(g, "line", { x1: m, x2: R, y1: B, y2: B, stroke: INK, "stroke-width": 2 });
+  function path(S) { var b = S[0][1], d = ""; S.forEach(function (r) { d += (d ? "L" : "M") + X(r[0]).toFixed(1) + " " + Y((r[1] / b - 1) * 100).toFixed(1); }); return d; }
+  var defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "gk", x1: 0, y1: 0, x2: 0, y2: 1 });
+  el(lg, "stop", { offset: 0, "stop-color": VERT, "stop-opacity": .22 }); el(lg, "stop", { offset: 1, "stop-color": VERT, "stop-opacity": 0 });
+  el(g, "path", { d: path(K) + "L" + X(K[K.length - 1][0]) + " " + Y(0) + "L" + X(K[0][0]) + " " + Y(0) + "Z", fill: "url(#gk)" });
+  el(g, "path", { d: path(N), fill: "none", stroke: RED, "stroke-width": 4, "stroke-linejoin": "round", "stroke-opacity": .85 });
+  el(g, "path", { d: path(K), fill: "none", stroke: VERT, "stroke-width": 6, "stroke-linejoin": "round" });
+  var kE = (K[K.length - 1][1] / K[0][1] - 1) * 100, nE = (N[N.length - 1][1] / N[0][1] - 1) * 100, xe = X(K[K.length - 1][0]);
+  el(g, "circle", { cx: xe, cy: Y(kE), r: 11, fill: VERT, stroke: "#fff", "stroke-width": 4 });
+  el(g, "circle", { cx: xe, cy: Y(nE), r: 10, fill: RED, stroke: "#fff", "stroke-width": 4 });
+  // étiquettes de fin : le logo, puis le chiffre
+  function endLab(y, logo, lh, val, col) { var x = xe + (Q43 ? 34 : 24);
+    div("<img src='assets/logos/" + logo + "' style='height:" + lh + "px; display:block'>", "left:" + x + "px; top:" + (y - lh - 6) + "px");
+    div(val, "left:" + x + "px; top:" + (y + 2) + "px; font-size:" + (Q43 ? 66 : 54) + "px; font-weight:800; letter-spacing:-.04em; line-height:1; color:" + col + "; white-space:nowrap"); }
+  endLab(Y(kE) + 10, "krikri.png", Q43 ? 62 : 50, pc(kE), VERTT);
+  endLab(Y(nE) + 10, "nvidia.svg", Q43 ? 38 : 32, pc(nE), REDT);
+  foot((Q43 ? "KRI.AT et NVDA · " : "") + "Clôtures du 31/12/2025 au 18/12/2026, hors dividendes · Source : Yahoo Finance");
+</script></body></html>
