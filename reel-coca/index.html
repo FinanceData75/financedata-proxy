@@ -39,21 +39,21 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="73.00" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="71.50" data-width="1080" data-height="1920">
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="71.39" data-track-index="1"></audio>
-      <div id="bgs" class="clip" data-start="0" data-duration="73.00" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div><div class="vig"></div></div></div>
-      <div id="stage" class="clip" data-start="0" data-duration="73.00" data-track-index="3" style="position:absolute; inset:0"></div>
+      <div id="bgs" class="clip" data-start="0" data-duration="71.50" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div><div class="vig"></div></div></div>
+      <div id="stage" class="clip" data-start="0" data-duration="71.50" data-track-index="3" style="position:absolute; inset:0"></div>
       <video id="v-bourse-5" class="clip vid" src="assets/video/bourse.mp4" data-start="4.98" data-duration="1.55" data-track-index="12" muted playsinline></video>
       <video id="v-baisse-16" class="clip vid" src="assets/video/baisse.mp4" data-start="16.09" data-duration="1.15" data-track-index="7" muted playsinline></video>
       <video id="v-ecrans-20" class="clip vid" src="assets/video/ecrans.mp4" data-start="20.51" data-duration="2.05" data-track-index="8" muted playsinline></video>
       <video id="v-versement-22" class="clip vid" src="assets/video/versement.mp4" data-start="22.56" data-duration="1.2" data-track-index="9" muted playsinline></video>
       <video id="v-usine-25" class="clip vid" src="assets/video/usine.mp4" data-start="25.64" data-duration="1.44" data-track-index="10" muted playsinline></video>
       <video id="v-glace-65" class="clip vid" src="assets/video/glace.mp4" data-start="65.8" data-duration="2.23" data-track-index="11" muted playsinline></video>
-      <div id="top" class="clip" data-start="0" data-duration="73.00" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+      <div id="top" class="clip" data-start="0" data-duration="71.50" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
       (function () {
-        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 73.0, CTA = 70.88;
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 71.5, CTA = 70.3;
         var st = document.getElementById("stage"), top = document.getElementById("top");
         var INK = "#00194b", SOFT = "#5b6b8a", UP = "#00b85c", DN = "#ff1744", OR = "#ff8a00", GREY = "#c3cad8";
         var LOGO = { KO: "<img class='ko' src='assets/img/coca.svg'>", NVDA: "<img class='dk' src='assets/img/nvidia.svg'>" };
@@ -278,7 +278,7 @@
           tl.fromTo(gm, { opacity: 0, x: 0 }, { opacity: 1, x: px(22.5) - gx, duration: 1.0, ease: "power3.inOut", immediateRender: false }, 69.6);
           tl.to(a.lb, { opacity: .35, duration: .2 }, 69.6); })();
 
-        // ===== 70,88 → fin : CTA =====
+        // ===== 70,3 → fin : CTA, clic pile sur « abonnez-vous », coupe juste après =====
         (function () { var t0 = CTA, s = sc(t0, 999, 1, 1);
           var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-fd-story.jpg'></div>", "", "");
           avt.id = "avatar"; fade(avt, t0 + .02, .25);
@@ -287,7 +287,7 @@
           fade(div(s, "financedatafr", "left:0; right:0; top:880px; text-align:center; font-size:64px; font-weight:700; letter-spacing:-.05em; color:#fff; opacity:0"), t0 + .15);
           var btn = div(s, "<span class='b1'>S'abonner</span><span class='b2' style='display:none'>Abonné ✓</span>", "left:0; right:0; margin:auto; width:420px; top:1000px; height:96px; line-height:94px; text-align:center; border-radius:14px; background:#0095f6; color:#fff; font-size:44px; font-weight:700; opacity:0");
           fade(btn, t0 + .3, .25);
-          var tc = 72.0, rip = div(s, "", "left:510px; top:1018px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.35); opacity:0");
+          var tc = 70.95, rip = div(s, "", "left:510px; top:1018px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.35); opacity:0");
           tl.fromTo(rip, { opacity: 1, scale: .2 }, { opacity: 0, scale: 3, duration: .4, ease: "power2.out", immediateRender: false }, tc);
           tl.to(btn, { backgroundColor: "#363636", duration: .15 }, tc + .04);
           tl.set(btn.querySelector(".b1"), { display: "none" }, tc + .08); tl.set(btn.querySelector(".b2"), { display: "inline" }, tc + .08); })();
