@@ -1,6 +1,6 @@
 # Reel — Coca-Cola : sa meilleure année depuis 30 ans… et c'est le problème (v1, à valider)
 
-Format : même construction que Hermès (« héros » + raisons + leçon sur le prix) et Netflix (bénéfices contre prix, « X fois ses bénéfices »). Hook paradoxe, puis la signature de série · fin sur le précédent de 1998 · ~75 s · ~215 mots.
+Format : même construction que Hermès (« héros » + raisons + leçon sur le prix) et Netflix (bénéfices contre prix, « X fois ses bénéfices »). Hook paradoxe, puis la signature de série · fin sur le précédent de 1998 · ~82 s · ~237 mots.
 
 ## Voix off (à coller dans ElevenLabs)
 
@@ -44,7 +44,7 @@ Et si vous voulez savoir quand Coca redeviendra raisonnable, abonnez-vous.
 | 9 | Leçon | « On n'en est pas là… trop cher. » | ~7 s | Retour au graphique 2026, le point d'aujourd'hui en orange ; à l'écran « Trop cher = mauvais placement » (3 mots max par écran) |
 | 10 | Avis | « Pour nous… attendre. » | ~4 s | « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » |
 | 11 | CTA | « Et si vous voulez savoir… abonnez-vous. » | ~4 s | Logo rond FinanceData en bulle de story, bouton S'abonner |
-| **Total** | | | **~75 s** | |
+| **Total** | | | **~82 s** | |
 
 ## Vérification
 
