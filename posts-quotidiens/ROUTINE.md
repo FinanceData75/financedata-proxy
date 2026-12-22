@@ -35,6 +35,26 @@ Au moins 2 visuels sur 3 montrent un **calcul maison**, pas un cours brut :
 
 Dire « part des placements gagnants depuis 1950 », pas « vos chances de gagner ». Si le calcul ne montre rien de net ou est biaisé (entreprises disparues absentes), changer de sujet.
 
+### Les formats que l'utilisateur veut (prioritaires)
+
+Des filtres qui sortent des **noms**, pas des leçons générales sur l'investissement. Chaque jour, au moins 3 posts parmi :
+
+- **Filtre chiffré** : PEG < 1, ventes, révisions, dette. Dire combien d'actions testées et combien passent.
+- **Le piège** : une action qui semble peu chère mais dont les bénéfices sont révisés en baisse.
+- **À suivre / à éviter** : lecture du graphique (MM50, MM200, record, RSI), avec le critère affiché.
+- **Achats d'initiés** : qui, combien, à quel prix, et le cours depuis.
+- **Statistique testée** sur tout l'historique d'un indice.
+
+```bash
+python3 posts-quotidiens/tendance.py t.json 2026-12-21   # dernière clôture
+python3 posts-quotidiens/valorisation.py t.json v.json   # prévisions, révisions, dette
+python3 posts-quotidiens/filtre.py t.json v.json         # PEG et tendance croisés
+python3 posts-quotidiens/inities.py                      # achats d'initiés US, 30 jours
+```
+
+Pièges : un PEG très bas vient souvent d'un rebond (bénéfice de départ écrasé) ou d'un pic de cycle (Micron). Vérifier chaque achat d'initié cité dans le dépôt SEC : OpenInsider contient des saisies fausses.
+« On évite » est un avis argumenté ; jamais « vendez ».
+
 ## Le lot
 
 - **3 posts au moins avec visuel** (graphique maison) et **2 au plus avec une belle photo**.
