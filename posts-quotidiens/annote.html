@@ -17,7 +17,11 @@ function dessine(V) {
   tient(T(m, m + 50, V.titre, Q ? 70 : 60, INK, "start", 800)); tient(T(m, m + 104, V.sousTitre, Q ? 32 : 29, "#66718a", "start", 500));
   // logo de l'entreprise ou de l'actif, juste sous le sous-titre et collé au graphique
   var hl = V.logo ? (Q ? 76 : 72) : 0;
-  if (hl) { var lo = document.createElement("img"); lo.src = "assets/logos/" + V.logo; lo.style.cssText = "left:" + m + "px;top:" + (m + 130) + "px;height:" + hl + "px;max-width:" + (Q ? 260 : 230) + "px;object-fit:contain;object-position:left center"; card.appendChild(lo); }
+  if (hl) { var bl = document.createElement("div"), lo = document.createElement("img"); lo.src = "assets/logos/" + V.logo;
+    bl.style.cssText = "position:absolute;left:0;width:" + W + "px;top:" + (m + 132) + "px;height:" + hl + "px;display:flex;align-items:center;justify-content:center;gap:18px";
+    lo.style.cssText = "position:static;height:" + (V.nom ? hl : hl * .8) + "px;width:auto;max-width:" + (V.nom ? 200 : 420) + "px;object-fit:contain"; bl.appendChild(lo);
+    if (V.nom) { var no = document.createElement("span"); no.textContent = V.nom; no.style.cssText = "font-weight:800;letter-spacing:-.02em;line-height:1;color:" + INK + ";font-size:" + (Q ? 54 : 50) + "px"; bl.appendChild(no); }
+    card.appendChild(bl); }
   V.lignes ? barres() : courbe();
   T(m, H - m + 14, !Q && V.sourceCourte || V.source, Q ? 21 : 19, "#aab2c1", "start", 500);
   T(W - m, H - m + 14, "FinanceData", Q ? 36 : 32, INK, "end", 800);
