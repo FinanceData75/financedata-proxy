@@ -26,13 +26,13 @@
   function md(v) { return fr(v) + "\u00a0Md$"; }
   ROWS.forEach(function (r, i) {
     var y = T + i * RH, ant = r[0] === "Anthropic";
-    if (ant) div("", "left:" + (P.m - 18) + "px; right:" + (P.m - 18) + "px; top:" + y + "px; height:" + RH + "px; background:#fdeee8; border-left:6px solid #D97757");
+    if (ant) div("", "left:" + (P.m - 18) + "px; right:" + (P.m - 18) + "px; top:" + y + "px; height:" + RH + "px; background:#fde4e8; border-left:8px solid #d50f35");
     else if (i) div("", "left:" + P.m + "px; right:" + P.m + "px; top:" + y + "px; height:1.5px; background:" + LINE);
     var cy = y + RH / 2, st = "top:" + (cy - fs * .62) + "px; font-size:" + fs + "px; line-height:" + (fs * 1.24) + "px; white-space:nowrap; ";
-    div(String(i + 1), st + "left:" + P.m + "px; width:" + (Q43 ? 40 : 30) + "px; font-weight:700; color:" + (ant ? "#c2552f" : MUTE));
+    div(String(i + 1), st + "left:" + P.m + "px; width:" + (Q43 ? 40 : 30) + "px; font-weight:700; color:" + (ant ? "#d50f35" : MUTE));
     var w = r[1] === "spacex.svg" ? "height:" + lg * 1.35 + "px; width:auto" : r[1] === "amazon-smile.png" ? "width:" + lg * 1.35 + "px; height:auto" : "height:" + lg + "px; width:auto; max-width:" + lg * 1.35 + "px";
     div("<span style='display:inline-flex; width:" + lg * 1.4 + "px; justify-content:center; align-items:center; margin-right:" + (Q43 ? 18 : 12) + "px; vertical-align:middle'><img src='assets/logos/" + r[1] + "' style='" + w + "; display:block'></span><span style='vertical-align:middle'>" + r[0] + "</span>",
-        st + "left:" + (P.m + (Q43 ? 44 : 32)) + "px; font-weight:" + (ant ? 800 : 700) + "; letter-spacing:-.02em; color:" + (ant ? "#c2552f" : INK));
+        st + "left:" + (P.m + (Q43 ? 44 : 32)) + "px; font-weight:" + (ant ? 800 : 700) + "; letter-spacing:-.02em; color:" + (ant ? "#d50f35" : INK));
     var vals = [md(r[2]), md(r[3]), (r[4] < 0 ? "" : "") + md(r[4]), r[5]];
     vals.forEach(function (v, k) { var col = k === 2 && r[4] < 0 ? REDT : (k === 0 ? INK : (ant ? INK : SOFT)), fw = k === 0 || (k === 2 && r[4] < 0) ? 800 : 600;
       if (!Q43) v = v.replace("\u00a0Md$", "");
