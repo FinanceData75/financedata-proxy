@@ -22,7 +22,7 @@ Et vous, vous paieriez ce prix-là ? $ANT
 ```
 
 ## Titre du visuel
-« Elle perd 121 Md$… et vaut plus que Meta » (121 Md$ en rouge)
+« Elle perd 121 Md$… et vaut plus que Meta »
 
 ## Réponse sous le post
 ```
