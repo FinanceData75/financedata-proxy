@@ -1,0 +1,63 @@
+# Les 5 posts du jour (X et Facebook)
+
+Suivie chaque matin par la tâche planifiée. But : 5 posts prêts dans Buffer **en brouillon**, que l'utilisateur relit et valide.
+**Ne jamais publier ni programmer directement** (`saveToDraft: true` partout), sauf si l'utilisateur change cette ligne.
+
+Style, titres et ton : `.claude/skills/tweet-x/SKILL.md` et `references/titres.md`, à lire en premier. Ce fichier-ci prime pour la livraison
+(pas de dossier `dataviz-…`, pas de commit, pas de version Instagram).
+
+## Le lot
+
+- **3 posts au moins avec visuel** (graphique maison) et **2 au plus avec une belle photo**.
+- Cinq sujets et cinq formules de titre différents. Au moins un sujet français, un sujet d'actualité (moins de 48 h) et un contraste entre marques connues
+  (Ferrari contre Volkswagen : 44 000 impressions ; Hermès : 31 000 ; les valeurs peu connues : environ 600). Pas plus de deux chutes par jour.
+- Heures (Paris) : 08:30 photo, 11:30 visuel, 13:30 photo, 15:45 visuel, 18:30 visuel. Le sujet le plus fort va à 15:45. Le week-end, sujets intemporels.
+
+## Étapes
+
+Travailler dans `L=<scratchpad>/lot`, hors du dépôt.
+
+1. **Déjà traité** : Buffer `get_account`, `list_channels`, puis `list_posts` (30 derniers jours, envoyés, programmés et brouillons). Ne pas reprendre un sujet
+   des 14 derniers jours. S'il y a déjà des brouillons du jour créés par cette routine, s'arrêter et le dire.
+2. **Radar** : `python3 posts-quotidiens/radar.py $L/radar.json`, plus 2 ou 3 recherches web sur l'actualité (vérifier l'année des articles).
+   `^TNX` est un taux : citer son niveau, jamais sa variation en %.
+3. **Choisir 5 sujets**, écrire 5 titres par sujet, garder le meilleur.
+4. **Données** : `python3 posts-quotidiens/cours.py <TICKER> <début> $L/x.json [--hebdo] [--eur]` écrit la série et affiche les repères à citer. Comparer des sommes en euros : `--eur`.
+5. **Photos** : `python3 posts-quotidiens/photos.py "<requête en anglais>" $L/p1`, regarder `planche.jpg`, puis
+   `python3 posts-quotidiens/photos.py --prendre $L/p1 <n°> $L/<id>.jpg`. Essayer 2 ou 3 requêtes. Il faut une photo spectaculaire, nette, en rapport direct avec le texte.
+   Écarter : ce qui ressemble à une image IA ou 3D, les filigranes, les banques d'images clichés, une personne reconnaissable associée à une mauvaise nouvelle.
+   Jamais de photo prise sur Google, Pinterest ou un site de presse (droits d'auteur). Si `credit` n'est pas vide, l'ajouter à la fin du post, sur X et Facebook.
+6. **Écrire `$L/posts.json`** (format ci-dessous), puis `node posts-quotidiens/rendu.js $L/posts.json`.
+7. **Contrôler** : `python3 posts-quotidiens/controle.py $L/posts.json`, regarder chaque image avec Read (rien ne se chevauche, logo lisible) et recalculer chaque chiffre.
+8. **Buffer** : pour chaque image, `upload_asset` avec `file` puis `curl --fail-with-body -X PUT --data-binary @image "<url>"`. Puis `create_post` avec
+   `saveToDraft: true`, `mode: customScheduled`, `dueAt` à l'heure du post, `schedulingType: automatic`, `assets: [{image: {id, metadata: {altText}}}]` :
+   - canal `twitter` : le texte `x`, image `<id>-x.png` ou la photo ;
+   - canal `facebook` : le texte `facebook`, image `<id>-fb.png` ou la photo, `metadata.facebook.type: "post"`.
+     S'il n'y a pas de canal `facebook`, le dire et donner les textes Facebook dans le résumé.
+   Ne jamais écrire sur les canaux LinkedIn et Instagram.
+9. **Résumé** en français : les 5 posts (heure, texte, réponse à poster sous le tweet), les sources, ce qui est à revérifier, et le rappel que tout attend la validation dans Buffer.
+
+## Exactitude
+
+- Un chiffre qui n'est pas vérifié ne sort pas. Cours : seulement des clôtures, avec leur date. Résultats d'entreprise : communiqué officiel ou deux sources concordantes.
+- « Record », « plus bas depuis », « jamais » : seulement si le radar ou une source le prouve (l'historique du radar fait 10 ans).
+- Moins de 5 sujets solides : livrer moins de posts et le dire, plutôt que de remplir.
+- Jamais de conseil d'achat ou de vente, ni de rumeur. Jamais d'image générée par IA.
+- Si un outil ou un site est bloqué, ne pas contourner : livrer ce qui est prêt et dire ce qui bloque.
+
+## Format de `posts.json`
+
+```json
+{"date": "2026-12-22", "posts": [
+  {"id": "2-amd", "heure": "11:30", "x": "…", "facebook": "…", "reponse": "…", "alt": "…", "verif": "…",
+   "visuel": {"type": "courbe", "titre": "AMD a écrasé Nvidia en 2026", "sousTitre": "Performance en Bourse depuis le 1er janvier", "logo": "amd.svg", "logoEchelle": 0.75, "unite": "%",
+     "series": [{"nom": "AMD", "data": "amd.json", "couleur": "vert"}, {"nom": "Nvidia", "data": "nvda.json", "couleur": "gris"}],
+     "reperes": [{"date": "2026-10-06", "texte": "Record", "couleur": "navy"}],
+     "source": "Clôtures du … au …, hors dividendes · Source : Yahoo Finance", "sourceCourte": "…"}},
+  {"id": "4-noel", "heure": "08:30", "x": "…", "facebook": "…", "reponse": "…", "alt": "…", "verif": "…", "photo": "4-noel.jpg"}]}
+```
+
+- `x` : 280 caractères au plus, un seul $TICKER, ni lien ni hashtag. `facebook` : le même sujet raconté en plus long, avec le pourquoi, et la mention « Ceci n'est pas un conseil en investissement. »
+- `courbe` : `unite` « % » rebase à 0, sinon « € » ou « $ ». La première série est le sujet. Couleurs : `vert`, `rouge`, `gris`, `navy`.
+- `barres` : `lignes: [{"nom", "logo", "valeur", "couleur": "rouge", "etiquette"}]`, 4 à 9 lignes triées, `unite`, `decimales`, `reference: {"valeur", "texte"}`. Des valeurs positives et négatives donnent des barres divergentes.
+- Logos : `assets/logos/`. Pour en ajouter : `npm pack simple-icons@9.21.0`, puis `node posts-quotidiens/logo.js <dossier icons> nike puma`.
