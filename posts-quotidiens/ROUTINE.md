@@ -54,17 +54,17 @@ python3 posts-quotidiens/inities.py                      # achats d'initiés US,
 
 ### Le modèle visuel : TrendSpider (demande de l'utilisateur, avec Rand Group)
 
-Au moins 1 ou 2 visuels par jour au type `bougies` : fond sombre, vraies bougies, ticker, une seule ligne ou un RSI, et **l'endroit exact à regarder entouré**.
+Au moins 1 ou 2 visuels par jour au type `annote`. Style validé par l'utilisateur : **fond blanc, minimaliste, une simple ligne (jamais de chandeliers)**, bleu nuit et gris, et **une seule couleur vive réservée au point le plus important** (`cle: 1`, un seul par visuel). Pas de grille.
 Texte : l'accroche dit ce qui vient de se passer, puis les précédents chiffrés, le niveau qui invalide, une question courte. On s'inspire de la recette, jamais de leurs images ni de leurs textes.
 X refuse la lecture automatique : pour Rand Group, travailler à partir des captures fournies par l'utilisateur, ne pas inventer leur style.
 
 ```bash
 python3 posts-quotidiens/configurations.py t.json            # configurations rares
-python3 posts-quotidiens/bougies.py NVDA w nvda.json 2026-12-21   # données + tous les précédents
+python3 posts-quotidiens/precedents.py NVDA w nvda.json 2026-12-21   # données + tous les précédents
 ```
 
-Visuel `bougies` : `titre`, `sousTitre`, `data` (sortie de bougies.py), `depuis`, `log`, `mm`, `legende`, `rsi` (libellé), `niveaux`, `unite`, `source`, `sourceCourte`,
-`annotations` : `date`, `texte` (2 lignes), `couleur`, `prix` ou `rsi: 1`, `dx`, `dy`, `rayon`. Montrer aussi les précédents ratés, dans le visuel ou la réponse.
+Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depuis`, `log`, `mois: 1` (axe en mois), `mm` (libellé de la moyenne), `legendeA` et `legendeDy` (sa position), `rsi` (libellé), `unite`, `accent`, `source`, `sourceCourte`,
+`annotations` : `date`, `texte` (2 lignes), `cle: 1` pour le point vif, `prix` ou `rsi: 1`, `dx`, `dy`. Montrer aussi les précédents ratés, dans le visuel ou la réponse.
 
 Pièges : un PEG très bas vient souvent d'un rebond (bénéfice de départ écrasé) ou d'un pic de cycle (Micron). Vérifier chaque achat d'initié cité dans le dépôt SEC : OpenInsider contient des saisies fausses.
 « On évite » est un avis argumenté ; jamais « vendez ».

@@ -1,5 +1,5 @@
-"""Bougies + moyenne 200 + RSI d'une valeur, et issue de TOUS les précédents.
-Usage : bougies.py TICKER w|d sortie.json [dernière séance AAAA-MM-JJ]   (w = semaines, d = séances)"""
+"""Cours + moyenne 200 + RSI d'une valeur, et issue de TOUS les précédents.
+Usage : precedents.py TICKER w|d sortie.json [dernière séance AAAA-MM-JJ]   (w = semaines, d = séances)"""
 import sys,json,datetime as D
 from cours import _yahoo
 def g(t,iv,p1):
