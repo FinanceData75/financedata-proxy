@@ -16,7 +16,7 @@ for p in P:
     if len(re.findall(r"\$[A-Z]{1,6}\b", p.get("x", ""))) > 1: ko.append(f"{i} : X refuse plus d'un $TICKER")
     if re.search(r"https?://|#\w|—", p.get("x", "")): ko.append(f"{i} : lien, hashtag ou tiret long dans le post X")
     if "pas un conseil en investissement" not in p.get("facebook", ""): ko.append(f"{i} : mention manquante sur Facebook")
-    for im in ([p["photo"]] if "photo" in p else [i + "-x.png", i + "-fb.png"]):
+    for im in ([p["photo"]] if "photo" in p else [i + "-x.png"]):
         im = os.path.join(d, im)
         if not os.path.exists(im): ko.append("image absente : " + im); continue
         if os.path.getsize(im) > 5e6: ko.append("plus de 5 Mo : " + im)

@@ -103,7 +103,7 @@ Travailler dans `L=<scratchpad>/lot`, hors du dépôt.
 8. **Buffer** : pour chaque image, `upload_asset` avec `file` puis `curl --fail-with-body -X PUT --data-binary @image "<url>"`. Puis `create_post` avec
    `saveToDraft: true`, `mode: customScheduled`, `dueAt` à l'heure du post, `schedulingType: automatic`, `assets: [{image: {id, metadata: {altText}}}]` :
    - canal `twitter` : le texte `x`, image `<id>-x.png` ou la photo ;
-   - canal `facebook` : le texte `facebook`, image `<id>-fb.png` ou la photo, `metadata.facebook.type: "post"`.
+   - canal `facebook` : le texte `facebook`, la même image `<id>-x.png` ou la photo, `metadata.facebook.type: "post"`.
      S'il n'y a pas de canal `facebook`, le dire et donner les textes Facebook dans le résumé.
    Ne jamais écrire sur les canaux LinkedIn et Instagram.
 9. **Résumé** en français : les 5 posts (heure, texte, réponse à poster sous le tweet), les sources, ce qui est à revérifier, et le rappel que tout attend la validation dans Buffer.
