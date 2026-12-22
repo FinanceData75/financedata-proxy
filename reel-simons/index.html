@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/vo-words.js"></script>
+    <style>
+      /* Reel Jim Simons : se trompait une fois sur deux, 50,75 % de paris gagnants. Fond clair, peu de texte. */
+      @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f8fc; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #00194b; background: #f6f8fc; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      #bg { position: absolute; inset: 0; background: #f6f8fc; }
+      #bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,25,75,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,25,75,.05) 1px, transparent 1px); background-size: 48px 48px; background-position: 12px 0;
+        -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 70% 50% at 50% 46%, #000 30%, transparent 85%); }
+      .blue { background: #030b1d; color: #fff; }
+      .a { position: absolute; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { position: absolute; overflow: visible; }
+      svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+      .src { position: absolute; left: 100px; right: 100px; font-size: 26px; font-weight: 600; color: #5b6b8a; }
+      .cap-line { position: absolute; left: 80px; right: 80px; top: 1440px; text-align: center; opacity: 0; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; border-radius: 6px; background: rgba(30,34,42,.78); font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+      #avatar { position: absolute; left: 380px; top: 520px; width: 320px; height: 320px; opacity: 0; }
+      #avatar .pic { position: absolute; left: 20px; top: 20px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 8px solid #030b1d; background: #030b1d; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="85.55" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="85.49" data-track-index="1"></audio>
+      <div id="bgs" class="clip" data-start="0" data-duration="85.55" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div></div></div>
+      <div id="stage" class="clip" data-start="0" data-duration="85.55" data-track-index="3" style="position:absolute; inset:0"></div>
+      <video id="v-argent" class="clip vid" src="assets/video/argent.mp4" data-start="2.33" data-duration="0.97" data-track-index="10" muted playsinline></video>
+      <video id="v-porte" class="clip vid" src="assets/video/porte.mp4" data-start="5.65" data-duration="1.85" data-track-index="11" muted playsinline></video>
+      <video id="v-bourse" class="clip vid" src="assets/video/bourse.mp4" data-start="12.83" data-duration="1.98" data-track-index="12" muted playsinline></video>
+      <video id="v-radar" class="clip vid" src="assets/video/radar.mp4" data-start="15.94" data-duration="1.12" data-track-index="13" muted playsinline></video>
+      <video id="v-machine" class="clip vid" src="assets/video/machine.mp4" data-start="17.06" data-duration="2.34" data-track-index="14" muted playsinline></video>
+      <video id="v-code" class="clip vid" src="assets/video/code.mp4" data-start="23.26" data-duration="2.94" data-track-index="15" muted playsinline></video>
+      <video id="v-scientifiques" class="clip vid" src="assets/video/scientifiques.mp4" data-start="28.09" data-duration="1.38" data-track-index="16" muted playsinline></video>
+      <video id="v-tableau" class="clip vid" src="assets/video/tableau.mp4" data-start="35.36" data-duration="2.39" data-track-index="17" muted playsinline></video>
+      <video id="v-roulette" class="clip vid" src="assets/video/roulette.mp4" data-start="62.72" data-duration="1.3" data-track-index="18" muted playsinline></video>
+      <video id="v-foule" class="clip vid" src="assets/video/foule.mp4" data-start="70.02" data-duration="2.6" data-track-index="19" muted playsinline></video>
+      <video id="v-or" class="clip vid" src="assets/video/or.mp4" data-start="72.62" data-duration="1.99" data-track-index="20" muted playsinline></video>
+      <div id="top" class="clip" data-start="0" data-duration="85.55" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 85.55, CTA = 83.9;
+        var st = document.getElementById("stage"), top = document.getElementById("top");
+        var INK = "#00194b", SOFT = "#5b6b8a", UP = "#00b85c", DN = "#ff1744", GREY = "#c3cad8";
+        function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
+        function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+        function svg(p) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", 1080); g.setAttribute("height", 1920); g.style.left = "0px"; g.style.top = "0px"; p.appendChild(g); return g; }
+        function fade(n, t, d) { n.style.opacity = 0; tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .2, ease: "power1.out", immediateRender: false }, t); return n; }
+        function pop(n, t) { n.style.opacity = 0; tl.fromTo(n, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out", immediateRender: false }, t); return n; }
+        function sc(t0, t1, blue) { var s = div(st, "", "", "scene" + (blue ? " blue" : "")); if (blue) div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%)"); tl.set(s, { opacity: 1 }, Math.max(t0, 0)); tl.set(s, { opacity: 0 }, t1); return s; }
+        function photo(t0, t1, src, z0, z1) { var s = sc(t0, t1); var ph = div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; display:block'>", "inset:0");
+          div(s, "", "inset:0; background:linear-gradient(180deg, rgba(5,7,13,0) 55%, rgba(5,7,13,.55))");
+          tl.fromTo(ph, { scale: z0 || 1 }, { scale: z1 || 1.08, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return s; }
+        function pill(p, txt, bg, fg, y, t, size) { var d = div(p, txt, "left:0; right:0; margin:auto; width:max-content; top:" + y + "px; padding:6px 22px 11px; border-radius:6px; background:" + bg + "; color:" + fg + "; font-size:" + (size || 48) + "px; font-weight:800; letter-spacing:-.03em; white-space:nowrap"); pop(d, t); return d; }
+        function fr(v, dec) { var s = Math.abs(v).toFixed(dec || 0).split("."); return (v < 0 ? "−" : "") + s[0] + (s[1] ? "," + s[1] : ""); }
+        function counter(n, a, b, t, d, fmt) { n.textContent = fmt(a); var N = Math.max(8, Math.round(d * 30)); for (var i = 1; i <= N; i++) { var e = 1 - Math.pow(1 - i / N, 2); tl.set(n, { textContent: fmt(a + (b - a) * e) }, t + d * i / N); } tl.set(n, { textContent: fmt(a) }, Math.max(0, t - .001)); }
+        function big(p, txt, col, y, size) { return div(p, txt, "left:0; right:0; top:" + y + "px; text-align:center; font-size:" + (size || 200) + "px; font-weight:800; letter-spacing:-.05em; line-height:1; color:" + col + "; white-space:nowrap"); }
+        function sub(p, txt, y, col) { return div(p, txt, "left:0; right:0; top:" + y + "px; text-align:center; font-size:44px; font-weight:600; letter-spacing:-.02em; color:" + (col || SOFT) + "; white-space:nowrap"); }
+
+        // ===== 0 → 2,33 : portrait, lent zoom =====
+        photo(0, 2.33, "simons-portrait.jpg", 1, 1.1);
+        // ===== 3,3 → 5,65 : +100 milliards =====
+        (function () { var s = sc(3.3, 5.65); var n = big(s, "", UP, 700, 210); counter(n, 0, 100, 3.3, .9, function (v) { return "+" + Math.round(v) + " Md$"; });
+          pop(sub(s, "gagnés en Bourse", 940), 4.4); })();
+        // ===== 7,5 → 8,99 : fonds fermé aux clients =====
+        (function () { var s = sc(7.5, 8.99); big(s, "Medallion", INK, 700, 130); sub(s, "son fonds", 860);
+          var stp = div(s, "FERMÉ AUX CLIENTS", "left:0; right:0; margin:auto; width:max-content; top:1010px; padding:10px 30px 16px; border:8px solid " + DN + "; color:" + DN + "; font-size:66px; font-weight:900; letter-spacing:-.02em; transform:rotate(-6deg)");
+          stp.style.opacity = 0; tl.fromTo(stp, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: "power3.in", immediateRender: false }, 8.15); })();
+        // ===== 8,99 → 11,17 : le chiffre mystère, flouté =====
+        function mystery(t0, t1) { var s = sc(t0, t1, 1); var n = big(s, "50,75 %", "#fff", 760, 230); n.style.filter = "blur(34px)";
+          tl.fromTo(n, { scale: .92 }, { scale: 1.04, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return s; }
+        mystery(8.99, 11.17);
+        // ===== 11,17 → 12,83 : Jim Simons =====
+        (function () { var s = photo(11.17, 12.83, "simons-debout.jpg", 1.05, 1); pill(s, "Jim Simons", "#fff", INK, 1180, 11.75, 64); })();
+        // ===== 14,81 → 15,94 : mathématicien =====
+        photo(14.81, 15.94, "simons-tableau.jpg", 1, 1.06);
+        // ===== 19,4 → 23,26 : 1978 =====
+        (function () { var s = sc(19.4, 23.26); var n = big(s, "1978", INK, 640, 240); pop(n, 19.55);
+          pop(sub(s, "il se lance en Bourse", 900), 20.9);
+          var g = svg(s), pts = [], v = 0, sd = 7; for (var i = 0; i <= 60; i++) { sd = (sd * 9301 + 49297) % 233280; v += (sd / 233280 - .47) * 26; pts.push((150 + i * 13) + " " + (1240 - v)); }
+          var p = el(g, "path", { d: "M" + pts.join("L"), fill: "none", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round" });
+          var L = 1400; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.3, ease: "power1.inOut", immediateRender: false }, 21.0); })();
+        // ===== 26,2 → 28,09 : pas de traders =====
+        (function () { var s = sc(26.2, 28.09); var t = big(s, "Traders", INK, 760, 150); pop(t, 26.8);
+          var bar = div(s, "", "left:240px; width:600px; top:830px; height:14px; background:" + DN + "; transform-origin:0 50%"); bar.style.opacity = 0;
+          tl.fromTo(bar, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: .25, ease: "power2.out", immediateRender: false }, 27.5); })();
+        // ===== 29,47 → 31,42 : rien ne se passe comme prévu =====
+        (function () { var s = photo(29.47, 31.42, "simons-lunettes.jpg", 1.08, 1); s.firstChild.style.filter = "grayscale(1)"; })();
+        // ===== 31,42 → 35,36 : 1989, en perte =====
+        (function () { var s = sc(31.42, 35.36); pop(big(s, "1989", INK, 640, 240), 31.5);
+          var g = svg(s), pts = "M150 980 L330 960 L470 1010 L590 1080 L700 1060 L820 1190 L930 1240";
+          var p = el(g, "path", { d: pts, fill: "none", stroke: DN, "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }); var L = 1000; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+          tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.0, ease: "power1.in", immediateRender: false }, 32.85);
+          pill(s, "Son fonds perd de l'argent", DN, "#fff", 1290, 33.3, 46); })();
+        // ===== 37,75 → 39,35 : tout bascule =====
+        (function () { var s = sc(37.75, 39.35, 1); var n = big(s, "Medallion", "#fff", 760, 150); tl.fromTo(n, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .4, ease: "power3.out", immediateRender: false }, 37.8); n.style.opacity = 0; sub(s, "le fonds de Jim Simons", 930, "#9fb0d0"); })();
+        // ===== 39,35 → 45,82 : 39 %/an contre Buffett =====
+        (function () { var s = sc(39.35, 45.82); div(s, "Rendement moyen par an", "left:100px; top:300px; font-size:56px; font-weight:800; letter-spacing:-.04em");
+          var base = 1260, k = 15, W = 260;
+          function col(x, v, name, color, t, lab) { var h = v * k, b = div(s, "", "left:" + x + "px; width:" + W + "px; top:" + (base - h) + "px; height:" + h + "px; background:" + color + "; transform-origin:50% 100%");
+            b.style.opacity = 0; tl.fromTo(b, { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: .7, ease: "power2.out", immediateRender: false }, t);
+            var n = div(s, "", "left:" + (x - 40) + "px; width:" + (W + 80) + "px; top:" + (base - h - 120) + "px; text-align:center; font-size:96px; font-weight:800; letter-spacing:-.05em; color:" + color); fade(n, t, .15);
+            counter(n, 0, v, t, .7, function (q) { return (lab || "") + Math.round(q) + " %"; });
+            pop(div(s, name, "left:" + (x - 60) + "px; width:" + (W + 120) + "px; top:" + (base + 24) + "px; text-align:center; font-size:42px; font-weight:700; color:" + INK), t); }
+          el(svg(s), "line", { x1: 100, x2: 980, y1: base, y2: base, stroke: SOFT, "stroke-width": 3 });
+          col(200, 39, "Jim Simons", UP, 40.2);
+          pill(s, "pendant 30 ans", INK, "#fff", 420, 42.9, 44);
+          col(620, 20, "Warren Buffett", GREY, 44.4, "≈ ");
+          fade(div(s, "Fonds Medallion 1988-2018, après frais · Berkshire Hathaway 1965-2018", "top:1400px; font-size:24px; text-align:center", "src"), 44.5); })();
+        // ===== 45,82 → 50,8 : 2008 =====
+        (function () { var s = sc(45.82, 50.8); pop(big(s, "2008", INK, 300, 150), 45.9);
+          var mid = 1000, k = 4.6, W = 260;
+          el(svg(s), "line", { x1: 100, x2: 980, y1: mid, y2: mid, stroke: SOFT, "stroke-width": 3 });
+          function col(x, v, name, color, t) { var h = Math.abs(v) * k, b = div(s, "", "left:" + x + "px; width:" + W + "px; top:" + (v > 0 ? mid - h : mid) + "px; height:" + h + "px; background:" + color + "; transform-origin:50% " + (v > 0 ? "100%" : "0%"));
+            b.style.opacity = 0; tl.fromTo(b, { opacity: 1, scaleY: 0 }, { scaleY: 1, duration: .6, ease: "power2.out", immediateRender: false }, t);
+            var n = div(s, "", "left:" + (x - 40) + "px; width:" + (W + 80) + "px; top:" + (v > 0 ? mid - h - 120 : mid + h + 14) + "px; text-align:center; font-size:96px; font-weight:800; letter-spacing:-.05em; color:" + color); fade(n, t, .15);
+            counter(n, 0, v, t, .6, function (q) { return (q > 0 ? "+" : "") + fr(q) + " %"; });
+            pop(div(s, name, "left:" + (x - 60) + "px; width:" + (W + 120) + "px; top:" + (v > 0 ? mid + 24 : mid - 70) + "px; text-align:center; font-size:42px; font-weight:700; color:" + INK), t); }
+          col(200, -37, "Bourse US", DN, 47.6);
+          col(620, 82, "Jim Simons", UP, 49.4);
+          fade(div(s, "S&P 500 dividendes inclus · fonds Medallion après frais", "top:1640px; font-size:24px; text-align:center", "src"), 49.5); })();
+        // ===== 50,8 → 52,87 : le chiffre, toujours flou ; 52,87 → 56,52 : révélé =====
+        mystery(50.8, 52.87);
+        (function () { var s = sc(52.87, 56.52, 1); var n = big(s, "50,75 %", "#fff", 760, 230);
+          tl.fromTo(n, { filter: "blur(34px)", scale: 1.04 }, { filter: "blur(0px)", scale: 1, duration: .35, ease: "power2.out", immediateRender: false }, 52.87);
+          pop(sub(s, "de paris gagnants", 1010, "#9fb0d0"), 54.2); })();
+        // ===== 56,52 → 57,96 : pile ou face =====
+        function split(t0, t1, a, b, la, lb2) { var s = sc(t0, t1), X0 = 100, W = 880, y = 820, H = 130;
+          var A = div(s, "", "left:" + X0 + "px; top:" + y + "px; height:" + H + "px; width:" + (W * a / 100) + "px; background:" + UP + "; transform-origin:0 50%");
+          var B = div(s, "", "left:" + (X0 + W * a / 100) + "px; top:" + y + "px; height:" + H + "px; width:" + (W * (100 - a) / 100) + "px; background:" + GREY);
+          div(s, la, "left:" + X0 + "px; top:" + (y - 110) + "px; font-size:76px; font-weight:800; letter-spacing:-.04em; color:" + UP);
+          div(s, lb2, "right:100px; top:" + (y - 110) + "px; font-size:76px; font-weight:800; letter-spacing:-.04em; color:" + SOFT);
+          var g = svg(s); el(g, "line", { x1: X0 + W / 2, x2: X0 + W / 2, y1: y - 20, y2: y + H + 20, stroke: INK, "stroke-width": 4, "stroke-dasharray": "10 8" });
+          div(s, "50 %", "left:" + (X0 + W / 2 - 60) + "px; width:120px; top:" + (y + H + 30) + "px; text-align:center; font-size:34px; font-weight:700; color:" + INK);
+          return s; }
+        split(56.52, 57.96, 50.75, 49.25, "50,75 %", "49,25 %");
+        // ===== 57,96 → 62,72 : répété des millions de fois =====
+        (function () { var s = sc(57.96, 62.72); div(s, "Un petit avantage, répété", "left:100px; top:300px; font-size:56px; font-weight:800; letter-spacing:-.04em");
+          var g = svg(s), defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: "ag", x1: 0, y1: 0, x2: 0, y2: 1 });
+          el(lg, "stop", { offset: 0, "stop-color": UP, "stop-opacity": .42 }); el(lg, "stop", { offset: 1, "stop-color": UP, "stop-opacity": 0 });
+          var rv = el(el(defs, "clipPath", { id: "rv" }), "rect", { x: 90, y: 0, width: 0, height: 1920 });
+          var sd = 12345, v = 0, pts = [], N = 40000, every = 200, PX = 100, PW = 880, base = 1250;
+          var vals = []; for (var i = 1; i <= N; i++) { sd = (sd * 1103515245 + 12345) % 2147483648; v += (sd / 2147483648 < .5075) ? 1 : -1; if (i % every === 0) vals.push(v); }
+          var mx = Math.max.apply(null, vals), mn = Math.min(0, Math.min.apply(null, vals));
+          vals.forEach(function (q, i) { pts.push((PX + i / (vals.length - 1) * PW).toFixed(1) + " " + (base - (q - mn) / (mx - mn) * 640).toFixed(1)); });
+          var gg = el(g, "g", { "clip-path": "url(#rv)" });
+          el(gg, "path", { d: "M" + pts.join("L") + "L" + (PX + PW) + " " + base + "L" + PX + " " + base + "Z", fill: "url(#ag)" });
+          el(gg, "path", { d: "M" + pts.join("L"), fill: "none", stroke: UP, "stroke-width": 5, "stroke-linejoin": "round" });
+          el(g, "line", { x1: PX, x2: PX + PW, y1: base, y2: base, stroke: SOFT, "stroke-width": 3 });
+          tl.fromTo(rv, { attr: { width: 0 } }, { attr: { width: PW + 20 }, duration: 3.2, ease: "power1.in", immediateRender: false }, 58.4);
+          pill(s, "× des millions de paris", INK, "#fff", 1300, 59.2, 46);
+          fade(div(s, "Illustration : 40 000 paris gagnés à 50,75 %", "top:1400px; font-size:24px; text-align:center", "src"), 59.3); })();
+        // ===== 64,02 → 66,98 : il n'a jamais cherché à avoir raison =====
+        photo(64.02, 66.98, "simons-lunettes.jpg", 1, 1.08);
+        // ===== 66,98 → 70,02 : un peu plus souvent que les autres =====
+        split(66.98, 70.02, 50.75, 49.25, "50,75 %", "49,25 %");
+        // ===== 74,61 → 80,68 : un petit avantage répété, l'avis =====
+        (function () { var s = sc(74.61, 80.68); big(s, "50,75 %", UP, 640, 200);
+          var n = div(s, "× 1", "left:0; right:0; top:900px; text-align:center; font-size:110px; font-weight:800; letter-spacing:-.04em; color:" + INK);
+          fade(n, 77.7, .15); counter(n, 1, 1000000, 77.7, 2.6, function (q) { return "× " + Math.round(q).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); });
+          fade(div(s, "Avis de la rédaction. Ceci n'est pas un conseil en investissement.", "top:1330px; text-align:center", "src"), 75.0); })();
+        // ===== 80,68 → 83,9 : penser comme les meilleurs =====
+        photo(80.68, 83.9, "simons-debout.jpg", 1, 1.1);
+
+        // ===== CTA : clic pile sur « abonnez-vous » (84,96), coupe juste après =====
+        (function () { var t0 = CTA, s = sc(t0, 999, 1);
+          var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-fd-story.jpg'></div>", "", "");
+          avt.id = "avatar"; fade(avt, t0 + .02, .25);
+          var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
+          tl.fromTo(ring, { strokeDashoffset: rl }, { strokeDashoffset: 0, duration: .5, ease: "power2.inOut", immediateRender: false }, t0 + .05);
+          fade(div(s, "financedatafr", "left:0; right:0; top:880px; text-align:center; font-size:64px; font-weight:700; letter-spacing:-.05em; color:#fff"), t0 + .15);
+          var btn = div(s, "<span class='b1'>S'abonner</span><span class='b2' style='display:none'>Abonné ✓</span>", "left:0; right:0; margin:auto; width:420px; top:1000px; height:96px; line-height:94px; text-align:center; border-radius:14px; background:#0095f6; color:#fff; font-size:44px; font-weight:700");
+          fade(btn, t0 + .3, .25);
+          var tc = 85.0, rip = div(s, "", "left:510px; top:1018px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.35); opacity:0");
+          tl.fromTo(rip, { opacity: 1, scale: .2 }, { opacity: 0, scale: 3, duration: .4, ease: "power2.out", immediateRender: false }, tc);
+          tl.to(btn, { backgroundColor: "#363636", duration: .15 }, tc + .04);
+          tl.set(btn.querySelector(".b1"), { display: "none" }, tc + .08); tl.set(btn.querySelector(".b2"), { display: "inline" }, tc + .08); })();
+
+        // ===== sous-titres : 3 mots max, pas pendant le CTA =====
+        var PCT = { "39": 1, "82": 1, "50,75": 1 };
+        var Wd = window.VO.words, groups = [], cur = [];
+        Wd.forEach(function (t, k) { cur.push(t); if (/[,.?:!…]$/.test(t.w) || PCT[t.w] || cur.length >= 3 || !Wd[k + 1] || /^[A-ZÉ]/.test(Wd[k + 1].w)) { groups.push(cur); cur = []; } });
+        groups.forEach(function (gp, k) {
+          var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
+          if (t0 >= CTA - .05) return;
+          var txt = gp.map(function (t) { return PCT[t.w] ? t.w + " %" : t.w; }).join(" ");
+          var d = div(top, "<span class='cap-box'>" + txt + "</span>", "", "cap-line");
+          tl.fromTo(d, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .1, ease: "power2.out", immediateRender: false }, Math.max(0, t0 - .06));
+          tl.set(d, { opacity: 0 }, Math.min(t1 - .07, gp[gp.length - 1].e + .6, CTA - .05));
+        });
+
+        tl.set({}, {}, END);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
