@@ -9,7 +9,7 @@ if sum("visuel" in p for p in P) < 3: ko.append("moins de 3 posts avec visuel")
 if len({p.get("heure") for p in P}) != len(P): ko.append("deux posts à la même heure")
 for p in P:
     i = p["id"]
-    for k in ("x", "facebook", "reponse", "alt", "verif", "heure"):
+    for k in ("x", "facebook", "reponse", "alt", "verif", "utile", "heure"):
         if not p.get(k): ko.append(f"{i} : « {k} » manquant")
     n = int(subprocess.run([sys.executable, compte], input=p.get("x", ""), capture_output=True, text=True).stdout.split()[0]); print(f"{i:<14} {p.get('heure')}  X : {n}/280")
     if n > 280: ko.append(f"{i} : {n} caractères")

@@ -6,6 +6,21 @@ Suivie chaque matin par la tâche planifiée. But : 5 posts prêts dans Buffer *
 Style, titres et ton : `.claude/skills/tweet-x/SKILL.md` et `references/titres.md`, à lire en premier. Ce fichier-ci prime pour la livraison
 (pas de dossier `dataviz-…`, pas de commit, pas de version Instagram).
 
+## Le but : être utile au portefeuille du lecteur
+
+Demande de l'utilisateur : donner de l'alpha à des investisseurs particuliers, les aider à gagner ou leur éviter de perdre. Un post qui constate seulement
+un mouvement (« X a perdu 60 % ») ne suffit pas. Chaque post apporte **une** chose que le lecteur peut utiliser, notée dans le champ `utile` :
+
+- **un piège évité** : « acheter Ubisoft à −50 % en 2019, c'était encore perdre 91 % » ;
+- **un précédent chiffré** : ce qui s'est passé les fois d'avant, avec le nombre de cas et les échecs ;
+- **une idée reçue testée** sur les données (le rallye de Noël raté n'annonce pas une mauvaise année) ;
+- **un point à surveiller** : la date, le niveau ou le chiffre qui changera l'histoire ;
+- **une valeur ou un secteur à étudier**, avec la raison chiffrée et le risque principal dans le même post.
+
+Test avant de garder un sujet : « qu'est-ce que le lecteur fera ou évitera grâce à ce post ? ». Pas de réponse claire = autre sujet.
+Le calcul doit être le nôtre et refaisable (`verif`). Donner aussi les cas contraires ; moins de 10 précédents = le dire. Un écart faible se présente comme « pas de signal ».
+On n'écrit ni « achetez », ni « vendez », ni objectif de cours maison, ni promesse de gain : on donne le fait, la leçon et le risque, le lecteur décide.
+
 ## Le lot
 
 - **3 posts au moins avec visuel** (graphique maison) et **2 au plus avec une belle photo**.
@@ -49,12 +64,12 @@ Travailler dans `L=<scratchpad>/lot`, hors du dépôt.
 
 ```json
 {"date": "2026-12-22", "posts": [
-  {"id": "2-amd", "heure": "11:30", "x": "…", "facebook": "…", "reponse": "…", "alt": "…", "verif": "…",
+  {"id": "2-amd", "heure": "11:30", "x": "…", "facebook": "…", "reponse": "…", "alt": "…", "verif": "…", "utile": "…",
    "visuel": {"type": "courbe", "titre": "AMD a écrasé Nvidia en 2026", "sousTitre": "Performance en Bourse depuis le 1er janvier", "logo": "amd.svg", "logoEchelle": 0.75, "unite": "%",
      "series": [{"nom": "AMD", "data": "amd.json", "couleur": "vert"}, {"nom": "Nvidia", "data": "nvda.json", "couleur": "gris"}],
      "reperes": [{"date": "2026-10-06", "texte": "Record", "couleur": "navy"}],
      "source": "Clôtures du … au …, hors dividendes · Source : Yahoo Finance", "sourceCourte": "…"}},
-  {"id": "4-noel", "heure": "08:30", "x": "…", "facebook": "…", "reponse": "…", "alt": "…", "verif": "…", "photo": "4-noel.jpg"}]}
+  {"id": "4-noel", "heure": "08:30", "x": "…", "facebook": "…", "reponse": "…", "alt": "…", "verif": "…", "utile": "…", "photo": "4-noel.jpg"}]}
 ```
 
 - `x` : 280 caractères au plus, un seul $TICKER, ni lien ni hashtag. `facebook` : le même sujet raconté en plus long, avec le pourquoi, et la mention « Ceci n'est pas un conseil en investissement. »
