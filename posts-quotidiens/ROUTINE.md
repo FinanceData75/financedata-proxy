@@ -52,6 +52,20 @@ python3 posts-quotidiens/filtre.py t.json v.json         # PEG et tendance crois
 python3 posts-quotidiens/inities.py                      # achats d'initiés US, 30 jours
 ```
 
+### Le modèle visuel : TrendSpider (demande de l'utilisateur, avec Rand Group)
+
+Au moins 1 ou 2 visuels par jour au type `bougies` : fond sombre, vraies bougies, ticker, une seule ligne ou un RSI, et **l'endroit exact à regarder entouré**.
+Texte : l'accroche dit ce qui vient de se passer, puis les précédents chiffrés, le niveau qui invalide, une question courte. On s'inspire de la recette, jamais de leurs images ni de leurs textes.
+X refuse la lecture automatique : pour Rand Group, travailler à partir des captures fournies par l'utilisateur, ne pas inventer leur style.
+
+```bash
+python3 posts-quotidiens/configurations.py t.json            # configurations rares
+python3 posts-quotidiens/bougies.py NVDA w nvda.json 2026-12-21   # données + tous les précédents
+```
+
+Visuel `bougies` : `titre`, `sousTitre`, `data` (sortie de bougies.py), `depuis`, `log`, `mm`, `legende`, `rsi` (libellé), `niveaux`, `unite`, `source`, `sourceCourte`,
+`annotations` : `date`, `texte` (2 lignes), `couleur`, `prix` ou `rsi: 1`, `dx`, `dy`, `rayon`. Montrer aussi les précédents ratés, dans le visuel ou la réponse.
+
 Pièges : un PEG très bas vient souvent d'un rebond (bénéfice de départ écrasé) ou d'un pic de cycle (Micron). Vérifier chaque achat d'initié cité dans le dépôt SEC : OpenInsider contient des saisies fausses.
 « On évite » est un avis argumenté ; jamais « vendez ».
 
