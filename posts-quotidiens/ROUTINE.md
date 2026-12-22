@@ -69,6 +69,8 @@ python3 posts-quotidiens/configurations.py t.json            # configurations ra
 python3 posts-quotidiens/precedents.py NVDA w nvda.json 2026-12-21   # données + tous les précédents
 ```
 
+**Logo obligatoire** (`logo`, fichier de `assets/logos/`) quand le visuel parle d'une entreprise ou d'un actif : il se place entre le sous-titre et le graphique, presque collé aux deux. Logo manquant : `logo.js`.
+
 Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depuis`, `log`, `mois: 1` (axe en mois), `mm` (libellé de la moyenne), `legendeA` et `legendeDy` (sa position), `rsi` (libellé), `unite`, `accent`, `source`, `sourceCourte`,
 `annotations` : `date`, `texte` (2 lignes), `cle: 1` pour le point vif, `prix` ou `rsi: 1`, `dx`, `dy`. Montrer aussi les précédents ratés, dans le visuel ou la réponse.
 

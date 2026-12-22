@@ -15,19 +15,22 @@ function dessine(V) {
   function T(x, y, t, z, c, a, w) { return el("text", { x: x, y: y, "font-size": z, fill: c, "text-anchor": a || "start", "font-weight": w || 700, "letter-spacing": "-0.025em", stroke: "#fff", "stroke-width": 9, "stroke-linejoin": "round", "paint-order": "stroke" }, t); }
   function tient(e) { var w = e.getBBox().width, x = W - 2 * m; if (w > x) e.setAttribute("font-size", e.getAttribute("font-size") * x / w); }
   tient(T(m, m + 50, V.titre, Q ? 70 : 60, INK, "start", 800)); tient(T(m, m + 104, V.sousTitre, Q ? 32 : 29, "#66718a", "start", 500));
+  // logo de l'entreprise ou de l'actif, juste sous le sous-titre et collé au graphique
+  var hl = V.logo ? (Q ? 76 : 72) : 0;
+  if (hl) { var lo = document.createElement("img"); lo.src = "assets/logos/" + V.logo; lo.style.cssText = "left:" + m + "px;top:" + (m + 130) + "px;height:" + hl + "px;max-width:" + (Q ? 260 : 230) + "px;object-fit:contain;object-position:left center"; card.appendChild(lo); }
   V.lignes ? barres() : courbe();
   T(m, H - m + 14, !Q && V.sourceCourte || V.source, Q ? 21 : 19, "#aab2c1", "start", 500);
   T(W - m, H - m + 14, "FinanceData", Q ? 36 : 32, INK, "end", 800);
   var im = document.createElement("img"); im.src = "assets/logo-financedata-bleu.png"; im.style.cssText = "right:" + (m + (Q ? 212 : 190)) + "px;bottom:" + (m - 24) + "px;height:" + (Q ? 44 : 40) + "px"; card.appendChild(im);
   // classement : tout en gris, seules les lignes « cle » en couleur
   function barres() {
-    var L = V.lignes, t0 = m + 165, t1 = H - m - 70, h = (t1 - t0) / L.length, x0 = m + (Q ? 330 : 270), x1 = W - m - (Q ? 210 : 190), mx = Math.max.apply(0, L.map(function (r) { return Math.abs(r.valeur); }));
+    var L = V.lignes, t0 = m + (hl ? 138 + hl : 165), t1 = H - m - 70, h = (t1 - t0) / L.length, x0 = m + (Q ? 330 : 270), x1 = W - m - (Q ? 210 : 190), mx = Math.max.apply(0, L.map(function (r) { return Math.abs(r.valeur); }));
     L.forEach(function (r, i) { var y = t0 + (i + .5) * h, w = Math.abs(r.valeur) / mx * (x1 - x0), bh = Math.min(h * .52, 62), k = r.cle, t = (r.valeur < 0 ? "−" : "") + Math.abs(r.valeur).toLocaleString("fr-FR", { minimumFractionDigits: V.decimales || 0 }) + (V.unite ? "\u00a0" + V.unite : "");
       T(m, y + 12, r.nom, k ? z + 8 : z + 2, k ? INK : "#66718a", "start", k ? 800 : 600); el("rect", { x: x0, y: y - bh / 2, width: w, height: bh, rx: 5, fill: k ? AC : "#dde1e9" }); T(x0 + w + 18, y + (k ? 18 : 12), t, k ? z + 22 : z + 4, k ? AC : "#66718a", "start", 800); });
   }
   function courbe() {
   var i0 = Math.max(0, V.data.b.findIndex(function (b) { return b[0] >= (V.depuis || ""); })), B = V.data.b.slice(i0), M = V.data.mm.slice(i0), R = V.data.rsi.slice(i0), n = B.length;
-  var x0 = m, x1 = W - m - (Q ? 185 : 170), y0 = m + 170, yb = H - m - 110, pr = V.rsi ? (yb - y0) * .24 : 0, y1 = yb - (pr ? pr + 70 : 0), X = function (i) { return x0 + i / (n - 1) * (x1 - x0); };
+  var x0 = m, x1 = W - m - (Q ? 185 : 170), y0 = m + (hl ? 158 + hl : 170), yb = H - m - 110, pr = V.rsi ? (yb - y0) * .24 : 0, y1 = yb - (pr ? pr + 70 : 0), X = function (i) { return x0 + i / (n - 1) * (x1 - x0); };
   var tout = B.map(function (b) { return b[4]; }).concat(V.mm ? M.filter(function (v) { return v; }) : []), f = V.log ? Math.log : function (v) { return v; }, a = f(Math.min.apply(0, tout)), c = f(Math.max.apply(0, tout)), Y = function (v) { return y1 - (f(v) - a) / (c - a) * (y1 - y0); };
   var fr = function (v) { return Math.round(v).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0"); };
   function ligne(L, F, co, w, da) { var d = "", on = 0; L.forEach(function (v, i) { if (v == null) { on = 0; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + F(v).toFixed(1); on = 1; }); el("path", { d: d, fill: "none", stroke: co, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": da || "none" }); }
