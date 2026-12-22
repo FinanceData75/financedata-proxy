@@ -34,16 +34,17 @@
       <div id="bgs" class="clip" data-start="0" data-duration="85.55" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div></div></div>
       <div id="stage" class="clip" data-start="0" data-duration="85.55" data-track-index="3" style="position:absolute; inset:0"></div>
       <video id="v-argent" class="clip vid" src="assets/video/argent.mp4" data-start="2.33" data-duration="0.97" data-track-index="10" muted playsinline></video>
-      <video id="v-porte" class="clip vid" src="assets/video/porte.mp4" data-start="5.65" data-duration="1.85" data-track-index="11" muted playsinline></video>
-      <video id="v-bourse" class="clip vid" src="assets/video/bourse.mp4" data-start="12.83" data-duration="1.98" data-track-index="12" muted playsinline></video>
-      <video id="v-radar" class="clip vid" src="assets/video/radar.mp4" data-start="15.94" data-duration="1.12" data-track-index="13" muted playsinline></video>
-      <video id="v-machine" class="clip vid" src="assets/video/machine.mp4" data-start="17.06" data-duration="2.34" data-track-index="14" muted playsinline></video>
+      <video id="v-porte" class="clip vid" src="assets/video/porte.mp4" data-start="5.65" data-duration="1.35" data-track-index="11" muted playsinline></video>
+      <video id="v-financier" class="clip vid" src="assets/video/financier.mp4" data-start="12.83" data-duration="1.98" data-track-index="12" muted playsinline></video>
+      <video id="v-radar" class="clip vid" src="assets/video/guerre.mp4" data-start="15.94" data-duration="1.12" data-track-index="13" muted playsinline></video>
+      <video id="v-machine" class="clip vid" src="assets/video/espion.mp4" data-start="17.06" data-duration="2.34" data-track-index="14" muted playsinline></video>
       <video id="v-code" class="clip vid" src="assets/video/code.mp4" data-start="23.26" data-duration="2.94" data-track-index="15" muted playsinline></video>
       <video id="v-scientifiques" class="clip vid" src="assets/video/scientifiques.mp4" data-start="28.09" data-duration="1.38" data-track-index="16" muted playsinline></video>
       <video id="v-tableau" class="clip vid" src="assets/video/tableau.mp4" data-start="35.36" data-duration="2.39" data-track-index="17" muted playsinline></video>
       <video id="v-roulette" class="clip vid" src="assets/video/roulette.mp4" data-start="62.72" data-duration="1.3" data-track-index="18" muted playsinline></video>
       <video id="v-foule" class="clip vid" src="assets/video/foule.mp4" data-start="70.02" data-duration="2.6" data-track-index="19" muted playsinline></video>
       <video id="v-or" class="clip vid" src="assets/video/or.mp4" data-start="72.62" data-duration="1.99" data-track-index="20" muted playsinline></video>
+      <video id="v-bourse" class="clip vid" src="assets/video/bourse.mp4" data-start="4.95" data-duration="0.7" data-track-index="21" muted playsinline></video>
       <div id="top" class="clip" data-start="0" data-duration="85.55" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -67,20 +68,24 @@
         function sub(p, txt, y, col) { return div(p, txt, "left:0; right:0; top:" + y + "px; text-align:center; font-size:44px; font-weight:600; letter-spacing:-.02em; color:" + (col || SOFT) + "; white-space:nowrap"); }
 
         // ===== 0 → 2,33 : portrait, lent zoom =====
-        photo(0, 2.33, "simons-portrait.jpg", 1, 1.1);
+        photo(0, 1.1, "simons-intro.jpg", 1, 1.12);
+        // ===== 1,1 → 2,33 : une fois sur deux, il se trompe =====
+        (function () { var s = sc(1.1, 2.33), M = [1,0,0,1,1,0,1,0,0,1,0,1,1,0,1,0,0,1,1,0], k = 0;
+          for (var r = 0; r < 5; r++) for (var c = 0; c < 4; c++) { var ok = M[k], d = div(s, ok ? "✓" : "✗", "left:" + (165 + c * 200) + "px; top:" + (420 + r * 200) + "px; width:150px; height:150px; line-height:146px; text-align:center; border-radius:50%; background:" + (ok ? UP : DN) + "; color:#fff; font-size:90px; font-weight:800");
+            d.style.opacity = 0; tl.fromTo(d, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .18, ease: "back.out(2)", immediateRender: false }, 1.12 + k * .045); k++; } })();
         // ===== 3,3 → 5,65 : +100 milliards =====
-        (function () { var s = sc(3.3, 5.65); var n = big(s, "", UP, 700, 210); counter(n, 0, 100, 3.3, .9, function (v) { return "+" + Math.round(v) + " Md$"; });
+        (function () { var s = sc(3.3, 4.95); var n = big(s, "", UP, 700, 210); tl.fromTo(n, { scale: 1.25 }, { scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, 3.3); counter(n, 0, 100, 3.3, .9, function (v) { return "+" + Math.round(v) + " Md$"; });
           pop(sub(s, "gagnés en Bourse", 940), 4.4); })();
         // ===== 7,5 → 8,99 : fonds fermé aux clients =====
-        (function () { var s = sc(7.5, 8.99); big(s, "Medallion", INK, 700, 130); sub(s, "son fonds", 860);
+        (function () { var s = sc(7.0, 8.99); big(s, "Medallion", INK, 700, 130); sub(s, "son fonds", 860);
           var stp = div(s, "FERMÉ AUX CLIENTS", "left:0; right:0; margin:auto; width:max-content; top:1010px; padding:10px 30px 16px; border:8px solid " + DN + "; color:" + DN + "; font-size:66px; font-weight:900; letter-spacing:-.02em; transform:rotate(-6deg)");
-          stp.style.opacity = 0; tl.fromTo(stp, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: "power3.in", immediateRender: false }, 8.15); })();
+          stp.style.opacity = 0; tl.fromTo(stp, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .22, ease: "power3.in", immediateRender: false }, 7.75); })();
         // ===== 8,99 → 11,17 : le chiffre mystère, flouté =====
         function mystery(t0, t1) { var s = sc(t0, t1, 1); var n = big(s, "50,75 %", "#fff", 760, 230); n.style.filter = "blur(34px)";
-          tl.fromTo(n, { scale: .92 }, { scale: 1.04, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return s; }
+          tl.fromTo(n, { scale: .85 }, { scale: 1.12, duration: t1 - t0, ease: "none", immediateRender: false }, t0); return s; }
         mystery(8.99, 11.17);
         // ===== 11,17 → 12,83 : Jim Simons =====
-        (function () { var s = photo(11.17, 12.83, "simons-debout.jpg", 1.05, 1); pill(s, "Jim Simons", "#fff", INK, 1180, 11.75, 64); })();
+        (function () { var s = photo(11.17, 12.83, "simons-debout.jpg", 1.05, 1); pop(div(s, "Jim Simons", "left:0; right:0; top:1150px; text-align:center; font-size:96px; font-weight:800; letter-spacing:-.04em; color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.55)"), 11.75); })();
         // ===== 14,81 → 15,94 : mathématicien =====
         photo(14.81, 15.94, "simons-tableau.jpg", 1, 1.06);
         // ===== 19,4 → 23,26 : 1978 =====
