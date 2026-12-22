@@ -2,24 +2,27 @@
 
 Inspiré du tweet de @bigmelloww (tableau StockAnalysis, clôture du 18/12/2026).
 
-## Post (274 / 280)
+## Post (279 / 280)
 ```
-🚨 Anthropic, la maison mère de Claude, est déjà la 6e entreprise du monde.
+🚨 Elle perd 121 milliards de dollars par an… et vaut plus que Meta.
 
-Elle vaut 2 120 milliards de dollars, plus que Broadcom, Meta ou Saudi Aramco.
+Anthropic, la maison mère de Claude, est entrée en Bourse il y a un mois. Elle est déjà la 6e entreprise du monde.
 
-Sur un an, elle a fait 35 milliards de ventes… et 121 milliards de pertes.
+35 milliards de ventes. 2 120 milliards de valeur.
 
 Et vous, vous paieriez ce prix-là ? $ANT
 ```
 
-## Autres titres
+## Autres hooks à tester
 ```
-🚨 121 milliards de pertes… et pourtant plus chère que Meta.
+🚨 Aucune entreprise du top 10 mondial ne perd autant d'argent : 121 milliards en un an.
 ```
 ```
-🚨 Un mois après son entrée en Bourse, Anthropic vaut déjà plus que Meta.
+🚨 Elle vend 20 fois moins qu'Apple, perd 121 milliards… et vaut déjà 2 120 milliards.
 ```
+
+## Titre du visuel
+« Elle perd 121 Md$… et vaut plus que Meta » (121 Md$ en rouge)
 
 ## Réponse sous le post
 ```

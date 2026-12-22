@@ -10,12 +10,13 @@
 <script src="assets/common.js"></script>
 <script>
   // Les 10 plus grosses capitalisations mondiales, clôture du 18/12/2026, résultats des 12 derniers mois (StockAnalysis)
-  head("Anthropic\u00a0: 6<sup>e</sup> entreprise du monde", "…avec 121\u00a0milliards de dollars de pertes sur un an");
+  if (!Q43) P.subT = 218;
+  head("Elle perd <span style='color:"+REDT+"'>121\u00a0Md$</span>…" + (Q43 ? " " : "<br>") + "et vaut plus que Meta", "Anthropic, la maison mère de Claude, est la 6<sup>e</sup> entreprise du monde");
   var ROWS = [
     ["Apple", "apple.svg", 4910, 479, 132, "37,6"], ["Alphabet", "google-g.svg", 3480, 471, 235, "14,8"], ["Nvidia", "nvidia.svg", 3400, 362, 226, "15,2"],
     ["Microsoft", "microsoft-carre.svg", 3360, 346, 143, "23,6"], ["Amazon", "amazon-smile.png", 2860, 798, 135, "21,4"], ["Anthropic", "anthropic.svg", 2120, 35, -121, "—"],
     ["SpaceX", "spacex.svg", 2090, 32, -3, "—"], ["Broadcom", "broadcom.svg", 1870, 107, 46, "42,0"], ["Meta", "meta.svg", 1820, 242, 75, "24,3"], ["Saudi Aramco", "aramco.png", 1670, 515, 120, "14,0"]];
-  var T = Q43 ? 270 : 250, RH = Q43 ? 78 : 92, fs = Q43 ? 31 : 27, hs = Q43 ? 21 : 18, lg = Q43 ? 34 : 30;
+  var T = Q43 ? 270 : 318, RH = Q43 ? 78 : 86, fs = Q43 ? 31 : 27, hs = Q43 ? 21 : 18, lg = Q43 ? 34 : 30;
   // colonnes : bord droit de chaque chiffre
   var C = Q43 ? [790, 1060, 1300, 1510] : [570, 740, 900, 1008];
   var HD = ["Capitalisation", "Ventes", "Bénéfice net", "PER"];
