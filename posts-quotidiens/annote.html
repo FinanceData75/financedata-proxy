@@ -29,7 +29,7 @@ function dessine(V) {
   // classement : tout en gris, seules les lignes « cle » en couleur
   function barres() {
     var L = V.lignes, t0 = m + (hl ? 184 + hl : 165), t1 = H - m - 70, h = (t1 - t0) / L.length, x0 = m + (Q ? 330 : 270), x1 = W - m - (Q ? 210 : 190), mx = Math.max.apply(0, L.map(function (r) { return Math.abs(r.valeur); }));
-    L.forEach(function (r, i) { var y = t0 + (i + .5) * h, w = Math.abs(r.valeur) / mx * (x1 - x0), bh = Math.min(h * .52, 62), k = r.cle, t = (r.valeur < 0 ? "−" : "") + Math.abs(r.valeur).toLocaleString("fr-FR", { minimumFractionDigits: V.decimales || 0 }) + (V.unite ? "\u00a0" + V.unite : "");
+    L.forEach(function (r, i) { var y = t0 + (i + .5) * h, w = Math.abs(r.valeur) / mx * (x1 - x0), bh = Math.min(h * .78, 120), k = r.cle, t = (r.valeur < 0 ? "−" : "") + Math.abs(r.valeur).toLocaleString("fr-FR", { minimumFractionDigits: V.decimales || 0 }) + (V.unite ? "\u00a0" + V.unite : "");
       T(m, y + 12, r.nom, k ? z + 8 : z + 2, k ? INK : "#66718a", "start", k ? 800 : 600); el("rect", { x: x0, y: y - bh / 2, width: w, height: bh, rx: 5, fill: k ? AC : "#dde1e9" }); T(x0 + w + 18, y + (k ? 18 : 12), t, k ? z + 22 : z + 4, k ? AC : "#66718a", "start", 800); });
   }
   function courbe() {

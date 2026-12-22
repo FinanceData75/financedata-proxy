@@ -55,7 +55,7 @@ python3 posts-quotidiens/inities.py                      # achats d'initiés US,
 ### Le modèle visuel : TrendSpider (demande de l'utilisateur, avec Rand Group)
 
 Au moins 1 ou 2 visuels par jour au type `annote`. Style validé par l'utilisateur : **fond blanc, minimaliste, une simple ligne (jamais de chandeliers)**, bleu nuit et gris, et **une seule couleur vive réservée au point le plus important** (`cle: 1`, un seul par visuel). Pas de grille.
-Couleur vive (`accent`) : `"rouge"` pour un danger ou une alerte, bleu (par défaut) pour une opportunité. Jamais les deux sur un visuel. Classements : même type avec `lignes` (`nom`, `valeur`, `cle: 1` pour LA ligne à voir), le reste en gris.
+Couleur vive (`accent`) : `"rouge"` pour un danger ou une alerte, bleu (par défaut) pour une opportunité. Jamais les deux sur un visuel. Classements : même type avec `lignes` (`nom`, `valeur`, `cle: 1` pour LA ligne à voir), le reste en gris. Barres épaisses et serrées (peu d'espace entre elles, réglé dans le modèle).
 
 **Titre du visuel** : catchy, 7 mots maximum, une image forte ou une tension, jamais une description. « Nike : les analystes ont sorti la hache », « 141 actions testées, 13 survivantes », « La ligne que Nvidia ne doit pas casser ». Le sous-titre explique la donnée en clair.
 **Première ligne du tweet** : elle doit arrêter le scroll seule. Un chiffre choc, un contraste ou un mystère (« Palantir plonge de 31 %. Lui, il achète pour 122 M$. »). Écrire 5 accroches, garder la meilleure. Elle ne répète pas le titre du visuel.
