@@ -22,6 +22,19 @@ Calculer le PER soi-même : dernière clôture ÷ bénéfice par action attendu,
 Les convictions sont des propositions : l'utilisateur les valide avant publication. Une opinion argumentée, oui ; « achetez », « vendez » ou une promesse de gain, non.
 Si l'utilisateur ou FinanceData détient la valeur, ou si l'entreprise est un partenaire, le post doit le dire : poser la question dans le résumé. Champ `utile` : la thèse en une phrase.
 
+### Le visuel aussi doit être utile
+
+Une courbe de cours seule n'apprend rien. Un bon graphique **répond à une question que l'investisseur se pose** et peut changer sa décision, sans lire le post.
+Au moins 2 visuels sur 3 montrent un **calcul maison**, pas un cours brut :
+
+- **Est-ce cher ?** PER comparés entre concurrents, ou face à la croissance attendue.
+- **Que s'est-il passé les autres fois ?** Issue de tous les cas passés, échecs compris, jamais les seuls bons exemples.
+- **Combien de temps ?** Années pour récupérer une perte, durée de détention et part de placements gagnants.
+- **Est-ce solide ?** Trésorerie contre dette à rembourser, dividende contre trésorerie générée.
+- **Idée reçue testée** : acheter au plus haut, rallye de Noël, « ça a déjà trop baissé ».
+
+Dire « part des placements gagnants depuis 1950 », pas « vos chances de gagner ». Si le calcul ne montre rien de net ou est biaisé (entreprises disparues absentes), changer de sujet.
+
 ## Le lot
 
 - **3 posts au moins avec visuel** (graphique maison) et **2 au plus avec une belle photo**.
@@ -75,5 +88,5 @@ Travailler dans `L=<scratchpad>/lot`, hors du dépôt.
 
 - `x` : 280 caractères au plus, un seul $TICKER, ni lien ni hashtag. `facebook` : le même sujet raconté en plus long, avec le pourquoi, et la mention « Ceci n'est pas un conseil en investissement. »
 - `courbe` : `unite` « % » rebase à 0, sinon « € » ou « $ ». La première série est le sujet. Couleurs : `vert`, `rouge`, `gris`, `navy`.
-- `barres` : `lignes: [{"nom", "logo", "valeur", "couleur": "rouge", "etiquette"}]`, 4 à 9 lignes triées, `unite`, `decimales`, `reference: {"valeur", "texte"}`. Des valeurs positives et négatives donnent des barres divergentes.
+- `barres` : `lignes: [{"nom", "logo", "valeur", "couleur": "rouge", "etiquette"}]`, 4 à 9 lignes triées, `unite`, `decimales`, `sansSigne` (% sans le +), couleur `gris` pour le point de comparaison, `reference: {"valeur", "texte"}`. Des valeurs positives et négatives donnent des barres divergentes.
 - Logos : `assets/logos/`. Pour en ajouter : `npm pack simple-icons@9.21.0`, puis `node posts-quotidiens/logo.js <dossier icons> nike puma`.

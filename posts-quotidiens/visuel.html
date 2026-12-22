@@ -57,15 +57,15 @@ function barres(V) {
   if (V.reference) mx = Math.max(mx, V.reference.valeur);
   var div2 = neg && pos, mn = div2 ? Math.max.apply(0, L.map(function (r) { return -r.valeur; })) : 0, k = (x1 - x0) / (div2 ? mx + mn : mx), z = x0 + mn * k, g = svg(), defs = el(g, "defs", {});
   function grad(id, a, b) { var q = el(defs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 1, y2: 0 }); el(q, "stop", { offset: 0, "stop-color": a }); el(q, "stop", { offset: 1, "stop-color": b }); }
-  grad("gp", "#7ee3c8", VERTT); grad("gn", "#ff7a90", REDT); grad("gm", REDT, "#ff7a90");
+  grad("gp", "#7ee3c8", VERTT); grad("gn", "#ff7a90", REDT); grad("gm", REDT, "#ff7a90"); grad("gg2", "#d5d9e0", GREY);
   if (V.reference) { var xr = z + V.reference.valeur * k; el(g, "line", { x1: xr, x2: xr, y1: T - 6, y2: T + H * L.length, stroke: SOFT, "stroke-width": 2.5, "stroke-dasharray": "8 8" });
     el(g, "text", { x: xr, y: T - 22, "font-size": Q43 ? 26 : 23, fill: SOFT, "font-weight": 700, "text-anchor": xr > P.W - P.m - 120 ? "end" : "middle" }, V.reference.texte); }
   el(g, "line", { x1: z, x2: z, y1: T - 6, y2: T + H * L.length, stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
   L.forEach(function (r, i) { var cy = T + i * H + H / 2, v = r.valeur, bad = v < 0 || r.couleur === "rouge", w = Math.abs(v) * k, vs = Q43 ? 46 : 38;
     if (r.logo) div("<img src='assets/logos/" + r.logo + "' style='max-height:" + lg + "px; max-width:" + lg * 1.7 + "px; display:block'>", "left:" + P.m + "px; top:" + (cy - lg / 2) + "px; width:" + lg * 1.7 + "px; height:" + lg + "px; display:flex; align-items:center; justify-content:center");
     div(r.nom, "left:" + (P.m + (L.some(function (q) { return q.logo; }) ? lg * 1.7 + 22 : 0)) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:700; letter-spacing:-.02em; line-height:1; white-space:nowrap");
-    el(g, "rect", { x: v < 0 && div2 ? z - w : z, y: cy - bh / 2, width: w, height: bh, fill: bad ? (v < 0 && div2 ? "url(#gm)" : "url(#gn)") : "url(#gp)" });
-    var t = r.etiquette || (un === "%" ? pc(v, V.decimales || 0) : fr(v, V.decimales || 0) + "\u00a0" + un);
-    el(g, "text", { x: v < 0 && div2 ? z + 14 : z + w + 16, y: cy + vs * .36, "font-size": vs, fill: bad ? REDT : VERTT, "font-weight": 800, "letter-spacing": "-0.035em", stroke: BG, "stroke-width": 10, "stroke-linejoin": "round", "paint-order": "stroke" }, t); });
+    el(g, "rect", { x: v < 0 && div2 ? z - w : z, y: cy - bh / 2, width: w, height: bh, fill: r.couleur === "gris" ? "url(#gg2)" : bad ? (v < 0 && div2 ? "url(#gm)" : "url(#gn)") : "url(#gp)" });
+    var t = r.etiquette || (un === "%" ? (V.sansSigne ? fr(v, V.decimales || 0) + "\u00a0%" : pc(v, V.decimales || 0)) : fr(v, V.decimales || 0) + "\u00a0" + un);
+    el(g, "text", { x: v < 0 && div2 ? z + 14 : z + w + 16, y: cy + vs * .36, "font-size": vs, fill: r.couleur === "gris" ? SOFT : bad ? REDT : VERTT, "font-weight": 800, "letter-spacing": "-0.035em", stroke: BG, "stroke-width": 10, "stroke-linejoin": "round", "paint-order": "stroke" }, t); });
 }
 </script></body></html>
