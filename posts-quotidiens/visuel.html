@@ -53,7 +53,7 @@ function courbe(V) {
 }
 function barres(V) {
   var L = V.lignes, un = V.unite || "%", T = Q43 ? 255 : 245, F = Q43 ? 1070 : 1235, H = Math.min((F - T) / L.length, Q43 ? 150 : 175), lg = Math.min(H * .5, 64), nm = Q43 ? 34 : 29, bh = Math.min(H * .44, 60);
-  T += ((F - T) - H * L.length) / 2; var LW = Q43 ? 420 : 350, VW = V.reference ? 0 : Q43 ? 260 : 215, x0 = P.m + LW, x1 = P.W - P.m - VW, mx = Math.max.apply(0, L.map(function (r) { return Math.abs(r.valeur); })), neg = L.some(function (r) { return r.valeur < 0; }), pos = L.some(function (r) { return r.valeur > 0; });
+  T += ((F - T) - H * L.length) / 2; var LW = Q43 ? 420 : 350, VW = V.reference && L.every(function (r) { return Math.abs(r.valeur) < V.reference.valeur * .8; }) ? 0 : Q43 ? 260 : 215, x0 = P.m + LW, x1 = P.W - P.m - VW, mx = Math.max.apply(0, L.map(function (r) { return Math.abs(r.valeur); })), neg = L.some(function (r) { return r.valeur < 0; }), pos = L.some(function (r) { return r.valeur > 0; });
   if (V.reference) mx = Math.max(mx, V.reference.valeur);
   var div2 = neg && pos, mn = div2 ? Math.max.apply(0, L.map(function (r) { return -r.valeur; })) : 0, k = (x1 - x0) / (div2 ? mx + mn : mx), z = x0 + mn * k, g = svg(), defs = el(g, "defs", {});
   function grad(id, a, b) { var q = el(defs, "linearGradient", { id: id, x1: 0, y1: 0, x2: 1, y2: 0 }); el(q, "stop", { offset: 0, "stop-color": a }); el(q, "stop", { offset: 1, "stop-color": b }); }

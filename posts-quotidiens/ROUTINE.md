@@ -6,20 +6,21 @@ Suivie chaque matin par la tâche planifiée. But : 5 posts prêts dans Buffer *
 Style, titres et ton : `.claude/skills/tweet-x/SKILL.md` et `references/titres.md`, à lire en premier. Ce fichier-ci prime pour la livraison
 (pas de dossier `dataviz-…`, pas de commit, pas de version Instagram).
 
-## Le but : être utile au portefeuille du lecteur
+## Le but : une analyse de pro, avec une conviction
 
-Demande de l'utilisateur : donner de l'alpha à des investisseurs particuliers, les aider à gagner ou leur éviter de perdre. Un post qui constate seulement
-un mouvement (« X a perdu 60 % ») ne suffit pas. Chaque post apporte **une** chose que le lecteur peut utiliser, notée dans le champ `utile` :
+Demande de l'utilisateur : donner de l'alpha à des investisseurs particuliers, les faire gagner ou leur éviter de perdre. Il a refusé les constats (« X a perdu 60 % »)
+et les leçons générales (« diversifiez », « un prix bas n'est pas une bonne affaire ») : « bullshit ». Chaque post défend **une thèse qu'on pourrait contredire** :
 
-- **un piège évité** : « acheter Ubisoft à −50 % en 2019, c'était encore perdre 91 % » ;
-- **un précédent chiffré** : ce qui s'est passé les fois d'avant, avec le nombre de cas et les échecs ;
-- **une idée reçue testée** sur les données (le rallye de Noël raté n'annonce pas une mauvaise année) ;
-- **un point à surveiller** : la date, le niveau ou le chiffre qui changera l'histoire ;
-- **une valeur ou un secteur à étudier**, avec la raison chiffrée et le risque principal dans le même post.
+1. **La position**, claire : « on préfère Nvidia à AMD », « on passe notre tour », « trop tôt », « le dossier qu'on préfère dans le pétrole ».
+2. **La preuve** : 2 ou 3 chiffres qui font la décision, pas la performance seule. Prix payé (PER sur bénéfices attendus), révisions des bénéfices, croissance, marge,
+   trésorerie, dette et échéances, rendement et sa couverture. Dire ce que le prix suppose déjà.
+3. **Ce que le marché ne voit pas ou voit mal** : c'est là qu'est l'alpha.
+4. **Ce qui nous donnerait tort** : le risque ou le chiffre précis, dans le post ou dans la réponse.
 
-Test avant de garder un sujet : « qu'est-ce que le lecteur fera ou évitera grâce à ce post ? ». Pas de réponse claire = autre sujet.
-Le calcul doit être le nôtre et refaisable (`verif`). Donner aussi les cas contraires ; moins de 10 précédents = le dire. Un écart faible se présente comme « pas de signal ».
-On n'écrit ni « achetez », ni « vendez », ni objectif de cours maison, ni promesse de gain : on donne le fait, la leçon et le risque, le lecteur décide.
+Test : un lecteur pro peut-il répondre « non, parce que… » ? Sinon, ce n'est pas une thèse. Varier : au moins une idée positive et une mise en garde par jour.
+Calculer le PER soi-même : dernière clôture ÷ bénéfice par action attendu, avec l'exercice et la source (deux sources concordantes, sinon le signaler dans `verif`).
+Les convictions sont des propositions : l'utilisateur les valide avant publication. Une opinion argumentée, oui ; « achetez », « vendez » ou une promesse de gain, non.
+Si l'utilisateur ou FinanceData détient la valeur, ou si l'entreprise est un partenaire, le post doit le dire : poser la question dans le résumé. Champ `utile` : la thèse en une phrase.
 
 ## Le lot
 
