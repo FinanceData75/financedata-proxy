@@ -18,7 +18,7 @@ Et vous, vous paieriez ce prix-là ? $ANT
 🚨 Aucune entreprise du top 10 mondial ne perd autant d'argent : 121 milliards en un an.
 ```
 ```
-🚨 Elle vend 20 fois moins qu'Apple, perd 121 milliards… et vaut déjà 2 120 milliards.
+🚨 Elle vend 14 fois moins qu'Apple, perd 121 milliards… et vaut déjà 2 120 milliards.
 ```
 
 ## Titre du visuel
