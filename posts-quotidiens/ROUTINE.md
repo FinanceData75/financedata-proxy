@@ -62,7 +62,7 @@ Couleur vive (`accent`) : `"rouge"` pour un danger ou une alerte, bleu (par déf
 Aussi fort que possible, mais vrai : chaque mot de l'accroche doit résister à un contradicteur qui a les données (vérifier « a tenu », « jamais », « seulement »).
 
 Texte : l'accroche dit ce qui vient de se passer, puis les précédents chiffrés, le niveau qui invalide, une question courte. On s'inspire de la recette, jamais de leurs images ni de leurs textes.
-**Ton naturel** (demande de l'utilisateur, 23/12/2026) : écrire comme un investisseur qui parle à ses abonnés, à la première personne. Des phrases complètes qui s'enchaînent, pas une pile de mini-lignes ni de « label : chiffre ». Une seule idée et 2 ou 3 chiffres maximum, expliqués en mots simples. Un avis assumé, une question qu'on poserait à l'oral. Pas de « Pour nous, … Et vous ? » à chaque post.
+**Ton naturel** (demande de l'utilisateur, 23/12/2026) : écrire comme un investisseur qui parle à ses abonnés, avec « on » (jamais « je » ni « nous »). Des phrases complètes qui s'enchaînent, pas une pile de mini-lignes ni de « label : chiffre ». Une seule idée et 2 ou 3 chiffres maximum, expliqués en mots simples. Un avis assumé, une question qu'on poserait à l'oral. Pas de « Pour nous, … Et vous ? » à chaque post.
 X refuse la lecture automatique : pour Rand Group, travailler à partir des captures fournies par l'utilisateur, ne pas inventer leur style.
 
 ```bash
