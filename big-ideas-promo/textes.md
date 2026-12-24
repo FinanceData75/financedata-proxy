@@ -4,7 +4,7 @@ Lien : https://www.lfp.co/big-ideas.html
 
 ## Stories Instagram (3)
 
-1. `story-1.png` : ajouter le sticker Sondage sous « Vous voyez lequel ? » (Oui / Pas du tout)
+1. `story-1.png` : ajouter le sticker Question sous le texte (« Votre réponse »)
 2. `story-2.png` : rien à ajouter
 3. `story-3.png` : rien à ajouter
 
