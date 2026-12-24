@@ -77,6 +77,8 @@ Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depui
 
 **Aires dégradées par défaut** (demande de l'utilisateur, 24/12/2026 : « les gens aiment quand il y a de la couleur ») : `aire: "#couleur"` pour une courbe (couleur de la marque ou de l'actif), ou `series: [{nom, data, couleur, dy}]` avec `depuis` pour comparer 2 valeurs en %. Deux aires maximum, trois se mélangent. Données quotidiennes quand on annote un record.
 
+**Toujours mettre en avant LE point du tweet** (demande de l'utilisateur, 24/12/2026), un seul par visuel : `periode: {de, a, prix, texte: ["9 ans", "pour revoir ce prix"]}` pour une durée (bande et double flèche), `chute: {de, texte: "−58 %"}` pour une baisse depuis un record (flèche verticale). Le chiffre en gros, en rouge ou en bleu.
+
 Pièges : un PEG très bas vient souvent d'un rebond (bénéfice de départ écrasé) ou d'un pic de cycle (Micron). Vérifier chaque achat d'initié cité dans le dépôt SEC : OpenInsider contient des saisies fausses.
 « On évite » est un avis argumenté ; jamais « vendez ».
 
