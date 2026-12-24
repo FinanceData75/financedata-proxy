@@ -2,13 +2,11 @@
 
 Lien : https://www.lfp.co/big-ideas.html
 
-## Stories Instagram (5)
+## Stories Instagram (3)
 
-1. `story-1.png` : ajouter le sticker Sondage sous « Vous auriez vendu ? » (Oui, direct / Non, j'attends)
+1. `story-1.png` : ajouter le sticker Sondage sous « Vous avez deviné lesquels ? » (Oui, les trois / Pas du tout)
 2. `story-2.png` : rien à ajouter
-3. `story-3.png` : rien à ajouter
-4. `story-4.png` : rien à ajouter
-5. `story-5.png` : ajouter le sticker Lien sous « cliquez ici : » (texte : Recevoir mon exemplaire)
+3. `story-3.png` : ajouter le sticker Lien entre « Pour recevoir votre exemplaire : » et la revue (texte : Recevoir la revue)
 
 ## Carrousel Instagram (7 slides)
 
