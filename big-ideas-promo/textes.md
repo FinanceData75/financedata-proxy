@@ -4,7 +4,7 @@ Lien : https://www.lfp.co/big-ideas.html
 
 ## Stories Instagram (3)
 
-1. `story-1.png` : ajouter le sticker Question sous le texte (« Votre réponse »)
+1. `story-1.png` : ajouter le sticker Sondage à 4 choix dans l'espace vide (Votre choix ? L'or / Le Bitcoin / L'immobilier / Les actions)
 2. `story-2.png` : rien à ajouter
 3. `story-3.png` : rien à ajouter
 
