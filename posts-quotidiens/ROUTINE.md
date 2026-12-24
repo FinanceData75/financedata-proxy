@@ -79,6 +79,8 @@ Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depui
 
 **Un seul point mis en avant par visuel** : la zone coloriée doit raconter le tweet (ex. or : 2011 à 2020, les 9 ans d'attente). `periode` et `chute` (flèches) existent encore mais ne plus les utiliser : l'utilisateur ne veut pas de flèches.
 
+**Titre du visuel : on comprend exactement de quoi on parle, sans lire le tweet** (demande de l'utilisateur, 24/12/2026) : nom de l'actif + ce qui lui arrive, avec le chiffre clé si possible (« Salesforce a perdu 58 % depuis son record »). Pas de formule mystérieuse (« L'or a déjà fait le coup », « L'idole est tombée »). Le sous-titre donne la raison ou la période.
+
 Pièges : un PEG très bas vient souvent d'un rebond (bénéfice de départ écrasé) ou d'un pic de cycle (Micron). Vérifier chaque achat d'initié cité dans le dépôt SEC : OpenInsider contient des saisies fausses.
 « On évite » est un avis argumenté ; jamais « vendez ».
 
