@@ -6,7 +6,7 @@ Lien : https://www.lfp.co/big-ideas.html
 
 1. `story-1.png` : ajouter le sticker Sondage sous « Vous avez deviné lequel ? » (Oui / Pas du tout)
 2. `story-2.png` : rien à ajouter
-3. `story-3.png` : ajouter le sticker Lien entre « Cliquez sur ce lien… » et la revue (texte : Recevoir la revue)
+3. `story-3.png` : ajouter le sticker Lien vers le carrousel publié, entre le texte et la revue (texte : Commenter REVUE)
 
 ## Carrousel Instagram (7 slides)
 
