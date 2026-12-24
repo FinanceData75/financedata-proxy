@@ -1,9 +1,9 @@
 // Rend les visuels du jour : node posts-quotidiens/rendu.js <posts.json>
-// Pour chaque post qui a un « visuel » : <id>-x.png (1600×1200 ×2) à côté de posts.json, pour X et Facebook. Jamais de format vertical Instagram.
+// Pour chaque post qui a un « visuel » : <id>-x.png (1600×1200 ×2) à côté de posts.json, pour X et Facebook. Vertical <id>-insta.png (1080×1350 ×2) seulement si le post a format: "insta", sur demande.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
 (async () => {
   const f = path.resolve(process.argv[2]), dir = path.dirname(f), J = JSON.parse(fs.readFileSync(f)), b = await chromium.launch(); let ko = 0;
-  await Promise.all(J.posts.filter(p => p.visuel).flatMap(p => [["x", "?f=q", 1600, 1200]].map(async ([k, q, w, h]) => {
+  await Promise.all(J.posts.filter(p => p.visuel).flatMap(p => (p.format === "insta" ? [["insta", "", 1080, 1350]] : [["x", "?f=q", 1600, 1200]]).map(async ([k, q, w, h]) => {
     if (typeof p.visuel.data === 'string') p.visuel.data = JSON.parse(fs.readFileSync(path.resolve(dir, p.visuel.data)));
     for (const s of p.visuel.series || []) if (typeof s.data === "string") s.data = JSON.parse(fs.readFileSync(path.resolve(dir, s.data)));
     const g = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
