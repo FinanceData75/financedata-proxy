@@ -20,7 +20,7 @@ On a trouvé une revue papier qui en déconseille 3, et qui en retient 3 autres.
 
 Commentez « REVUE » et on vous envoie le lien. Elle est offerte, vous payez juste les frais de port.
 
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source des chiffres : Big Ideas n° 1. Photos : ASML, Unsplash, Pixabay.
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source des chiffres : Big Ideas n° 1. Photos : ASML, Unsplash.
 
 #bourse #investissement #financedata
 
