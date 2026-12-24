@@ -16,15 +16,17 @@ Lien : https://www.lfp.co/big-ideas.html
 
 En janvier, Hermès, l'or et le Bitcoin étaient au plus haut de l'année. Depuis, Hermès a perdu 46 %, l'or 31 % et le Bitcoin 50 %.
 
-À l'été 2015, c'était l'inverse : personne ne voulait entendre parler de la Grèce. Sa Bourse a été multipliée par plus de 3,5 depuis.
+Pendant ce temps, STMicroelectronics a pris 89 %, TotalEnergies 42 % et Coca-Cola 34 %.
 
-On s'est donc demandé ce que ça donnerait pour 2027, et on est tombés sur Big Ideas, une nouvelle revue papier qui a choisi six idées : trois à suivre et trois à fuir.
+Tout s'est joué sur le choix des placements. Alors, qu'est-ce qu'on garde et qu'est-ce qu'on évite en 2027 ?
 
-Si vous voulez la lire, commentez « REVUE » et on vous envoie le lien. Le premier numéro est offert, il y a juste les frais de port à payer.
+La revue papier Big Ideas a tranché, avec ses 3 meilleures idées d'investissement et les 3 à fuir. Vous y trouverez aussi un leader français que presque personne ne connaît et un scanner des actions bon marché.
 
-Et vous, il y a un placement que vous ne toucherez pas l'an prochain ? On est curieux de lire vos réponses 👇
+Commentez « REVUE » et on vous envoie le lien en message privé. Elle est offerte, vous payez juste les frais de port.
 
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Sources : Yahoo Finance, Big Ideas n° 1. Photos : Unsplash, Pixabay, Library of Congress, Jebulon.
+Et vous, il y a un placement que vous ne toucherez pas l'an prochain ? 👇
+
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Cours au 24/12/2026, hors dividendes. Sources : Yahoo Finance, Big Ideas n° 1. Photos : Unsplash, Library of Congress, Jebulon.
 
 #bourse #investissement #financedata
 
