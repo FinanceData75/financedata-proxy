@@ -20,9 +20,9 @@ Pendant ce temps, STMicroelectronics a pris 89 %, TotalEnergies 42 % et Coca-Col
 
 Tout s'est joué sur le choix des placements. Alors, qu'est-ce qu'on garde et qu'est-ce qu'on évite en 2027 ?
 
-La revue papier Big Ideas a tranché, avec ses 3 meilleures idées d'investissement et les 3 à fuir. Vous y trouverez aussi un leader français que presque personne ne connaît et un scanner des actions bon marché.
+Big Ideas, c'est une revue papier trimestrielle qui vous donne des idées pour mieux gérer votre argent, hors des sentiers battus. Dans le premier numéro : 3 idées à suivre et 3 à fuir pour 2027, mais aussi un leader français que presque personne ne connaît et un scanner des actions bon marché.
 
-Commentez « REVUE » et on vous envoie le lien en message privé. Elle est offerte, vous payez juste les frais de port.
+Votre exemplaire est offert, vous ne payez que les frais de port. Commentez « REVUE » et on vous envoie le lien en message privé.
 
 Et vous, il y a un placement que vous ne toucherez pas l'an prochain ? 👇
 
