@@ -10,7 +10,7 @@
 function dessine(V) {
   var Q = /f=q/.test(location.search), W = Q ? 1600 : 1080, H = Q ? 1200 : 1350, m = Q ? 90 : 72, card = document.getElementById("card"); card.style.cssText = "width:" + W + "px;height:" + H + "px";
   var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"); s.setAttribute("width", W); s.setAttribute("height", H); card.appendChild(s);
-  var INK = "#0b1f44", GR = "#9aa3b5", CL = "#c9cfda", AC = V.accent === "rouge" ? "#ff1f3d" : "#1f5eff", z = Q ? 30 : 28;
+  var INK = "#0b1f44", GR = "#9aa3b5", CL = "#c9cfda", AC = /^#/.test(V.accent || "") ? V.accent : V.accent === "rouge" ? "#ff1f3d" : "#1f5eff", z = Q ? 30 : 28;
   function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; s.appendChild(e); return e; }
   function T(x, y, t, z, c, a, w) { return el("text", { x: x, y: y, "font-size": z, fill: c, "text-anchor": a || "start", "font-weight": w || 700, "letter-spacing": "-0.025em", stroke: "#fff", "stroke-width": 9, "stroke-linejoin": "round", "paint-order": "stroke" }, t); }
   function tient(e) { var w = e.getBBox().width, x = W - 2 * m; if (w > x) e.setAttribute("font-size", e.getAttribute("font-size") * x / w); }
@@ -66,7 +66,7 @@ function dessine(V) {
   ligne(B.map(function (b) { return b[4]; }), Y, V.colorie ? "#b7bfcd" : V.aire || INK, V.aire ? 5 : Q ? 4 : 3.5);
   // « colorie » [{de, a}] : la courbe est grise, puis se colorie (ligne et dégradé) du pic jusqu'à la date « a » ou la fin
   (V.colorie || []).forEach(function (q) { var a0 = B.findIndex(function (b) { return b[0] >= q.de; }), b0 = q.a ? B.findIndex(function (b) { return b[0] >= q.a; }) : n - 1, d = "", mi = 1e9; for (var i = a0; i <= b0; i++) { d += (i > a0 ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][4]).toFixed(1); mi = Math.min(mi, Y(B[i][4])); }
-    degrade(d + "L" + X(b0) + " " + (y1 + 20) + "L" + X(a0) + " " + (y1 + 20) + "Z", (q.couleur || AC), mi, y1 + 20, .5); ligne(B.map(function (b, i) { return i >= a0 && i <= b0 ? b[4] : null; }), Y, (q.couleur || AC), 5); });
+    degrade(d + "L" + X(b0) + " " + (y1 + 20) + "L" + X(a0) + " " + (y1 + 20) + "Z", (q.couleur || AC), mi, y1 + 20, q.force || .5); ligne(B.map(function (b, i) { return i >= a0 && i <= b0 ? b[4] : null; }), Y, (q.couleur || AC), 5); });
   if (V.mm && (V.aire || V.colorie)) ligne(M, Y, "#5d6880", 4);
   var yc = Y(B[n - 1][4]), ym = V.mm ? Y(M[n - 1]) : 0; if (V.mm && Math.abs(yc - ym) < 42) { var mi = (yc + ym) / 2, g = ym > yc ? 1 : -1; yc = mi - g * 21; ym = mi + g * 21; }
   if (!V.sansPrix) T(x1 + 36, yc + 12, fr(B[n - 1][4]) + "\u00a0" + (V.unite || "$"), z + 6, INK, "start", 800);
