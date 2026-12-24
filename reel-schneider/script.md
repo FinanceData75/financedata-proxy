@@ -12,7 +12,7 @@ Schneider, c'est le géant français de l'électricité. Il équipe notamment le
 
 Sauf qu'en octobre, Schneider annonce le rachat de l'américain PTC, pour environ 20 milliards de dollars. Les investisseurs trouvent le prix trop élevé, et l'action perd près de 10 % en une seule séance.
 
-Et maintenant, regardez. Cette ligne relie les points bas de 2020, 2022, 2023 et 2025. À chaque fois, l'action est repartie. En 2020, elle a presque doublé en moins d'un an. En 2023, elle a pris plus de 70 %.
+Et maintenant, regardez ce support oblique. Il relie les points bas de 2020, 2022, 2023 et 2025. Et à chaque fois, l'action a rebondi. En 2020, elle a presque doublé en moins d'un an. En 2023, elle a pris plus de 70 %.
 
 Aujourd'hui, l'action est autour de 236 euros. Et si la baisse reprend, elle pourrait revenir tester cette ligne dans les prochains mois.
 
