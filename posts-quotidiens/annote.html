@@ -66,7 +66,7 @@ function dessine(V) {
   ligne(B.map(function (b) { return b[4]; }), Y, V.colorie ? "#b7bfcd" : V.aire || INK, V.aire ? 5 : Q ? 4 : 3.5);
   // « colorie » [{de, a}] : la courbe est grise, puis se colorie (ligne et dégradé) du pic jusqu'à la date « a » ou la fin
   (V.colorie || []).forEach(function (q) { var a0 = B.findIndex(function (b) { return b[0] >= q.de; }), b0 = q.a ? B.findIndex(function (b) { return b[0] >= q.a; }) : n - 1, d = "", mi = 1e9; for (var i = a0; i <= b0; i++) { d += (i > a0 ? "L" : "M") + X(i).toFixed(1) + " " + Y(B[i][4]).toFixed(1); mi = Math.min(mi, Y(B[i][4])); }
-    degrade(d + "L" + X(b0) + " " + (y1 + 20) + "L" + X(a0) + " " + (y1 + 20) + "Z", AC, mi, y1 + 20, .5); ligne(B.map(function (b, i) { return i >= a0 && i <= b0 ? b[4] : null; }), Y, AC, 5); });
+    degrade(d + "L" + X(b0) + " " + (y1 + 20) + "L" + X(a0) + " " + (y1 + 20) + "Z", (q.couleur || AC), mi, y1 + 20, .5); ligne(B.map(function (b, i) { return i >= a0 && i <= b0 ? b[4] : null; }), Y, (q.couleur || AC), 5); });
   if (V.mm && (V.aire || V.colorie)) ligne(M, Y, "#5d6880", 4);
   var yc = Y(B[n - 1][4]), ym = V.mm ? Y(M[n - 1]) : 0; if (V.mm && Math.abs(yc - ym) < 42) { var mi = (yc + ym) / 2, g = ym > yc ? 1 : -1; yc = mi - g * 21; ym = mi + g * 21; }
   if (!V.sansPrix) T(x1 + 36, yc + 12, fr(B[n - 1][4]) + "\u00a0" + (V.unite || "$"), z + 6, INK, "start", 800);
