@@ -90,7 +90,7 @@ var ia = ix(p.de), ib = ix(p.a); ligne(B.map(function (b, i) { return i >= ia &&
       V.annotations.forEach(function (p) { if (p !== q && p.signe) { var m = Math.abs(X(B.findIndex(function (b) { return b[0] >= p.date; })) + (p.sx || 0) - cx); ec = Math.min(ec, Math.max(.6, m / 68)); } });
       if (r) el("circle", { cx: cx, cy: cy, r: r, fill: "#12b76a", stroke: "#fff", "stroke-width": 4 });
       else el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: V.aire || V.colorie ? "none" : "#fff", "stroke-width": 24, "stroke-linecap": "round", fill: "none" });
-      el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: r ? "#fff" : co, "stroke-width": r ? 7 : 13, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }); }
+      el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: r ? "#fff" : "#ff1f3d", "stroke-width": r ? 7 : 13, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }); }
     else {
     if (q.cle && !q.rsi) el("circle", { cx: X(i), cy: y, r: 26, fill: AC, opacity: .16 }); el("circle", { cx: X(i), cy: y, r: q.cle ? 12 : q.rsi ? 7 : 8, fill: co, stroke: "#fff", "stroke-width": 3 }); }
     t.forEach(function (u, k) { T(tx, ty + k * h, u, zz, q.cle ? AC : k ? INK : "#66718a", q.ancre || "middle", q.cle || k ? 800 : 600); }); });
