@@ -10,29 +10,23 @@ Lien : https://www.lfp.co/big-ideas.html
 4. `story-4.png` : rien à ajouter
 5. `story-5.png` : ajouter le sticker Lien sous « cliquez ici : » (texte : Recevoir mon exemplaire)
 
-## Carrousel Instagram (7 slides)
+## Carrousel Instagram (6 slides)
 
-`carrousel-1.png` à `carrousel-7.png`, dans l'ordre.
+`carrousel-1.png` à `carrousel-6.png`, dans l'ordre.
 
-👉 Pour recevoir le premier numéro de Big Ideas chez vous, cliquez sur le lien en bio. Il est offert, vous réglez seulement les frais de port.
-⠀
-6 idées d'investissement pour 2027 : 3 à suivre, 3 à fuir 🔭
-⠀
-📍 Big Ideas est la nouvelle revue papier de LFP (Léman Finance Partners). À lire au calme, loin des écrans.
-⠀
-Dans ce premier numéro :
-⠀
-1️⃣ Comment American Express a perdu 40 % à cause d'une arnaque à l'huile de soja, et pourquoi Warren Buffett a acheté.
-⠀
-2️⃣ Ce que le choc du pétrole de 2026 change pour votre argent en 2027.
-⠀
-3️⃣ Le retour de la Bourse d'Athènes, et les pays qui pourraient suivre.
-⠀
-Et vous, quelle est votre idée pour 2027 ? 👇
-⠀
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source des chiffres : Big Ideas n° 1, janvier 2027.
-⠀
-#bourse #investissement #financedata
+En 2004, Philips vend ses dernières actions ASML pour 163 millions d'euros. Aujourd'hui, ASML encaisse plus que ça en deux jours 😳
+
+Le plus fou, c'est que Philips était là depuis le premier jour, à l'époque des baraquements qui prenaient l'eau.
+
+Difficile de leur en vouloir. Pendant des années, ASML a englouti des milliards dans une technologie dont personne ne savait si elle marcherait un jour.
+
+On a lu cette histoire dans Big Ideas, la nouvelle revue papier de LFP. Le premier numéro est offert, vous payez juste les frais de port. Le lien est en bio.
+
+Et vous, quelle action avez-vous vendue trop tôt ? 👇
+
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source : Big Ideas n° 1. Photos : ASML, Pixabay.
+
+#bourse #asml #financedata
 
 ## Post photo Facebook
 
