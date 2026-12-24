@@ -6,7 +6,7 @@ Lien : https://www.lfp.co/big-ideas.html
 
 1. `story-1.png` : ajouter le sticker Sondage sous « Vous avez deviné lequel ? » (Oui / Pas du tout)
 2. `story-2.png` : rien à ajouter
-3. `story-3.png` : ajouter le sticker Lien vers le carrousel publié, entre le texte et la revue (texte : Commenter REVUE)
+3. `story-3.png` : rien à ajouter
 
 ## Carrousel Instagram (7 slides)
 
@@ -28,7 +28,7 @@ Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement.
 
 #bourse #investissement #financedata
 
-Message privé à envoyer à ceux qui commentent « REVUE » :
+Message privé à envoyer à ceux qui commentent « REVUE » ou répondent « REVUE » à la story :
 
 Hello ! Voici le lien pour recevoir la revue : https://www.lfp.co/big-ideas.html
 Elle est offerte, il reste juste les frais de port. Vous nous direz laquelle des 6 idées vous a le plus surpris ?
