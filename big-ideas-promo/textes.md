@@ -14,9 +14,9 @@ Lien : https://www.lfp.co/big-ideas.html
 
 `carrousel-1.png` à `carrousel-7.png`, dans l'ordre.
 
-Début 2025, tout le monde nous parlait d'Hermès comme de l'action à avoir. Elle a perdu 57 % depuis son record.
+En janvier, Hermès, l'or et le Bitcoin étaient au plus haut de l'année. Depuis, Hermès a perdu 46 %, l'or 31 % et le Bitcoin 50 %.
 
-Dix ans plus tôt, personne ne voulait entendre parler de la Grèce. Sa Bourse a été multipliée par plus de 3,5 depuis l'été 2015.
+À l'été 2015, c'était l'inverse : personne ne voulait entendre parler de la Grèce. Sa Bourse a été multipliée par plus de 3,5 depuis.
 
 On s'est donc demandé ce que ça donnerait pour 2027, et on est tombés sur Big Ideas, une nouvelle revue papier qui a choisi six idées : trois à suivre et trois à fuir.
 
