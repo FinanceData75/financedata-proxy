@@ -54,7 +54,7 @@ function dessine(V) {
   }
   function courbe() {
   var i0 = Math.max(0, V.data.b.findIndex(function (b) { return b[0] >= (V.depuis || ""); })), B = V.data.b.slice(i0), M = V.data.mm.slice(i0), R = V.data.rsi.slice(i0), n = B.length;
-  var x0 = m, x1 = W - m - (V.sansPrix && !V.chute ? 0 : Q ? 185 : 170), y0 = m + (hl ? 200 + hl : 170), yb = H - m - 110, pr = V.rsi ? (yb - y0) * .24 : 0, y1 = yb - (pr ? pr + 70 : 0), X = function (i) { return x0 + i / (n - 1) * (x1 - x0); };
+  var x0 = m, x1 = W - m - ((V.sansPrix || V.prixDessous) && !V.chute ? 0 : Q ? 185 : 170), y0 = m + (hl ? 200 + hl : 170), yb = H - m - 110, pr = V.rsi ? (yb - y0) * .24 : 0, y1 = yb - (pr ? pr + 70 : 0), X = function (i) { return x0 + i / (n - 1) * (x1 - x0); };
   var tout = B.map(function (b) { return b[4]; }).concat(V.mm ? M.filter(function (v) { return v; }) : []), f = V.log ? Math.log : function (v) { return v; }, a = f(Math.min.apply(0, tout)), c = f(Math.max.apply(0, tout)), Y = function (v) { return y1 - (f(v) - a) / (c - a) * (y1 - y0); };
   var fr = function (v) { return Math.round(v).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0"); };
   function ligne(L, F, co, w, da) { var d = "", on = 0; L.forEach(function (v, i) { if (v == null) { on = 0; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + F(v).toFixed(1); on = 1; }); el("path", { d: d, fill: "none", stroke: co, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": da || "none" }); }
@@ -69,8 +69,8 @@ function dessine(V) {
     degrade(d + "L" + X(b0) + " " + (y1 + 20) + "L" + X(a0) + " " + (y1 + 20) + "Z", (q.couleur || AC), mi, y1 + 20, q.force || .5); ligne(B.map(function (b, i) { return i >= a0 && i <= b0 ? b[4] : null; }), Y, (q.couleur || AC), 5); });
   if (V.mm && (V.aire || V.colorie)) ligne(M, Y, "#5d6880", 4);
   var yc = Y(B[n - 1][4]), ym = V.mm ? Y(M[n - 1]) : 0; if (V.mm && Math.abs(yc - ym) < 42) { var mi = (yc + ym) / 2, g = ym > yc ? 1 : -1; yc = mi - g * 21; ym = mi + g * 21; }
-  if (!V.sansPrix) T(x1 + 36, yc + 12, fr(B[n - 1][4]) + "\u00a0" + (V.unite || "$"), z + 6, INK, "start", 800);
-  if (V.mm) { if (!V.sansPrix) T(x1 + 36, ym + 10, fr(M[n - 1]) + "\u00a0" + (V.unite || "$"), z, GR); var j = Math.round(n * (V.legendeA || .2)); T(X(j), Y(M[j]) + (V.legendeDy || 46), V.mm, z - 3, V.aire || V.colorie ? INK : GR, "start", 600).setAttribute("stroke-width", V.aire || V.colorie ? 0 : 9); }
+  if (!V.sansPrix) T(V.prixDessous ? x1 - 14 : x1 + 36, V.prixDessous ? yc + 76 : yc + 12, fr(B[n - 1][4]) + (V.unite === "€" ? "" : "\u00a0") + (V.unite || "$"), z + 6, INK, V.prixDessous ? "end" : "start", 800).setAttribute("stroke-width", V.prixDessous ? 0 : 9);
+  if (V.mm) { if (!V.sansPrix) T(x1 + 36, ym + 10, fr(M[n - 1]) + (V.unite === "€" ? "" : "\u00a0") + (V.unite || "$"), z, GR); var j = Math.round(n * (V.legendeA || .2)); T(X(j), Y(M[j]) + (V.legendeDy || 46), V.mm, z - 3, V.aire || V.colorie ? INK : GR, "start", 600).setAttribute("stroke-width", V.aire || V.colorie ? 0 : 9); }
   var ry = function (v) { return yb - (v - 18) / 72 * pr; };
   if (pr) { el("line", { x1: x0, x2: x1, y1: ry(30), y2: ry(30), stroke: AC, "stroke-width": 2, "stroke-dasharray": "3 8" }); ligne(R, ry, CL, 3); T(x0, yb - pr - 16, V.rsi, z - 4, GR, "start", 600); T(x1 + 18, ry(30) + 9, "Seuil 30", z - 4, AC); }
   var ix = function (d) { var k = B.findIndex(function (b) { return b[0] >= d; }); return k < 0 ? n - 1 : k; };
