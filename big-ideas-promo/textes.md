@@ -20,13 +20,13 @@ Pendant ce temps, STMicroelectronics a pris 89 %, TotalEnergies 42 % et Coca-Col
 
 Tout s'est joué sur le choix des placements. Alors, qu'est-ce qu'on garde et qu'est-ce qu'on évite en 2027 ?
 
-Big Ideas, c'est une revue papier trimestrielle qui vous donne des idées pour mieux gérer votre argent, hors des sentiers battus. Dans le premier numéro : 3 idées à suivre et 3 à fuir pour 2027, mais aussi un leader français que presque personne ne connaît et un scanner des actions bon marché.
+Big Ideas, c'est une revue papier trimestrielle qui vous donne des idées pour mieux gérer votre argent, hors des sentiers battus. Dans le premier numéro : 3 idées à suivre et 3 à fuir pour 2027, mais aussi un leader français que presque personne ne connaît et un scanner des actions bon marché selon les pays.
 
 Votre exemplaire est offert, vous ne payez que les frais de port. Commentez « REVUE » et on vous envoie le lien en message privé.
 
 Et vous, il y a un placement que vous ne toucherez pas l'an prochain ? 👇
 
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Cours au 24/12/2026, hors dividendes. Sources : Yahoo Finance, Big Ideas n° 1. Photos : Unsplash, Library of Congress, Jebulon.
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Cours au 24/12/2026, hors dividendes. Sources : Yahoo Finance, Boursorama (consensus au 15/11/2026), Big Ideas n° 1. Photos : Unsplash, Library of Congress, Jebulon.
 
 #bourse #investissement #financedata
 
