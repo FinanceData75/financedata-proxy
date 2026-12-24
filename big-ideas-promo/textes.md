@@ -10,21 +10,19 @@ Lien : https://www.lfp.co/big-ideas.html
 4. `story-4.png` : rien à ajouter
 5. `story-5.png` : ajouter le sticker Lien sous « cliquez ici : » (texte : Recevoir mon exemplaire)
 
-## Carrousel Instagram (8 slides)
+## Carrousel Instagram (7 slides)
 
-`carrousel-1.png` à `carrousel-8.png`, dans l'ordre.
+`carrousel-1.png` à `carrousel-7.png`, dans l'ordre.
 
-Début 2025, on disait Hermès intouchable. L'action a perdu 57 % depuis 😳
+Début 2025, tout le monde nous parlait d'Hermès comme de l'action à avoir. Elle a perdu 57 % depuis son record.
 
-En 2012, plus grand monde ne voulait de la Grèce. Sa Bourse a été multipliée par 5 depuis.
+Dix ans plus tôt, personne ne voulait entendre parler de la Grèce. Sa Bourse a été multipliée par plus de 3,5 depuis l'été 2015.
 
-Les pires idées ont souvent l'air sûres. Les meilleures font souvent un peu peur.
+On s'est donc demandé ce que ça donnerait pour 2027, et on est tombés sur Big Ideas, une nouvelle revue papier qui a choisi six idées : trois à suivre et trois à fuir.
 
-Alors, pour 2027 ? La revue papier Big Ideas a tranché : 3 idées à fuir, 3 à suivre.
+Si vous voulez la lire, commentez « REVUE » et on vous envoie le lien. Le premier numéro est offert, il y a juste les frais de port à payer.
 
-Commentez « REVUE » et on vous envoie le lien. Elle est offerte, vous payez juste les frais de port.
-
-Et vous, quel placement vous ne toucherez pas en 2027 ? 👇
+Et vous, il y a un placement que vous ne toucherez pas l'an prochain ? On est curieux de lire vos réponses 👇
 
 Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Sources : Yahoo Finance, Big Ideas n° 1. Photos : Unsplash, Pixabay, Library of Congress, Jebulon.
 
