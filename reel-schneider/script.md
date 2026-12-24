@@ -6,6 +6,8 @@ Format : comme Air Liquide et le Bitcoin « regardez cette ligne ». ~190 mots, 
 
 Schneider Electric a chuté de 30 % en moins de quatre mois. Mais avant de paniquer, regardez cette ligne. Depuis 2020, elle a arrêté la chute de l'action quatre fois. Et la dernière fois, le cours a pris près de 50 % en moins d'un an.
 
+Bienvenue dans le guide de la culture financière, épisode 26.
+
 Schneider, c'est le géant français de l'électricité. Il équipe notamment les data centers de l'intelligence artificielle. Résultat, en août, l'action atteint son record, 311 euros.
 
 Sauf qu'en octobre, Schneider annonce le rachat de l'américain PTC, pour environ 20 milliards de dollars. Les investisseurs trouvent le prix trop élevé, et l'action perd près de 10 % en une seule séance.
@@ -34,6 +36,7 @@ Et pour savoir si la ligne tiendra, abonnez-vous.
 
 ## Plan visuel
 
+- Après le hook : carte de série « Le guide de la culture financière · épisode 26 », courte (3 s), posée sur une image pour éviter un temps mort.
 - 0–3 s : photo/vidéo data center, puis le cours qui chute en rouge de 311 € au creux, badge « −30 % ».
 - « regardez cette ligne » : l'oblique blanche apparaît sous le cours (2020 → 2027), sans la nommer.
 - « quatre fois » : 4 anneaux sur les creux. « près de 50 % » : rebond 2025 en vert, étiquette « +48 % ».
@@ -44,6 +47,8 @@ Et pour savoir si la ligne tiendra, abonnez-vous.
 - Avis + « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » ; CTA.
 
 ## Vigilance
+
+- Épisode 26 : celui qui suit Coca (épisode 25), si le reel Jim Simons n'a pas pris ce numéro.
 
 - La ligne est tracée à la main sur les plus bas en séance, en échelle linéaire : une autre échelle (logarithmique) donnerait une autre droite. Le cours ne l'a pas touchée cet automne (plus bas 215,50 € le 25/11 pour une ligne vers 203 €).
 - « 30 % » est la baisse jusqu'au creux de novembre ; depuis, l'action est remontée (−24 % sous le record).
