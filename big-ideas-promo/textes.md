@@ -10,17 +10,19 @@ Lien : https://www.lfp.co/big-ideas.html
 4. `story-4.png` : rien à ajouter
 5. `story-5.png` : ajouter le sticker Lien sous « cliquez ici : » (texte : Recevoir mon exemplaire)
 
-## Carrousel Instagram (5 slides)
+## Carrousel Instagram (6 slides)
 
-`carrousel-1.png` à `carrousel-5.png`, dans l'ordre.
+`carrousel-1.png` à `carrousel-6.png`, dans l'ordre.
 
-Commentez « BIG » et on vous envoie le lien pour recevoir la revue chez vous 📬
+Commentez « REVUE » et on vous envoie le lien pour la recevoir chez vous 📬
 
-3 idées d'investissement à suivre en 2027, et 3 à fuir. LFP les a réunies dans le premier numéro de Big Ideas, sa nouvelle revue papier.
+Où mettre son argent en 2027, et surtout, qu'est-ce qu'il vaut mieux éviter ?
 
-On ne vous dit pas lesquelles ici, ce serait dommage de gâcher la lecture 😄
+Dans Big Ideas, il y a 3 idées à suivre et 3 à fuir. Mais aussi l'histoire d'ASML, le retour de la Bourse d'Athènes, et une arnaque à l'huile de soja qui a fait chuter American Express de 40 %.
 
-La revue est offerte, vous payez juste les frais de port. Le lien est aussi en bio.
+C'est une revue papier, à lire tranquillement avec un café ☕
+
+Elle est offerte, vous payez juste les frais de port.
 
 Et vous, quel placement vous évitez absolument en 2027 ? 👇
 
@@ -28,10 +30,10 @@ Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement.
 
 #bourse #investissement #financedata
 
-Réponse à envoyer en message privé à ceux qui commentent « BIG » :
+Réponse à envoyer en message privé à ceux qui commentent « REVUE » :
 
 Hello ! Voici le lien pour recevoir Big Ideas chez vous : https://www.lfp.co/big-ideas.html
-La revue est offerte, seuls les frais de port sont à votre charge. Bonne lecture !
+La revue est offerte, vous payez juste les frais de port. Bonne lecture !
 (Collaboration commerciale avec LFP)
 
 ## Post photo Facebook
