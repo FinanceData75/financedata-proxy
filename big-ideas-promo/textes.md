@@ -10,25 +10,25 @@ Lien : https://www.lfp.co/big-ideas.html
 4. `story-4.png` : rien à ajouter
 5. `story-5.png` : ajouter le sticker Lien sous « cliquez ici : » (texte : Recevoir mon exemplaire)
 
-## Carrousel Instagram (9 slides)
+## Carrousel Instagram (8 slides)
 
-`carrousel-1.png` à `carrousel-9.png`, dans l'ordre.
+`carrousel-1.png` à `carrousel-8.png`, dans l'ordre.
 
-En 1963, American Express perd près de 40 % en Bourse. Tout le monde vend.
+Début 2025, on disait Hermès intouchable. L'action a perdu 57 % depuis 😳
 
-Un homme de 33 ans, lui, va au restaurant.
+En 2012, plus grand monde ne voulait de la Grèce. Sa Bourse a été multipliée par 5 depuis.
 
-Il voulait vérifier une seule chose : est-ce que les clients avaient arrêté d'utiliser leur carte ? La réponse était non. Alors il a acheté.
+Les pires idées ont souvent l'air sûres. Les meilleures font souvent un peu peur.
 
-On a lu cette histoire dans Big Ideas, une revue papier qui a aussi choisi 3 idées à suivre et 3 à fuir pour 2027.
+Alors, pour 2027 ? La revue papier Big Ideas a tranché : 3 idées à fuir, 3 à suivre.
 
 Commentez « REVUE » et on vous envoie le lien. Elle est offerte, vous payez juste les frais de port.
 
-Et vous, vous auriez vendu ou acheté ? 👇
+Et vous, quel placement vous ne toucherez pas en 2027 ? 👇
 
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source : Big Ideas n° 1. Photos : Library of Congress, Pixabay, Mark Hirschey (CC BY-SA 2.0).
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Sources : Yahoo Finance, Big Ideas n° 1. Photos : Unsplash, Pixabay, Library of Congress, Jebulon.
 
-#warrenbuffett #bourse #financedata
+#bourse #investissement #financedata
 
 Message privé à envoyer à ceux qui commentent « REVUE » :
 
