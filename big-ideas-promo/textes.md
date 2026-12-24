@@ -26,7 +26,7 @@ Votre exemplaire est offert, vous ne payez que les frais de port. Commentez « R
 
 Et vous, il y a un placement que vous ne toucherez pas l'an prochain ? 👇
 
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Cours au 24/12/2026, hors dividendes. Sources : Yahoo Finance, Boursorama (consensus au 15/11/2026), Big Ideas n° 1. Photos : Unsplash, Library of Congress, Jebulon.
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Cours au 24/12/2026, hors dividendes. Sources : Yahoo Finance, Boursorama (consensus au 15/11/2026), Big Ideas n° 1. Photos : Unsplash, Library of Congress.
 
 #bourse #investissement #financedata
 
