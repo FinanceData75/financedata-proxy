@@ -14,26 +14,20 @@ Lien : https://www.lfp.co/big-ideas.html
 
 `carrousel-1.png` à `carrousel-6.png`, dans l'ordre.
 
-Commentez « REVUE » et on vous envoie le lien pour la recevoir chez vous 📬
+Quel placement vous ne toucherez pas en 2027 ? 👇
 
-Où mettre son argent en 2027, et surtout, qu'est-ce qu'il vaut mieux éviter ?
+On a trouvé une revue papier qui en déconseille 3, et qui en retient 3 autres. Avec un café, ça se lit très bien ☕
 
-Dans Big Ideas, il y a 3 idées à suivre et 3 à fuir. Mais aussi l'histoire d'ASML, le retour de la Bourse d'Athènes, et une arnaque à l'huile de soja qui a fait chuter American Express de 40 %.
+Commentez « REVUE » et on vous envoie le lien. Elle est offerte, vous payez juste les frais de port.
 
-C'est une revue papier, à lire tranquillement avec un café ☕
-
-Elle est offerte, vous payez juste les frais de port.
-
-Et vous, quel placement vous évitez absolument en 2027 ? 👇
-
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source des chiffres : Big Ideas n° 1. Photos : Unsplash, Pixabay.
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source des chiffres : Big Ideas n° 1. Photos : ASML, Unsplash, Pixabay.
 
 #bourse #investissement #financedata
 
-Réponse à envoyer en message privé à ceux qui commentent « REVUE » :
+Message privé à envoyer à ceux qui commentent « REVUE » :
 
-Hello ! Voici le lien pour recevoir Big Ideas chez vous : https://www.lfp.co/big-ideas.html
-La revue est offerte, vous payez juste les frais de port. Bonne lecture !
+Hello ! Voici le lien pour recevoir la revue : https://www.lfp.co/big-ideas.html
+Elle est offerte, il reste juste les frais de port. Vous nous direz laquelle des 6 idées vous a le plus surpris ?
 (Collaboration commerciale avec LFP)
 
 ## Post photo Facebook
