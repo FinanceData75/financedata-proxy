@@ -75,6 +75,8 @@ python3 posts-quotidiens/precedents.py NVDA w nvda.json 2026-12-21   # données 
 Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depuis`, `log`, `mois: 1` (axe en mois), `mm` (libellé de la moyenne), `legendeA` et `legendeDy` (sa position), `rsi` (libellé), `unite`, `accent`, `source`, `sourceCourte`,
 `annotations` : `date`, `texte` (2 lignes), `cle: 1` pour le point vif, `prix` ou `rsi: 1`, `dx`, `dy`, `signe: "croix"` (échec) ou `"coche"` (réussite) à la place du point, décalé de la courbe avec `sx`, `sy` pour ne pas la cacher. Un signe OU un texte sur un même point, jamais les deux. Montrer aussi les précédents ratés, dans le visuel ou la réponse.
 
+**Aires dégradées par défaut** (demande de l'utilisateur, 24/12/2026 : « les gens aiment quand il y a de la couleur ») : `aire: "#couleur"` pour une courbe (couleur de la marque ou de l'actif), ou `series: [{nom, data, couleur, dy}]` avec `depuis` pour comparer 2 valeurs en %. Deux aires maximum, trois se mélangent. Données quotidiennes quand on annote un record.
+
 Pièges : un PEG très bas vient souvent d'un rebond (bénéfice de départ écrasé) ou d'un pic de cycle (Micron). Vérifier chaque achat d'initié cité dans le dépôt SEC : OpenInsider contient des saisies fausses.
 « On évite » est un avis argumenté ; jamais « vendez ».
 

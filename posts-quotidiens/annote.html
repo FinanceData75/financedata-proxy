@@ -22,10 +22,27 @@ function dessine(V) {
     lo.style.cssText = "position:static;height:" + (V.nom ? hl : hl * .8) + "px;width:auto;max-width:" + (V.nom ? 200 : 420) + "px;object-fit:contain"; bl.appendChild(lo);
     if (V.nom) { var no = document.createElement("span"); no.textContent = V.nom; no.style.cssText = "font-weight:800;letter-spacing:-.02em;line-height:1;color:" + INK + ";font-size:" + (Q ? 54 : 50) + "px"; bl.appendChild(no); }
     card.appendChild(bl); }
-  V.lignes ? barres() : courbe();
+  V.lignes ? barres() : V.series ? aires() : courbe();
   T(m, H - m + 14, !Q && V.sourceCourte || V.source, Q ? 21 : 19, "#aab2c1", "start", 500);
   T(W - m, H - m + 14, "FinanceData", Q ? 36 : 32, INK, "end", 800);
   var im = document.createElement("img"); im.src = "assets/logo-financedata-bleu.png"; im.style.cssText = "right:" + (m + (Q ? 212 : 190)) + "px;bottom:" + (m - 24) + "px;height:" + (Q ? 44 : 40) + "px"; card.appendChild(im);
+  // dégradé sous une courbe : vif en haut, transparent en bas
+  function degrade(d, co, y0, y1, o) { var id = "g" + s.querySelectorAll("linearGradient").length, g = el("linearGradient", { id: id, gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: y0, y2: y1 });
+    [[0, o || .5], [1, .03]].forEach(function (p) { var e = document.createElementNS(NS, "stop"); e.setAttribute("offset", p[0]); e.setAttribute("stop-color", co); e.setAttribute("stop-opacity", p[1]); g.appendChild(e); });
+    el("path", { d: d, fill: "url(#" + id + ")", stroke: "none" }); }
+  // plusieurs valeurs en aires dégradées, en % depuis la date « depuis » : series [{nom, data, couleur, dy}]
+  function aires() {
+    var S = V.series.map(function (q) { var b = q.data.b, k = b.findIndex(function (x) { return x[0] >= V.depuis; }), r = b[Math.max(0, k - 1)][4]; return { q: q, P: b.slice(Math.max(0, k - 1)).map(function (x) { return [Date.parse(x[0]), 100 * (x[4] / r - 1)]; }) }; });
+    var x0 = m, x1 = W - m - (Q ? 260 : 230), y0 = m + (hl ? 200 + hl : 175), yb = H - m - 110, al = [].concat.apply([], S.map(function (q) { return q.P; })), v = al.map(function (p) { return p[1]; }), lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), t = al.map(function (p) { return p[0]; }), ta = Math.min.apply(0, t), tb = Math.max.apply(0, t);
+    var X = function (d) { return x0 + (d - ta) / (tb - ta) * (x1 - x0); }, Y = function (u) { return yb - 20 - (u - lo) / (hi - lo) * (yb - 20 - y0); };
+    var C = S.map(function (q) { return q.P.map(function (p, i) { return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(""); });
+    S.forEach(function (q, i) { degrade(C[i] + "L" + x1 + " " + yb + "L" + x0 + " " + yb + "Z", q.q.couleur, Math.min.apply(0, q.P.map(function (p) { return Y(p[1]); })), yb, .42); });
+    el("line", { x1: x0, x2: x1, y1: Y(0), y2: Y(0), stroke: "#8b95a8", "stroke-width": 2, "stroke-dasharray": "3 8" });
+    S.forEach(function (q, i) { el("path", { d: C[i], fill: "none", stroke: q.q.couleur, "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }); });
+    S.forEach(function (q) { var u = q.P[q.P.length - 1][1], y = Y(u), w = Math.round(u), k = y + (q.q.dy || 0); el("circle", { cx: x1, cy: y, r: 11, fill: q.q.couleur, stroke: "#fff", "stroke-width": 3 });
+      T(x1 + 26, k - 8, q.q.nom, z - 1, q.q.couleur, "start", 700); T(x1 + 26, k + 34, (w < 0 ? "−" : "+") + Math.abs(w) + "\u00a0%", z + 12, q.q.couleur, "start", 800); });
+    var an = "", der = -999; S[0].P.forEach(function (p) { var k = new Date(p[0]).toISOString().slice(0, 7); if (an && k !== an && X(p[0]) - der > 125) { T(X(p[0]), yb + 48, ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][k.slice(5) - 1], z - 5, GR, "middle", 500); der = X(p[0]); } an = k; });
+  }
   // classement : tout en gris, seules les lignes « cle » en couleur
   function barres() {
     var L = V.lignes, t0 = m + (hl ? 184 + hl : 165), t1 = H - m - 70, h = (t1 - t0) / L.length, x0 = m + (Q ? 330 : 270), x1 = W - m - (Q ? 210 : 190), mx = Math.max.apply(0, L.map(function (r) { return Math.abs(r.valeur); }));
@@ -39,11 +56,15 @@ function dessine(V) {
   var fr = function (v) { return Math.round(v).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0"); };
   function ligne(L, F, co, w, da) { var d = "", on = 0; L.forEach(function (v, i) { if (v == null) { on = 0; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + F(v).toFixed(1); on = 1; }); el("path", { d: d, fill: "none", stroke: co, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": da || "none" }); }
   var an = B[0][0].slice(0, V.mois ? 7 : 4), der = -999; B.forEach(function (b, i) { var k = b[0].slice(0, V.mois ? 7 : 4); if (k !== an && X(i) - der > (Q ? 125 : 100)) { T(X(i), yb + 48, V.mois ? ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][k.slice(5) - 1] : k, z - 5, GR, "middle", 500); der = X(i); } an = k; });
-  if (V.mm) ligne(M, Y, CL, 4);
-  ligne(B.map(function (b) { return b[4]; }), Y, INK, Q ? 4 : 3.5);
+  
+  if (V.mm && !V.aire) ligne(M, Y, CL, 4);
+  // « aire » : couleur vive de la courbe et de son dégradé
+  if (V.aire) degrade(B.map(function (b, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(b[4]).toFixed(1); }).join("") + "L" + x1 + " " + (y1 + 20) + "L" + x0 + " " + (y1 + 20) + "Z", V.aire, y0, y1 + 20);
+  ligne(B.map(function (b) { return b[4]; }), Y, V.aire || INK, V.aire ? 5 : Q ? 4 : 3.5);
+  if (V.mm && V.aire) ligne(M, Y, "#5d6880", 4);
   var yc = Y(B[n - 1][4]), ym = V.mm ? Y(M[n - 1]) : 0; if (V.mm && Math.abs(yc - ym) < 42) { var mi = (yc + ym) / 2, g = ym > yc ? 1 : -1; yc = mi - g * 21; ym = mi + g * 21; }
   T(x1 + 36, yc + 12, fr(B[n - 1][4]) + "\u00a0" + (V.unite || "$"), z + 6, INK, "start", 800);
-  if (V.mm) { T(x1 + 36, ym + 10, fr(M[n - 1]) + "\u00a0" + (V.unite || "$"), z, GR); var j = Math.round(n * (V.legendeA || .2)); T(X(j), Y(M[j]) + (V.legendeDy || 46), V.mm, z - 3, GR, "start", 600); }
+  if (V.mm) { T(x1 + 36, ym + 10, fr(M[n - 1]) + "\u00a0" + (V.unite || "$"), z, GR); var j = Math.round(n * (V.legendeA || .2)); T(X(j), Y(M[j]) + (V.legendeDy || 46), V.mm, z - 3, V.aire ? INK : GR, "start", 600).setAttribute("stroke-width", V.aire ? 0 : 9); }
   var ry = function (v) { return yb - (v - 18) / 72 * pr; };
   if (pr) { el("line", { x1: x0, x2: x1, y1: ry(30), y2: ry(30), stroke: AC, "stroke-width": 2, "stroke-dasharray": "3 8" }); ligne(R, ry, CL, 3); T(x0, yb - pr - 16, V.rsi, z - 4, GR, "start", 600); T(x1 + 18, ry(30) + 9, "Seuil 30", z - 4, AC); }
   (V.annotations || []).forEach(function (q) { var i = B.findIndex(function (b) { return b[0] >= q.date; }), y = q.rsi ? ry(R[i]) : Y(q.prix || B[i][4]), co = q.cle ? AC : INK, dy = q.dy || 70, tx = X(i) + (q.dx || 0), t = q.texte || [], zz = q.cle ? z + 5 : z - 1, h = zz + 6, ty = y + dy;
@@ -52,7 +73,7 @@ function dessine(V) {
     if (q.signe) { var cx = X(i) + (q.sx || 0), cy = y + (q.sy || 0), g = q.signe == "croix" ? "M-21,-21L21,21M21,-21L-21,21" : "M-17,1L-5,13L18,-13", r = q.signe == "croix" ? 0 : 30, ec = 1;
       V.annotations.forEach(function (p) { if (p !== q && p.signe) { var m = Math.abs(X(B.findIndex(function (b) { return b[0] >= p.date; })) + (p.sx || 0) - cx); ec = Math.min(ec, Math.max(.6, m / 68)); } });
       if (r) el("circle", { cx: cx, cy: cy, r: r, fill: "#12b76a", stroke: "#fff", "stroke-width": 4 });
-      else el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: "#fff", "stroke-width": 24, "stroke-linecap": "round", fill: "none" });
+      else el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: V.aire ? "none" : "#fff", "stroke-width": 24, "stroke-linecap": "round", fill: "none" });
       el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: r ? "#fff" : co, "stroke-width": r ? 7 : 13, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }); }
     else {
     if (q.cle && !q.rsi) el("circle", { cx: X(i), cy: y, r: 26, fill: AC, opacity: .16 }); el("circle", { cx: X(i), cy: y, r: q.cle ? 12 : q.rsi ? 7 : 8, fill: co, stroke: "#fff", "stroke-width": 3 }); }
