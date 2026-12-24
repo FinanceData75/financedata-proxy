@@ -10,23 +10,29 @@ Lien : https://www.lfp.co/big-ideas.html
 4. `story-4.png` : rien à ajouter
 5. `story-5.png` : ajouter le sticker Lien sous « cliquez ici : » (texte : Recevoir mon exemplaire)
 
-## Carrousel Instagram (6 slides)
+## Carrousel Instagram (5 slides)
 
-`carrousel-1.png` à `carrousel-6.png`, dans l'ordre.
+`carrousel-1.png` à `carrousel-5.png`, dans l'ordre.
 
-En 2004, Philips vend ses dernières actions ASML pour 163 millions d'euros. Aujourd'hui, ASML encaisse plus que ça en deux jours 😳
+Commentez « BIG » et on vous envoie le lien pour recevoir la revue chez vous 📬
 
-Le plus fou, c'est que Philips était là depuis le premier jour, à l'époque des baraquements qui prenaient l'eau.
+3 idées d'investissement à suivre en 2027, et 3 à fuir. LFP les a réunies dans le premier numéro de Big Ideas, sa nouvelle revue papier.
 
-Difficile de leur en vouloir. Pendant des années, ASML a englouti des milliards dans une technologie dont personne ne savait si elle marcherait un jour.
+On ne vous dit pas lesquelles ici, ce serait dommage de gâcher la lecture 😄
 
-On a lu cette histoire dans Big Ideas, la nouvelle revue papier de LFP. Le premier numéro est offert, vous payez juste les frais de port. Le lien est en bio.
+La revue est offerte, vous payez juste les frais de port. Le lien est aussi en bio.
 
-Et vous, quelle action avez-vous vendue trop tôt ? 👇
+Et vous, quel placement vous évitez absolument en 2027 ? 👇
 
-Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source : Big Ideas n° 1. Photos : ASML, Pixabay.
+Collaboration commerciale avec LFP. Ceci n'est pas un conseil en investissement. Investir comporte des risques de perte en capital. Les performances passées ne préjugent pas des performances futures. Source des chiffres : Big Ideas n° 1. Photos : Unsplash, Pixabay.
 
-#bourse #asml #financedata
+#bourse #investissement #financedata
+
+Réponse à envoyer en message privé à ceux qui commentent « BIG » :
+
+Hello ! Voici le lien pour recevoir Big Ideas chez vous : https://www.lfp.co/big-ideas.html
+La revue est offerte, seuls les frais de port sont à votre charge. Bonne lecture !
+(Collaboration commerciale avec LFP)
 
 ## Post photo Facebook
 
