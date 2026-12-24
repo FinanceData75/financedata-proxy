@@ -14,7 +14,7 @@ Sauf qu'en octobre, Schneider annonce le rachat de l'américain PTC, pour enviro
 
 Et maintenant, regardez. Cette ligne relie les points bas de 2020, 2022, 2023 et 2025. À chaque fois, l'action est repartie. En 2020, elle a presque doublé en moins d'un an. En 2023, elle a pris plus de 70 %.
 
-Aujourd'hui, l'action est autour de 236 euros, et la ligne passe vers 205 euros.
+Aujourd'hui, l'action est autour de 236 euros. Et si la baisse reprend, elle pourrait revenir tester cette ligne dans les prochains mois.
 
 Pour nous, tant que cette ligne tient, la tendance de fond reste haussière. Mais si elle cède, le scénario change.
 
@@ -43,10 +43,12 @@ Et pour savoir si la ligne tiendra, abonnez-vous.
 - Schneider : logo, photos de data centers, armoires électriques. Record 311 € annoté.
 - PTC : logo PTC, « 20 Md$ », bougie rouge « −10 % ».
 - Retour au graphique : anneaux 2020 / 2022 / 2023 / 2025, rebonds « ×1,9 » et « +77 % ».
-- Aujourd'hui : point 236 €, ligne 205 €, écart.
+- Aujourd'hui : point 236 €, la ligne prolongée en pointillés vers 2027, sans prix cible écrit.
 - Avis + « Avis de la rédaction. Ceci n'est pas un conseil en investissement. » ; CTA.
 
 ## Vigilance
+
+- Pas de niveau cible dans la voix. La ligne passe vers 205 € fin décembre 2026 et monte d'environ 1,75 € par mois : elle n'atteint 220 € que vers septembre 2027 (même lecture sur la capture TradingView, ~200 € début 2027). Un contact « vers 220 € d'ici quelques semaines » ne correspond pas à cette droite.
 
 - Épisode 26 : celui qui suit Coca (épisode 25), si le reel Jim Simons n'a pas pris ce numéro.
 
