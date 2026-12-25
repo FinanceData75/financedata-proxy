@@ -1,10 +1,10 @@
-# Reel Schneider Electric · l'oblique (v1)
+# Reel Schneider Electric · l'oblique (v2 : 3 contacts, chandeliers japonais)
 
 Format : comme Air Liquide et le Bitcoin « regardez cette ligne ». ~190 mots, ~70 s avec Hugo.
 
 ## Voix off
 
-Schneider Electric a chuté de 30 % en moins de quatre mois. Mais avant de paniquer, regardez cette ligne. Depuis 2020, elle a arrêté la chute de l'action quatre fois. Et la dernière fois, le cours a pris près de 50 % en moins d'un an.
+Schneider Electric a chuté de 30 % en moins de quatre mois. Mais avant de paniquer, regardez cette ligne. Depuis 2020, elle a stoppé la chute de l'action trois fois. Et la dernière fois, l'action a pris plus de 70 % en un an.
 
 Bienvenue dans le guide de la culture financière, épisode 26.
 
@@ -12,7 +12,7 @@ Schneider, c'est le géant français de l'électricité. Il équipe notamment le
 
 Sauf qu'en octobre, Schneider annonce le rachat de l'américain PTC, pour environ 20 milliards de dollars. Les investisseurs trouvent le prix trop élevé, et l'action perd près de 10 % en une seule séance.
 
-Et maintenant, regardez ce support oblique. Il relie les points bas de 2020, 2022, 2023 et 2025. Et à chaque fois, l'action a rebondi. En 2020, elle a presque doublé en moins d'un an. En 2023, elle a pris plus de 70 %.
+Et maintenant, regardez ce support oblique. Il relie les points bas de 2020, 2022 et 2023. Et à chaque fois, l'action a rebondi. En 2020, elle a presque doublé en moins d'un an. En 2022, elle a pris près de 50 %.
 
 Aujourd'hui, l'action est autour de 236 euros. Et si la baisse reprend, elle pourrait revenir tester cette ligne dans les prochains mois.
 
@@ -26,15 +26,18 @@ Et pour savoir si la ligne tiendra, abonnez-vous.
 |---|---|---|
 | Record 311 € | clôture 12/08/2026 : 311,00 € (312,30 € en séance le 13/08) | Yahoo ; Idéal Investisseur |
 | −30 % en moins de 4 mois | 311,00 → 216,65 € (25/11/2026) = −30,3 % ; aujourd'hui 235,85 € (−24 %) | calcul |
-| Ligne : 4 points bas | plus bas en séance 61,72 € (19/03/2020), 110,60 € (01/07/2022), 137,72 € (24/10/2023), 171,50 € (07/04/2025) | Yahoo |
+| Ligne : 3 points bas | plus bas en séance 61,72 € (19/03/2020), 110,60 € (01/07/2022), 137,72 € (24/10/2023). En avril 2025, le plus bas (171,50 €) reste au-dessus de la ligne (~168 €) : pas de contact | Yahoo |
 | Droite | 61,72 € → 137,72 € : +0,058 €/jour ; passe à 109,8 € en juillet 2022 et 168,4 € en avril 2025, à 2 % près des creux | calcul |
 | Ligne aujourd'hui ~205 € | 24/12/2026 : ≈ 204,6 € ; cours 235,85 € (13 % au-dessus) | calcul |
 | 2020 : presque doublé | 67,28 € (19/03/2020) → 129,55 € (16/02/2021) = +93 % en 11 mois | calcul |
 | 2023 : plus de 70 % | 139,42 € (24/10/2023) → 247,45 € (17/10/2024) = +77 % | calcul |
-| Dernière fois : près de 50 % | 186,56 € (07/04/2025) → 276,70 € (27/02/2026) = +48 % en 11 mois | calcul |
+| 2022 : près de 50 % | 111,26 € (01/07/2022) → 166,46 € (30/06/2023) = +50 % en un an | calcul |
+| Dernière fois (2023) : plus de 70 % en un an | 139,42 € (24/10/2023) → 247,45 € (17/10/2024) = +77 % | calcul |
 | Rachat de PTC | annoncé le 05/10/2026, ~20 Md$, 205 $ par action (prime de 42 %), l'action perd près de 10 % à 272,80 € | Les Essentiels de l'éco, Idéal Investisseur |
 
 ## Plan visuel
+
+- Toutes les scènes avec la ligne : chandeliers japonais hebdomadaires (vert / rouge), pas de courbe.
 
 - Après le hook : carte de série « Le guide de la culture financière · épisode 26 », courte (3 s), posée sur une image pour éviter un temps mort.
 - 0–3 s : photo/vidéo data center, puis le cours qui chute en rouge de 311 € au creux, badge « −30 % ».
