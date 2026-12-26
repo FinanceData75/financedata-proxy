@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Accueil FinanceData</title>
-<meta name="claude:search" content="Maquette interactive de la page d'accueil de FinanceData, média d'investissement. On compose un portefeuille d'ETF et un diagramme de flux montre les entreprises qu'il contient vraiment, puis on simule un investissement mensuel. Dernière édition, pépites, auteur et inscription. Noir, blanc et bleu électrique.">
+<meta name="claude:search" content="Maquette interactive de la page d'accueil de FinanceData, média d'investissement. On cherche une action, on lit ce que Lucas Ewig en a écrit et on voit sur un graphique ce que le cours a fait depuis. Ses vidéos, le bilan complet des analyses, un simulateur d'investissement mensuel et une radiographie d'ETF. Noir, blanc et bleu électrique.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--noir:#05070C;--panneau:#0E1830;--bleu:#1846D8;--vif:#3A73FF;--blanc:#FAFBFD;--doux:#B4C0D8;--gris:#3F4859;--trait:#D9DEE8;--nuit:#26365C}
+:root{color-scheme:light;--noir:#05070C;--panneau:#0E1830;--bleu:#1846D8;--vif:#3A73FF;--blanc:#FAFBFD;--doux:#B4C0D8;--gris:#3F4859;--trait:#D9DEE8;--nuit:#26365C;--haut:#0B8457;--bas:#D3163F}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--blanc);color:var(--noir);font:17px/1.55 'DM Sans',Arial,sans-serif;overflow-x:clip}
@@ -13,7 +13,7 @@ body{margin:0;background:var(--blanc);color:var(--noir);font:17px/1.55 'DM Sans'
 .noir{background:linear-gradient(150deg,#0A2A78 0,#05070C 34%,#05070C 78%,#0A2A78 100%);color:var(--blanc);color-scheme:dark}
 .bleu{background:var(--bleu);color:#fff}
 h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(38px,5.2vw,64px)}h2{font-size:clamp(32px,3.8vw,48px)}h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
+h1{font-size:clamp(38px,4.6vw,58px)}h2{font-size:clamp(32px,3.8vw,48px)}h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
 a{color:inherit}a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--vif);outline-offset:3px}.bleu :focus-visible{outline-color:#fff}
 .petit{font-size:14px;line-height:1.45}.noir .petit,.noir .lead{color:var(--doux)}.lead{font-size:19px;line-height:1.5;max-width:38em}
@@ -21,96 +21,156 @@ nav{display:flex;align-items:center;gap:8px 28px;padding:18px max(20px,calc((100
 nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
 .marque{font-weight:700;font-size:21px;gap:10px;margin-right:auto}.marque img{width:30px}
 button,.btn{font:700 16px/1.2 'DM Sans',Arial,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:4px;background:var(--bleu);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button:hover,.btn:hover{background:var(--vif)}.noir .btn,.bleu button{background:#fff;color:var(--noir)}.noir .btn:hover,.bleu button:hover{background:#DCE6FF}
-input,select{font:500 16px 'DM Sans',Arial,sans-serif;min-height:48px;border:1px solid var(--trait);border-radius:4px;padding:0 14px;background:#fff;color:var(--noir)}
-.noir input{background:var(--panneau);border-color:var(--nuit);color:#fff}
-#hero{padding-top:clamp(28px,4vw,56px)}
+button:hover,.btn:hover{background:var(--vif)}.noir .btn,.bleu .btn{background:#fff;color:var(--noir)}.noir .btn:hover,.bleu .btn:hover{background:#DCE6FF}
+input{font:500 16px 'DM Sans',Arial,sans-serif;min-height:48px;border:1px solid var(--trait);border-radius:4px;padding:0 14px;background:#fff;color:var(--noir)}
+.noir input{background:var(--panneau);border-color:var(--nuit);color:#fff}.noir ::placeholder{color:var(--doux)}
+#hero{padding-top:clamp(24px,3vw,44px)}
+.une{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.une .lead{margin:18px 0 26px}#cherche{width:100%;min-height:56px;font-size:18px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.puces button{background:none;border:1px solid var(--nuit);min-height:44px;padding:8px 14px;font-weight:500;font-size:15px;color:#fff}.puces button:hover{border-color:var(--vif);background:var(--panneau)}.puces button[aria-pressed=true]{background:#fff;color:var(--noir)}
+.puces form{width:100%}.puces form button{background:#fff;color:var(--noir);font-weight:700}
+.fiche{background:#fff;color:var(--noir);color-scheme:light;border-radius:6px;padding:clamp(18px,2.6vw,32px)}
+.fiche header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.fiche h2{font-size:clamp(28px,3vw,38px)}.fiche .petit{color:var(--gris)}
+#perf{font-size:clamp(38px,4.8vw,60px);font-weight:700;letter-spacing:-.04em;line-height:.95;white-space:nowrap}.haut{color:var(--haut)}.bas{color:var(--bas)}
+#avis{font-weight:700;font-size:19px;margin-bottom:4px}.fiche blockquote{margin:0;font-size:18px;line-height:1.4;text-wrap:pretty}
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:12px;align-items:center}.pied a{font-weight:700;min-height:44px;display:flex;align-items:center}
+.graph{position:relative}.graph svg{display:block;width:100%;height:330px;touch-action:pan-y}.graph text{font:14px 'DM Sans',Arial,sans-serif;fill:var(--gris)}.graph .fort{font-weight:700;fill:var(--noir)}
+.bulle{position:absolute;top:0;pointer-events:none;background:var(--noir);color:#fff;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:4px;white-space:nowrap;visibility:hidden}
+.mur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin-top:44px}
+.mur a{text-decoration:none}.mur img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:6px}.mur b{display:block;margin-top:14px;font-size:20px;line-height:1.2}.mur a:hover b{text-decoration:underline}
+.suivi{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:52px;align-items:end}.suivi a{text-decoration:none}.suivi a:hover{text-decoration:underline}.suivi strong{display:block;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;line-height:1.1}.suivi .btn{margin-left:auto}
+.tri{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 12px}.tri button{background:#fff;color:var(--noir);border:1px solid var(--trait);min-height:44px;padding:8px 16px;font-weight:500}.tri button:hover{border-color:var(--bleu)}.tri [aria-pressed=true]{background:var(--noir);color:#fff}
+.li{display:grid;grid-template-columns:200px 150px minmax(0,1fr) 230px 74px;gap:4px 20px;width:100%;text-align:left;align-items:center;background:none;color:var(--noir);border-radius:0;border-top:1px solid var(--trait);padding:12px 0;font-weight:400;font-size:15px;line-height:1.35}
+.li:hover{background:#EEF3FF}.li b{font-size:17px}.li .petit{display:block;color:var(--gris)}.li .cit{color:var(--gris);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.li strong{font-size:18px;text-align:right;white-space:nowrap}
+.axe{position:relative;height:14px}.axe::before{content:'';position:absolute;left:40%;top:-6px;bottom:-6px;width:1px;background:var(--gris)}.axe i{position:absolute;top:0;height:14px;background:currentColor}
+.sim{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px 64px;align-items:start}.sim figure{margin:0}.sim figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.sim figcaption{margin-top:12px}
+.regl{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;margin:24px 0}.regl label{font-weight:500}.regl input{display:block;width:100%}
+input[type=range]{accent-color:var(--bleu);padding:0;border:0;background:none;min-height:36px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin-bottom:20px}.trois strong{display:block;font-size:clamp(22px,3.2vw,42px);letter-spacing:-.035em;line-height:1.1;white-space:nowrap}.trois span{display:block;border-top:4px solid;padding-top:10px;color:var(--gris)}
 .tete{display:grid;grid-template-columns:1.15fr .85fr;gap:20px 56px;align-items:end;margin-bottom:36px}
 .scan{display:grid;grid-template-columns:310px 1fr;gap:28px 40px;align-items:start}
-.ligne{display:grid;grid-template-columns:1fr 104px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--nuit)}
-.ligne input{text-align:right;width:100%}.ligne b{line-height:1.25}
+.ligne{display:grid;grid-template-columns:1fr 104px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--nuit)}.ligne input{text-align:right;width:100%}.ligne b{line-height:1.25}
 .x{background:none;padding:0;min-height:44px;font-size:22px;font-weight:400;color:var(--doux)}.x:hover{background:var(--panneau)}
-.ajout{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ajout button{background:none;border:1px solid var(--nuit);min-height:44px;padding:8px 14px;font-weight:500;font-size:15px}.ajout button:hover{border-color:var(--vif);background:var(--panneau)}
 #flux{display:block;width:100%;height:470px}#flux text{font:500 14px 'DM Sans',Arial,sans-serif;fill:#fff}#flux .v{fill:var(--doux);font-weight:400}#flux .on{font-weight:700}
 #flux path{fill:#31518F;opacity:.5;transition:opacity .2s}#flux path.on{fill:var(--vif);opacity:1}#flux rect{fill:#6E8CC9}#flux rect.on{fill:#fff}#flux g{cursor:pointer}
 #constat{font-size:clamp(21px,2.3vw,28px);line-height:1.3;font-weight:700;letter-spacing:-.015em;margin-top:22px;text-wrap:balance}
 .rapport{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--nuit)}
-form{display:flex;gap:8px;flex-wrap:wrap}form input{flex:1 1 230px}.ok{font-weight:700}
-.sim{display:grid;grid-template-columns:330px 1fr;gap:32px 56px;margin-top:40px;align-items:start}
-.sim label{display:block;font-weight:500;margin-bottom:18px}.sim label>*{display:block;width:100%;margin-top:6px}
-input[type=range]{accent-color:var(--bleu);padding:0;border:0;background:none;min-height:32px}
-.gros{font-size:clamp(46px,6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--bleu);white-space:nowrap}
-.graph{position:relative}.graph svg{display:block;width:100%;height:330px;touch-action:pan-y}.graph text{font:14px 'DM Sans',Arial,sans-serif;fill:var(--gris)}.graph .fort{font-weight:700;fill:var(--noir)}
-.bulle{position:absolute;top:0;pointer-events:none;background:var(--noir);color:#fff;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:4px;white-space:nowrap;visibility:hidden}
-.edition{display:grid;grid-template-columns:1.25fr .75fr;gap:40px 64px;margin-top:40px}
-.edition h3{font-size:clamp(26px,2.8vw,36px);line-height:1.1;margin:22px 0 12px}.edition h3 a{text-decoration:none}.edition h3 a:hover{text-decoration:underline}
-.edition ul{list-style:none;padding:0;margin:0}.edition li{border-top:1px solid var(--trait)}.edition li a{display:block;padding:18px 0;text-decoration:none}.edition li a:hover h3{text-decoration:underline}.edition li h3{font-size:20px;margin:0 0 4px}.edition .petit{color:var(--gris)}
-.pepites{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}.pepites .n{font-size:clamp(48px,5.4vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:8px 0 14px}.pepites p+p{margin-top:10px}
+form{display:flex;gap:8px;flex-wrap:wrap}form input{flex:1 1 200px}.ok{font-weight:700}
 .qui{display:grid;grid-template-columns:272px 1fr;gap:32px 64px;align-items:end}.qui img{display:block;width:272px;max-width:100%}.qui .lead{margin:18px 0 24px}
 dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;border-top:1px solid var(--trait);padding-top:20px}dt{font-weight:700;line-height:1.3}dd{margin:4px 0 0;font-size:15px;color:var(--gris);line-height:1.4}
-.fin{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;align-items:end}.fin .lead{margin-top:16px}
-footer{background:var(--noir);color:var(--doux);padding:36px max(20px,calc((100vw - 1200px)/2)) 48px;font-size:14px}footer div{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:16px}footer a{min-height:44px;display:flex;align-items:center;color:#fff}
-@media(max-width:860px){.tete,.scan,.sim,.edition,.pepites,.fin,.qui{grid-template-columns:minmax(0,1fr)}.rapport{grid-template-columns:minmax(0,1fr)}.pepites{gap:36px}dl{grid-template-columns:minmax(0,1fr)}nav a:not(.marque):not(.btn){order:3}.qui{align-items:start}}
-@media(max-width:480px){nav{column-gap:16px}nav a:not(.marque):not(.btn){font-size:15px}#flux{height:420px}#flux text{font-size:13px}.btn{padding:10px 16px}}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px}.fin .lead{margin:16px 0 28px}.fin ul{list-style:none;margin:0;padding:0}.fin li{border-top:1px solid var(--nuit)}.fin li a{display:flex;justify-content:space-between;gap:20px;padding:15px 0;text-decoration:none;font-weight:500}.fin li a:hover{text-decoration:underline}.fin li span{color:var(--doux);white-space:nowrap;font-weight:400}
+footer{background:var(--noir);color:var(--doux);padding:36px max(20px,calc((100vw - 1200px)/2)) 48px;font-size:14px}
+@media(max-width:940px){nav{column-gap:16px}nav a:not(.marque):not(.btn){font-size:15px}.une,.tete,.scan,.sim,.fin,.qui,.rapport{grid-template-columns:minmax(0,1fr)}.sim figure{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center}.li{grid-template-columns:minmax(0,1fr) 90px 70px}.li .cit{grid-column:1/-1;order:5}.li .av{order:4;grid-column:1/-1}dl{grid-template-columns:minmax(0,1fr)}.qui{align-items:start}
+.mur{grid-template-columns:repeat(8,min(62vw,240px));overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:0 20px 12px}.mur a{scroll-snap-align:center}.suivi .btn{margin-left:0}}
+@media(max-width:600px){nav a:not(.marque):not(.btn){order:3}#flux{height:420px}#flux text{font-size:13px}.btn{padding:10px 16px}.graph svg{height:280px}.regl{grid-template-columns:minmax(0,1fr)}.suivi{gap:20px 36px}.trois{gap:12px}.trois span{font-size:14px;line-height:1.35}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div class="noir">
-<nav aria-label="Principale"><a class="marque" href="#hero"><img src="logo.png" alt="">FinanceData</a><a href="#simulateur">Simulateur</a><a href="#editions">Éditions</a><a href="#pepites">Pépites</a><a href="#lucas">Qui suis-je</a><a class="btn" href="#inscription">S’abonner</a></nav>
-<section class="band" id="hero">
- <div class="tete"><h1>Que contiennent vraiment vos ETF ?</h1><p class="lead">Entrez vos montants. Suivez votre argent jusqu’aux entreprises qui le reçoivent, et repérez celles que vous achetez plusieurs fois.</p></div>
- <div class="scan">
-  <div><div id="lignes"></div><div class="ajout" id="ajout" aria-label="Ajouter un ETF"></div></div>
-  <div><svg id="flux" role="group" aria-label="Flux entre vos ETF et les entreprises qu’ils contiennent"></svg></div>
- </div>
- <p id="constat" aria-live="polite"></p>
- <p class="petit" style="margin-top:12px">Calcul sur les 10 premières lignes de chaque ETF : l’exposition réelle peut être un peu plus élevée. Le diagramme ne dessine que ces lignes. Touchez une entreprise pour suivre ses flux. Source : Yahoo Finance, relevé le 26 décembre 2026.</p>
- <div class="rapport"><div><h3>Recevez la radiographie complète</h3><p class="petit" style="margin-top:6px">Pays, secteurs, doublons et frais de votre portefeuille, avec la newsletter du mardi. Gratuit.</p></div>
- <form data-ok="C’est noté. Votre radiographie arrive par email."><input id="mail1" type="email" required placeholder="votre@email.com" aria-label="Votre email" autocomplete="email"><button>Recevoir mon rapport</button></form></div>
+<nav aria-label="Principale"><a class="marque" href="#hero"><img src="logo.png" alt="">FinanceData</a><a href="#videos">Vidéos</a><a href="#analyses">Analyses</a><a href="#outils">Outils</a><a href="#lucas">Qui suis-je</a><a class="btn" href="#inscription">S’abonner</a></nav>
+<section class="band" id="hero"><div class="une">
+ <div><h1>Ce que j’ai écrit.<br>Ce que le marché en a fait.</h1>
+ <p class="lead">Je publie mes analyses avec leur date. Cherchez une action pour lire mon avis et suivre son cours depuis.</p>
+ <input id="cherche" type="search" placeholder="Hermès, Nvidia, Kri-Kri…" aria-label="Chercher une action" autocomplete="off">
+ <div class="puces" id="puces"></div></div>
+ <article class="fiche" aria-live="polite">
+  <header><div><h2 id="nom"></h2><p class="petit" id="quand" style="margin-top:8px"></p></div><div style="text-align:right"><p id="perf"></p><p class="petit" style="margin-top:8px">depuis mon analyse</p></div></header>
+  <div class="graph" style="margin:14px 0 18px"><svg id="cours" role="img" aria-label="Cours de l’action avant et après l’analyse"></svg><div class="bulle"></div></div>
+  <p id="avis"></p><blockquote id="cit"></blockquote>
+  <div class="pied"><span class="petit">Extrait de l’édition</span><a id="lien">Lire l’analyse</a></div>
+ </article></div>
+ <p class="petit" style="margin-top:20px">Cours hors dividendes, dans la devise de cotation, comparés à la dernière clôture avant publication. Source : Yahoo Finance, relevé le 26 décembre 2026. Les performances passées ne préjugent pas des performances futures.</p>
 </section></div>
 
-<section class="band" id="simulateur">
- <h2>Et si vous aviez investi chaque mois ?</h2>
- <div class="sim"><div>
-  <label>Dans quoi<select id="actif"></select></label>
-  <label><span id="lm"></span><input id="mois" type="range" min="25" max="1000" step="25"></label>
-  <label><span id="la"></span><input id="annee" type="range" min="2017" max="2025" step="1"></label>
-  </div><div><p id="phrase1"></p><p class="gros" id="total"></p><p id="phrase2" style="margin-top:10px"></p>
- <div class="graph" style="margin-top:28px"><svg id="courbe" role="img" aria-label="Valeur du portefeuille et sommes versées"></svg><div class="bulle"></div></div></div></div>
- <p class="petit" style="color:var(--gris);margin-top:12px">Un achat à chaque fin de mois, dividendes réinvestis, hors frais et impôts, en euros. ETF MSCI World : Amundi CW8. Source : Yahoo Finance. Les performances passées ne préjugent pas des performances futures.</p>
+<section class="band bleu" id="videos"><h2>La Bourse, un graphique à la fois</h2>
+ <p class="lead" style="margin-top:16px">Mes vidéos expliquent en une minute ce qui fait bouger les marchés.</p>
+ <div class="mur" id="mur"></div>
+ <div class="suivi"><a href="https://instagram.com/financedatafr/"><strong>111 000</strong>sur Instagram</a><a href="https://www.tiktok.com/@finance.data"><strong>66 000</strong>sur TikTok</a><a href="https://www.linkedin.com/in/lucasewig/"><strong>10 000</strong>sur LinkedIn</a><a class="btn" href="https://instagram.com/financedatafr/">Voir toutes les vidéos</a></div>
 </section>
 
-<section class="band" id="editions" style="padding-top:0">
- <h2>À lire cette semaine</h2>
- <div class="edition"><article>
-  <div class="graph"><svg id="stla" role="img" aria-label="Cours de Stellantis depuis janvier 2021"></svg><div class="bulle"></div></div>
-  <h3><a href="https://finance-data.beehiiv.com/p/stellantis-90-faut-il-acheter">Stellantis à -90%, faut-il acheter ?</a></h3>
-  <p>« Une action qui a beaucoup baissé n’est pas une opportunité. C’est juste une action qui a beaucoup baissé. »</p>
-  <p class="petit" style="margin-top:12px">Édition du 22 décembre. Graphique : clôtures hebdomadaires, Yahoo Finance.</p></article>
-  <ul id="liste"></ul></div>
+<section class="band" id="analyses"><h2 id="titreA"></h2>
+ <p class="lead" style="margin-top:16px">Les bonnes comme les mauvaises. Touchez une ligne pour revoir le graphique.</p>
+ <div class="tri" id="tri"></div><div id="table"></div><p style="margin-top:20px"><button id="plus"></button></p>
 </section>
 
-<section class="band bleu" id="pepites">
- <h2>Les pépites, y compris celles qui piquent</h2>
- <p class="lead" style="margin-top:16px">Chaque semaine, une entreprise passée au crible. Et ensuite, le bilan, quel qu’il soit.</p>
- <div class="pepites">
-  <div><h3>Waste Management</h3><p class="n">+24%</p><p>Présentée le 7 juillet, jugée attractive autour de 200$. Record à 248$ le 25 novembre.</p><p class="petit">Du 7 juillet au 25 novembre 2026</p></div>
-  <div><h3>Nvidia</h3><p class="n">-40%</p><p>« Je ne vais pas vous mentir, ça pique. Je me suis trompé pour deux raisons. »</p><p class="petit">Du 20 octobre au 15 décembre 2026</p></div>
-  <div><h3>GTT</h3><p class="n">À suivre</p><p>Le péage français du gaz liquéfié : une redevance sur chaque méthanier qui utilise ses cuves.</p><p class="petit">Présentée le 22 décembre 2026</p></div>
- </div></section>
+<section class="band" id="outils" style="padding-top:0"><div class="sim">
+ <figure><img src="post0.jpg" alt="Visuel Instagram : 100 € par mois investis dans le Livret A, le S&amp;P 500 et le CAC 40"><figcaption><b>Mon post le plus vu</b><br><span class="petit" style="color:var(--gris)">1,17 million de vues sur Instagram</span></figcaption></figure>
+ <div><h2>Vous avez vu le post. Refaites-le avec vos chiffres.</h2>
+ <div class="regl"><label><span id="lm"></span><input id="mois" type="range" min="25" max="500" step="25"></label><label><span id="la"></span><input id="annee" type="range" min="2017" max="2025" step="1"></label></div>
+ <div class="trois" id="trois"></div>
+ <div class="graph"><svg id="courbe" role="img" aria-label="Valeur obtenue avec le S&amp;P 500, le CAC 40 et le Livret A"></svg><div class="bulle"></div></div>
+ <p class="petit" style="color:var(--gris);margin-top:12px">Un versement à chaque fin de mois, dividendes réinvestis, hors frais et impôts, sans tenir compte du plafond du Livret A. ETF Amundi S&amp;P 500 et CAC 40, en euros. Sources : Yahoo Finance, Banque de France. Les performances passées ne préjugent pas des performances futures.</p></div>
+</div></section>
+
+<section class="band noir" id="etf">
+ <div class="tete"><h2>Que contiennent vraiment vos ETF ?</h2><p class="lead">Entrez vos montants et suivez votre argent jusqu’aux entreprises que vous achetez plusieurs fois.</p></div>
+ <div class="scan"><div><div id="lignes"></div><div class="puces" id="ajout" aria-label="Ajouter un ETF"></div></div>
+ <div><svg id="flux" role="group" aria-label="Flux entre vos ETF et les entreprises qu’ils contiennent"></svg></div></div>
+ <p id="constat" aria-live="polite"></p>
+ <p class="petit" style="margin-top:12px">Calcul sur les 10 premières lignes de chaque ETF : l’exposition réelle peut être un peu plus élevée. Source : Yahoo Finance, relevé le 26 décembre 2026.</p>
+ <div class="rapport"><div><h3>Recevez la radiographie complète</h3><p class="petit" style="margin-top:6px">Pays, secteurs, doublons et frais de votre portefeuille, avec la newsletter du mardi. Gratuit.</p></div>
+ <form data-ok="C’est noté. Votre radiographie arrive par email."><input id="mail1" type="email" required placeholder="votre@email.com" aria-label="Votre email" autocomplete="email"><button class="btn">Recevoir mon rapport</button></form></div>
+</section>
 
 <section class="band" id="lucas"><div class="qui"><img src="lucas.png" alt="Lucas Ewig" width="272" height="238"><div><h2>Je suis Lucas Ewig</h2><p class="lead">J’ai travaillé dans la gestion d’actifs avant de lancer FinanceData en décembre 2023. J’y explique la Bourse avec des chiffres, des graphiques et un avis assumé.</p>
  <dl><div><dt>BFM Business</dt><dd>Chroniqueur</dd></div><div><dt>Fonds de Réserve pour les Retraites</dt><dd>Analyste en allocation d’actifs</dd></div><div><dt>Investir Day</dt><dd>Conférencier</dd></div></dl></div></div></section>
 
-<section class="band noir" id="inscription"><div class="fin"><div><h2>Chaque mardi, 5 minutes pour comprendre les marchés</h2><p class="lead">Un focus, une pépite, un concept. Déjà plus de 13 000 abonnés.</p></div>
- <div><form data-ok="Bienvenue. Rendez-vous mardi matin."><input id="mail2" type="email" required placeholder="votre@email.com" aria-label="Votre email" autocomplete="email"><button>S’abonner gratuitement</button></form><p class="petit" style="margin-top:12px">Désinscription en un clic.</p></div></div></section>
-<footer><div><a href="https://instagram.com/financedatafr/">Instagram</a><a href="https://www.tiktok.com/@finance.data">TikTok</a><a href="https://www.youtube.com/@Finance-Data">YouTube</a><a href="https://www.linkedin.com/in/lucasewig/">LinkedIn</a></div>
-<p>FinanceData publie des analyses générales, pas des conseils en investissement. Investir comporte un risque de perte en capital.</p><p style="margin-top:8px">Maquette : les formulaires n’envoient rien.</p></footer>
+<section class="band noir" id="inscription"><div class="fin"><div><h2>Ma prochaine analyse, mardi à 7h</h2><p class="lead">Un focus, une pépite, un concept. 5 minutes de lecture, déjà plus de 13 000 abonnés.</p>
+ <form data-ok="Bienvenue. Rendez-vous mardi matin."><input id="mail2" type="email" required placeholder="votre@email.com" aria-label="Votre email" autocomplete="email"><button class="btn">S’abonner gratuitement</button></form><p class="petit" style="margin-top:12px">Désinscription en un clic.</p></div>
+ <div><h3 style="margin-bottom:14px">Les dernières éditions</h3><ul id="liste"></ul></div></div></section>
+<footer><p>FinanceData publie des analyses générales, pas des conseils en investissement. Investir comporte un risque de perte en capital.</p><p style="margin-top:8px">Maquette : les formulaires n’envoient rien.</p></footer>
 <script src="data.js"></script>
 <script>{
 const $=i=>document.getElementById(i),nf=n=>Math.round(n).toLocaleString('fr-FR'),eur=n=>nf(n)+'\u00a0€',pc=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1,minimumFractionDigits:1})+'\u00a0%';
-let S={pf:[['MSCI World',5000],['S&P 500',3000],['Nasdaq-100',2000]],focus:null,actif:'ETF MSCI World',mois:100,annee:2017};
+const DEB=ANALYSES.findIndex(a=>a.s=='hermes');
+let S={i:DEB,filtre:'tout',tout:false,mois:100,annee:2017,pf:[['MSCI World',5000],['S&P 500',3000],['Nasdaq-100',2000]],focus:null};
 const save=()=>window.claude?.hot?.snapshot?.(()=>S);
-const esc=s=>s.replace(/&/g,'&amp;');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const jour=(d,o={day:'numeric',month:'long',year:'numeric'})=>new Date(d*864e5).toLocaleDateString('fr-FR',{timeZone:'UTC',...o}),J=s=>Date.parse(s)/864e5;
+const prix=(v,c)=>v.toLocaleString('fr-FR',{minimumFractionDigits:v<100?2:0,maximumFractionDigits:v<100?2:0})+'\u00a0'+c;
+const AVIS={f:'Mon avis : favorable',a:'Mon avis : j’attends un meilleur moment',e:'Mon avis : je reste à l’écart'};
+ANALYSES.forEach((a,i)=>{a.i=i;a.k=a.x.indexOf(a.b);a.p=(a.y.at(-1)/a.y[a.k]-1)*100;a.sg=(a.p<0?'-':'+')+nf(Math.abs(a.p))+'\u00a0%';a.cl=a.p<0?'bas':'haut';a.rate=a.a=='f'&&a.p<-15||a.a=='e'&&a.p>15});
+const VEDETTES=['hermes','kri-kri','hims','lotus','microstrategy-bitcoin','netflix-2026','59-des-actions-chutent-10-explose-le-paradoxe-du-s-p-500','lvmh'].map(s=>ANALYSES.find(a=>a.s==s));
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function puces(){
+ const q=$('cherche').value.trim(),l=q?ANALYSES.filter(a=>plat(a.n).includes(plat(q))):VEDETTES;
+ if(!l.length){$('puces').innerHTML='<p class="petit" id="abs"></p><form data-ok="C’est noté. Je vous écris dès que l’analyse sort."><input id="mail3" type="email" required placeholder="votre@email.com" aria-label="Votre email" autocomplete="email"><button>Prévenez-moi</button></form>';$('abs').textContent=`« ${q} » n’est pas dans mes ${ANALYSES.length} analyses. Laissez votre email pour la demander.`;return}
+ $('puces').innerHTML=l.slice(0,10).map(a=>`<button data-i="${a.i}" aria-pressed="${a.i==S.i}">${esc(a.n)}${q&&l.filter(b=>b.n==a.n).length>1?' '+a.d.slice(0,4):''}</button>`).join('');
+}
+function fiche(){
+ const a=ANALYSES[S.i],svg=$('cours'),W=svg.clientWidth,H=svg.clientHeight,c=a.p<0?'#D3163F':'#0B8457';
+ $('nom').textContent=a.n;$('quand').textContent='Analyse du '+jour(J(a.d));$('perf').textContent=a.sg;$('perf').className=a.cl;
+ $('cit').textContent=`« ${a.q} »`;$('avis').textContent=AVIS[a.a];$('lien').href='https://finance-data.beehiiv.com/p/'+a.s;
+ const x=a.x,y=a.y,k=a.k,max=Math.max(...y),min=Math.min(...y),t=30,b=26,r=W<520?14:18,X=d=>4+(d-x[0])/(x.at(-1)-x[0])*(W-4-r),lo=Math.max(0,min-(max-min)*.12),Y=v=>H-b-(v-lo)/(max-lo)*(H-b-t);
+ const P=(m,n)=>x.slice(m,n).map((d,i)=>X(d).toFixed(1)+' '+Y(y[m+i]).toFixed(1)).join('L');
+ let o=`<defs><linearGradient id="gr" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity=".02"/></linearGradient></defs><line x1="0" x2="${W}" y1="${H-b}" y2="${H-b}" stroke="#D9DEE8"/>`;
+ const y0=+jour(x[0],{year:'numeric'}),y1=+jour(x.at(-1),{year:'numeric'});let dern=-99;for(let an=y0+1;an<=y1;an++){const p=X(Date.UTC(an,0,1)/864e5);if(p-dern>50&&p<W-22&&p>20){o+=`<text x="${p}" y="${H-6}" text-anchor="middle">${an}</text>`;dern=p}}
+ o+=`<path d="M${P(0,k+1)}" fill="none" stroke="#A9B4C8" stroke-width="2.5" stroke-linejoin="round"/>`;
+ if(k<x.length-1)o+=`<path d="M${X(x[k])} ${H-b}L${P(k)}L${X(x.at(-1))} ${H-b}Z" fill="url(#gr)"/><path d="M${P(k)}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const px=X(x[k]),py=Y(y[k]),fx=X(x.at(-1)),fy=Y(y.at(-1)),fin=px>W*.72,an=fin?'end':px<W*.3?'start':'middle';
+ o+=`<line x1="${px}" x2="${px}" y1="${t-8}" y2="${H-b}" stroke="#05070C" stroke-dasharray="3 4"/><text class="fort" x="${px}" y="14" text-anchor="${an}">Mon analyse, à ${prix(y[k],a.c)}</text><circle cx="${px}" cy="${py}" r="6" fill="#05070C" stroke="#fff" stroke-width="2"/>`;
+ if(fx-px>70){const h=fy+22<H-b-2;o+=`<text class="fort" x="${fx+8}" y="${h?fy+22:fy-14}" text-anchor="end" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${prix(y.at(-1),a.c)}</text>`}
+ o+=`<circle cx="${fx}" cy="${fy}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/><line class="cur" y1="${t}" y2="${H-b}" stroke="#05070C" visibility="hidden"/>`;svg.innerHTML=o;
+ const cur=svg.querySelector('.cur'),bu=svg.parentNode.querySelector('.bulle');
+ svg.onpointermove=e=>{const R=svg.getBoundingClientRect(),m=e.clientX-R.left;let j=0;x.forEach((d,i)=>{if(Math.abs(X(d)-m)<Math.abs(X(x[j])-m))j=i});cur.setAttribute('x1',X(x[j]));cur.setAttribute('x2',X(x[j]));cur.setAttribute('visibility','visible');bu.innerHTML=`${jour(x[j])}<br>${prix(y[j],a.c)}`;bu.style.visibility='visible';bu.style.left=Math.max(0,Math.min(W-bu.offsetWidth,X(x[j])-bu.offsetWidth/2))+'px'};
+ svg.onpointerleave=()=>{cur.setAttribute('visibility','hidden');bu.style.visibility='hidden'};
+}
+const choisir=i=>{S.i=i;puces();fiche();save()};
+$('cherche').oninput=puces;$('cherche').onkeydown=e=>{if(e.key=='Enter')$('puces').querySelector('[data-i]')?.click()};
+$('puces').onclick=e=>{const i=e.target.dataset.i;if(i)choisir(+i)};
+
+$('mur').innerHTML=[[1,'L’or au plus bas depuis un an','1,1 million de vues'],[2,'Le Bitcoin passe sous sa ligne des 4 ans','515 000 vues'],[3,'Netflix s’effondre, ses bénéfices montent','295 000 vues'],[6,'GTA 6 et l’action Take-Two','161 000 vues'],[7,'Hermès perd 59% depuis son record','134 000 vues'],[10,'Air Liquide bat son record','103 000 vues'],[14,'La méthode Warren Buffett','81 000 vues'],[28,'L’argent perd 67% de sa valeur','39 000 vues']].map(([k,t,v])=>`<a href="https://instagram.com/financedatafr/"><img src="post${k}.jpg" alt=""><b>${t}</b><span>${v}</span></a>`).join('');
+
+const FI={tout:['Toutes',()=>1],f:['Favorable',a=>a.a=='f'],a:['J’attends',a=>a.a=='a'],e:['À l’écart',a=>a.a=='e'],rate:['Mes ratés',a=>a.rate]};
+$('titreA').textContent=`Mes ${ANALYSES.length} analyses, une par une`;
+function table(){
+ const l=ANALYSES.filter(FI[S.filtre][1]).reverse(),n=S.tout?l.length:10,ech=v=>Math.min(Math.abs(v)/105*60,Math.abs(v)<0?0:v<0?40:60);
+ $('tri').innerHTML=Object.entries(FI).map(([k,[t,f]])=>`<button data-f="${k}" aria-pressed="${k==S.filtre}">${t} (${ANALYSES.filter(f).length})</button>`).join('');
+ $('table').innerHTML=l.slice(0,n).map(a=>{const w=ech(a.p);return `<button class="li" data-i="${a.i}"><span><b>${esc(a.n)}</b><span class="petit">${jour(J(a.d))}</span></span><span class="av">${{f:'Favorable',a:'J’attends',e:'À l’écart'}[a.a]}</span><span class="cit">« ${esc(a.q)} »</span><span class="axe ${a.cl}"><i style="width:${w}%;left:${a.p<0?40-w:40}%"></i></span><strong class="${a.cl}">${a.sg}</strong></button>`}).join('');
+ $('plus').textContent=`Voir les ${l.length}`;$('plus').hidden=n>=l.length;$('plus').style.display=n>=l.length?'none':'';
+}
+$('tri').onclick=e=>{const f=e.target.dataset.f;if(f){S.filtre=f;S.tout=false;table();save()}};$('plus').onclick=()=>{S.tout=true;table();save()};
+$('table').onclick=e=>{const i=e.target.closest('[data-i]')?.dataset.i;if(i){$('cherche').value='';choisir(+i);document.querySelector('.fiche').scrollIntoView({block:'center'})}};
+
 function lignes(){
  $('lignes').innerHTML=S.pf.map(([n,m],i)=>`<div class="ligne"><b>${esc(n)}</b><input id="m${i}" type="number" inputmode="numeric" min="0" step="100" value="${m}" aria-label="Montant en euros, ${esc(n)}"><button class="x" data-x="${i}" aria-label="Retirer ${esc(n)}">×</button></div>`).join('')+`<p class="petit" style="margin-top:10px">Montants en euros</p>`;
  $('ajout').innerHTML=S.pf.length>3?'<p class="petit">4 ETF maximum. Retirez-en un pour en tester un autre.</p>':Object.keys(ETF).filter(n=>!S.pf.some(p=>p[0]==n)).map(n=>`<button data-n="${esc(n)}">+ ${esc(n)}</button>`).join('');
@@ -139,38 +199,27 @@ $('ajout').addEventListener('click',e=>{const n=e.target.dataset.n;if(n){S.pf.pu
 const vise=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c&&c!=S.focus){const key=e.type=='keydown';S.focus=c;flux();save();if(key)document.querySelector(`#flux g[data-c="${c}"]`)?.focus()}};
 $('flux').addEventListener('click',vise);$('flux').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();vise(e)}});
 
-// Courbe commune : séries [{v:[],coul,ep}], libellés de fin, survol
-function trace(svg,xs,series,ticks,fmt,tip){
- const W=svg.clientWidth,H=svg.clientHeight,l=4,r=W<520?58:80,t=34,b=26,max=Math.max(...series.flatMap(s=>s.v))*1.04,X=i=>l+i/(xs.length-1)*(W-l-r),Y=v=>H-b-v/max*(H-t-b);
- const e=10**Math.floor(Math.log10(max)),pas=[.2,.5,1,2,5].map(q=>q*e).find(p=>max/p<=4.5);let o='';
- for(let v=0;v<=max;v+=pas)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#D9DEE8':'#3F4859'}"/>`+(v?`<text x="${l}" y="${Y(v)-5}">${fmt(v)}</text>`:'');
- ticks.forEach(([i,s])=>o+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i?'middle':'start'}">${s}</text>`);
- series.forEach(s=>{o+=`<path d="M${s.v.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round"/>`});
- if(r>50){const ys=series.map(s=>Y(s.v.at(-1))+5);if(ys.length>1&&Math.abs(ys[0]-ys[1])<20){const m=(ys[0]+ys[1])/2,d=ys[0]<=ys[1]?-10:10;ys[0]=m+d;ys[1]=m-d}series.forEach((s,i)=>o+=`<text class="fort" x="${W-r+10}" y="${Math.min(ys[i],H-b)}">${s.n}</text>`)}
- o+=`<line class="cur" y1="${t-10}" y2="${H-b}" stroke="#05070C" visibility="hidden"/>`;svg.innerHTML=o;
+
+const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],COUL={'S&P 500':'#1846D8','CAC 40':'#D9480F','Livret A':'#7C879C'};
+function sim(){
+ const nb=(2027-S.annee)*12,mis=S.mois*nb,L=Object.keys(COURS).map(n=>{let q=0;return{n,v:COURS[n].slice(-nb).map(c=>(q+=S.mois/c)*c)}});
+ $('mois').value=S.mois;$('annee').value=S.annee;$('lm').textContent=`${eur(S.mois)} par mois`;$('la').textContent=`Depuis janvier ${S.annee}`;
+ $('trois').innerHTML=L.map(s=>`<span style="border-color:${COUL[s.n]}">${esc(s.n)}<strong style="color:#05070C">${eur(s.v.at(-1))}</strong>pour ${eur(mis)} versés</span>`).join('');
+ const svg=$('courbe'),W=svg.clientWidth,H=svg.clientHeight,l=4,r=74,t=26,b=26,max=Math.max(...L.flatMap(s=>s.v))*1.03,X=i=>l+i/(nb-1)*(W-l-r),Y=v=>H-b-v/max*(H-t-b),e=10**Math.floor(Math.log10(max)),pas=[.2,.5,1,2,5].map(q=>q*e).find(p=>max/p<=4.5);let o='';
+ for(let v=0;v<=max;v+=pas)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#D9DEE8':'#3F4859'}"/>`+(v?`<text x="${l}" y="${Y(v)-5}">${eur(v)}</text>`:'');
+ const ans=nb/12,st=Math.ceil(ans/(W<520?4:10));for(let a=0;a<ans;a+=st)o+=`<text x="${X(a*12)}" y="${H-6}" text-anchor="${a?'middle':'start'}">${S.annee+a}</text>`;
+ const ys=L.map(s=>({n:s.n,y:Y(s.v.at(-1))+5})).sort((a,b)=>b.y-a.y);ys.forEach((s,i)=>{s.y=Math.min(s.y,i?ys[i-1].y-19:H-b)});
+ L.slice().reverse().forEach(s=>o+=`<path d="M${s.v.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${COUL[s.n]}" stroke-width="2.5" stroke-linejoin="round"/>`);
+ ys.forEach(s=>o+=`<text class="fort" x="${W-r+10}" y="${s.y}">${esc(s.n)}</text>`);
+ svg.innerHTML=o+`<line class="cur" y1="${t-10}" y2="${H-b}" stroke="#05070C" visibility="hidden"/>`;
  const cur=svg.querySelector('.cur'),bu=svg.parentNode.querySelector('.bulle');
- svg.onpointermove=ev=>{const i=Math.max(0,Math.min(xs.length-1,Math.round((ev.offsetX-l)/(W-l-r)*(xs.length-1))));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');bu.innerHTML=tip(i);bu.style.visibility='visible';bu.style.left=Math.max(0,Math.min(W-bu.offsetWidth,X(i)-bu.offsetWidth/2))+'px'};
+ svg.onpointermove=ev=>{const i=Math.max(0,Math.min(nb-1,Math.round((ev.clientX-svg.getBoundingClientRect().left-l)/(W-l-r)*(nb-1))));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');bu.innerHTML=`${MOIS[i%12]} ${S.annee+(i/12|0)}<br>`+L.map(s=>`${esc(s.n)} : ${eur(s.v[i])}`).join('<br>')+`<br>Versé : ${eur(S.mois*(i+1))}`;bu.style.visibility='visible';bu.style.left=Math.max(0,Math.min(W-bu.offsetWidth,X(i)-bu.offsetWidth/2))+'px'};
  svg.onpointerleave=()=>{cur.setAttribute('visibility','hidden');bu.style.visibility='hidden'};
 }
-const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-function sim(){
- const p=COURS[S.actif].slice((S.annee-2017)*12);let parts=0;const v=p.map(c=>(parts+=S.mois/c)*c),d=p.map((_,i)=>S.mois*(i+1)),fin=v.at(-1),mis=d.at(-1),pct=(fin/mis-1)*100;
- $('actif').value=S.actif;$('mois').value=S.mois;$('annee').value=S.annee;
- $('lm').textContent=`Combien : ${eur(S.mois)} par mois`;$('la').textContent=`Depuis : janvier ${S.annee}`;
- $('phrase1').textContent=`${eur(mis)} versés sont devenus`;$('total').textContent=eur(fin);
- $('phrase2').textContent=fin>=mis?`Soit ${eur(fin-mis)} de gain (+${nf(pct)}\u00a0%).`:`Soit ${eur(mis-fin)} de perte (-${nf(-pct)}\u00a0%).`;
- const an=10-(S.annee-2017),st=Math.ceil(an/($('courbe').clientWidth<520?4:10)),tk=[];for(let a=0;a<an;a+=st)tk.push([a*12,S.annee+a]);
- trace($('courbe'),p,[{v,c:'#1846D8',n:'Valeur'},{v:d,c:'#8A94A8',n:'Versé'}],tk,eur,i=>`${MOIS[i%12]} ${S.annee+(i/12|0)}<br>Valeur : ${eur(v[i])}<br>Versé : ${eur(d[i])}`);
-}
-$('actif').innerHTML=Object.keys(COURS).map(n=>`<option>${n}</option>`).join('');
-$('actif').onchange=e=>{S.actif=e.target.value;sim();save()};
 for(const c of ['mois','annee'])$(c).oninput=e=>{S[c]=+e.target.value;sim();save()};
-function stla(){
- const tk=[],seen={};STLA.forEach(([d],i)=>{const y=d.slice(0,4);if(!seen[y]){seen[y]=1;tk.push([i,y])}});
- trace($('stla'),STLA,[{v:STLA.map(x=>x[1]),c:'#1846D8',n:'2,93 €'}],tk,v=>v+' €',i=>`${STLA[i][0].split('-').reverse().join('/')}<br>${STLA[i][1].toLocaleString('fr-FR',{minimumFractionDigits:2})} €`);
-}
-$('liste').innerHTML=[['quelles-actions-montent-pendant-cette-chute','Quelles actions montent pendant cette chute ?','15 décembre'],['netflix-2026','Pourquoi Netflix redevient attractive ?','8 décembre'],['les-poubelles-am-ricaines-explosent','Les poubelles américaines explosent','1er décembre'],['attention-au-faux-rebond','Attention au faux rebond','24 novembre'],['le-signal-d-achat-que-le-march-ignore','Le signal d’achat que le marché ignore','17 novembre']].map(([s,t,d])=>`<li><a href="https://finance-data.beehiiv.com/p/${s}"><h3>${t}</h3><span class="petit">${d}</span></a></li>`).join('')+'<li><a href="https://finance-data.beehiiv.com/archive"><b>Toutes les éditions</b></a></li>';
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const p=document.createElement('p');p.className='ok';p.setAttribute('role','status');p.textContent=f.dataset.ok;f.replaceWith(p)}));
-const start=d=>{if(d?.pf)S={...S,...d};for(const i of['mail1','mail2']){$(i).value=S[i]||'';$(i).oninput=e=>{S[i]=e.target.value;save()}}lignes();const ro=new ResizeObserver(()=>{flux();sim();stla()});ro.observe(document.body);flux();sim();stla()};
+$('liste').innerHTML=[['stellantis-90-faut-il-acheter','Stellantis à -90%, faut-il acheter ?','22 déc.'],['quelles-actions-montent-pendant-cette-chute','Quelles actions montent pendant cette chute ?','15 déc.'],['netflix-2026','Pourquoi Netflix redevient attractive ?','8 déc.'],['les-poubelles-am-ricaines-explosent','Les poubelles américaines explosent','1er déc.'],['attention-au-faux-rebond','Attention au faux rebond','24 nov.']].map(([s,t,d])=>`<li><a href="https://finance-data.beehiiv.com/p/${s}">${t}<span>${d}</span></a></li>`).join('')+'<li><a href="https://finance-data.beehiiv.com/archive">Toutes les éditions</a></li>';
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.ok)return;e.preventDefault();const p=document.createElement('p');p.className='ok';p.setAttribute('role','status');p.textContent=f.dataset.ok;f.replaceWith(p)});
+const dessine=()=>{fiche();flux();sim()};
+const start=d=>{if(d?.pf&&d.filtre)S={...S,...d};if(!ANALYSES[S.i])S.i=DEB;for(const i of['mail1','mail2']){$(i).value=S[i]||'';$(i).oninput=e=>{S[i]=e.target.value;save()}}puces();table();lignes();const ro=new ResizeObserver(dessine);ro.observe($('cours'));ro.observe($('flux'));dessine()};
 const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data??{});
 }</script></body></html>
