@@ -79,7 +79,7 @@ Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depui
 
 **Bord droit et euro** (demande de l'utilisateur, 24/12/2026) : `prixDessous: 1` aligne la fin de la courbe sur la fin du logo FinanceData et place le cours actuel sous le point. Jamais d'espace avant € (« 1 207€ »), y compris dans les textes d'annotation.
 
-**Performances annuelles** : `annees: [["2000", -10.14], …]` donne une barre par année, bleue en hausse, rouge en baisse. Écrire « en % » dans le sous-titre (pas de % sur les barres, ils se chevauchent).
+**Performances annuelles** : `annees: [["2000", -10.14], …]` donne une barre par année, verte en hausse (`#12b76a`), rouge en baisse. Écrire « en % » dans le sous-titre (pas de % sur les barres, ils se chevauchent).
 
 **Un seul point mis en avant par visuel** : la zone coloriée doit raconter le tweet (ex. or : 2011 à 2020, les 9 ans d'attente). `periode` et `chute` (flèches) existent encore mais ne plus les utiliser : l'utilisateur ne veut pas de flèches.
 
