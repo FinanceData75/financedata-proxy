@@ -16,6 +16,11 @@ Le lecteur repart avec au moins une chose : une opportunité à étudier, un pi�
 5. 21h, la statistique ou la macro expliquée simplement.
 Facebook : même texte, même image, sans $TICKER ; la vidéo du jour en plus.
 
+## Photo ou data-viz
+- Data-viz quand la preuve est dans la courbe ou la comparaison : signal, niveau, historique, classement.
+- Belle photo quand le chiffre se suffit à lui-même : macro, personnalité, entreprise, produit, histoire, question. 1 à 2 posts sur 5.
+- Photo réelle, nette, liée directement au sujet, sans texte dessus. Droits vérifiés (Pexels, Pixabay, Wikimedia avec crédit). Jamais d'image de banque générique (pièces empilées, courbe sur écran).
+
 ## Instagram
 - 1 vidéo par jour, priorité aux grands noms qui chutent ou rebondissent : or, Bitcoin, Hermès, Netflix, Nvidia.
 - 2 carrousels par semaine (mardi, jeudi), 2 images (lundi, samedi), tirés des meilleurs posts X.
