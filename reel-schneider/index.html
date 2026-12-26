@@ -40,14 +40,12 @@
       <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="64.3" data-track-index="1"></audio>
       <div id="bgs" class="clip" data-start="0" data-duration="64.4" data-track-index="2" style="position:absolute; inset:0"><div id="bg"><div class="grid"></div></div></div>
       <div id="stage" class="clip" data-start="0" data-duration="64.4" data-track-index="3" style="position:absolute; inset:0"></div>
-      <video id="v-doute" class="clip vid" src="assets/video/doute.mp4" data-start="3.69" data-duration="1.24" data-track-index="10" muted playsinline></video>
-      <video id="v-poste" class="clip vid" src="assets/video/poste.mp4" data-start="17.71" data-duration="1.33" data-track-index="11" muted playsinline></video>
-      <video id="v-electricien" class="clip vid" src="assets/video/electricien.mp4" data-start="19.04" data-duration="1.0" data-track-index="12" muted playsinline></video>
-      <video id="v-serveurs" class="clip vid" src="assets/video/serveurs.mp4" data-start="20.04" data-duration="1.36" data-track-index="13" muted playsinline></video>
-      <video id="v-tunnel" class="clip vid" src="assets/video/tunnel.mp4" data-start="21.4" data-duration="0.74" data-track-index="14" muted playsinline></video>
-      <video id="v-accord" class="clip vid" src="assets/video/accord.mp4" data-start="27.42" data-duration="1.5" data-track-index="15" muted playsinline></video>
-      <video id="v-dollars" class="clip vid" src="assets/video/dollars.mp4" data-start="30.25" data-duration="1.15" data-track-index="16" muted playsinline></video>
-      <video id="v-bourse" class="clip vid" src="assets/video/bourse.mp4" data-start="31.4" data-duration="2.01" data-track-index="17" muted playsinline></video>
+      <video id="v-trader" class="clip vid" src="assets/video/trader.mp4" data-start="3.69" data-duration="1.24" data-track-index="10" muted playsinline></video>
+      <video id="v-pylones" class="clip vid" src="assets/video/pylones.mp4" data-start="17.71" data-duration="1.33" data-track-index="11" muted playsinline></video>
+      <video id="v-cables" class="clip vid" src="assets/video/cables.mp4" data-start="19.04" data-duration="1.0" data-track-index="12" muted playsinline></video>
+      <video id="v-serveurs" class="clip vid" src="assets/video/serveurs.mp4" data-start="20.04" data-duration="2.1" data-track-index="13" muted playsinline></video>
+      <video id="v-accord" class="clip vid" src="assets/video/accord.mp4" data-start="27.42" data-duration="1.5" data-track-index="14" muted playsinline></video>
+      <video id="v-bourse" class="clip vid" src="assets/video/bourse.mp4" data-start="31.4" data-duration="2.01" data-track-index="15" muted playsinline></video>
       <div id="top" class="clip" data-start="0" data-duration="64.4" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
@@ -64,6 +62,7 @@
         function sc(t0, t1, blue, host) { var s = div(host || st, "", "", "scene" + (blue ? " blue" : "")); if (blue) div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%)"); tl.set(s, { opacity: 1 }, Math.max(t0, 0)); tl.set(s, { opacity: 0 }, t1); return s; }
         function photo(t0, t1, src, z0, z1) { var s = sc(t0, t1); s.style.background = "#000"; var ph = div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; display:block'>", "inset:0");
           tl.fromTo(ph, { scale: z0 }, { scale: z1, duration: t1 - t0, ease: "sine.inOut", immediateRender: false }, t0); return s; }
+        function pan(t0, t1, src, h, x0, x1) { var s = sc(t0, t1); s.style.background = "#000"; var p = div(s, "<img src='assets/img/" + src + "' style='height:" + h + "px; display:block'>", "left:0; top:0"); tl.fromTo(p, { x: x0 }, { x: x1, duration: t1 - t0, ease: "sine.inOut", immediateRender: false }, t0); return s; }
         function draw(p, t, d, ease) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: ease || "power2.inOut", immediateRender: false }, t); return p; }
         function head(s, sub) { div(s, "<img src='assets/img/schneider.svg'><span>Schneider Electric</span>", "", "head"); div(s, sub, "left:100px; top:392px; font-size:34px; font-weight:500; color:" + SOFT); }
         function ms(d) { return Date.parse(d + "T00:00:00Z"); }
@@ -123,18 +122,15 @@
             // chandeliers qui poussent un à un, de gauche à droite
             grow: function (t, d) { C.forEach(function (c, i) { c.n.style.opacity = 0; tl.fromTo(c.n, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .32, ease: "power3.out", immediateRender: false }, t + d * i / C.length); }); },
             // on garde en couleur seulement la période citée
-            focus: function (a, b, t) { C.forEach(function (c) { var on = !a || (c.r[0].slice(0, 7) >= a && c.r[0].slice(0, 7) <= b); tl.to(c.n, { opacity: on ? 1 : .2, duration: .45, ease: "sine.inOut" }, t); }); },
+            focus: function (P, t) { C.forEach(function (c) { var y = c.r[0].slice(0, 7), on = P.some(function (p) { return y >= p[0] && y <= p[1]; }); tl.to(c.n, { opacity: on ? 1 : .16, duration: .5, ease: "sine.inOut" }, t); }); },
             line: function (t, d) { var ma = o.la ? ms(o.la) : t0, p = el(gl, "line", { x1: X(ma), y1: Y(obl(ma)), x2: X(t1), y2: Y(obl(t1)), stroke: OR, "stroke-width": 6, "stroke-linecap": "round" }); if (t != null) draw(p, t, d); return p; },
             ring: function (ym, t) { var c = api.at(ym), q = el(g, "circle", { cx: c.x, cy: Y(obl(c.m)) - 4, r: 26, fill: "none", stroke: INK, "stroke-width": 6 }); q.style.opacity = 0;
               tl.fromTo(q, { opacity: 0, attr: { r: 62 } }, { opacity: 1, attr: { r: 26 }, duration: .38, ease: "power3.out", immediateRender: false }, t); return q; },
             // caméra : zoom z centré sur (x, y)
             move: function (z, x, y, t, d) { tl.to(cam, { scale: z, x: z === 1 ? 0 : 540 - x * z, y: z === 1 ? 0 : 455 + 470 - y * z, duration: d, ease: "power2.inOut" }, t); },
-            // rebond : flèche verte du creux au sommet + chiffre
-            rebond: function (a, b, num, sub, t, z) { var A = api.at(a), B = api.at(b), x0 = A.x, y0 = A.lo, x1 = B.x, y1 = B.hi;
-              var p = el(g, "path", { d: "M" + (x0 + 10) + " " + (y0 + 14 / z) + "Q" + (x1 + 4) + " " + (y0 + 10) + " " + (x1 + 16 / z) + " " + (y1 + 26 / z), fill: "none", stroke: UPT, "stroke-width": 7 / z, "stroke-linecap": "round" }); draw(p, t, .8, "power2.inOut");
-              var ah = el(g, "path", { d: "M" + (x1 + 16 / z - 17 / z) + " " + (y1 + 32 / z) + "L" + (x1 + 16 / z) + " " + (y1 + 6 / z) + "L" + (x1 + 16 / z + 17 / z) + " " + (y1 + 32 / z), fill: "none", stroke: UPT, "stroke-width": 7 / z, "stroke-linecap": "round", "stroke-linejoin": "round" }); fade(ah, t + .68, .12);
-              var W = 500 / z, d = div(cam, "<div style='font-size:" + 104 / z + "px; font-weight:800; letter-spacing:-.05em; line-height:1; color:" + UPT + "'>" + num + "</div><div style='font-size:" + 33 / z + "px; font-weight:600; color:" + SOFT + "'>" + sub + "</div>", "left:" + (x1 - W - 34 / z) + "px; width:" + W + "px; text-align:right; top:" + (y1 - 130 / z) + "px; white-space:nowrap"); pop(d, t + .45);
-              return [p, ah, d]; },
+            // rebond : seulement le chiffre, les chandeliers en couleur font le reste
+            rebond: function (b, num, sub, t, z) { var B = api.at(b), W = 500 / z;
+              return [pop(div(cam, "<div style='font-size:" + 104 / z + "px; font-weight:800; letter-spacing:-.05em; line-height:1; color:" + INK + "'>" + num + "</div><div style='font-size:" + 33 / z + "px; font-weight:600; color:" + SOFT + "'>" + sub + "</div>", "left:" + (B.x - W - 34 / z) + "px; width:" + W + "px; text-align:right; top:" + (B.hi - 130 / z) + "px; white-space:nowrap"), t)]; },
             hide: function (L, t) { L.forEach(function (n) { tl.to(n, { opacity: 0, duration: .25, ease: "sine.in" }, t); }); } };
           return api; }
         var YRS = [["2020-07-01", "2020"], ["2021-07-01", "2021"], ["2022-07-01", "2022"], ["2023-07-01", "2023"], ["2024-07-01", "2024"], ["2025-07-01", "2025"], ["2026-07-01", "2026"]];
@@ -155,10 +151,10 @@
         (function () { var s = sc(4.93, 12.97), c = long(s);
           c.grow(4.7, .75); c.line(5.45, .85);
           var r = [["2020-03", 8.42], ["2022-09", 8.62], ["2023-10", 8.82]].map(function (q) { return c.ring(q[0], q[1]); });
-          c.hide([r[0], r[1]], 9.3); c.focus("2023-10", "2024-10", 9.35);
+          c.hide([r[0], r[1]], 9.3); c.focus([["2023-10", "2024-10"]], 9.35);
           var A = c.at("2023-10"), B = c.at("2024-10"); c.move(1.75, (A.x + B.x) / 2 - 20, (A.lo + B.hi) / 2 - 10, 9.3, 1.15);
           c.hide([r[2]], 10.3);
-          c.rebond("2023-10", "2024-10", "+77 %", "en un an", 10.45, 1.75); })();
+          c.rebond("2024-10", "+77 %", "en un an", 10.75, 1.75); })();
 
         // ===== 12,97 → 16,43 : générique « épisode 26 » =====
         (function () { var t0 = 12.97, s = sc(t0, 16.43); s.style.background = "#f2f2f4";
@@ -182,7 +178,7 @@
           tl.fromTo(ep, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, 15.17); })();
 
         // ===== 16,43 → 22,14 : qui est Schneider =====
-        photo(16.43, 17.71, "nuit.jpg", 1.12, 1.0);
+        pan(16.43, 17.71, "schneider-stand.jpg", 1920, 0, -400);
 
         // ===== 22,14 → 26,02 : le record de 311 € =====
         (function () { var s = sc(22.14, 26.02), c; head(s, "Prix d'une action en 2026");
@@ -193,11 +189,10 @@
           div(s, "SU.PA · Clôtures quotidiennes · Source : Yahoo Finance", "top:1310px", "src"); })();
 
         // ===== 26,02 → 31,4 : le rachat de PTC =====
-        (function () { var s = sc(26.02, 27.42); s.style.background = "#000"; var p = div(s, "<img src='assets/img/enseigne.jpg' style='height:2000px; display:block'>", "left:0; top:-40px");
-          tl.fromTo(p, { x: -1180 }, { x: -1560, duration: 1.4, ease: "sine.out", immediateRender: false }, 26.02); })();
-        photo(28.92, 30.25, "ptc-bureau.jpg", 1.0, 1.09);
-        (function () { var s = sc(30.25, 31.4, 0, top); div(s, "", "inset:0; background:rgba(3,8,20,.45)");
-          pop(div(s, "≈ 20 Md$", "left:0; right:0; top:760px; text-align:center; font-size:210px; font-weight:800; letter-spacing:-.06em; line-height:1; color:#fff"), 30.27); })();
+        pan(26.02, 27.42, "schneider-facade.jpg", 1920, -170, -450);
+        (function () { var s = sc(28.92, 31.4); s.style.background = "#fff";
+          var im = div(s, "<img src='assets/img/ptc-net.png' style='width:560px; display:block; margin:auto'>", "left:0; right:0; top:640px"); tl.fromTo(im, { scale: 1.06 }, { scale: 1, duration: 1.2, ease: "power3.out", immediateRender: false }, 28.92);
+          pop(div(s, "≈ 20 Md$", "left:0; right:0; top:960px; text-align:center; font-size:170px; font-weight:800; letter-spacing:-.055em; line-height:1"), 30.29); })();
 
         // ===== 33,41 → 36,34 : −10 % en une séance =====
         (function () { var s = sc(33.41, 36.34), c; head(s, "Prix d'une action, début octobre");
@@ -216,16 +211,14 @@
           var m = ms("2025-08-01"), lab = div(c.cam, "Support oblique", "left:" + (c.X(m) - 110) + "px; top:" + (c.Y(obl(m)) + 34) + "px; font-size:42px; font-weight:800; letter-spacing:-.03em; color:#e06f00; white-space:nowrap"); pop(lab, 38.18);
           var P = [["2020-03", 39.72, "2020"], ["2022-09", 40.56, "2022"], ["2023-10", 41.4, "2023"]], R = P.map(function (q) { return c.ring(q[0], q[1]); });
           var L = P.map(function (q) { var k = c.at(q[0]); return pop(div(c.cam, q[2], "left:" + (k.x - 80) + "px; width:160px; text-align:center; top:" + (c.Y(obl(k.m)) + 34) + "px; font-size:40px; font-weight:800; letter-spacing:-.03em"), q[1] + .05); });
-          // « à chaque fois, l'action a rebondi » : trois flèches
-          var F = P.map(function (q, i) { var k = c.at(q[0]), y = c.Y(obl(k.m)) - 46, H = [250, 200, 230][i], x = k.x + (i ? 0 : 0);
-            var a = el(c.g, "path", { d: "M" + x + " " + y + "L" + x + " " + (y - H), fill: "none", stroke: UPT, "stroke-width": 9, "stroke-linecap": "round" }); draw(a, 42.97 + i * .32, .5, "power2.out");
-            var b = el(c.g, "path", { d: "M" + (x - 20) + " " + (y - H + 22) + "L" + x + " " + (y - H) + "L" + (x + 20) + " " + (y - H + 22), fill: "none", stroke: UPT, "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }); fade(b, 42.97 + i * .32 + .2, .15); return [a, b]; });
-          c.hide([].concat.apply([], F).concat(R, L, [lab]), 44.35);
-          var A = c.at("2020-03"), B = c.at("2021-02"); c.focus("2020-03", "2021-02", 44.45); c.move(1.9, (A.x + B.x) / 2 + 30, (A.lo + B.hi) / 2 - 30, 44.45, 1.05);
-          var r1 = c.rebond("2020-03", "2021-02", "+93 %", "en 11 mois", 45.4, 1.9);
+          // « à chaque fois, l'action a rebondi » : seuls les trois rebonds restent en couleur
+          c.focus([["2020-03", "2021-02"], ["2022-09", "2023-06"], ["2023-10", "2024-10"]], 42.85);
+          c.hide([].concat(R, L, [lab]), 44.35);
+          var A = c.at("2020-03"), B = c.at("2021-02"); c.focus([["2020-03", "2021-02"]], 44.45); c.move(1.9, (A.x + B.x) / 2 + 30, (A.lo + B.hi) / 2 - 30, 44.45, 1.05);
+          var r1 = c.rebond("2021-02", "+93 %", "en 11 mois", 45.7, 1.9);
           c.hide(r1, 47.25);
-          A = c.at("2022-09"); B = c.at("2023-06"); c.focus("2022-09", "2023-06", 47.3); c.move(1.9, (A.x + B.x) / 2 - 10, (A.lo + B.hi) / 2 - 20, 47.3, 1.05);
-          c.rebond("2022-09", "2023-06", "+47 %", "en 9 mois", 48.35, 1.9); })();
+          A = c.at("2022-09"); B = c.at("2023-06"); c.focus([["2022-09", "2023-06"]], 47.3); c.move(1.9, (A.x + B.x) / 2 - 10, (A.lo + B.hi) / 2 - 20, 47.3, 1.05);
+          c.rebond("2023-06", "+47 %", "en 9 mois", 48.6, 1.9); })();
 
         // ===== 49,86 → 62,09 : aujourd'hui, le retour possible sur la ligne, l'avis =====
         (function () { var s = sc(49.86, 62.09), c; head(s, "Prix d'une action depuis début 2026");
@@ -236,24 +229,16 @@
           note(c.cam, c.g, lx, ly - 20, c.Y(284), "236 €", "le 24 décembre", "left", 51.45, INK);
           function dash(d, col, t, dur) { // trait pointillé dévoilé progressivement par un masque
             var id = "m" + (++UID), mk = el(el(c.g, "defs", {}), "mask", { id: id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1080, height: 1920 }), w = el(mk, "path", { d: d, fill: "none", stroke: "#fff", "stroke-width": 40 }); draw(w, t, dur, "power2.inOut");
-            return el(el(c.g, "g", { mask: "url(#" + id + ")" }), "path", { d: d, fill: "none", stroke: col, "stroke-width": 7, "stroke-dasharray": "16 13", "stroke-linecap": "round" }); }
+            return el(el(c.g, "g", { mask: "url(#" + id + ")" }), "path", { d: d, fill: "none", stroke: col, "stroke-width": 5, "stroke-dasharray": "4 13", "stroke-linecap": "round" }); }
           var mt = ms("2027-04-01"), tx = c.X(mt), ty = c.Y(obl(mt));
-          var fall = dash("M" + (lx + 18) + " " + (ly + 8) + "Q" + (lx + 70) + " " + (ly + 14) + " " + tx + " " + (ty - 8), DN, 53.0, 1.5);
+          var fall = dash("M" + (lx + 18) + " " + (ly + 8) + "Q" + (lx + 70) + " " + (ly + 14) + " " + tx + " " + (ty - 14), SOFT, 53.0, 1.5);
           tl.fromTo(ln, { attr: { "stroke-width": 6 } }, { attr: { "stroke-width": 13 }, duration: .28, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 54.75);
-          var halo = el(c.g, "circle", { cx: tx, cy: ty, r: 30, fill: OR, "fill-opacity": .18, stroke: OR, "stroke-width": 5 }); halo.style.opacity = 0;
-          tl.fromTo(halo, { opacity: 0, attr: { r: 80 } }, { opacity: 1, attr: { r: 30 }, duration: .45, ease: "power3.out", immediateRender: false }, 54.71);
+          var halo = el(c.g, "circle", { cx: tx, cy: ty, r: 15, fill: "#fff", stroke: OR, "stroke-width": 6 }); halo.style.opacity = 0;
+          tl.fromTo(halo, { opacity: 0, attr: { r: 40 } }, { opacity: 1, attr: { r: 15 }, duration: .45, ease: "power3.out", immediateRender: false }, 54.71);
           // la caméra se rapproche de la zone qui compte
-          c.move(1.45, (lx + tx) / 2 + 55, (ly + ty) / 2 + 6, 55.4, 1.3);
-          tl.to(fall, { opacity: .3, duration: .4, ease: "sine.inOut" }, 57.0);
-          // tant qu'elle tient : ligne verte et rebond
-          tl.to(ln, { attr: { stroke: UP }, duration: .35, ease: "sine.inOut" }, 57.4);
-          var g1 = dash("M" + (tx + 10) + " " + (ty - 14) + "Q" + (tx + 70) + " " + (ty - 60) + " " + (tx + 150) + " " + (ty - 210), UPT, 57.67, 1.3);
-          var y1 = pop(div(c.cam, "Elle tient", "left:" + (tx - 82) + "px; top:" + (ty - 212) + "px; font-size:38px; font-weight:800; letter-spacing:-.03em; color:" + UPT + "; white-space:nowrap"), 58.4);
-          // si elle cède : le scénario change
-          tl.to([g1, y1], { opacity: .22, duration: .35, ease: "sine.inOut" }, 60.2);
-          tl.to(ln, { attr: { stroke: DN }, duration: .35, ease: "sine.inOut" }, 60.4);
-          dash("M" + (tx + 8) + " " + (ty + 14) + "Q" + (tx + 50) + " " + (ty + 50) + " " + (tx + 95) + " " + (ty + 150), DN, 60.45, .9);
-          pop(div(c.cam, "Elle cède", "left:" + (tx - 128) + "px; top:" + (ty + 74) + "px; font-size:38px; font-weight:800; letter-spacing:-.03em; color:" + DNT + "; white-space:nowrap"), 60.7);
+          c.move(1.45, (lx + tx) / 2 + 55, (ly + ty) / 2 + 6, 55.4, 1.5); c.move(1.52, (lx + tx) / 2 + 55, (ly + ty) / 2 + 6, 57.0, 5);
+          tl.to(ln, { attr: { stroke: UP }, duration: .5, ease: "sine.inOut" }, 57.4); tl.to(halo, { attr: { stroke: UP }, duration: .5, ease: "sine.inOut" }, 57.4);
+          tl.to(ln, { attr: { stroke: DN }, duration: .5, ease: "sine.inOut" }, 60.45); tl.to(halo, { attr: { stroke: DN }, duration: .5, ease: "sine.inOut" }, 60.45);
           var so = div(s, "SU.PA · Chandeliers hebdomadaires · Source : Yahoo Finance", "top:1375px", "src"); tl.set(so, { opacity: 0 }, 56.27);
           var av = div(s, "Avis de la rédaction. Ceci n'est pas un conseil en investissement.<br>Les performances passées ne préjugent pas des performances futures.", "top:1560px; line-height:1.35", "src"); av.style.opacity = 0; tl.set(av, { opacity: 1 }, 56.27); })();
 
