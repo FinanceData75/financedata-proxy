@@ -26,18 +26,18 @@ Et pour savoir si la ligne tiendra, abonnez-vous.
 |---|---|---|
 | Record 311 € | clôture 12/08/2026 : 311,00 € (312,30 € en séance le 13/08) | Yahoo ; Idéal Investisseur |
 | −30 % en moins de 4 mois | 311,00 → 216,65 € (25/11/2026) = −30,3 % ; aujourd'hui 235,85 € (−24 %) | calcul |
-| Ligne : 3 points bas | plus bas en séance 61,72 € (19/03/2020), 110,60 € (01/07/2022), 137,72 € (24/10/2023). En avril 2025, le plus bas (171,50 €) reste au-dessus de la ligne (~168 €) : pas de contact | Yahoo |
+| Ligne : 3 points bas | droite du plus bas en séance du 19/03/2020 (61,72 €) à celui du 26/10/2023 (134,38 €), comme sur la capture TradingView. En septembre 2022, le plus bas (111,14 € le 28/09) touche la ligne (112,7 €, dépassée de 1,4 % en séance). En avril 2025, le plus bas (171,50 €) reste 8 € au-dessus (163,6 €) : pas de contact. Le 24/12/2026, la ligne passe à 198 € | Yahoo |
 | Droite | 61,72 € → 137,72 € : +0,058 €/jour ; passe à 109,8 € en juillet 2022 et 168,4 € en avril 2025, à 2 % près des creux | calcul |
 | Ligne aujourd'hui ~205 € | 24/12/2026 : ≈ 204,6 € ; cours 235,85 € (13 % au-dessus) | calcul |
 | 2020 : presque doublé | 67,28 € (19/03/2020) → 129,55 € (16/02/2021) = +93 % en 11 mois | calcul |
 | 2023 : plus de 70 % | 139,42 € (24/10/2023) → 247,45 € (17/10/2024) = +77 % | calcul |
-| 2022 : près de 50 % | 111,26 € (01/07/2022) → 166,46 € (30/06/2023) = +50 % en un an | calcul |
+| 2022 : près de 50 % | 113,12 € (27/09/2022) → 166,46 € (30/06/2023) = +47 % en 9 mois | calcul |
 | Dernière fois (2023) : plus de 70 % en un an | 139,42 € (24/10/2023) → 247,45 € (17/10/2024) = +77 % | calcul |
 | Rachat de PTC | annoncé le 05/10/2026, ~20 Md$, 205 $ par action (prime de 42 %), l'action perd près de 10 % à 272,80 € | Les Essentiels de l'éco, Idéal Investisseur |
 
 ## Plan visuel
 
-- Toutes les scènes avec la ligne : chandeliers japonais hebdomadaires (vert / rouge), pas de courbe.
+- Toutes les scènes avec la ligne : chandeliers japonais (mensuels depuis 2020, hebdomadaires pour 2026), pas de courbe.
 
 - Après le hook : carte de série « Le guide de la culture financière · épisode 26 », courte (3 s), posée sur une image pour éviter un temps mort.
 - 0–3 s : photo/vidéo data center, puis le cours qui chute en rouge de 311 € au creux, badge « −30 % ».
