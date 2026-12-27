@@ -32,3 +32,9 @@ Lundi « Vous achetez ou vous passez ? », mercredi « Le duel », vendredi « O
 
 ## Mesure (30 jours au 26/12/2026)
 X : 1 444 vues médianes, environ 2 commentaires par post hors Ferrari. Instagram : 42 000 vues médianes par vidéo (18), 60 000 par image (4). Newsletter : +397 net en 4 semaines.
+
+## Grille hebdomadaire (35 posts X et Facebook)
+Un thème par jour : lundi bilan et marché, mardi actions françaises, mercredi or, argent et cryptos, jeudi initiés, vendredi leçons et épargne, samedi méthode, dimanche préparation de la semaine.
+Chaque jour : 8h niveau à surveiller, 12h opportunité ou piège, 15h question, 18h graphique, 21h statistique ou règle.
+Instagram et TikTok : la vidéo du jour reprend le meilleur sujet du thème. Carrousels mardi et jeudi, images lundi et samedi.
+Dimanche : garder les 2 meilleurs sujets de la semaine et les décliner en vidéo ou en carrousel, remplacer le plus faible.
