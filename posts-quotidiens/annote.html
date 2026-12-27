@@ -39,18 +39,21 @@ function dessine(V) {
   // plusieurs valeurs en aires dégradées, en % depuis la date « depuis » : series [{nom, data, couleur, dy}]
   function aires() {
     var S = V.series.map(function (q) { var b = q.data.b, k = b.findIndex(function (x) { return x[0] >= V.depuis; }), r = b[Math.max(0, k - 1)][4]; return { q: q, P: b.slice(Math.max(0, k - 1)).map(function (x) { return [Date.parse(x[0]), 100 * (x[4] / r - 1)]; }) }; });
-    var x0 = m, x1 = W - m - (Q ? 260 : 230), y0 = m + (hl ? 200 + hl : 175), yb = H - m - 110, al = [].concat.apply([], S.map(function (q) { return q.P; })), v = al.map(function (p) { return p[1]; }), lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), t = al.map(function (p) { return p[0]; }), ta = Math.min.apply(0, t), tb = Math.max.apply(0, t);
+    var x0 = m, x1 = W - m - (V.mise ? 0 : Q ? 260 : 230), y0 = m + (hl ? 200 + hl : 175), yb = H - m - 110, al = [].concat.apply([], S.map(function (q) { return q.P; })), v = al.map(function (p) { return p[1]; }), lo = Math.min.apply(0, v), hi = Math.max.apply(0, v), t = al.map(function (p) { return p[0]; }), ta = Math.min.apply(0, t), tb = Math.max.apply(0, t);
     var X = function (d) { return x0 + (d - ta) / (tb - ta) * (x1 - x0); }, Y = function (u) { return yb - 20 - (u - lo) / (hi - lo) * (yb - 20 - y0); };
     var C = S.map(function (q) { return q.P.map(function (p, i) { return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(""); });
     S.forEach(function (q, i) { if (q.q.simple) return; degrade(C[i] + "L" + x1 + " " + yb + "L" + x0 + " " + yb + "Z", q.q.couleur, Math.min.apply(0, q.P.map(function (p) { return Y(p[1]); })), yb); });
-    el("line", { x1: x0, x2: x1, y1: Y(0), y2: Y(0), stroke: "#8b95a8", "stroke-width": 2, "stroke-dasharray": "3 8" });
+    if (!V.mise) el("line", { x1: x0, x2: x1, y1: Y(0), y2: Y(0), stroke: "#8b95a8", "stroke-width": 2, "stroke-dasharray": "3 8" });
     S.forEach(function (q, i) { el("path", { d: C[i], fill: "none", stroke: q.q.couleur, "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round" }); });
     S.forEach(function (q) { var u = q.P[q.P.length - 1][1], y = Y(u), w = Math.round(u), k = y + (q.q.dy || 0); el("circle", { cx: x1, cy: y, r: 11, fill: q.q.couleur, stroke: "#fff", "stroke-width": 3 });
+      // « mise » : courbe jusqu'au bord, texte à gauche du point (valeur principale) ou dessous (comparaison)
+      if (V.mise) { var tx = q.q.simple ? x1 : x1 - 50, ty = q.q.simple ? y + 58 : y - 34, eu = (Math.round(V.mise * (1 + u / 100) / 100) * 100).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0") + "€";
+        T(tx, ty, q.q.nom, z + 2, q.q.couleur, "end", 700).setAttribute("stroke-width", 0); T(tx, ty + (q.q.simple ? 46 : 58), eu, q.q.simple ? z + 12 : z + 30, q.q.couleur, "end", 800).setAttribute("stroke-width", 0); return; }
       T(x1 + 26, k - 8, q.q.nom, z - 1, q.q.couleur, "start", 700); T(x1 + 26, k + 34, (w < 0 ? "−" : "+") + Math.abs(w) + "\u00a0%", z + 12, q.q.couleur, "start", 800); });
     (V.annotations || []).forEach(function (a) { var q = S[a.serie || 0], p = q.P.find(function (p) { return p[0] >= Date.parse(a.date); }), x = X(p[0]), y = Y(p[1]), tx = x + (a.dx || 0), ty = y + (a.dy || -120), h = z + 8;
       el("line", { x1: x, y1: y, x2: tx, y2: a.dy > 0 ? ty - z : ty + h + 12, stroke: q.q.couleur, "stroke-width": 3 }); el("circle", { cx: x, cy: y, r: 30, fill: q.q.couleur, opacity: .18 }); el("circle", { cx: x, cy: y, r: 12, fill: q.q.couleur, stroke: "#fff", "stroke-width": 3 });
       a.texte.forEach(function (u, k) { T(tx, ty + k * h, u, z + 2, k ? q.q.couleur : INK, "middle", 800).setAttribute("stroke-width", 0); }); });
-    var an = "", der = -999; S[0].P.forEach(function (p) { var k = new Date(p[0]).toISOString().slice(0, 7); if (an && k !== an && X(p[0]) - der > 125) { T(X(p[0]), yb + 48, ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][k.slice(5) - 1], z - 5, GR, "middle", 500); der = X(p[0]); } an = k; });
+    var an = "", der = -999; S[0].P.forEach(function (p) { var k = new Date(p[0]).toISOString().slice(0, V.ans ? 4 : 7); if (an && k !== an && X(p[0]) - der > 125 && (!V.ans || X(p[0]) - x0 > 40)) { T(X(p[0]), yb + 48, V.ans ? k : ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][k.slice(5) - 1], z - 5, GR, "middle", 500); der = X(p[0]); } an = k; });
   }
   // classement : tout en gris, seules les lignes « cle » en couleur
   function barres() {
