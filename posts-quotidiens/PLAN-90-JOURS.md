@@ -9,7 +9,7 @@ Parcours : réseaux (vues) → commentaires et votes → newsletter → email d'
 - Aucun produit en vente.
 
 ## Phase 1, 28/12 au 25/01 : faire participer et qualifier
-- X et Facebook : 5 posts par jour. Instagram : 1 vidéo par jour, 2 carrousels, 2 images par semaine, stories chaque jour. TikTok : la vidéo du jour et 2 réponses à des commentaires par semaine.
+- Contenu sur tous les réseaux : voir `PLAN-CONTENU.md`.
 - « Le radar des initiés » chaque jeudi : les plus gros achats de dirigeants de la semaine.
 - Newsletter : remplacer le quiz de culture par un vote d'investisseur (acheter, attendre, éviter).
 - Accueil en 5 emails sur 10 jours.

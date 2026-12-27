@@ -1,0 +1,86 @@
+# Plan de contenu FinanceData, tous réseaux
+
+**But** : créer une audience engagée d'investisseurs actifs, en les aidant à gagner de l'argent ou à éviter d'en perdre.
+**Principe** : la grille fixe les types de posts. Le sujet exact se choisit chaque semaine, selon l'actualité.
+
+## Le rythme
+
+| Réseau | Cadence |
+|---|---|
+| X | 5 posts par jour |
+| Facebook | Les 5 mêmes posts, plus la vidéo du jour |
+| Instagram | Par semaine : 7 vidéos, 3 carrousels, 2 images. Par jour : 4 stories |
+| TikTok | La vidéo du jour, plus 2 réponses vidéo à des commentaires par semaine |
+| Newsletter | Mardi 7h : l'analyse, un vote, les meilleurs commentaires de la semaine |
+
+## Les types de posts
+
+| Type | Ce que l'abonné y gagne |
+|---|---|
+| 1. La grande chute | Comprendre pourquoi une valeur connue s'effondre |
+| 2. Opportunité ou piège | Un avis tranché sur une action |
+| 3. Le niveau à surveiller | Savoir où ça peut basculer (indice, or, crypto) |
+| 4. Les fois d'avant | Ce qui s'est passé après le même signal |
+| 5. Le classement | Voir d'un coup d'œil les gagnants et les perdants |
+| 6. Le radar des initiés | Savoir ce que les dirigeants achètent |
+| 7. Le filtre | Une liste d'actions selon des critères clairs |
+| 8. La méthode | Une règle ou une erreur à éviter |
+| 9. La macro simple | L'effet des taux, de la dette ou de l'inflation sur son argent |
+| 10. L'histoire | La leçon d'un grand investisseur ou d'une crise |
+| La question du jour | Donner son avis, faire parler |
+
+## X et Facebook
+
+| Jour | 8h | 12h | 15h | 18h | 21h |
+|---|---|---|---|---|---|
+| Lundi | Niveau | Opportunité ou piège | Question | Classement | Macro |
+| Mardi | Niveau | Filtre | Question | Grande chute | Méthode |
+| Mercredi | Niveau | Opportunité ou piège | Question | Fois d'avant | Macro |
+| Jeudi | Niveau | Initiés | Question | Grande chute | Méthode |
+| Vendredi | Niveau | Opportunité ou piège | Question | Fois d'avant | Classement de la semaine |
+| Samedi | Méthode | Filtre | Question | Classement | Histoire |
+| Dimanche | Macro | Méthode | Question | Fois d'avant | Agenda de la semaine |
+
+- La question de 15h se poste sans visuel. Les autres : data-viz quand la preuve est dans la courbe, belle photo pour 1 à 2 posts sur 5.
+- Facebook : même texte et même image que X, sans $TICKER.
+
+## Instagram et TikTok
+
+| Jour | 12h, Instagram | 18h, vidéo Instagram, TikTok et Facebook |
+|---|---|---|
+| Lundi | Image : le classement | La grande chute |
+| Mardi | Carrousel : opportunité ou piège | La macro simple |
+| Mercredi | | Le niveau à surveiller |
+| Jeudi | Carrousel : les fois d'avant | Le radar des initiés |
+| Vendredi | | La grande chute |
+| Samedi | Image : la macro simple | L'histoire |
+| Dimanche | Carrousel : la méthode ou le filtre | Le choix des abonnés |
+
+**Stories** : 9h le chiffre du jour, 12h un vote, 18h la vidéo du soir, 21h le résultat du vote puis le lien de la newsletter.
+
+**Carrousel en 7 pages** : accroche, ce qui s'est passé, pourquoi, la surprise ou les fois d'avant, le chiffre ou le niveau clé, notre avis, la question.
+
+**Un seul appel par publication** : « GO » en fin de légende sur les vidéos, « enregistrez » sur les carrousels, une question sur les images.
+
+## Choisir les sujets
+1. L'actualité d'abord : une valeur connue qui bouge fort passe devant.
+2. Varier : jamais deux fois la même valeur dans la journée, au moins 4 univers par semaine (actions, indices, métaux, cryptos, macro, ETF).
+3. Recycler : un post fort sur X devient un carrousel ou une vidéo.
+4. Test avant de publier : le lecteur repart avec une opportunité, un piège, un niveau ou une règle. Sinon, on ne publie pas.
+
+## Organisation
+- **Dimanche** : 2 ou 3 sujets proposés par type, choix des sujets, bilan de la semaine.
+- **Chaque jour, 45 min** : répondre aux commentaires après les posts de 12h et 18h, puis 5 commentaires utiles chez d'autres comptes finance.
+- **Validation** : rien n'est publié sans accord.
+
+## Mesurer (point de départ au 26/12/2026, sur 30 jours)
+
+| Mesure | Départ | Cible à 90 jours |
+|---|---|---|
+| Commentaires par post X | environ 2, hors Ferrari | 8 |
+| Vues d'un post X type | 1 400 | 4 000 |
+| Vues d'une vidéo Instagram type | 42 000 | à fixer après 4 semaines |
+| Gain net newsletter sur 4 semaines | 397 | 700 |
+
+Instagram : comparer aussi les partages et les enregistrements pour 1 000 vues. Après 4 semaines, doubler les 2 meilleurs types et remplacer le plus faible.
+Facebook et TikTok : chiffres de départ à récupérer.
