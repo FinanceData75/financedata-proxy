@@ -38,3 +38,10 @@ Un thème par jour : lundi bilan et marché, mardi actions françaises, mercredi
 Chaque jour : 8h niveau à surveiller, 12h opportunité ou piège, 15h question, 18h graphique, 21h statistique ou règle.
 Instagram et TikTok : la vidéo du jour reprend le meilleur sujet du thème. Carrousels mardi et jeudi, images lundi et samedi.
 Dimanche : garder les 2 meilleurs sujets de la semaine et les décliner en vidéo ou en carrousel, remplacer le plus faible.
+
+## Plan Instagram (remplace la section Instagram plus haut)
+12 publications par semaine : 7 vidéos (18h), 3 carrousels (mardi, jeudi, dimanche, 12h), 2 images (lundi, samedi, 12h), et 4 stories par jour.
+Vidéos : 4 sur une chute ou un rebond d'un grand nom, 2 méthode ou histoire d'investisseur, 1 choisie par les abonnés.
+Carrousel : 7 pages 1080×1350, une idée par page, page 1 lisible en une seconde, page 6 = notre avis, page 7 = question et « GO ».
+Appel à l'action : un seul par publication. « GO » sur les vidéos, « enregistrez » sur les carrousels, une question sur les images.
+Mesures : partages et enregistrements pour 1 000 vues, durée moyenne regardée, abonnés gagnés.
