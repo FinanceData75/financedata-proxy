@@ -1,8 +1,8 @@
-# Reel Samsung · le piège de l'action « pas chère » (v3.1 : hook façon Hermès)
+# Reel Samsung · le piège de l'action « pas chère » (v4 : hook de l'utilisateur)
 
 ## Voix off
 
-En un an, l'action Samsung a été multipliée par 6 grâce à l'intelligence artificielle. Mais aujourd'hui, elle vient de perdre la moitié de sa valeur en seulement six mois. C'est sa pire chute depuis 26 ans. Et pourtant, au même moment, ses bénéfices viennent de battre un record historique. Alors maintenant, elle paraît donnée, mais c'est peut-être un piège.
+La valeur de Samsung a été multipliée par 6 en un an grâce à l'intelligence artificielle. Mais aujourd'hui, elle vient de perdre la moitié de sa valeur en seulement six mois. C'est sa pire chute depuis 26 ans, pourtant, ses bénéfices viennent d'atteindre des records. Et maintenant, tout le monde pense que c'est une opportunité, mais pour nous c'est surtout un piège.
 
 Bienvenue dans le guide de la culture financière, épisode 27.
 
