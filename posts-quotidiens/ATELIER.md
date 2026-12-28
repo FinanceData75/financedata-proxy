@@ -35,6 +35,9 @@ Champs communs : `date`, `format`, `type` (le sujet), `statut: "propose"`, `text
 - **`story`** : 1080 × 1920, une idée, rien d'important dans les 250 px du haut et les 340 px du bas. `texte` = ce qui est écrit, plus le sticker à ajouter à la main (sondage, question, lien).
 - **`video`** : `texte` = la voix off seule (170 à 210 mots, skill `script-viral`), `plan`, `legende` = la légende Instagram, `video` = id de l'asset mp4 (32 Mo au plus), `texteVideo` = copie exacte du texte qui a servi à la voix (la page propose de refaire la vidéo s'il change).
 
+### Cours + P/E d'une entreprise (`type: "cours-pe"`, demandé le 28/12/2026)
+Deux étages : le cours en vert (rouge s'il baisse), le P/E en bleu, même axe. `data` = [[date, cours, pe]] hebdomadaire. P/E = cours / somme des 4 derniers bénéfices dilués par action **déjà publiés à cette date**, lus dans les communiqués officiels (Microsoft : `microsoft.com/en-us/investor/earnings/fy-AAAA-qN/press-release-webcast`), recoupés avec `quarterlyPeRatio` de Yahoo. Signaler tout gain exceptionnel.
+
 ### Monter la vidéo (dossier `reel/`), seulement après autorisation
 1. Dans un dossier du scratchpad : `voix.txt`, puis `node posts-quotidiens/reel/voix.mjs IbbR6Av0dWuQJS0b8JVT voix.txt prise` (voix Hugo, ElevenLabs) et `python3 posts-quotidiens/reel/coupe-pauses.py prise.mp3 prise.json voix.wav mots.json`. Une seule prise par vidéo : le forfait donne 47 000 caractères par mois, la vidéo AXA en a pris 440. S'il en reste moins de 3 000, livrer le script et le dire. « % » et « S&P » : vérifier dans `mots.json`.
 2. Données : `[["2026-12-28", 48.9], …]`, clôtures hebdomadaires en gardant les dates citées. Vraies vidéos : `python3 -I posts-quotidiens/reel/videos.py "<requête>" <dossier>`, regarder `planche.jpg`, puis `--prendre`. Pas d'enseigne d'une autre entreprise, pas d'animation 3D ni de billets qui tombent.
