@@ -14,7 +14,7 @@ function dessine(V) {
   function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; s.appendChild(e); return e; }
   function T(x, y, t, z, c, a, w) { return el("text", { x: x, y: y, "font-size": z, fill: c, "text-anchor": a || "start", "font-weight": w || 700, "letter-spacing": "-0.025em", stroke: "#fff", "stroke-width": 9, "stroke-linejoin": "round", "paint-order": "stroke" }, t); }
   function tient(e) { var w = e.getBBox().width, x = W - 2 * m; if (w > x) e.setAttribute("font-size", e.getAttribute("font-size") * x / w); }
-  tient(T(m, m + 50, V.titre, Q ? 70 : 60, INK, "start", 800)); tient(T(m, m + 104, V.sousTitre, Q ? 32 : 29, "#66718a", "start", 500));
+  if (!V.citation) { tient(T(m, m + 50, V.titre, Q ? 70 : 60, INK, "start", 800)); tient(T(m, m + 104, V.sousTitre, Q ? 32 : 29, "#66718a", "start", 500)); }
   // logo de l'entreprise ou de l'actif, juste sous le sous-titre et collé au graphique
   var hl = V.logo ? (Q ? 76 : 72) * (V.logoEchelle || 1) : 0;
   if (hl) { var bl = document.createElement("div"), lo = document.createElement("img"); lo.src = "assets/logos/" + V.logo;
@@ -22,10 +22,16 @@ function dessine(V) {
     lo.style.cssText = "position:static;height:" + (V.nom ? hl : hl * .8) + "px;width:auto;max-width:" + (V.nom ? 200 : 420) + "px;object-fit:contain"; bl.appendChild(lo);
     if (V.nom) { var no = document.createElement("span"); no.textContent = V.nom; no.style.cssText = "font-weight:800;letter-spacing:-.02em;line-height:1;color:" + INK + ";font-size:" + (Q ? 54 : 50) + "px"; bl.appendChild(no); }
     card.appendChild(bl); }
-  V.annees ? annees() : V.lignes ? barres() : V.series ? aires() : courbe();
+  V.citation ? citation() : V.annees ? annees() : V.lignes ? barres() : V.series ? aires() : courbe();
   T(m, H - m + 14, !Q && V.sourceCourte || V.source, Q ? 21 : 19, "#aab2c1", "start", 500);
   T(W - m, H - m + 14, "FinanceData", Q ? 36 : 32, INK, "end", 800);
   var im = document.createElement("img"); im.src = "assets/logo-financedata-bleu.png"; im.style.cssText = "right:" + (m + (Q ? 212 : 190)) + "px;bottom:" + (m - 24) + "px;height:" + (Q ? 44 : 40) + "px"; card.appendChild(im);
+  // « citation » : la phrase en très gros, « fort » (morceau exact) en couleur, puis « auteur » et « qui » (rôle, année)
+  function citation() { var d = document.createElement("div"), f = V.citation.indexOf(V.fort), z = Q ? 104 : 88; d.style.cssText = "left:" + m + "px;top:" + m + "px;width:" + (W - 2 * m) + "px;color:" + INK + ";font-weight:800;letter-spacing:-.03em;line-height:1.1;text-wrap:balance";
+    var g = document.createElement("div"); g.textContent = "\u00ab"; g.style.cssText = "color:" + AC + ";font-size:" + (Q ? 200 : 170) + "px;line-height:.75;margin-bottom:34px"; d.appendChild(g);
+    var p = document.createElement("div"); if (f < 0) p.textContent = V.citation; else { var b = document.createElement("span"); b.textContent = V.fort; b.style.color = AC; p.append(V.citation.slice(0, f), b, V.citation.slice(f + V.fort.length)); } d.appendChild(p);
+    [[V.auteur, INK, Q ? 46 : 42, 800, 50], [V.qui, "#66718a", Q ? 32 : 29, 500, 10]].forEach(function (a) { var e = document.createElement("div"); e.textContent = a[0]; e.style.cssText = "color:" + a[1] + ";font-size:" + a[2] + "px;font-weight:" + a[3] + ";margin-top:" + a[4] + "px;letter-spacing:-.02em"; d.appendChild(e); });
+    card.appendChild(d); do { p.style.fontSize = z + "px"; z -= 2; } while (d.offsetHeight > H - 2 * m - 90 && z > 40); }
   // « annees » [["2000", -10.1], …] : une barre verticale par année, bleue si hausse, rouge si baisse, chiffre au bout
   function annees() { var A = V.annees, n = A.length, p = (W - 2 * m) / n, y0 = m + (hl ? 200 + hl : 190), y1 = H - m - 130, v = A.map(function (a) { return a[1]; }), hi = Math.max.apply(0, v), lo = Math.min(0, Math.min.apply(0, v)), k = (y1 - y0) / (hi - lo), yz = y0 + hi * k, f = Math.min(26, p * .44);
     A.forEach(function (a, i) { var x = m + i * p, up = a[1] > 0, q = Math.pow(10, V.decimales || 0), r = Math.round(a[1] * q) / q, h = Math.max(3, Math.abs(a[1]) * k), c = r ? up ? "#12b76a" : "#ff1f3d" : GR, xc = x + p / 2;

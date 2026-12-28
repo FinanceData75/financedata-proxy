@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Atelier de tweets</title>
+<meta name="claude:search" content="Atelier de validation des tweets FinanceData. Chaque matin, une série de posts avec visuels attend : on relit, on change l'accroche, on demande une retouche, puis on valide pour créer un brouillon dans Buffer ou on refuse. File de validation éditoriale, calendrier de posts, fond blanc et bleu nuit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1326);--ink:light-dark(#0b1f44,#eef2fa);--mut:light-dark(#5b6780,#9eabc4);--line:light-dark(#dfe4ed,#24324f);--soft:light-dark(#f3f5f9,#131f38);--blue:light-dark(#1f5eff,#7ea2ff);--ok:light-dark(#07804a,#3ddc97);--ko:light-dark(#d3122e,#ff7a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(5vw,16px)}header>*,main>*,footer>*{max-width:1160px;margin-inline:auto}
+header{background:#0b1f44;color:#fff;padding-block:28px 0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 auto 6px}
+#etat{margin:0 auto;color:#c5d0e6}
+#jours{display:flex;gap:4px;overflow-x:auto;margin-top:22px}
+#jours button{flex:none;background:none;border:0;border-radius:0;color:#c5d0e6;padding:12px 14px;border-bottom:4px solid transparent}
+#jours button[aria-pressed=true]{color:#fff;border-color:#fff}
+button,.b{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:11px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.b:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+.p1{background:#1f5eff;border-color:#1f5eff;color:#fff}.p1:hover{background:#0b46d8;border-color:#0b46d8}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}#jours :focus-visible{outline-color:#fff;outline-offset:-4px}
+article{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 44px;padding-block:36px;border-bottom:1px solid var(--line)}
+.tete{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+h2{font-size:24px;letter-spacing:-.02em;margin:0;line-height:1.2}.st{font-weight:600;color:var(--mut)}.valide .st,.poste .st{color:var(--ok)}.refuse .st{color:var(--ko)}
+textarea,input{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+textarea{resize:none;overflow:hidden;font-size:17px}textarea[readonly]{background:var(--soft)}
+.img{width:100%;height:auto;display:block;margin-top:12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+h3{font-size:15px;margin:0 0 8px}.bloc{margin-bottom:22px}.bloc p{margin:0}
+.ch{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px;font-size:15px}
+.ch li::before{content:"✓ ";font-weight:800;color:var(--ok)}.ch .non::before{content:"✕ ";color:var(--ko)}
+.alt{display:grid;gap:6px}.alt button{justify-content:flex-start;text-align:left;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row input{flex:1 1 200px;width:auto}
+.msg{color:var(--mut);font-size:15px;margin-top:8px!important}.msg:empty{display:none}.err{color:var(--ko)}
+.refuse .img,.refuse textarea{opacity:.45}
+.choisi{background:var(--ink);color:var(--bg)}
+details{font-size:15px}summary{cursor:pointer;font-weight:600;padding-block:10px}details p{white-space:pre-line;color:var(--mut);margin:0 0 10px}
+.vide{padding:56px 0;max-width:560px;margin-inline:0}
+footer{background:var(--soft);padding-block:36px 48px}footer h2{margin-bottom:6px}footer p{margin-block:0 14px;color:var(--mut)}
+#sujets{list-style:none;padding:0;margin:14px auto 0}#sujets li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding-block:8px}
+[hidden]{display:none!important}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}.row>button,.row>.b{flex:1 1 auto}}
+</style></head><body>
+<header><h1 id="titre">Atelier de tweets</h1><p id="etat" aria-live="polite">Chargement des posts…</p><nav id="jours" aria-label="Jours"></nav></header>
+<main id="liste"></main>
+<footer><h2>Un sujet pour demain ?</h2><p>Il sera étudié en priorité dans la prochaine série.</p>
+<form id="fs" class="row"><input id="sujet" aria-label="Sujet à proposer" placeholder="Ex. : LVMH, le Livret A, une citation de Buffett" maxlength="300"><button class="p1">Ajouter</button></form><p class="msg err" id="fserr"></p><ul id="sujets"></ul></footer>
+<script>
+{
+const CANAL='6b12c2688541f09ecb4328bb',$=i=>document.getElementById(i),P=new Map(),C=new Map(),file={};
+let db,mcp,dl,ask,jour,suivi=true,note='',brouillons={};
+const usage=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==='on'?e.onclick=a[x]:x in e&&x!=='list'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+const ajd=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const dt=j=>{const[a,m,d]=j.split('-').map(Number);return new Date(a,m-1,d)},fmt=(j,o)=>dt(j).toLocaleDateString('fr-FR',o);
+// compte comme X : 1 pour le latin, 2 pour les emojis et le signe euro
+const compte=t=>{let n=0;for(const c of t.normalize('NFC').trim()){const o=c.codePointAt(0);if(o===0x200d||o===0xfe0f||(o>=0x1f3fb&&o<=0x1f3ff))continue;n+=o<=0x10ff||(o>=0x2000&&o<=0x200d)||(o>=0x2010&&o<=0x201f)||(o>=0x2032&&o<=0x2037)?1:2}return n};
+const mots=t=>(t.trim().split('\n')[0]||'').replace(/(\d)[\s\u202f]+(?=\d)/g,'$1').split(/\s+/).filter(m=>/[\p{L}\d]/u.test(m)).length;
+const fb=t=>t.replace(/[ \t]*\$[A-Z]{1,6}\b/g,'').trim();
+const ecrire=(id,v)=>file[id]=(file[id]||Promise.resolve()).catch(()=>{}).then(()=>db.doc('posts/'+id).update(v));
+const ST={propose:'À valider',valide:'Validé',refuse:'Refusé',poste:'Posté'};
+
+function carte(id){
+  const e={},p=()=>P.get(id);
+  const dire=(t,ko)=>{e.msg.textContent=t;e.msg.classList.toggle('err',!!ko)};
+  const sauver=(v,ok)=>ecrire(id,v).then(()=>ok&&dire(ok),()=>{dire("Pas enregistré. Vérifie ta connexion et réessaie.",1);throw 0});
+  const copier=(t,b)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copié';setTimeout(()=>b.textContent=o,1500)},()=>dire('Copie refusée : sélectionne le texte à la main.',1));
+  let minu;const haut=()=>{e.ta.style.height='auto';e.ta.style.height=e.ta.scrollHeight+2+'px'};
+  const poser=t=>{e.ta.value=t;haut();controle()};
+  const garder=()=>{clearTimeout(minu);minu=0;if(e.ta.value!==p().texte)return sauver({texte:e.ta.value});return Promise.resolve()};
+  const controle=()=>{const t=e.ta.value,n=compte(t),m=mots(t);
+    e.ch.replaceChildren(...[[m>=5&&m<=7,'Accroche : '+m+(m>1?' mots':' mot')],[n<=280,n+' / 280 caractères'],[/\d/.test(t),'Un chiffre qui parle'],[/\?[^?\n]{0,6}$/.test(t.trim()),'Une question à la fin']].map(([ok,x])=>el('li',{className:ok?'':'non'},x)));
+    e.val.disabled=n>280||!t.trim();e.x.href='https://x.com/intent/post?text='+encodeURIComponent(t)};
+  e.ta=el('textarea',{id:'t-'+id,rows:4,spellcheck:true});e.ta.setAttribute('aria-label','Texte du tweet');
+  e.ta.oninput=()=>{haut();controle();clearTimeout(minu);minu=setTimeout(()=>garder().catch(()=>{}),700)};e.ta.onblur=()=>minu&&garder().catch(()=>{});
+  e.msg=el('p',{className:'msg'});e.msg.setAttribute('aria-live','polite');
+  e.ch=el('ul',{className:'ch'});e.alt=el('div',{className:'alt'});
+  e.x=el('a',{className:'b p1',target:'_blank',rel:'noopener'},'Ouvrir dans X');
+  e.val=el('button',{className:'p1',on:valider},'Valider');
+  e.non=el('button',{on:()=>garder().then(()=>sauver({statut:'refuse'})).catch(()=>{})},'Refuser');
+  // valider = un brouillon dans Buffer, jamais une publication
+  async function valider(){
+    e.val.disabled=e.non.disabled=true;let envoi=false;
+    try{await garder();const d=p(),v={statut:'valide',valideLe:new Date().toISOString()};
+      if(mcp&&!d.bufferId){dire('Création du brouillon dans Buffer…');const a={channelId:CANAL,schedulingType:'automatic',mode:'addToQueue',saveToDraft:true,text:e.ta.value.trim()};
+        if(d.bufferImage)a.assets=[{image:{id:d.bufferImage,metadata:{altText:d.alt||''}}}];
+        envoi=true;const r=await mcp.callTool('Buffer','create_post',a);let o=r.payload;
+        if(!o?.id)for(const c of r.result?.content||r.content||[])try{const j=JSON.parse(c.text);if(j.id){o=j;break}}catch{}
+        envoi=false;v.bufferId=o?.id||'cree'}
+      await sauver(v,mcp?'Brouillon créé dans Buffer. Rien ne part sans toi.'+(d.image&&!d.bufferImage?" L'image n'y est pas : télécharge-la ici et ajoute-la.":''):'Validé. Buffer est indisponible ici : copie le texte pour poster.')}
+    catch(x){if(x)dire(envoi&&x.code!=='not_granted'?"Buffer n'a pas confirmé. Regarde dans tes brouillons Buffer avant de réessayer. "+(x.message||''):"Accès à Buffer refusé. Autorise-le, ou copie le texte ci-dessous.",1)}
+    e.val.disabled=e.non.disabled=false;controle()}
+  async function reprendre(){const d=p();e.mod.disabled=true;
+    try{if(d.bufferId&&d.bufferId!=='cree'&&mcp){dire('Retrait du brouillon Buffer…');await mcp.callTool('Buffer','delete_post',{postId:d.bufferId})}
+      await sauver({statut:'propose',bufferId:null},'De retour dans les posts à valider.')}
+    catch(x){if(x)dire("Le brouillon n'a pas pu être retiré de Buffer. Supprime-le là-bas, puis réessaie. "+(x.message||''),1)}e.mod.disabled=false}
+  async function image(){try{const b=await(await fetch('/_blob/'+p().image)).blob();await dl.save({filename:id+(b.type==='image/jpeg'?'.jpg':'.png'),data:b})}catch(x){if(x.code!=='declined')dire("Téléchargement impossible : fais un appui long ou un clic droit sur l'image.",1)}}
+  async function retouche(ev){ev.preventDefault();const q=e.q.value.trim();if(!q)return;e.qb.disabled=true;dire('Claude réécrit…');const avant=e.ta.value;
+    try{const{text}=await ask(`Tu écris les tweets de FinanceData, média français pour investisseurs particuliers. Réécris le tweet selon la demande.
+Règles : première ligne de 5 à 7 mots, seule, qui arrête le scroll. Ton naturel, parlé, "on" et jamais "je" ni "nous". Une seule idée, 2 ou 3 chiffres. Une question courte à la fin. 270 caractères maximum. Pas d'espace avant €. Aucun hashtag ni lien.
+N'ajoute AUCUN fait ni chiffre absent du tweet ou des faits vérifiés. Pas de conseil d'achat ou de vente.
+Faits vérifiés : ${p().verif||'aucun autre'}
+Tweet : ${avant}
+Demande : ${q}
+Réponds uniquement avec le tweet.`,{cache:false});
+      poser(text.trim());await garder();e.q.value='';delete brouillons[id];dire('Texte réécrit. ');e.msg.append(el('button',{on:()=>{poser(avant);garder().then(()=>dire('Ancien texte remis.')).catch(()=>{})}},"Annuler"))}
+    catch(x){if(x)dire(x.code==='not_granted'?"Autorise Claude dans cette page pour demander une retouche.":x.code==='rate_limited'?'Trop de demandes. Réessaie dans quelques minutes.':'La retouche a échoué. Réessaie.',1)}e.qb.disabled=false}
+  e.q=el('input',{id:'q-'+id,placeholder:'Ex. : plus choc, plus simple…',maxLength:300});e.q.setAttribute('aria-label','Demander une retouche');e.q.value=brouillons[id]||'';e.q.oninput=()=>brouillons[id]=e.q.value;
+  e.qb=el('button',{},'Réécrire');e.fq=el('form',{className:'row',onsubmit:retouche},e.q,e.qb);
+  e.blq=el('div',{className:'bloc'},el('h3',{},'Demander une retouche'),e.fq);
+  e.bla=el('div',{className:'bloc'},el('h3',{},'Changer d\'accroche'),e.alt);
+  e.dec=el('div',{className:'row'},e.val,e.non);
+  const cp=(n,f)=>{const b=el('button',{},n);b.onclick=()=>copier(f(),b);return b};
+  e.dli=el('button',{on:image},"Télécharger l'image");e.cr=cp('Copier la réponse',()=>p().reponse);
+  e.fait=el('button',{on:()=>sauver({statut:'poste',posteLe:new Date().toISOString()},'').catch(()=>{})},"C'est posté");e.mod=el('button',{on:reprendre},'Modifier');
+  e.pub=el('div',{className:'bloc'},el('h3',{},'Poster'),el('div',{className:'row'},e.x,cp('Copier pour X',()=>e.ta.value.trim()),cp('Copier pour Facebook',()=>fb(e.ta.value)),e.dli,e.cr,e.fait,e.mod));
+  e.rais=el('div',{className:'row'},...['Sujet faible','Accroche','Ton','Visuel','Chiffres'].map(r=>el('button',{on:()=>sauver({raison:r},'Noté pour les prochaines séries.').catch(()=>{})},r)));
+  e.ref=el('div',{className:'bloc'},el('h3',{},"Qu'est-ce qui ne va pas ?"),e.rais,el('p',{className:'msg'},el('button',{on:()=>sauver({statut:'propose',raison:null},'').catch(()=>{})},'Remettre à valider')));
+  e.img=el('img',{className:'img',loading:'lazy'});e.h=el('h2');e.s=el('span',{className:'st'});
+  e.pq=el('p');e.rep=el('p');e.ver=el('p');
+  e.drep=el('details',{},el('summary',{},'Réponse à poster sous le tweet'),e.rep);e.dver=el('details',{},el('summary',{},'Chiffres et sources'),e.ver);
+  e.blp=el('div',{className:'bloc'},el('h3',{},'Pourquoi ça peut prendre'),e.pq);
+  e.art=el('article',{},el('div',{className:'tete'},e.h,e.s),el('div',{},e.ta,e.img),el('div',{},el('div',{className:'bloc'},e.dec,e.msg),e.pub,e.ref,e.blp,el('div',{className:'bloc'},e.ch),e.bla,e.blq,e.drep,e.dver));
+  e.maj=()=>{const d=p(),s=ST[d.statut]?d.statut:'propose',ouvert=s==='propose';
+    e.art.className=s;e.h.textContent=String(d.heure||'').replace(':00','h').replace(':','h')+', '+(d.type||'post').toLowerCase();
+    e.s.textContent=ST[s]+(s==='valide'&&d.bufferId?', en brouillon dans Buffer'+(d.image&&!d.bufferImage?' (image à ajouter)':''):'');
+    if(!minu&&document.activeElement!==e.ta&&e.ta.value!==d.texte)poser(d.texte||'');e.ta.readOnly=!ouvert;
+    const u=d.image?'/_blob/'+d.image:'';e.img.hidden=!u;if(u&&e.img.getAttribute('src')!==u){e.img.src=u;e.img.alt=d.alt||''}
+    e.dec.hidden=!ouvert;e.pub.hidden=s!=='valide'&&s!=='poste';e.fait.hidden=e.mod.hidden=s==='poste';e.ref.hidden=s!=='refuse';
+    e.dli.hidden=!u||!dl;e.cr.hidden=e.drep.hidden=!d.reponse;e.rep.textContent=d.reponse||'';e.dver.hidden=!d.verif;e.ver.textContent=d.verif||'';e.blp.hidden=!d.ressort;e.pq.textContent=d.ressort||'';
+    e.blq.hidden=!ouvert||!ask;const A=Array.isArray(d.accroches)?d.accroches:[];e.bla.hidden=!ouvert||!A.length;
+    e.alt.replaceChildren(...A.map((a,i)=>el('button',{on:()=>{const L=e.ta.value.split('\n'),v=L[0];L[0]=a;const n=A.slice();n[i]=v;poser(L.join('\n'));clearTimeout(minu);minu=0;sauver({texte:L.join('\n'),accroches:n}).catch(()=>{})}},a)));
+    [...e.rais.children].forEach(b=>b.classList.toggle('choisi',b.textContent===d.raison));controle()};
+  e.haut=haut;return e}
+
+function vue(){
+  const J=[...new Set([...P.values()].map(p=>p.date))].filter(Boolean).sort().reverse();
+  if(suivi||!J.includes(jour))jour=J[0];
+  $('jours').replaceChildren(...J.slice(0,14).map(j=>{const b=el('button',{on:()=>{jour=j;suivi=j===J[0];vue()}},fmt(j,{weekday:'short',day:'numeric',month:'short'}));b.setAttribute('aria-pressed',j===jour);return b}));
+  if(!jour){$('titre').textContent='Atelier de tweets';$('etat').textContent='Aucun post pour le moment.';$('liste').replaceChildren(el('p',{className:'vide'},'La première série arrive demain matin. Tu peux déjà proposer un sujet ci-dessous.'));return}
+  const ids=[...P.keys()].filter(i=>P.get(i).date===jour).sort((a,b)=>String(P.get(a).heure).localeCompare(String(P.get(b).heure)));
+  const n=ids.filter(i=>P.get(i).statut==='propose').length,v=ids.filter(i=>P.get(i).statut==='valide').length;
+  $('titre').textContent='Posts du '+fmt(jour,{weekday:'long',day:'numeric',month:'long'});
+  $('etat').textContent=[n?n+' à valider':'Tout est relu',v?v+(v>1?' prêts à poster':' prêt à poster'):'',jour===J[0]&&jour<ajd()?"la série d'aujourd'hui n'est pas encore arrivée":'',jour===J[0]?note:''].filter(Boolean).join(' · ');
+  const A=ids.map(i=>{if(!C.has(i))C.set(i,carte(i));return C.get(i)}),L=$('liste');
+  if([...L.children].some((c,k)=>c!==A[k]?.art)||L.children.length!==A.length)L.replaceChildren(...A.map(e=>e.art));
+  A.forEach(e=>{e.maj();e.haut()})}
+
+async function start(h){
+  brouillons=h?.q||{};if(h?.s)$('sujet').value=h.s;if(h?.j){jour=h.j;suivi=false}
+  window.claude?.hot?.snapshot?.(()=>({q:brouillons,s:$('sujet').value,j:suivi?null:jour}));
+  const lent=setTimeout(()=>$('etat').textContent='Les posts tardent à arriver. Vérifie ta connexion.',10000);
+  db=await usage('db');
+  if(!db){clearTimeout(lent);$('etat').textContent='Ouvre cette page dans Claude, connecté à ton compte, pour voir les posts.';return}
+  const err=()=>{clearTimeout(lent);$('etat').textContent="La connexion aux posts est coupée. Recharge la page."};
+  db.collection('posts').orderBy('date','desc').limit(70).onSnapshot(s=>{if(!s.metadata.fromCache||s.size)clearTimeout(lent);if(s.metadata.fromCache&&!s.size)return;P.clear();s.docs.forEach(d=>P.set(d.id,d.data()));vue()},err);
+  db.doc('journal/derniere').onSnapshot(s=>{note=s.exists?String(s.data().note||''):'';if(P.size)vue()},()=>{});
+  db.collection('sujets').onSnapshot(s=>$('sujets').replaceChildren(...s.docs.filter(d=>d.data().statut==='attente').map(d=>el('li',{},el('span',{},d.data().texte),el('button',{on:()=>db.doc('sujets/'+d.id).delete().catch(()=>{})},'Retirer')))),()=>{});
+  $('fs').onsubmit=async ev=>{ev.preventDefault();const t=$('sujet').value.trim();if(!t)return;$('fserr').textContent='';try{await db.collection('sujets').add({texte:t,statut:'attente',cree:new Date().toISOString()});$('sujet').value=''}catch{$('fserr').textContent="Le sujet n'a pas été enregistré. Réessaie."}};
+  [mcp,dl,ask]=await Promise.all(['mcp','downloads','sample'].map(usage));if(P.size)vue()}
+$('fs').onsubmit=e=>e.preventDefault();
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+const ro=new ResizeObserver(()=>C.forEach(e=>e.art.isConnected&&e.haut()));ro.observe($('liste'));
+}
+</script></body></html>

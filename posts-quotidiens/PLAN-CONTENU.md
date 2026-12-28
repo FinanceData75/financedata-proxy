@@ -27,6 +27,7 @@
 | 8. La méthode | Une règle ou une erreur à éviter |
 | 9. La macro simple | L'effet des taux, de la dette ou de l'inflation sur son argent |
 | 10. L'histoire | La leçon d'un grand investisseur ou d'une crise |
+| 11. La citation | Une phrase forte sur la bourse, l'investissement ou l'économie, à la source vérifiée |
 | La question du jour | Donner son avis, faire parler |
 
 ## X et Facebook
@@ -34,11 +35,11 @@
 | Jour | 8h | 12h | 15h | 18h | 21h |
 |---|---|---|---|---|---|
 | Lundi | Niveau | Opportunité ou piège | Question | Classement | Macro |
-| Mardi | Niveau | Filtre | Question | Grande chute | Méthode |
+| Mardi | Niveau | Filtre | Question | Grande chute | Citation |
 | Mercredi | Niveau | Opportunité ou piège | Question | Fois d'avant | Macro |
 | Jeudi | Niveau | Initiés | Question | Grande chute | Méthode |
 | Vendredi | Niveau | Opportunité ou piège | Question | Fois d'avant | Classement de la semaine |
-| Samedi | Méthode | Filtre | Question | Classement | Histoire |
+| Samedi | Méthode | Filtre | Question | Classement | Citation ou histoire |
 | Dimanche | Macro | Méthode | Question | Fois d'avant | Agenda de la semaine |
 
 - La question de 15h se poste sans visuel. Les autres : data-viz quand la preuve est dans la courbe, belle photo pour 1 à 2 posts sur 5.
