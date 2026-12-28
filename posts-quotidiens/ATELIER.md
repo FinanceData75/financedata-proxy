@@ -5,7 +5,10 @@ Objectif quotidien : **1 vidéo courte, 5 posts X et Facebook, 1 à 2 posts Inst
 Dans l'ordre du matin : le radar (A), les tweets (sections 1 à 6), puis Instagram et la vidéo (B). Déposer chaque format dès qu'il est prêt : si le temps manque, les tweets d'abord.
 
 ## Les réglages passent avant tout : `reglages/studio`
-Lire ce document avant chaque création (s'il n'existe pas : valeurs par défaut). `quantites` = nombre de contenus par format et par jour (0 = ne pas en faire) ; `consignes` = règles permanentes de l'utilisateur, qui priment sur ce fichier ; `eviter` = sujets à ne plus proposer ; `comptes` = comptes à surveiller dans le radar ; `videoAuto` (vrai par défaut) = livrer la vidéo montée, sinon seulement le script.
+Lire ce document avant chaque création (s'il n'existe pas : valeurs par défaut). `quantites` = nombre de contenus par format et par jour (0 = ne pas en faire) ; `consignes` = règles permanentes de l'utilisateur, qui priment sur ce fichier ; `eviter` = sujets à ne plus proposer ; `comptes` = comptes à surveiller dans le radar .
+
+## Règle absolue : ni voix ni montage sans autorisation (utilisateur, 28/12/2026)
+Ne jamais appeler ElevenLabs ni monter une vidéo sans son accord explicite, **pour cette vidéo-là** : `demande.cible: "montage"` sur le post (bouton confirmé dans le studio), ou une demande claire dans la conversation. Un accord vaut une seule prise. Série du matin, série à la demande, idée, déclinaison, succès à refaire, refonte d'un script : **script seul, toujours**. Dans le doute, demander.
 
 ## A. Le radar : collection `idees`
 Un document par idée : `{"titre", "angle": "2 phrases", "preuve": "chiffre mesuré", "source": "X, Reddit, Instagram, Ton X, Ton Instagram, Actualité", "lien": "https://… ou vide", "formats": ["video","tweet","carrousel","story"], "score": 0-99, "statut": "nouvelle", "origine": "radar", "cree"}`
@@ -32,8 +35,8 @@ Champs communs : `date`, `format`, `type` (le sujet), `statut: "propose"`, `text
 - **`story`** : 1080 × 1920, une idée, rien d'important dans les 250 px du haut et les 340 px du bas. `texte` = ce qui est écrit, plus le sticker à ajouter à la main (sondage, question, lien).
 - **`video`** : `texte` = la voix off seule (170 à 210 mots, skill `script-viral`), `plan`, `legende` = la légende Instagram, `video` = id de l'asset mp4 (32 Mo au plus), `texteVideo` = copie exacte du texte qui a servi à la voix (la page propose de refaire la vidéo s'il change).
 
-### Monter la vidéo (dossier `reel/`, environ 5 minutes)
-1. Dans un dossier du scratchpad : `voix.txt`, puis `node posts-quotidiens/reel/voix.mjs IbbR6Av0dWuQJS0b8JVT voix.txt prise` (voix Hugo, ElevenLabs) et `python3 posts-quotidiens/reel/coupe-pauses.py prise.mp3 prise.json voix.wav mots.json`. Une seule prise par vidéo : le forfait donne 47 000 caractères par mois, une vidéo en prend environ 1 100. S'il en reste moins de 3 000, livrer le script et le dire. « % » et « S&P » : vérifier dans `mots.json`.
+### Monter la vidéo (dossier `reel/`), seulement après autorisation
+1. Dans un dossier du scratchpad : `voix.txt`, puis `node posts-quotidiens/reel/voix.mjs IbbR6Av0dWuQJS0b8JVT voix.txt prise` (voix Hugo, ElevenLabs) et `python3 posts-quotidiens/reel/coupe-pauses.py prise.mp3 prise.json voix.wav mots.json`. Une seule prise par vidéo : le forfait donne 47 000 caractères par mois, la vidéo AXA en a pris 440. S'il en reste moins de 3 000, livrer le script et le dire. « % » et « S&P » : vérifier dans `mots.json`.
 2. Données : `[["2026-12-28", 48.9], …]`, clôtures hebdomadaires en gardant les dates citées. Vraies vidéos : `python3 -I posts-quotidiens/reel/videos.py "<requête>" <dossier>`, regarder `planche.jpg`, puis `--prendre`. Pas d'enseigne d'une autre entreprise, pas d'animation 3D ni de billets qui tombent.
 3. La fiche `reel.json` : une liste d'écrans, chacun commence sur des mots de la voix (`de`). Types : `courbe`, `colonnes`, `barres`, `chiffre` (flouté puis révélé), `clip`, `cta`. Modèle complet : `reel/exemple-axa.json`. Suivre `styles/financedata/TRAME.md` : un écran = une info, 12 à 16 écrans, 2 à 6 s chacun (un graphique qui raconte peut durer plus), alterner graphiques clairs, vraies vidéos et bleu nuit, ne jamais répéter un chiffre d'un écran à l'autre. `mention` obligatoire sur l'écran d'avis.
 4. `node posts-quotidiens/reel/monter.js reel.json auto` donne une planche : la regarder, corriger les textes qui touchent une courbe (`x`, `y`, ou `px`, `py`). Puis sans `auto` pour le mp4 (40 s de calcul).
@@ -46,7 +49,7 @@ La page écrit la demande en base avec `aFaire: true`, puis réveille cette conv
 - **Script vidéo** : toujours charger la skill `script-viral` (outil Skill) et la suivre en entier, création comme refonte. `texte` = la voix off seule, `plan` = le plan visuel, `verif` = le tableau des chiffres et les points de vigilance, `legende`.
 - **Décliner** : l'idée a `depuis` (id d'un post). Reprendre le sujet et les chiffres vérifiés de ce post, avec la vraie construction du nouveau format.
 - **Refaire un succès** : idée d'origine « Tes résultats ». Reprendre la mécanique avec un autre sujet, ou une vraie suite, jamais une copie.
-- **Créer la vidéo** (`demande.cible: "montage"`) : voix, montage, dépôt (section B). Une refonte de script sur un post qui a déjà une vidéo : refaire aussi la vidéo.
+- **Créer la vidéo** (`demande.cible: "montage"`) : voix, montage, dépôt (section B). Une refonte de script ne refait jamais la vidéo : la page propose alors le bouton, l'utilisateur décide.
 - **Préparer une série (`commandes/serie`)** : la série complète du jour `date`, comme le matin, puis `{aFaire: false, etat: "faite", date}`.
 - **Refaire (`posts`)** : `demande.texte` est ce que veut l'utilisateur. Ne changer que ce qu'il vise : texte, visuel, ou les deux. Une demande sur le visuel ne s'écrit **jamais** dans le texte. Garder l'ancienne version dans `avant` (`texte`, `image`, `images`, `alt`, `verif`, `bufferImage`, `video`, `texteVideo`, `plan`, `legende`, seulement les champs changés), puis `demande.etat: "faite"`, `aFaire: false`, `statut: "propose"`.
 - **Plus d'idées (`commandes/idees`)** : 15 idées nouvelles, puis `{aFaire: false, etat: "faite"}`.
