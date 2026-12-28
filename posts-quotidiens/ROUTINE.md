@@ -145,3 +145,5 @@ Travailler dans `L=<scratchpad>/lot`, hors du dépôt.
 - `courbe` : `unite` « % » rebase à 0, sinon « € » ou « $ ». La première série est le sujet. Couleurs : `vert`, `rouge`, `gris`, `navy`.
 - `barres` : `lignes: [{"nom", "logo", "valeur", "couleur": "rouge", "etiquette"}]`, 4 à 9 lignes triées, `unite`, `decimales`, `sansSigne` (% sans le +), couleur `gris` pour le point de comparaison, `reference: {"valeur", "texte"}`. Des valeurs positives et négatives donnent des barres divergentes.
 - Logos : `assets/logos/`. Pour en ajouter : `npm pack simple-icons@9.21.0`, puis `node posts-quotidiens/logo.js <dossier icons> nike puma`.
+
+**Trouver un logo** : page `https://companieslogo.com/<nom-de-l-entreprise>/logo/`, prendre le fichier `<TICKER>_BIG` (logo complet avec le nom, version pour fond clair, sans `.D`), l'enregistrer dans `assets/logos/couleur/<nom>-nom.png`.
