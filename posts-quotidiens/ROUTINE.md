@@ -147,3 +147,5 @@ Travailler dans `L=<scratchpad>/lot`, hors du dépôt.
 - Logos : `assets/logos/`. Pour en ajouter : `npm pack simple-icons@9.21.0`, puis `node posts-quotidiens/logo.js <dossier icons> nike puma`.
 
 **Trouver un logo** : page `https://companieslogo.com/<nom-de-l-entreprise>/logo/`, prendre le fichier `<TICKER>_BIG` (logo complet avec le nom, version pour fond clair, sans `.D`), l'enregistrer dans `assets/logos/couleur/<nom>-nom.png`.
+
+**Accroche** (demande de l'utilisateur, 28/12/2026) : la première ligne fait 5 à 7 mots, seule sur sa ligne, avec un verbe fort. Les chiffres viennent ensuite.
