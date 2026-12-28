@@ -91,3 +91,6 @@ Finir par un message court en français : les 5 accroches, ce qui est à revéri
 Si l'artefact est inaccessible, donner les 5 posts dans le message. Ne pas commiter.
 
 Les fichiers JSON à envoyer avec `db_write_files` se créent dans `/home/user/financedata-proxy/.atelier-tmp/` (supprimé à la fin), pas dans `/tmp`.
+
+## Vérifier un chiffre de société
+Aller d'abord au rapport annuel officiel. `https://www.annualreports.com/Companies?search=<nom>` puis `/Click/<n>` donne souvent le PDF ; `pdftotext -layout`, et regarder la page en image si le texte manque. Rémunération d'un dirigeant : « tableau 1 » du code AFEP-MEDEF (attribué au titre de l'année, actions comprises). Proxinvest peut ajouter des éléments de départ : ne pas mélanger les deux bases (Sanofi 2025 : 11,0M€ au rapport, 14,4M€ chez Proxinvest).
