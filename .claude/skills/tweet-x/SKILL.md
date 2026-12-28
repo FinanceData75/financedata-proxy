@@ -80,7 +80,7 @@ Les règles :
 - **Une comparaison** rend le chiffre parlant : « Ferrari vend 13 640 voitures par an. Volkswagen, près de 9 millions. » ou « +148 % en 5 ans (CAC 40 : +15 %) ».
 - **Les emojis** : un en tête, puis un par ligne de chiffres comme puce. Un 🤯 ou 👀 peut ponctuer le fait le plus fort. Pas plus.
 - **Des phrases courtes**, une idée par ligne, une ligne vide entre les blocs.
-- **La fin** : une question qui inclut le lecteur et appelle une réponse facile : « Vous la connaissiez ? », « Lequel vous surprend le plus ? », « Vous les mettez où ? 👇 ». Sur X, les réponses comptent plus que les likes.
+- **La fin** : un payoff puissant, de forme variée (avis tranché, conclusion forte, règle, phrase qui fait réfléchir, question). Pas toujours une question : voir `posts-quotidiens/ATELIER.md`. Quand c'est une question, elle inclut le lecteur et appelle une réponse facile : « Vous la connaissiez ? », « Lequel vous surprend le plus ? », « Vous les mettez où ? 👇 ». Sur X, les réponses comptent plus que les likes.
 - **Le $TICKER** à la fin (cashtag). Pas de hashtags, pas de lien dans le post, pas de lettres en gras Unicode.
 - **Jamais** « achetez », « c'est le moment », ni promesse de gain.
 

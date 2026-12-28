@@ -68,12 +68,12 @@ function carte(id){
   const poser=t=>{e.ta.value=t;haut();controle()};
   const garder=()=>{clearTimeout(minu);minu=0;if(e.ta.value!==p().texte)return sauver({texte:e.ta.value});return Promise.resolve()};
   const controle=()=>{const t=e.ta.value,n=compte(t),m=mots(t);
-    e.ch.replaceChildren(...[[m>=5&&m<=7,'Accroche : '+m+(m>1?' mots':' mot')],[n<=280,n+' / 280 caractères'],[/\d/.test(t),'Un chiffre qui parle'],[/\?[^?\n]{0,6}$/.test(t.trim()),'Une question à la fin']].map(([ok,x])=>el('li',{className:ok?'':'non'},x)));
+    e.ch.replaceChildren(...[[m>=5&&m<=7,'Accroche : '+m+(m>1?' mots':' mot')],[n<=280,n+' / 280 caractères'],[/\d/.test(t),'Un chiffre qui parle'],[(t.trim().split('\n').pop()||'').length<=90&&t.trim().includes('\n'),'Une fin courte']].map(([ok,x])=>el('li',{className:ok?'':'non'},x)));
     e.val.disabled=n>280||!t.trim();e.x.href='https://x.com/intent/post?text='+encodeURIComponent(t)};
   e.ta=el('textarea',{id:'t-'+id,rows:4,spellcheck:true});e.ta.setAttribute('aria-label','Texte du tweet');
   e.ta.oninput=()=>{haut();controle();clearTimeout(minu);minu=setTimeout(()=>garder().catch(()=>{}),700)};e.ta.onblur=()=>minu&&garder().catch(()=>{});
   e.msg=el('p',{className:'msg'});e.msg.setAttribute('aria-live','polite');
-  e.ch=el('ul',{className:'ch'});e.alt=el('div',{className:'alt'});
+  e.ch=el('ul',{className:'ch'});e.alt=el('div',{className:'alt'});e.fin=el('div',{className:'alt'});
   e.x=el('a',{className:'b p1',target:'_blank',rel:'noopener'},'Ouvrir dans X');
   e.val=el('button',{className:'p1',on:valider},'Valider');
   e.non=el('button',{on:()=>garder().then(()=>sauver({statut:'refuse'})).catch(()=>{})},'Refuser');
@@ -96,7 +96,7 @@ function carte(id){
   async function image(){try{const b=await(await fetch('/_blob/'+p().image)).blob();await dl.save({filename:id+(b.type==='image/jpeg'?'.jpg':'.png'),data:b})}catch(x){if(x.code!=='declined')dire("Téléchargement impossible : fais un appui long ou un clic droit sur l'image.",1)}}
   async function retouche(ev){ev.preventDefault();const q=e.q.value.trim();if(!q)return;e.qb.disabled=true;dire('Claude réécrit…');const avant=e.ta.value;
     try{const{text}=await ask(`Tu écris les tweets de FinanceData, média français pour investisseurs particuliers. Réécris le tweet selon la demande.
-Règles : première ligne de 5 à 7 mots, seule, qui arrête le scroll. Ton naturel, parlé, "on" et jamais "je" ni "nous". Une seule idée, 2 ou 3 chiffres. Une question courte à la fin. 270 caractères maximum. Pas d'espace avant €. Aucun hashtag ni lien.
+Règles : première ligne de 5 à 7 mots, seule, qui arrête le scroll. Ton naturel, parlé, "on" et jamais "je" ni "nous". Une seule idée, 2 ou 3 chiffres. La dernière ligne est un payoff puissant et court : avis tranché, conclusion forte, règle à retenir, phrase qui fait réfléchir ou question. Garde la forme de fin actuelle sauf si la demande dit autre chose. 270 caractères maximum. Pas d'espace avant €. Aucun hashtag ni lien.
 N'ajoute AUCUN fait ni chiffre absent du tweet ou des faits vérifiés. Pas de conseil d'achat ou de vente.
 Faits vérifiés : ${p().verif||'aucun autre'}
 Tweet : ${avant}
@@ -108,6 +108,7 @@ Réponds uniquement avec le tweet.`,{cache:false});
   e.qb=el('button',{},'Réécrire');e.fq=el('form',{className:'row',onsubmit:retouche},e.q,e.qb);
   e.blq=el('div',{className:'bloc'},el('h3',{},'Demander une retouche'),e.fq);
   e.bla=el('div',{className:'bloc'},el('h3',{},'Changer d\'accroche'),e.alt);
+  e.blf=el('div',{className:'bloc'},el('h3',{},'Changer de fin'),e.fin);
   e.dec=el('div',{className:'row'},e.val,e.non);
   const cp=(n,f)=>{const b=el('button',{},n);b.onclick=()=>copier(f(),b);return b};
   e.dli=el('button',{on:image},"Télécharger l'image");e.cr=cp('Copier la réponse',()=>p().reponse);
@@ -119,7 +120,7 @@ Réponds uniquement avec le tweet.`,{cache:false});
   e.pq=el('p');e.rep=el('p');e.ver=el('p');
   e.drep=el('details',{},el('summary',{},'Réponse à poster sous le tweet'),e.rep);e.dver=el('details',{},el('summary',{},'Chiffres et sources'),e.ver);
   e.blp=el('div',{className:'bloc'},el('h3',{},'Pourquoi ça peut prendre'),e.pq);
-  e.art=el('article',{},el('div',{className:'tete'},e.h,e.s),el('div',{},e.ta,e.img),el('div',{},el('div',{className:'bloc'},e.dec,e.msg),e.pub,e.ref,e.blp,el('div',{className:'bloc'},e.ch),e.bla,e.blq,e.drep,e.dver));
+  e.art=el('article',{},el('div',{className:'tete'},e.h,e.s),el('div',{},e.ta,e.img),el('div',{},el('div',{className:'bloc'},e.dec,e.msg),e.pub,e.ref,e.blp,el('div',{className:'bloc'},e.ch),e.bla,e.blf,e.blq,e.drep,e.dver));
   e.maj=()=>{const d=p(),s=ST[d.statut]?d.statut:'propose',ouvert=s==='propose';
     e.art.className=s;e.h.textContent=String(d.heure||'').replace(':00','h').replace(':','h')+', '+(d.type||'post').toLowerCase();
     e.s.textContent=ST[s]+(s==='valide'&&d.bufferId?', en brouillon dans Buffer'+(d.image&&!d.bufferImage?' (image à ajouter)':''):'');
@@ -128,7 +129,9 @@ Réponds uniquement avec le tweet.`,{cache:false});
     e.dec.hidden=!ouvert;e.pub.hidden=s!=='valide'&&s!=='poste';e.fait.hidden=e.mod.hidden=s==='poste';e.ref.hidden=s!=='refuse';
     e.dli.hidden=!u||!dl;e.cr.hidden=e.drep.hidden=!d.reponse;e.rep.textContent=d.reponse||'';e.dver.hidden=!d.verif;e.ver.textContent=d.verif||'';e.blp.hidden=!d.ressort;e.pq.textContent=d.ressort||'';
     e.blq.hidden=!ouvert||!ask;const A=Array.isArray(d.accroches)?d.accroches:[];e.bla.hidden=!ouvert||!A.length;
-    e.alt.replaceChildren(...A.map((a,i)=>el('button',{on:()=>{const L=e.ta.value.split('\n'),v=L[0];L[0]=a;const n=A.slice();n[i]=v;poser(L.join('\n'));clearTimeout(minu);minu=0;sauver({texte:L.join('\n'),accroches:n}).catch(()=>{})}},a)));
+    const F=Array.isArray(d.fins)?d.fins:[];e.blf.hidden=!ouvert||!F.length;
+    const choix=(boite,V,champ,rang)=>boite.replaceChildren(...V.map((a,i)=>el('button',{on:()=>{const L=e.ta.value.trimEnd().split('\n'),k=rang(L),n=V.slice();n[i]=L[k];L[k]=a;const t=L.join('\n');poser(t);clearTimeout(minu);minu=0;sauver({texte:t,[champ]:n}).catch(()=>{})}},a)));
+    choix(e.alt,A,'accroches',()=>0);choix(e.fin,F,'fins',L=>L.length-1);
     [...e.rais.children].forEach(b=>b.classList.toggle('choisi',b.textContent===d.raison));controle()};
   e.haut=haut;return e}
 

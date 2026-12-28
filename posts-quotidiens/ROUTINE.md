@@ -63,7 +63,7 @@ Couleur vive (`accent`) : `"rouge"` pour un danger ou une alerte, bleu (par déf
 **Première ligne du tweet** : elle doit arrêter le scroll seule. Un chiffre choc, un contraste ou un mystère (« Palantir plonge de 31 %. Lui, il achète pour 122 M$. »). Écrire 5 accroches, garder la meilleure. Elle ne répète pas le titre du visuel.
 Aussi fort que possible, mais vrai : chaque mot de l'accroche doit résister à un contradicteur qui a les données (vérifier « a tenu », « jamais », « seulement »).
 
-Texte : l'accroche dit ce qui vient de se passer, puis les précédents chiffrés, le niveau qui invalide, une question courte. On s'inspire de la recette, jamais de leurs images ni de leurs textes.
+Texte : l'accroche dit ce qui vient de se passer, puis les précédents chiffrés, le niveau qui invalide, un payoff court (voir `ATELIER.md`). On s'inspire de la recette, jamais de leurs images ni de leurs textes.
 **Ton naturel** (demande de l'utilisateur, 23/12/2026) : écrire comme un investisseur qui parle à ses abonnés, avec « on » (jamais « je » ni « nous »). Des phrases complètes qui s'enchaînent, pas une pile de mini-lignes ni de « label : chiffre ». Une seule idée et 2 ou 3 chiffres maximum, expliqués en mots simples. Un avis assumé, une question qu'on poserait à l'oral. Pas de « Pour nous, … Et vous ? » à chaque post.
 X refuse la lecture automatique : pour Rand Group, travailler à partir des captures fournies par l'utilisateur, ne pas inventer leur style.
 

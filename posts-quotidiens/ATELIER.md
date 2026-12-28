@@ -25,7 +25,14 @@ Au moins un post par jour doit viser hors du cercle des investisseurs (marques, 
 
 ## 3. Écrire
 - **Accroche de 5 à 7 mots**, seule sur sa ligne, verbe fort ou contraste. En écrire 8, garder la meilleure, mettre les deux suivantes dans `accroches` (elles doivent aller avec le même corps).
-- Une idée, 2 ou 3 chiffres, ton parlé, « on », question finale facile. 280 caractères au plus **avec chacune des accroches** (`compte.py`).
+- Une idée, 2 ou 3 chiffres, ton parlé, « on ». 280 caractères au plus **avec chaque accroche et chaque fin** (`compte.py`).
+- **La dernière ligne est un payoff puissant** (demande de l'utilisateur, 28/12/2026 : « à la place de toujours une question »). Seule sur sa ligne, 10 mots environ, elle doit pouvoir être citée sans le reste. En écrire 5, garder la meilleure, mettre les deux suivantes, de formes différentes, dans `fins`. Les formes :
+  - **avis tranché** : « À ce prix-là, on passe notre tour. »
+  - **conclusion forte** : « Le lendemain, on recommence. »
+  - **règle à retenir** : « Avant de chercher à gagner, évitez de perdre gros. »
+  - **faire réfléchir** : « Le bon moment n'a jamais prévenu personne. »
+  - **question**, quand elle oblige vraiment à choisir un camp.
+  Varier : jamais deux fois la même forme de suite, 2 questions par jour au plus, celle de 15h comprise. Pas de morale molle (« la patience paie »), pas de résumé de ce qui précède. Une fin choc reste vraie et n'est jamais un ordre d'achat ou de vente.
 - Pas d'espace avant €. Pas de tiret long. Pas de formule vague ni de leçon générale. Un mot fort doit rester vrai face à un contradicteur.
 - Relire à voix haute : si la phrase sonne comme un communiqué, la réécrire.
 
@@ -42,7 +49,7 @@ Comme dans `ROUTINE.md` : la question de 15 h sans visuel, 1 ou 2 belles photos,
 1. `upload_asset` (claude-artifacts) avec les images : garder chaque `opaque_id` pour `image`.
 2. Buffer `upload_asset` (organisation `6b12c04d11ee235b5fed2ec2`, `file`), puis `curl --fail-with-body -X PUT --data-binary @image "<url>"` : garder l'id pour `bufferImage`. Si Buffer refuse, mettre `null`, continuer et le dire dans la note.
 3. `db_write_files`, un document par post, `posts/<AAAA-MM-JJ>-<sujet>` :
-   `{"date", "heure": "18:00", "type": "La grande chute", "statut": "propose", "texte", "accroches": [2], "reponse": "" ou texte, "ressort": "pourquoi ça peut prendre, 2 phrases", "verif": "chaque chiffre, date et source", "alt", "image": id ou null, "bufferImage": id ou null}`
+   `{"date", "heure": "18:00", "type": "La grande chute", "statut": "propose", "texte", "accroches": [2], "fins": [2], "reponse": "" ou texte, "ressort": "pourquoi ça peut prendre, 2 phrases", "verif": "chaque chiffre, date et source", "alt", "image": id ou null, "bufferImage": id ou null}`
    Ne jamais écraser un post dont le `statut` n'est pas `propose`.
 4. `journal/derniere` : `{"date", "note"}`. `note` vide si tout va bien, sinon une phrase simple sur ce qui manque.
 5. Relire avec `db_query` que tout est en place.
