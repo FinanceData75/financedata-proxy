@@ -34,7 +34,7 @@ function dessine(V) {
       D.forEach(function (c, i) { if (Math.abs(X(c[0]) - x) < w) haut = Math.min(haut, Y(v[i])); }); e.setAttribute("y", haut - 22); });
   });
   for (var y = +D[0][0].slice(0, 4) + 1, fin = +D[n - 1][0].slice(0, 4); y <= fin; y++) T(Math.max(m, X(y + "-01-01")), bas + 44, y, z - 5, "#9aa3b5", X(y + "-01-01") < m + 40 ? "start" : "middle", 500);
-  T(m, H - m + 14, V.source, Q ? 21 : 19, "#aab2c1", "start", 500); if (V.note) T(m, H - m - 14, V.note, Q ? 21 : 19, "#aab2c1", "start", 500);
+  T(m, H - m + 14, !Q && V.sourceCourte || V.source, Q ? 21 : 19, "#aab2c1", "start", 500); if (V.note) T(m, H - m - 14, V.note, Q ? 21 : 19, "#aab2c1", "start", 500);
   T(W - m, H - m + 14, "FinanceData", Q ? 36 : 32, INK, "end", 800);
   var im = document.createElement("img"); im.src = "assets/logo-financedata-bleu.png"; im.style.cssText = "right:" + (m + (Q ? 212 : 190)) + "px;bottom:" + (m - 24) + "px;height:" + (Q ? 44 : 40) + "px"; card.appendChild(im);
 }
