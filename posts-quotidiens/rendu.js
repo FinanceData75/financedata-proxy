@@ -8,7 +8,7 @@ async function serif(g, V) {
     for (const e of document.querySelectorAll('#card div, #card text')) { if (e.children.length) continue; const t = e.textContent.trim(), c = getComputedStyle(e), titre = t === V.titre;
       const note = notes.includes(t); if (titre ? !/^(titre|tout)$/.test(V.serif) : V.serif === 'titre' || !note && (+c.fontWeight < 800 || !/^[−+]?\d/.test(t))) continue;
       const gros = !note || (V.annotations || []).some(a => a.texte?.[0] === t), ep = gros ? .022 : .006;
-      let z = parseFloat(c.fontSize) * (titre ? 1.32 : note ? gros ? 2.1 : 1.22 : 1.3), svg = e.tagName === 'text', col = svg ? c.fill : c.color;
+      let z = parseFloat(c.fontSize) * (titre ? 1.32 : note ? V.sobre ? gros ? 1.4 : 1.2 : gros ? 2.1 : 1.22 : 1.3), svg = e.tagName === 'text', col = svg ? c.fill : c.color;
       const pose = () => e.style.cssText += `;font-family:FDSerif;font-weight:400;font-size:${z}px;letter-spacing:${gros ? -.035 : -.015}em;` + (svg ? `stroke:${col};stroke-width:${z * ep}px` : `-webkit-text-stroke:${z * ep}px ${col}`); pose();
       if (titre) { const x = e.getBoundingClientRect(), max = W - 2 * x.left; if (x.width > max) { z *= max / x.width; pose(); } } } }, V); }
 (async () => {

@@ -98,8 +98,8 @@ var ia = ix(p.de), ib = ix(p.a); ligne(B.map(function (b, i) { return i >= ia &&
   // « chute » {de, texte, prix} : niveau du record en pointillé, flèche jusqu'au cours actuel
   if (V.chute) { var h = V.chute, k = ix(h.de), yh = Y(h.prix || B[k][4]), ye = Y(B[n - 1][4]); el("line", { x1: X(k) + 14, x2: x1, y1: yh, y2: yh, stroke: AC, "stroke-width": 3, "stroke-dasharray": "4 10", "stroke-linecap": "round" });
     fleche(x1, yh + 6, x1, ye - 34); T(x1 + 24, (yh + ye) / 2 + 12, h.texte, z * 1.7, AC, "start", 800); }
-  (V.annotations || []).forEach(function (q) { var i = B.findIndex(function (b) { return b[0] >= q.date; }), y = q.rsi ? ry(R[i]) : Y(q.prix || B[i][4]), co = q.cle ? AC : INK, dy = q.dy || 70, tx = X(i) + (q.dx || 0), t = q.texte || [], zz = q.cle ? z + 5 : z - 1, h = V.serif ? zz + 13 : zz + 6, ty = y + dy;
-    if (t.length && !V.serif) el("line", { x1: X(i), y1: y, x2: tx, y2: dy > 0 ? ty - zz : ty + (t.length - 1) * h + 12, stroke: q.cle ? AC : CL, "stroke-width": 2.5 });
+  (V.annotations || []).forEach(function (q) { var i = B.findIndex(function (b) { return b[0] >= q.date; }), y = q.rsi ? ry(R[i]) : Y(q.prix || B[i][4]), co = q.cle ? AC : INK, dy = q.dy || 70, tx = X(i) + (q.dx || 0), t = q.texte || [], zz = q.cle ? z + 5 : z - 1, h = V.sobre ? zz + 3 : V.serif ? zz + 13 : zz + 6, ty = y + dy;
+    if (t.length && !V.serif && !V.sobre) el("line", { x1: X(i), y1: y, x2: tx, y2: dy > 0 ? ty - zz : ty + (t.length - 1) * h + 12, stroke: q.cle ? AC : CL, "stroke-width": 2.5 });
     // signe : "croix" (échec) ou "coche" (réussite), à la place du point
     if (q.signe) { var cx = X(i) + (q.sx || 0), cy = y + (q.sy || 0), g = q.signe == "croix" ? "M-21,-21L21,21M21,-21L-21,21" : "M-17,1L-5,13L18,-13", r = q.signe == "croix" ? 0 : 30, ec = 1;
       V.annotations.forEach(function (p) { if (p !== q && p.signe) { var m = Math.abs(X(B.findIndex(function (b) { return b[0] >= p.date; })) + (p.sx || 0) - cx); ec = Math.min(ec, Math.max(.6, m / 68)); } });
@@ -108,7 +108,7 @@ var ia = ix(p.de), ib = ix(p.a); ligne(B.map(function (b, i) { return i >= ia &&
       el("path", { d: g, transform: "translate(" + cx + "," + cy + ") scale(" + ec + ")", stroke: r ? "#fff" : "#ff1f3d", "stroke-width": r ? 7 : 13, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }); }
     else {
     if (q.cle && !q.rsi) el("circle", { cx: X(i), cy: y, r: 26, fill: AC, opacity: .16 }); el("circle", { cx: X(i), cy: y, r: q.cle ? 12 : q.rsi ? 7 : 8, fill: co, stroke: "#fff", "stroke-width": 3 }); }
-    t.forEach(function (u, k) { T(tx, ty + k * h, u, zz, q.cle ? AC : k ? INK : "#66718a", q.ancre || "middle", q.cle || k ? 800 : 600); }); });
+    t.forEach(function (u, k) { if (V.sobre) T(tx, ty + k * h, u, k ? zz - 8 : zz + 3, k ? "#66718a" : INK, q.ancre || "middle", k ? 500 : 800).setAttribute("stroke-width", 0); else T(tx, ty + k * h, u, zz, q.cle ? AC : k ? INK : "#66718a", q.ancre || "middle", q.cle || k ? 800 : 600); }); });
   }
 }
 </script></body></html>

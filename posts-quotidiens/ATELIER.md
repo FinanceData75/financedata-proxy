@@ -85,7 +85,7 @@ Au moins un post par jour doit viser hors du cercle des investisseurs (marques, 
 - Visuel : `{"type": "annote", "citation": "…", "fort": "morceau exact à colorer", "auteur": "…", "qui": "rôle, source et année", "source": "Traduit de l'anglais par FinanceData"}`.
 
 ## 5. Visuels et contrôle
-Typo de temps en temps (goût de l'utilisateur, 28/12/2026) : `"serif": "chiffres"` dans `visuel` passe les gros chiffres et les annotations en Instrument Serif, étroite et élégante. **Les titres restent dans la typo classique.** Sur une courbe : le chiffre en grand, la date en petit dessous, sans trait, à côté du point et jamais sur la courbe (`ancre`, `dx`, `dy`) ; clôtures hebdomadaires pour une ligne fine. Modèle : AXA, 28/12/2026. Un visuel sur trois ou quatre, pas tous.
+Typo de temps en temps (goût de l'utilisateur, 28/12/2026) : `"serif": "chiffres"` dans `visuel` passe les gros chiffres et les annotations en Instrument Serif, étroite et élégante. **Les titres restent dans la typo classique.** Sur une courbe : le chiffre en grand, la date en petit dessous, sans trait, à côté du point et jamais sur la courbe (`ancre`, `dx`, `dy`) ; clôtures hebdomadaires pour une ligne fine. Modèle : AXA, 28/12/2026. Toujours avec `"sobre": 1` : l'utilisateur a trouvé les annotations trop grandes et en couleur ; chiffre en bleu nuit, date en gris, taille modérée, seule la courbe est colorée (verte `#12b76a` pour une action qui monte). Un visuel sur trois ou quatre, pas tous.
 Comme dans `ROUTINE.md` : la question de 15 h sans visuel, 1 ou 2 belles photos, le reste en data-viz. Regarder chaque image avec Read, corriger, puis recalculer chaque chiffre du texte et du visuel.
 
 ## 6. Déposer
