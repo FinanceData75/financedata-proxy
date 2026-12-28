@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Studio FinanceData</title>
-<meta name="claude:search" content="Studio de contenu FinanceData : banque d'idées qui marchent sur X, Reddit et Instagram, et production du jour (vidéo courte, tweets, carrousel, story). Chaque matin, une série attend : on relit, on change l'accroche, on demande une retouche, puis on valide pour créer un brouillon dans Buffer ou on refuse. File de validation éditoriale, calendrier de posts, fond blanc et bleu nuit.">
+<meta name="claude:search" content="Studio de contenu FinanceData : banque d'idées qui marchent sur X, Reddit et Instagram, et production du jour (vidéo courte, tweets, carrousel, story). Chaque matin, une série attend : on relit, on change l'accroche, on demande de refaire le texte ou le visuel, puis on valide pour créer un brouillon dans Buffer ou on refuse. File de validation éditoriale, calendrier de posts, fond blanc et bleu nuit.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,6 +12,7 @@ header,main,footer{padding-inline:max(5vw,16px)}header>*,main>*,footer>*{max-wid
 header{background:#0b1f44;color:#fff;padding-block:28px 0}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 auto 6px}
 #etat{margin:0 auto;color:#c5d0e6}
+#alerte{margin:12px auto 0;background:#fff;color:#0b1f44;border-radius:6px;padding:12px 14px}#alerte a{color:#0b46d8}
 #jours{display:flex;gap:4px;overflow-x:auto;margin-top:22px}
 #jours button{flex:none;background:none;border:0;border-radius:0;color:#c5d0e6;padding:12px 14px;border-bottom:4px solid transparent}
 #jours button[aria-pressed=true]{color:#fff;border-color:#fff}
@@ -21,7 +22,7 @@ button:hover,.b:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}#jours :focus-visible{outline-color:#fff;outline-offset:-4px}
 article{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 44px;padding-block:36px;border-bottom:1px solid var(--line)}
 #quota{list-style:none;padding:0;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:6px 28px;color:#c5d0e6}#quota b{color:#fff;font-size:20px;font-variant-numeric:tabular-nums;margin-right:4px}#quota .fini b{color:#3ddc97}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}.gal img,.gal video{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}.gal:empty{display:none}.refuse .gal{opacity:.45}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}.gal img,.gal video{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}.gal:empty{display:none}.refuse .gal{opacity:.45}.att{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:22px}.att p{margin:0 0 8px}.barre{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-top:24px}.barre p{margin:0;color:var(--mut)}
 .idee{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 44px;padding-block:24px;border-bottom:1px solid var(--line)}.idee h2{font-size:20px;margin-bottom:6px}.idee p{margin:0 0 6px}.idee .pr{color:var(--ok);font-weight:600;font-size:15px}.idee a{color:var(--blue)}
 .idee .row{align-content:flex-start}h2.sec{padding-top:32px}
 select{font:16px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
@@ -45,15 +46,15 @@ footer{background:var(--soft);padding-block:36px 48px}footer h2{margin-bottom:6p
 [hidden]{display:none!important}
 @media(max-width:760px){article,.idee{grid-template-columns:minmax(0,1fr)}.row>button,.row>.b{flex:1 1 auto}}
 </style></head><body>
-<header><h1 id="titre">Studio FinanceData</h1><p id="etat" aria-live="polite">Chargement des posts…</p><ul id="quota" aria-label="Objectifs du jour" hidden></ul><nav id="jours" aria-label="Idées et jours"></nav></header>
+<header><h1 id="titre">Studio FinanceData</h1><p id="etat" aria-live="polite">Chargement des posts…</p><p id="alerte" role="status" hidden></p><ul id="quota" aria-label="Objectifs du jour" hidden></ul><nav id="jours" aria-label="Idées et jours"></nav></header>
 <main id="liste"></main>
-<footer><h2>Ton idée</h2><p>Un sujet, un lien, une phrase entendue : elle passe en priorité dans la prochaine série.</p>
-<form id="fs" class="row"><input id="sujet" aria-label="Ton idée" placeholder="Ex. : LVMH, un lien vers un reel, une citation de Buffett" maxlength="600"><select id="sf" aria-label="Format"><option value="">Format au choix</option><option value="video">Vidéo</option><option value="tweet">Tweet</option><option value="carrousel">Carrousel</option><option value="story">Story</option></select><button class="p1">Ajouter</button></form><p class="msg err" id="fserr"></p></footer>
+<footer><h2>Ton idée</h2><p>Un sujet, un lien, une phrase entendue. Choisis un format et la création démarre tout de suite.</p>
+<form id="fs" class="row"><input id="sujet" aria-label="Ton idée" placeholder="Ex. : LVMH, un lien vers un reel, une citation de Buffett" maxlength="600"><select id="sf" aria-label="Format"><option value="">Garder pour plus tard</option><option value="video">Script vidéo</option><option value="tweet">Tweet</option><option value="carrousel">Carrousel</option><option value="story">Story</option></select><button class="p1">Ajouter</button></form><p class="msg err" id="fserr"></p></footer>
 <script>
 {
 const CANAL='6b12c2688541f09ecb4328bb',$=i=>document.getElementById(i),P=new Map(),C=new Map(),file={};
 const FO={video:{n:'Vidéo',but:1},tweet:{n:'Posts X et Facebook',but:5},carrousel:{n:'Instagram',but:1},story:{n:'Story',but:1}},fo=d=>FO[d.format]?d.format:'tweet',I=new Map();
-let db,mcp,dl,ask,jour,suivi=true,note='',brouillons={};
+let db,mcp,dl,ask,jour,recherche=null,suivi=true,note='',brouillons={};
 const usage=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==='on'?e.onclick=a[x]:x in e&&x!=='list'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
 const ajd=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
@@ -63,6 +64,10 @@ const compte=t=>{let n=0;for(const c of t.normalize('NFC').trim()){const o=c.cod
 const mots=t=>(t.trim().split('\n')[0]||'').replace(/(\d)[\s\u202f]+(?=\d)/g,'$1').split(/\s+/).filter(m=>/[\p{L}\d]/u.test(m)).length;
 const fb=t=>t.replace(/[ \t]*\$[A-Z]{1,6}\b/g,'').trim();
 const ecrire=(id,v)=>file[id]=(file[id]||Promise.resolve()).catch(()=>{}).then(()=>db.doc('posts/'+id).update(v));
+// une commande s'écrit d'abord en base (aFaire), puis réveille Claude, qui fait la recherche, le texte et le visuel
+const TACHE='trig_01FssZyMLUtUGwoLiVKEfGT9',CONV='https://claude.ai/code/session_01YZEtZphK8gxrXAtchrr2yg';
+async function lancer(t){const a=$('alerte');try{if(!mcp)throw{};await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:TACHE,text:t});a.hidden=true;return true}
+  catch(x){a.replaceChildren("La demande est enregistrée, mais Claude n'a pas démarré tout seul"+(x.code==='not_granted'?" : autorise « Claude Code Remote » quand la page le demande, puis relance.":'.')+' Tu peux aussi ',el('a',{href:CONV,target:'_blank',rel:'noopener'},'ouvrir la conversation'),' et écrire « lance les commandes ». Sinon, elle sera traitée demain matin.');a.hidden=false;return false}}
 const ST={propose:'À valider',valide:'Validé',refuse:'Refusé',poste:'Posté'};
 
 function carte(id){
@@ -102,19 +107,33 @@ function carte(id){
       await sauver({statut:'propose',bufferId:null},'De retour dans les posts à valider.')}
     catch(x){if(x)dire("Le brouillon n'a pas pu être retiré de Buffer. Supprime-le là-bas, puis réessaie. "+(x.message||''),1)}e.mod.disabled=false}
   async function image(){try{const d=p(),L=d.video?[d.video]:d.images?.length?d.images:[d.image];let k=0;for(const i of L){const b=await(await fetch('/_blob/'+i)).blob();k++;await dl.save({filename:id+(L.length>1?'-'+k:'')+({'image/jpeg':'.jpg','video/mp4':'.mp4'}[b.type]||'.png'),data:b})}}catch(x){if(x.code!=='declined')dire("Téléchargement impossible : fais un appui long ou un clic droit sur l'image.",1)}}
-  async function retouche(ev){ev.preventDefault();const q=e.q.value.trim();if(!q)return;e.qb.disabled=true;dire('Claude réécrit…');const avant=e.ta.value;
-    try{const{text}=await ask((fo(p())!=='tweet'?`Tu écris les contenus de FinanceData, média français pour investisseurs particuliers. Réécris ${({video:"la voix off d'un reel de 60 à 75 secondes (170 à 210 mots, vouvoiement, phrases courtes, accroche qui fait peur puis envie, une définition simple, un avis, un appel à s'abonner)",carrousel:"la légende d'un post Instagram (première ligne qui arrête le scroll, phrases courtes)",story:"le texte d'une story Instagram (très court, une seule idée)"})[fo(p())]} selon la demande. Pas d'espace avant €.`:`Tu écris les tweets de FinanceData, média français pour investisseurs particuliers. Réécris le tweet selon la demande.
-Règles : première ligne de 5 à 7 mots, seule, qui arrête le scroll. Ton naturel, parlé, "on" et jamais "je" ni "nous". Une seule idée, 2 ou 3 chiffres. La dernière ligne est un payoff puissant et court : avis tranché, conclusion forte, règle à retenir, phrase qui fait réfléchir ou question. Garde la forme de fin actuelle sauf si la demande dit autre chose. 270 caractères maximum. Pas d'espace avant €. Aucun hashtag ni lien.`)+`
-N'ajoute AUCUN fait ni chiffre absent du texte ou des faits vérifiés. Pas de conseil d'achat ou de vente.
-Faits vérifiés : ${p().verif||'aucun autre'}
-Texte : ${avant}
+  // refaire : le texte seul se réécrit ici ; un visuel, une vidéo ou un nouveau chiffre partent chez Claude
+  async function commander(cible,q){clearTimeout(minu);minu=0;const le=new Date().toISOString();
+    dire('');await sauver({texte:e.ta.value,statut:'propose',raison:null,aFaire:true,demande:{texte:q,cible,le,etat:'attente'}},'');e.q.value='';delete brouillons[id];await lancer('Refaire posts/'+id+' ('+cible+')')}
+  async function refaire(ev){ev.preventDefault();const d=p(),f=fo(d),R={'Visuel':'Refais le visuel, il ne me plaît pas.','Accroche':"Refais l'accroche.",'Ton':'Refais le texte avec un ton plus naturel.','Chiffres':'Revérifie et corrige les chiffres du texte et du visuel.','Sujet faible':"Trouve un angle plus fort sur ce sujet, texte et visuel."},q=e.q.value.trim()||(d.statut==='refuse'?R[d.raison]:'')||'';
+    if(!q){dire('Écris ce que tu veux changer, par exemple « visuel en barres » ou « texte plus choc ».',1);e.q.focus();return}
+    e.qb.disabled=true;dire('Claude lit ta demande…');const avant=e.ta.value;
+    try{let r={visuel:true};
+      if(ask&&f!=='video'&&!(d.statut==='refuse'&&!e.q.value.trim()))try{r=await ask.json(`Tu travailles pour FinanceData, média français pour investisseurs particuliers. L'utilisateur demande de refaire un post composé d'un texte et ${d.image||d.images?.length?"d'un visuel":"d'aucun visuel pour l'instant"}.
+Décide d'abord ce que vise la demande :
+- "visuel": true si elle parle de l'image, du graphique, des couleurs, du titre du visuel, du logo, de la photo, des pages, ou de refaire tout le post.
+- "recherche": true si elle réclame un chiffre, un fait, un exemple ou un sujet absent des éléments ci-dessous.
+- "texte": le texte réécrit, seulement si visuel et recherche sont false. Sinon null.
+Règles du texte : ${f==='tweet'?`première ligne de 5 à 7 mots, seule, qui arrête le scroll. Ton naturel, parlé, "on" et jamais "je" ni "nous". Une idée, 2 ou 3 chiffres. Dernière ligne : un payoff puissant et court (avis tranché, conclusion forte, règle, phrase qui fait réfléchir ou question). 270 caractères maximum. Aucun hashtag ni lien.`:f==='carrousel'?"légende Instagram, première ligne qui arrête le scroll, phrases courtes.":"story Instagram, très court, une seule idée."} Pas d'espace avant €. N'ajoute aucun fait ni chiffre absent. Pas de conseil d'achat ou de vente. N'écris jamais dans le texte une consigne ou un titre destiné au visuel.
+Faits vérifiés : ${d.verif||'aucun autre'}
+Texte actuel : ${avant}
 Demande : ${q}
-Réponds uniquement avec le texte réécrit.`,{cache:false});
-      poser(text.trim());await garder();e.q.value='';delete brouillons[id];dire('Texte réécrit. ');e.msg.append(el('button',{on:()=>{poser(avant);garder().then(()=>dire('Ancien texte remis.')).catch(()=>{})}},"Annuler"))}
-    catch(x){if(x)dire(x.code==='not_granted'?"Autorise Claude dans cette page pour demander une retouche.":x.code==='rate_limited'?'Trop de demandes. Réessaie dans quelques minutes.':'La retouche a échoué. Réessaie.',1)}e.qb.disabled=false}
-  e.q=el('input',{id:'q-'+id,placeholder:'Ex. : plus choc, plus simple…',maxLength:300});e.q.setAttribute('aria-label','Demander une retouche');e.q.value=brouillons[id]||'';e.q.oninput=()=>brouillons[id]=e.q.value;
-  e.qb=el('button',{},'Réécrire');e.fq=el('form',{className:'row',onsubmit:retouche},e.q,e.qb);
-  e.blq=el('div',{className:'bloc'},el('h3',{},'Demander une retouche'),e.fq);
+Réponds uniquement en JSON : {"visuel":bool,"recherche":bool,"texte":string ou null}`,{cache:false})}catch(x){if(x.code==='rate_limited')throw x}
+      if(r&&!r.visuel&&!r.recherche&&typeof r.texte==='string'&&r.texte.trim()){
+        poser(r.texte.trim());clearTimeout(minu);minu=0;await sauver({texte:e.ta.value,statut:'propose',raison:null,bufferId:null,avant:{texte:avant}});e.q.value='';delete brouillons[id];dire('Texte refait.')}
+      else await commander(f==='video'?'script':r?.recherche&&!r?.visuel?'texte':'selon la demande',q)}
+    catch(x){if(x)dire(x.code==='rate_limited'?'Trop de demandes. Réessaie dans quelques minutes.':'La demande a échoué. Réessaie.',1)}e.qb.disabled=false}
+  const revenir=()=>{const d=p(),v={avant:{}};for(const k of['texte','image','images','plan','legende','alt','verif','bufferImage'])if(d.avant&&k in d.avant){v[k]=d.avant[k];v.avant[k]=d[k]??null}clearTimeout(minu);minu=0;e.ta.blur();if(v.texte!=null)poser(v.texte);sauver(v,'Version précédente remise.').catch(()=>{})};
+  e.q=el('input',{id:'q-'+id,placeholder:'Ex. : visuel en barres, texte plus choc…',maxLength:600});e.q.setAttribute('aria-label','Ce que tu veux changer');e.q.value=brouillons[id]||'';e.q.oninput=()=>brouillons[id]=e.q.value;
+  e.qb=el('button',{},'Refaire');e.fq=el('form',{className:'row',onsubmit:refaire},e.q,e.qb);
+  e.blq=el('div',{className:'bloc'},el('h3',{},'Refaire le texte ou le visuel'),e.fq);
+  e.attp=el('p');e.rel=el('button',{on:()=>{const q=p().demande;commander(q.cible,q.texte).catch(()=>{})}},'Relancer');e.ann=el('button',{on:()=>sauver({aFaire:false,demande:null},'Demande annulée.').catch(()=>{})},'Annuler la demande');e.att=el('div',{className:'att'},e.attp,el('div',{className:'row'},e.rel,e.ann));
+  e.rev=el('button',{on:revenir},'Revenir à la version précédente');
   e.bla=el('div',{className:'bloc'},el('h3',{},'Changer d\'accroche'),e.alt);
   e.blf=el('div',{className:'bloc'},el('h3',{},'Changer de fin'),e.fin);
   e.dec=el('div',{className:'row'},e.val,e.non);
@@ -122,16 +141,17 @@ Réponds uniquement avec le texte réécrit.`,{cache:false});
   e.dli=el('button',{on:image},"Télécharger l'image");e.cr=cp('Copier la réponse',()=>p().reponse);
   e.fait=el('button',{on:()=>sauver({statut:'poste',posteLe:new Date().toISOString()},'').catch(()=>{})},"C'est posté");e.mod=el('button',{on:reprendre},'Modifier');
   e.pub=el('div',{className:'bloc'},el('h3',{},'Poster'),el('div',{className:'row'},e.x,e.cx=cp('Copier pour X',()=>e.ta.value.trim()),e.cf=cp('Copier pour Facebook',()=>fb(e.ta.value)),e.cl=cp('Copier la légende',()=>p().legende),e.dli,e.cr,e.fait,e.mod));
-  e.rais=el('div',{className:'row'},...['Sujet faible','Accroche','Ton','Visuel','Chiffres'].map(r=>el('button',{on:()=>sauver({raison:r},'Noté pour les prochaines séries.').catch(()=>{})},r)));
+  e.rais=el('div',{className:'row'},...['Sujet faible','Accroche','Ton','Visuel','Chiffres'].map(r=>el('button',{on:()=>sauver({raison:r},'Noté. Appuie sur « Refaire » pour une nouvelle version, ou précise ta demande.').catch(()=>{})},r)));
   e.ref=el('div',{className:'bloc'},el('h3',{},"Qu'est-ce qui ne va pas ?"),e.rais,el('p',{className:'msg'},el('button',{on:()=>sauver({statut:'propose',raison:null},'').catch(()=>{})},'Remettre à valider')));
   e.img=el('img',{className:'img',loading:'lazy'});e.gal=el('div',{className:'gal'});e.leg=el('p');e.plan=el('p');e.dleg=el('details',{},el('summary',{},'Légende'),e.leg);e.dplan=el('details',{},el('summary',{},'Plan visuel'),e.plan);e.h=el('h2');e.s=el('span',{className:'st'});
   e.pq=el('p');e.rep=el('p');e.ver=el('p');
   e.drep=el('details',{},el('summary',{},'Réponse à poster en dessous'),e.rep);e.dver=el('details',{},el('summary',{},'Chiffres et sources'),e.ver);
   e.blp=el('div',{className:'bloc'},el('h3',{},'Pourquoi ça peut prendre'),e.pq);
-  e.art=el('article',{},el('div',{className:'tete'},e.h,e.s),el('div',{},e.ta,e.img,e.gal),el('div',{},el('div',{className:'bloc'},e.dec,e.msg),e.pub,e.ref,e.blp,el('div',{className:'bloc'},e.ch),e.bla,e.blf,e.blq,e.dplan,e.dleg,e.drep,e.dver));
-  e.maj=()=>{const d=p(),s=ST[d.statut]?d.statut:'propose',ouvert=s==='propose',f=fo(d),tw=f==='tweet';
-    e.art.className=s;e.h.textContent=tw?String(d.heure||'').replace(':00','h').replace(':','h')+', '+(d.type||'post').toLowerCase():FO[f].n+' : '+(d.type||'à relire');
-    e.s.textContent=ST[s]+(s==='valide'&&d.bufferId?', en brouillon dans Buffer'+(d.image&&!d.bufferImage?' (image à ajouter)':''):'');
+  e.art=el('article',{},el('div',{className:'tete'},e.h,e.s),el('div',{},e.ta,e.img,e.gal),el('div',{},e.att,el('div',{className:'bloc'},e.dec,e.msg),e.pub,e.ref,e.blq,e.rev,e.blp,el('div',{className:'bloc'},e.ch),e.bla,e.blf,e.dplan,e.dleg,e.drep,e.dver));
+  e.maj=()=>{const d=p(),s=ST[d.statut]?d.statut:'propose',att=d.demande?.etat==='attente',ouvert=s==='propose'&&!att,f=fo(d),tw=f==='tweet';
+    e.att.hidden=!att&&d.demande?.etat!=='echec';e.attp.textContent=att?'Claude refait ce post : « '+d.demande.texte+' ». Compte quelques minutes, la nouvelle version arrive ici.':d.demande?.etat==='echec'?"Claude n'a pas pu refaire ce post. "+(d.demande.note||''):'';e.rel.hidden=att&&!vieux(d.demande.le);e.rev.hidden=!ouvert||!d.avant;
+    e.art.className=s;e.h.textContent=tw?(d.heure?String(d.heure).replace(':00','h').replace(':','h'):'Tweet')+', '+(d.type||'post').toLowerCase():FO[f].n+' : '+(d.type||'à relire');
+    e.s.textContent=(att?'En cours de refonte':ST[s])+(s==='valide'&&d.bufferId?', en brouillon dans Buffer'+(d.image&&!d.bufferImage?' (image à ajouter)':''):'');
     if(!minu&&document.activeElement!==e.ta&&e.ta.value!==d.texte)poser(d.texte||'');e.ta.readOnly=!ouvert;
     const u=d.image?'/_blob/'+d.image:'';e.img.hidden=!u;if(u&&e.img.getAttribute('src')!==u){e.img.src=u;e.img.alt=d.alt||''}
     const G=[...(d.images||[]).map(i=>['img',i]),...(d.video?[['video',d.video]]:[])],cle=JSON.stringify(G);
@@ -140,26 +160,34 @@ Réponds uniquement avec le texte réécrit.`,{cache:false});
     e.cl.hidden=e.dleg.hidden=!d.legende;e.leg.textContent=d.legende||'';e.dplan.hidden=!d.plan;e.plan.textContent=d.plan||'';e.dli.textContent=d.video?'Télécharger la vidéo':G.length>1?'Télécharger les images':"Télécharger l'image";
     e.dec.hidden=!ouvert;e.pub.hidden=s!=='valide'&&s!=='poste';e.fait.hidden=e.mod.hidden=s==='poste';e.ref.hidden=s!=='refuse';
     e.dli.hidden=!(u||G.length)||!dl;e.cr.hidden=e.drep.hidden=!d.reponse;e.rep.textContent=d.reponse||'';e.dver.hidden=!d.verif;e.ver.textContent=d.verif||'';e.blp.hidden=!d.ressort;e.pq.textContent=d.ressort||'';
-    e.blq.hidden=!ouvert||!ask;const A=Array.isArray(d.accroches)?d.accroches:[];e.bla.hidden=!ouvert||!A.length;
+    e.blq.hidden=!(ouvert||s==='refuse')||att;const A=Array.isArray(d.accroches)?d.accroches:[];e.bla.hidden=!ouvert||!A.length;
     const F=Array.isArray(d.fins)?d.fins:[];e.blf.hidden=!ouvert||!F.length;
     const choix=(boite,V,champ,rang)=>boite.replaceChildren(...V.map((a,i)=>el('button',{on:()=>{const L=e.ta.value.trimEnd().split('\n'),k=rang(L),n=V.slice();n[i]=L[k];L[k]=a;const t=L.join('\n');poser(t);clearTimeout(minu);minu=0;sauver({texte:t,[champ]:n}).catch(()=>{})}},a)));
     choix(e.alt,A,'accroches',()=>0);choix(e.fin,F,'fins',L=>L.length-1);
-    [...e.rais.children].forEach(b=>b.classList.toggle('choisi',b.textContent===d.raison));controle()};
+    if(att&&!minu&&e.ta.value!==d.texte)poser(d.texte||'');[...e.rais.children].forEach(b=>b.classList.toggle('choisi',b.textContent===d.raison));controle()};
   e.haut=haut;return e}
 
+const NF={tweet:'le tweet',carrousel:'le carrousel',video:'le script vidéo',story:'la story'},NC={tweet:'Tweet',carrousel:'Carrousel',video:'Script vidéo',story:'Story'},vieux=le=>Date.now()-Date.parse(le||0)>40*6e4;
 const majI=(id,v)=>db.doc('idees/'+id).update(v).catch(()=>{$('etat').textContent="Pas enregistré. Réessaie."});
-function idee(id){const d=I.get(id),F=(d.formats||[]).filter(f=>FO[f]);const lien=/^https:\/\//.test(d.lien||'')?el('a',{href:d.lien,target:'_blank',rel:'noopener'},'Voir la source'):'';
-  const ret=d.statut==='retenue',B={video:'Vidéo',tweet:'Tweet',carrousel:'Carrousel',story:'Story'};
-  return el('section',{className:'idee'},el('div',{},el('h2',{},d.titre||''),d.angle?el('p',{},d.angle):'',d.preuve?el('p',{className:'pr'},(d.source?d.source+' : ':'')+d.preuve):'',lien),
-    el('div',{className:'row'},...(ret?[el('span',{className:'st'},'Retenue'+(B[d.format]?' en '+B[d.format].toLowerCase():'')),el('button',{on:()=>d.origine==='moi'?db.doc('idees/'+id).delete().catch(()=>{}):majI(id,{statut:'nouvelle'})},'Retirer')]
-      :[...(F.length?F:Object.keys(B)).map(f=>el('button',{on:()=>majI(id,{statut:'retenue',format:f})},'En '+B[f].toLowerCase())),el('button',{on:()=>majI(id,{statut:'ecartee'})},'Écarter')])))}
-function vueIdees(){const V=s=>[...I.keys()].filter(i=>I.get(i).statut===s).sort((a,b)=>(I.get(b).score||0)-(I.get(a).score||0)||String(I.get(b).cree).localeCompare(String(I.get(a).cree))),R=V('retenue'),N=V('nouvelle');
-  $('titre').textContent='Idées qui marchent';$('quota').hidden=true;$('etat').textContent=[N.length+(N.length>1?' idées à trier':' idée à trier'),R.length?R.length+(R.length>1?' retenues':' retenue')+' pour la prochaine série':''].filter(Boolean).join(' · ');
-  $('liste').replaceChildren(...(R.length?[el('h2',{className:'sec'},'Retenues'),...R.map(idee)]:[]),...(N.length?[el('h2',{className:'sec'},'À trier'),...N.map(idee)]:[]),...(R.length+N.length?[]:[el('p',{className:'vide'},'Tout est trié. De nouvelles idées arrivent demain matin, et tu peux ajouter la tienne ci-dessous.')]))}
+const etatsD=d=>Object.values(d.demandes||{}).map(x=>x.etat);
+async function creer(id,f){try{await db.doc('idees/'+id).update({statut:'retenue',aFaire:true,['demandes']:{...(I.get(id).demandes||{}),[f]:{etat:'attente',le:new Date().toISOString()}}});await lancer('Créer '+f+' depuis idees/'+id)}catch{$('etat').textContent='Pas enregistré. Réessaie.'}}
+function voir(pid){const d=P.get(pid);if(!d)return;jour=d.date;suivi=false;vue();const a=C.get(pid)?.art;a?.scrollIntoView({block:'start'});a?.querySelector('textarea')?.focus({preventScroll:true})}
+function idee(id){const d=I.get(id),F=(d.formats||[]).filter(f=>FO[f]),T=[...new Set([...F,'tweet','carrousel','video','story'])],D=d.demandes||{},E=etatsD(d),lien=/^https:\/\//.test(d.lien||'')?el('a',{href:d.lien,target:'_blank',rel:'noopener'},'Voir la source'):'';
+  const bt=T.map((f,k)=>{const x=D[f];if(x?.etat==='attente'&&!vieux(x.le))return el('button',{disabled:true},NC[f]+' en création…');
+    if(x?.etat==='faite'&&P.has(x.post))return el('button',{className:'p1',on:()=>voir(x.post)},'Voir '+NF[f]);
+    return el('button',{className:!k&&!E.length?'p1':'',on:()=>creer(id,f)},(x?.etat==='attente'?'Relancer ':x?.etat==='echec'?'Réessayer ':'Créer ')+NF[f])});
+  const notes=Object.keys(D).filter(f=>D[f].etat==='echec').map(f=>el('p',{className:'msg err'},NC[f]+' : '+(D[f].note||'la création a échoué.')));
+  return el('section',{className:'idee'},el('div',{},el('h2',{},d.titre||''),d.angle?el('p',{},d.angle):'',d.preuve?el('p',{className:'pr'},(d.source?d.source+' : ':'')+d.preuve):'',lien,...notes),
+    el('div',{className:'row'},...bt,E.length?'':el('button',{on:()=>majI(id,{statut:'ecartee'})},'Écarter')))}
+async function plus(ev){ev.target.disabled=true;try{await db.doc('commandes/idees').set({aFaire:true,etat:'attente',le:new Date().toISOString()});await lancer("Chercher 15 nouvelles idées")}catch{$('etat').textContent='Pas enregistré. Réessaie.'}}
+function vueIdees(){const T=[...I.keys()].filter(i=>['nouvelle','retenue'].includes(I.get(i).statut)).sort((a,b)=>(I.get(b).score||0)-(I.get(a).score||0)||String(I.get(b).cree).localeCompare(String(I.get(a).cree))),G=i=>{const E=etatsD(I.get(i));return E.includes('attente')||E.includes('echec')?0:E.includes('faite')?2:1},V=n=>T.filter(i=>G(i)===n),[R,N,O]=[V(0),V(1),V(2)],w=recherche?.etat==='attente'&&!vieux(recherche.le);
+  $('titre').textContent='Idées qui marchent';$('quota').hidden=true;$('etat').textContent=[N.length+(N.length>1?' idées à choisir':' idée à choisir'),R.length?R.length+' en création':''].filter(Boolean).join(' · ');
+  const sec=(t,L)=>L.length?[el('h2',{className:'sec'},t),...L.map(idee)]:[];
+  $('liste').replaceChildren(el('div',{className:'barre'},el('p',{},'Choisis un ou plusieurs formats par idée : Claude prépare le contenu en quelques minutes.'),el('button',{disabled:w,on:plus},w?'Recherche en cours…':"Chercher plus d'idées")),...sec('En création',R),...sec('À choisir',N),...sec('Déjà créées',O),...(T.length?[]:[el('p',{className:'vide'},'Tout est trié. Cherche plus d\'idées, ou ajoute la tienne ci-dessous.')]))}
 function vue(){
   const J=[...new Set([...P.values()].map(p=>p.date))].filter(Boolean).sort().reverse();
   if(jour!=='idees'&&(suivi||!J.includes(jour)))jour=J[0];
-  const nI=[...I.values()].filter(i=>i.statut==='nouvelle').length;
+  const nI=[...I.values()].filter(i=>i.statut==='nouvelle'&&!etatsD(i).length).length;
   const bi=el('button',{on:()=>{jour='idees';suivi=false;vue()}},'Idées'+(nI?' ('+nI+')':''));bi.setAttribute('aria-pressed',jour==='idees');
   $('jours').replaceChildren(bi,...J.slice(0,14).map(j=>{const b=el('button',{on:()=>{jour=j;suivi=j===J[0];vue()}},fmt(j,{weekday:'short',day:'numeric',month:'short'}));b.setAttribute('aria-pressed',j===jour);return b}));
   if(jour==='idees')return vueIdees();
@@ -183,8 +211,9 @@ async function start(h){
   const err=()=>{clearTimeout(lent);$('etat').textContent="La connexion aux posts est coupée. Recharge la page."};
   db.collection('posts').orderBy('date','desc').limit(70).onSnapshot(s=>{if(!s.metadata.fromCache||s.size)clearTimeout(lent);if(s.metadata.fromCache&&!s.size)return;P.clear();s.docs.forEach(d=>P.set(d.id,d.data()));vue()},err);
   db.doc('journal/derniere').onSnapshot(s=>{note=s.exists?String(s.data().note||''):'';if(P.size)vue()},()=>{});
+  db.doc('commandes/idees').onSnapshot(s=>{recherche=s.exists?s.data():null;if(jour==='idees')vue()},()=>{});
   db.collection('idees').limit(500).onSnapshot(s=>{I.clear();s.docs.forEach(d=>I.set(d.id,d.data()));if(P.size||jour==='idees')vue()},()=>{});
-  $('fs').onsubmit=async ev=>{ev.preventDefault();const t=$('sujet').value.trim(),f=$('sf').value;if(!t)return;$('fserr').textContent='';try{await db.collection('idees').add({titre:t,origine:'moi',source:'Ton idée',statut:'retenue',format:f,score:100,cree:new Date().toISOString()});$('sujet').value='';$('fserr').classList.remove('err');$('fserr').textContent="Ajoutée aux idées retenues."}catch{$('fserr').classList.add('err');$('fserr').textContent="L'idée n'a pas été enregistrée. Réessaie."}};
+  $('fs').onsubmit=async ev=>{ev.preventDefault();const t=$('sujet').value.trim(),f=$('sf').value;if(!t)return;$('fserr').textContent='';try{const le=new Date().toISOString();await db.collection('idees').add({titre:t,origine:'moi',source:'Ton idée',statut:f?'retenue':'nouvelle',score:100,cree:le,...(f?{aFaire:true,demandes:{[f]:{etat:'attente',le}}}:{})});$('sujet').value='';$('fserr').classList.remove('err');$('fserr').textContent=f?'Claude prépare '+NF[f]+'.':'Ajoutée à tes idées.';if(f)await lancer('Nouvelle idée de l’utilisateur, format '+f)}catch{$('fserr').classList.add('err');$('fserr').textContent="L'idée n'a pas été enregistrée. Réessaie."}};
   [mcp,dl,ask]=await Promise.all(['mcp','downloads','sample'].map(usage));if(P.size)vue()}
 $('fs').onsubmit=e=>e.preventDefault();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
