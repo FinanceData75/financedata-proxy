@@ -1,0 +1,331 @@
+{
+ "voix": "voix.wav",
+ "mots": "mots.json",
+ "data": {
+  "axa": "axa.json"
+ },
+ "scenes": [
+  {
+   "type": "courbe",
+   "de": 0,
+   "data": "axa",
+   "depuis": "2021-12-28",
+   "logo": "couleur/axa-nom.png",
+   "compteur": 1,
+   "compteurSous": "une action AXA",
+   "marge": 1.02,
+   "trace": [
+    {
+     "de": 0,
+     "a": "en Bourse",
+     "date": "2026-12-28"
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "clip",
+   "de": "Mais avant de",
+   "clip": "telephone"
+  },
+  {
+   "type": "chiffre",
+   "de": "il y a un chiffre",
+   "sur": "Le chiffre à connaître",
+   "texte": "25 ans"
+  },
+  {
+   "type": "courbe",
+   "de": "Aujourd'hui, une",
+   "data": "axa",
+   "depuis": "2021-12-28",
+   "titre": "AXA au plus haut",
+   "sous": "Prix d'une action sur 5 ans",
+   "marge": 1.02,
+   "notes": [
+    {
+     "date": "2026-12-28",
+     "texte": [
+      "49€",
+      "aujourd'hui"
+     ],
+     "de": "49 euros",
+     "al": "right",
+     "x": -40,
+     "y": -20
+    },
+    {
+     "date": "2021-12-28",
+     "texte": [
+      "26€",
+      "il y a 5 ans"
+     ],
+     "de": "26.",
+     "al": "left",
+     "x": 0,
+     "y": -150
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "colonnes",
+   "de": "Et elle termine",
+   "titre": "4 ans de hausse",
+   "sous": "L'action AXA, année par année",
+   "L": [
+    {
+     "nom": "2022",
+     "v": -0.5
+    },
+    {
+     "nom": "2023",
+     "v": 13.2
+    },
+    {
+     "nom": "2024",
+     "v": 16.4
+    },
+    {
+     "nom": "2025",
+     "v": 19.3
+    },
+    {
+     "nom": "2026",
+     "v": 19.4
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "chiffre",
+   "de": "Sauf que le",
+   "sur": "Le chiffre à connaître",
+   "texte": "25 ans",
+   "revele": "25 ans"
+  },
+  {
+   "type": "clip",
+   "de": "C'est le temps",
+   "clip": "horloge",
+   "carte": {
+    "sur": "Retour à l'ancien record",
+    "texte": "Août 2000 → avril 2025",
+    "sous": "hors dividendes",
+    "de": "retrouver",
+    "z": 66
+   }
+  },
+  {
+   "type": "courbe",
+   "de": "Regardez",
+   "data": "axa",
+   "depuis": "2000-01-01",
+   "jusqua": "2011-12-31",
+   "titre": "La chute d'AXA",
+   "sous": "Prix d'une action, de 2000 à 2009",
+   "rougeDes": "2000-08-29",
+   "marge": 1.02,
+   "trace": [
+    {
+     "de": "Regardez",
+     "a": "41 euros",
+     "date": "2000-08-29"
+    },
+    {
+     "de": "Puis tout",
+     "a": "plus que 5",
+     "date": "2009-03-09"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2000-08-29",
+     "texte": [
+      "41€",
+      "août 2000"
+     ],
+     "de": "41 euros",
+     "al": "left",
+     "x": 46,
+     "y": 10
+    },
+    {
+     "date": "2009-03-09",
+     "texte": [
+      "5,70€",
+      "mars 2009"
+     ],
+     "de": "5 euros",
+     "al": "left",
+     "x": 44,
+     "y": -14
+    },
+    {
+     "date": "2009-03-09",
+     "texte": [
+      "−86 %"
+     ],
+     "de": "86",
+     "al": "right",
+     "x": 10,
+     "y": -330,
+     "z": 120,
+     "ct": "#ff1f3d",
+     "px": 970,
+     "py": 655
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "barres",
+   "de": "10 000 euros",
+   "titre": "10 000€ au sommet",
+   "sous": "D'août 2000 à mars 2009",
+   "L": [
+    {
+     "nom": "Août 2000",
+     "v": 10000,
+     "de": "10 000 euros",
+     "duree": 0.5,
+     "c": "#aab3c5"
+    },
+    {
+     "nom": "Mars 2009",
+     "v": 1383,
+     "texte": "1 400€",
+     "de": "plus que 1",
+     "c": "#ff1f3d",
+     "fort": 1
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "courbe",
+   "de": "Il faudra attendre",
+   "data": "axa",
+   "depuis": "2000-01-01",
+   "titre": "Le long retour",
+   "sous": "Prix d'une action depuis 2000",
+   "marge": 1.02,
+   "trace": [
+    {
+     "de": "Il faudra",
+     "a": "avril 2025",
+     "date": "2025-04-30"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2000-08-29",
+     "texte": [
+      "41€",
+      "août 2000"
+     ],
+     "al": "left",
+     "x": 0,
+     "y": -90,
+     "de": "Il faudra"
+    },
+    {
+     "date": "2025-04-30",
+     "texte": [
+      "41€",
+      "avril 2025"
+     ],
+     "de": "avril 2025",
+     "al": "right",
+     "x": -40,
+     "y": -30
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "courbe",
+   "de": "Et pendant ce",
+   "data": "axa",
+   "depuis": "2009-03-09",
+   "titre": "Acheter au plus bas",
+   "sous": "Prix d'une action depuis mars 2009",
+   "marge": 1.02,
+   "trace": [
+    {
+     "de": "ceux qui",
+     "a": "leur mise",
+     "date": "2026-12-28"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2009-03-09",
+     "texte": [
+      "5,70€",
+      "mars 2009"
+     ],
+     "de": "ceux qui",
+     "al": "left",
+     "x": 0,
+     "y": -215
+    },
+    {
+     "date": "2026-12-28",
+     "texte": [
+      "×8"
+     ],
+     "de": "par huit",
+     "al": "right",
+     "x": -50,
+     "y": 10,
+     "z": 150,
+     "ct": "#12b76a"
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "barres",
+   "de": "Même entreprise",
+   "titre": "Même action, autre prix",
+   "sous": "Ce que valent 10 000€ aujourd'hui",
+   "L": [
+    {
+     "nom": "Achetés en août 2000",
+     "v": 11778,
+     "texte": "11 800€",
+     "de": "Même entreprise",
+     "c": "#aab3c5"
+    },
+    {
+     "nom": "Achetés en mars 2009",
+     "v": 85143,
+     "texte": "85 000€",
+     "de": "même action",
+     "c": "#12b76a",
+     "fort": 1
+    }
+   ],
+   "source": "Clôtures au 28/12/2026, hors dividendes · Source : Yahoo Finance"
+  },
+  {
+   "type": "clip",
+   "de": "Pour nous, AXA",
+   "clip": "paris",
+   "voile": 0.6,
+   "carte": {
+    "sur": "AXA",
+    "texte": "Excellente lancée",
+    "z": 84,
+    "de": "excellente lancée",
+    "y": 620
+   },
+   "mention": "Avis de la rédaction. Ceci n'est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures."
+  },
+  {
+   "type": "cta",
+   "de": "Et si vous voulez"
+  }
+ ]
+}

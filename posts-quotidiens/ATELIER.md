@@ -4,6 +4,9 @@ L'artefact « Studio FinanceData » (ancien « Atelier de tweets ») réunit la 
 Objectif quotidien : **1 vidéo courte, 5 posts X et Facebook, 1 à 2 posts Instagram (carrousel ou image), 1 story**.
 Dans l'ordre du matin : le radar (A), les tweets (sections 1 à 6), puis Instagram et la vidéo (B). Déposer chaque format dès qu'il est prêt : si le temps manque, les tweets d'abord.
 
+## Les réglages passent avant tout : `reglages/studio`
+Lire ce document avant chaque création (s'il n'existe pas : valeurs par défaut). `quantites` = nombre de contenus par format et par jour (0 = ne pas en faire) ; `consignes` = règles permanentes de l'utilisateur, qui priment sur ce fichier ; `eviter` = sujets à ne plus proposer ; `comptes` = comptes à surveiller dans le radar ; `videoAuto` (vrai par défaut) = livrer la vidéo montée, sinon seulement le script.
+
 ## A. Le radar : collection `idees`
 Un document par idée : `{"titre", "angle": "2 phrases", "preuve": "chiffre mesuré", "source": "X, Reddit, Instagram, Ton X, Ton Instagram, Actualité", "lien": "https://… ou vide", "formats": ["video","tweet","carrousel","story"], "score": 0-99, "statut": "nouvelle", "origine": "radar", "cree"}`
 1. Traiter d'abord les commandes en attente (section C). Puis lire `idees` : celles en `ecartee` disent ce qu'il n'aime pas : ne pas les reproposer.
@@ -27,17 +30,35 @@ Repères mesurés en décembre 2026 (vues Instagram) : Hermès 137 762 en reel e
 Champs communs : `date`, `format`, `type` (le sujet), `statut: "propose"`, `texte`, `ressort`, `verif`, `alt`.
 - **`carrousel`** : `texte` = la légende (modèle : `carrousel-netflix/legende.md`), `images` = ids dans l'ordre, une seule pour une image unique. 1080 × 1350 rendu en x2, 5 à 7 pages, une idée par page.
 - **`story`** : 1080 × 1920, une idée, rien d'important dans les 250 px du haut et les 340 px du bas. `texte` = ce qui est écrit, plus le sticker à ajouter à la main (sondage, question, lien).
-- **`video`** : `texte` = la voix off seule (170 à 210 mots, skill `script-viral`), `plan` = le plan visuel, `legende` = la légende Instagram. L'utilisateur valide, génère la voix dans ElevenLabs et envoie le mp3 dans la conversation. Alors seulement : montage selon `styles/financedata/TRAME.md`, puis `video` = id de l'asset mp4 (32 Mo au plus).
+- **`video`** : `texte` = la voix off seule (170 à 210 mots, skill `script-viral`), `plan`, `legende` = la légende Instagram, `video` = id de l'asset mp4 (32 Mo au plus), `texteVideo` = copie exacte du texte qui a servi à la voix (la page propose de refaire la vidéo s'il change).
+
+### Monter la vidéo (dossier `reel/`, environ 5 minutes)
+1. Dans un dossier du scratchpad : `voix.txt`, puis `node posts-quotidiens/reel/voix.mjs IbbR6Av0dWuQJS0b8JVT voix.txt prise` (voix Hugo, ElevenLabs) et `python3 posts-quotidiens/reel/coupe-pauses.py prise.mp3 prise.json voix.wav mots.json`. Une seule prise par vidéo : le forfait donne 47 000 caractères par mois, une vidéo en prend environ 1 100. S'il en reste moins de 3 000, livrer le script et le dire. « % » et « S&P » : vérifier dans `mots.json`.
+2. Données : `[["2026-12-28", 48.9], …]`, clôtures hebdomadaires en gardant les dates citées. Vraies vidéos : `python3 -I posts-quotidiens/reel/videos.py "<requête>" <dossier>`, regarder `planche.jpg`, puis `--prendre`. Pas d'enseigne d'une autre entreprise, pas d'animation 3D ni de billets qui tombent.
+3. La fiche `reel.json` : une liste d'écrans, chacun commence sur des mots de la voix (`de`). Types : `courbe`, `colonnes`, `barres`, `chiffre` (flouté puis révélé), `clip`, `cta`. Modèle complet : `reel/exemple-axa.json`. Suivre `styles/financedata/TRAME.md` : un écran = une info, 12 à 16 écrans, 2 à 6 s chacun (un graphique qui raconte peut durer plus), alterner graphiques clairs, vraies vidéos et bleu nuit, ne jamais répéter un chiffre d'un écran à l'autre. `mention` obligatoire sur l'écran d'avis.
+4. `node posts-quotidiens/reel/monter.js reel.json auto` donne une planche : la regarder, corriger les textes qui touchent une courbe (`x`, `y`, ou `px`, `py`). Puis sans `auto` pour le mp4 (40 s de calcul).
+5. `upload_asset`, puis `video` et `texteVideo` dans le post. `statut` reste `propose` : l'utilisateur regarde et valide.
 Modèles sur la branche `origin/claude/wonderful-thompson-jkgwqy` (`carrousel-*`, `reel-*`, `styles/`) : les copier hors du dépôt avec `git archive`, ne pas les commiter ici. Se servir de la charte visuelle de `ROUTINE.md`.
 
 ## C. Les commandes : ce que l'utilisateur demande d'un clic
 La page écrit la demande en base avec `aFaire: true`, puis réveille cette conversation (tâche « créer et refaire »). `db_query` avec `where: {"aFaire": true}` sur `idees`, `posts` et `commandes`. Traiter, relire la liste, recommencer jusqu'à ce qu'elle soit vide. **Un clic doit donner un contenu fini**, jamais une simple note.
 - **Créer (`idees`)** : pour chaque format de `demandes` à `etat: "attente"`, produire le contenu complet selon les sections 3, 5 et B (chiffres refaits à la source, visuel rendu et regardé), le déposer dans `posts` (`date` du jour à Paris, `idee`: id de l'idée, `heure` vide pour un tweet hors série), puis dans l'idée : `demandes.<format> = {etat: "faite", post: "<id du post>"}`. Une idée peut avoir plusieurs formats : chacun est un vrai contenu, pas une copie. `aFaire: false` quand plus rien n'attend.
 - **Script vidéo** : toujours charger la skill `script-viral` (outil Skill) et la suivre en entier, création comme refonte. `texte` = la voix off seule, `plan` = le plan visuel, `verif` = le tableau des chiffres et les points de vigilance, `legende`.
-- **Refaire (`posts`)** : `demande.texte` est ce que veut l'utilisateur. Ne changer que ce qu'il vise : texte, visuel, ou les deux. Une demande sur le visuel ne s'écrit **jamais** dans le texte. Garder l'ancienne version dans `avant` (`texte`, `image`, `images`, `alt`, `verif`, `bufferImage`, seulement les champs changés), puis `demande.etat: "faite"`, `aFaire: false`, `statut: "propose"`.
+- **Décliner** : l'idée a `depuis` (id d'un post). Reprendre le sujet et les chiffres vérifiés de ce post, avec la vraie construction du nouveau format.
+- **Refaire un succès** : idée d'origine « Tes résultats ». Reprendre la mécanique avec un autre sujet, ou une vraie suite, jamais une copie.
+- **Créer la vidéo** (`demande.cible: "montage"`) : voix, montage, dépôt (section B). Une refonte de script sur un post qui a déjà une vidéo : refaire aussi la vidéo.
+- **Préparer une série (`commandes/serie`)** : la série complète du jour `date`, comme le matin, puis `{aFaire: false, etat: "faite", date}`.
+- **Refaire (`posts`)** : `demande.texte` est ce que veut l'utilisateur. Ne changer que ce qu'il vise : texte, visuel, ou les deux. Une demande sur le visuel ne s'écrit **jamais** dans le texte. Garder l'ancienne version dans `avant` (`texte`, `image`, `images`, `alt`, `verif`, `bufferImage`, `video`, `texteVideo`, `plan`, `legende`, seulement les champs changés), puis `demande.etat: "faite"`, `aFaire: false`, `statut: "propose"`.
 - **Plus d'idées (`commandes/idees`)** : 15 idées nouvelles, puis `{aFaire: false, etat: "faite"}`.
 - Impossible à faire (source introuvable) : `etat: "echec"` et `note` = une phrase simple qui dit pourquoi, `aFaire: false`.
 Écrire avec `ifVersion`. Finir par un message court avec le lien du studio.
+
+## D. Les résultats : `stats/resume`, chaque matin
+`{"maj": "AAAA-MM-JJ", "lecons": [3 à 5 phrases], "reseaux": {"x": {"n", "mediane", "top": [{"id", "sujet", "pourquoi", "vues", "date", "format"}]}, "instagram": {…}}}`. 30 jours, 6 meilleurs par réseau, Buffer `list_posts` avec métriques. Sur Instagram, un post sans la mesure `shares` est une story : ne pas le mélanger. Une leçon = un fait mesuré et ce qu'on en fait demain ; dire « à confirmer » quand il n'y a que deux ou trois exemples. Les idées et les sujets du jour partent de là.
+Vidéos : noter aussi la durée moyenne regardée (`averageTimeWatched`).
+
+## E. Brouillons Buffer
+Quand Buffer accepte les fichiers : `bufferImage` (tweet), `bufferImages` (carrousel, story, dans l'ordre), `bufferVideo` (reel). La page crée alors le brouillon X ou Instagram à la validation. Au 28/12/2026, Buffer refuse les fichiers tant que l'utilisateur n'a pas reconnecté le connecteur : essayer une fois par jour, sans insister.
 
 # Les tweets du matin
 
