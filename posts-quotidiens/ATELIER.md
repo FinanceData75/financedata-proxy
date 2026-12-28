@@ -49,3 +49,5 @@ Comme dans `ROUTINE.md` : la question de 15 h sans visuel, 1 ou 2 belles photos,
 
 Finir par un message court en français : les 5 accroches, ce qui est à revérifier, et le lien https://claude.ai/artifact/QEeCLAbnTBKXAchgMyq9Su.
 Si l'artefact est inaccessible, donner les 5 posts dans le message. Ne pas commiter.
+
+Les fichiers JSON à envoyer avec `db_write_files` se créent dans `/home/user/financedata-proxy/.atelier-tmp/` (supprimé à la fin), pas dans `/tmp`.
