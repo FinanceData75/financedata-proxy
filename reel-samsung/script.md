@@ -41,3 +41,20 @@ Et si vous voulez recevoir nos analyses privées pour éviter ce genre de piège
 - Les articles d'analystes n'ont pas pu être ouverts (sites bloqués) : chiffres lus dans des résumés de recherche, à confirmer avant la voix.
 - Résultats préliminaires du T4 début janvier : le hook peut se périmer.
 - Épisode 27 : numéro supposé.
+
+## Montage (75,3 s)
+
+| Temps | Image |
+|---|---|
+| 0 – 5,3 | courbe ×6 (18/06/2025 → 18/06/2026), puis baie réseau 4K |
+| 5,3 – 11,8 | chute −51 %, puis baisse depuis le record sur 26 ans (−65 % en 2000, −53 % en novembre 2026) |
+| 11,8 – 18,9 | bénéfices par trimestre (12, 20, 57, 90, 107), Séoul de nuit 4K, écran Samsung (avis de la rédaction) |
+| 18,9 – 22,7 | générique, épisode 27 |
+| 22,7 – 35,4 | drapeaux, site Samsung, barrette mémoire, serveurs, puces, prix qui montent (schéma), ×8,8 |
+| 35,4 – 46,6 | cycle étape par étape (schéma), bénéfices 2017-2019 (−53 %) |
+| 46,6 – 56,3 | prochain sommet 2027 (schéma), JPMorgan, Bernstein, Goldman Sachs (−11 % en 2028) |
+| 56,3 – 64,6 | enseigne Samsung, prix comparé aux bénéfices : 2,4 années, puis 4,7 si les bénéfices sont divisés par deux |
+| 64,6 – 69,4 | trois chutes de cycle : −35 %, −42 %, −51 % (avis de la rédaction) |
+| 69,4 – 75,3 | « GO » écrit en commentaire, puis réponse avec le lien |
+
+Images : Pixabay (vidéos 4K) et Pinterest (photos). Droits des photos Pinterest non vérifiés.
