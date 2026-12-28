@@ -79,7 +79,7 @@ Visuel `annote` : `titre`, `sousTitre`, `data` (sortie de precedents.py), `depui
 
 **Bord droit et euro** (demande de l'utilisateur, 24/12/2026) : `prixDessous: 1` aligne la fin de la courbe sur la fin du logo FinanceData et place le cours actuel sous le point. Jamais d'espace avant € (« 1 207€ »), y compris dans les textes d'annotation.
 
-**Action contre indice** : `series` avec `mise: 10000` (affiche des euros), `ans: 1` (années en bas) ; l'action en couleur, l'indice en gris avec `simple: 1`. Même base des deux côtés : hors dividendes pour les deux.
+**Action contre indice** : `series` avec `mise: 10000` (affiche des euros), `ans: 1` (années en bas) ; l'action en vert (`#12b76a`) si elle gagne, l'indice en gris avec `simple: 1`. Même base des deux côtés : hors dividendes pour les deux.
 
 **Performances annuelles** : `annees: [["2000", -10.14], …]` donne une barre par année, verte en hausse (`#12b76a`), rouge en baisse. Écrire « en % » dans le sous-titre (pas de % sur les barres, ils se chevauchent). `decimales: 1` pour les petites variations. Classement : `plus: 1` affiche le signe +.
 
