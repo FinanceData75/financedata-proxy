@@ -49,7 +49,7 @@
       (function () {
         var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 75.3, CTA = 69.44;
         var st = document.getElementById("stage"), top = document.getElementById("top");
-        var INK = "#00194b", SOFT = "#5b6b8a", UP = "#02bb92", UPT = "#00a37f", DN = "#ff1744", DNT = "#d50f35", OR = "#ff8a00", GRIS = "#c3c9d4";
+        var INK = "#00194b", SOFT = "#5b6b8a", UP = "#00e070", UPT = "#00b85a", DN = "#ff1744", DNT = "#d50f35", OR = "#ff8a00", GRIS = "#c3c9d4";
         var D = window.D, NBSP = "\u00a0";
         function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
         function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
@@ -79,7 +79,7 @@
           var R = (o.R || D.D).filter(function (r) { return r[0] >= o.a && r[0] <= o.b; }), PX = 100, PW = o.PW || 760, PY = 600, PH = 600, n = R.length - 1;
           var t0 = ms(o.a), t1 = ms(o.xe || o.b), X = function (d) { return PX + (ms(d) - t0) / (t1 - t0) * PW; }, L = o.log ? Math.log : function (v) { return v; }, Y = function (v) { return PY + PH - (L(v) - L(o.lo)) / (L(o.hi) - L(o.lo)) * PH; }, BY = o.top ? PY : PY + PH;
           var id = "ar" + (++UID), g = svg(s), defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: id + "g", x1: 0, y1: 0, x2: 0, y2: 1 });
-          el(lg, "stop", { offset: 0, "stop-color": o.col, "stop-opacity": .3 }); el(lg, "stop", { offset: 1, "stop-color": o.col, "stop-opacity": 0 });
+          el(lg, "stop", { offset: 0, "stop-color": o.col, "stop-opacity": o.op || .3 }); el(lg, "stop", { offset: 1, "stop-color": o.col, "stop-opacity": o.op ? .16 : 0 });
           o.ticks.forEach(function (v) { el(g, "line", { x1: PX, x2: 980, y1: Y(v), y2: Y(v), stroke: INK, "stroke-opacity": .07, "stroke-width": 1.5 }); el(g, "text", { x: 980, y: Y(v) - 10, "font-size": 27, fill: SOFT, "font-weight": 600, "text-anchor": "end" }, o.fmt ? o.fmt(v) : fr(v)); });
           el(g, "line", { x1: PX, x2: 980, y1: BY, y2: BY, stroke: INK, "stroke-width": 2.5 });
           o.xl.forEach(function (q) { el(g, "text", { x: X(q[0]), y: PY + PH + 46, "font-size": 27, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, q[1]); });
@@ -124,25 +124,29 @@
         function photoAt(t0, t1, src, z0, z1, pos, name) { var s = photo(t0, t1, src, z0, z1); s.querySelector("img").style.objectPosition = pos;
           if (name) { div(s, "", "left:0; right:0; top:760px; height:1160px; background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.74) 42%, rgba(0,0,0,.8))"); div(s, name, "left:0; right:0; top:1250px; text-align:center; font-size:112px; font-weight:800; letter-spacing:-.05em; color:#fff"); } return s; }
 
+        // chiffre discret qui suit le point de la courbe
+        function tag(s, col) { var d = div(s, "", "left:0; top:0; width:220px; font-size:60px; font-weight:600; letter-spacing:-.04em; line-height:1; color:" + col + "; white-space:nowrap"); d.style.opacity = 0; return d; }
+        function sub(s, a, b) { div(s, a, "left:100px; top:392px; font-size:34px; font-weight:500; color:" + SOFT); return div(s, b, "right:100px; top:392px; font-size:34px; font-weight:500; color:" + SOFT + "; white-space:nowrap"); }
+
         // ===== 0 → 3,58 : ×6 en un an =====
-        (function () { var s = sc(0, 3.58), c, tk, pc; div(s, "<img src='assets/img/samsung.png'>", "", "head");
-          tk = div(s, "59" + NBSP + "800 wons", "left:100px; top:392px; font-size:60px; font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap");
-          pc = div(s, "×1,0", "right:100px; top:280px; font-size:190px; font-weight:800; letter-spacing:-.06em; line-height:1; color:" + UPT + "; white-space:nowrap; transform-origin:100% 50%");
-          c = area(s, { a: "2025-06-18", b: "2026-06-18", PW: 740, lo: 0, hi: 390000, col: UP, ticks: [100000, 200000, 300000], xl: [["2025-07-15", "juil. 25"], ["2025-10-15", "oct."], ["2026-01-15", "janv. 26"], ["2026-04-15", "avr."]] });
-          c.reveal("2025-06-18", "2026-06-18", UP, 0, 2.55, function (v, t) { var m = v / 59800; tl.set(tk, { textContent: fr(Math.round(v / 100) * 100) + " wons" }, t); tl.set(pc, { textContent: "×" + (m >= 5.98 ? "6" : fr(m, 1)) }, t); }, 1);
-          tl.fromTo(pc, { scale: 1 }, { scale: 1.1, duration: .18, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 2.55);
-          tl.fromTo(c.g, { scale: 1.05, transformOrigin: "50% 50%" }, { scale: 1, duration: 3.5, ease: "power2.out", immediateRender: false }, 0);
+        (function () { var s = sc(0, 3.58), c, tk, tg, mx = 0, i = 0, N = Math.round(2.55 * 30); div(s, "<img src='assets/img/samsung.png'>", "", "head");
+          tk = sub(s, "Prix d'une action", "59" + NBSP + "800 wons");
+          c = area(s, { a: "2025-06-18", b: "2026-06-18", PW: 740, lo: 0, hi: 410000, col: UP, op: .7, ticks: [100000, 200000, 300000], xl: [["2025-07-15", "juil. 25"], ["2025-10-15", "oct."], ["2026-01-15", "janv. 26"], ["2026-04-15", "avr."]] });
+          tg = tag(s, UPT); tg.style.textAlign = "right";
+          c.reveal("2025-06-18", "2026-06-18", UP, 0, 2.55, function (v, t) { mx = Math.max(mx, v); var m = v / 59800, x = 100 + 740 * ez(i++ / N); tl.set(tk, { textContent: fr(Math.round(v / 100) * 100) + " wons" }, t);
+            tl.set(tg, { textContent: "×" + (m >= 5.98 ? "6" : fr(m, 1)), x: x - 205, y: c.Y(mx) - 88 }, t); }, 1);
+          tl.to(tg, { opacity: 1, duration: .3, ease: "sine.out" }, 1.15);
           div(s, "005930.KS · Clôtures 18/06/2025 – 18/06/2026 · Yahoo Finance", "top:1310px", "src"); })();
 
         // ===== 5,33 → 9,55 : la moitié perdue en six mois =====
-        (function () { var s = sc(5.33, 9.55), c, tk, pc; div(s, "<img src='assets/img/samsung.png'>", "", "head");
-          tk = div(s, "362" + NBSP + "500 wons", "left:100px; top:392px; font-size:60px; font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap");
-          pc = div(s, "−0 %", "right:100px; top:300px; font-size:134px; font-weight:800; letter-spacing:-.06em; line-height:1; color:" + DNT + "; white-space:nowrap; transform-origin:100% 50%");
-          c = area(s, { a: "2026-06-18", b: "2026-12-28", PW: 740, lo: 100000, hi: 385000, col: DN, ticks: [150000, 200000, 250000, 300000, 350000], xl: [["2026-07-05", "juil."], ["2026-09-01", "sept."], ["2026-11-01", "nov."], ["2026-12-20", "déc."]] });
-          c.reveal("2026-06-18", "2026-12-28", DN, 5.33, 2.5, function (v, t) { tl.set(tk, { textContent: fr(Math.round(v / 100) * 100) + " wons" }, t); tl.set(pc, { textContent: "−" + Math.round((1 - v / 362500) * 100) + " %" }, t); }, 1);
-          tl.fromTo(pc, { scale: 1 }, { scale: 1.1, duration: .18, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 7.85);
-          tl.fromTo(c.g, { scale: 1, transformOrigin: "80% 80%" }, { scale: 1.05, duration: 4.2, ease: "sine.inOut", immediateRender: false }, 5.33);
-          div(s, "005930.KS · Clôtures 18/06 – 28/12/2026 · Yahoo Finance", "top:1330px", "src"); })();
+        (function () { var s = sc(5.33, 9.55), c, tk, tg, i = 0, N = Math.round(2.5 * 30); div(s, "<img src='assets/img/samsung.png'>", "", "head");
+          tk = sub(s, "Prix d'une action", "362" + NBSP + "500 wons");
+          c = area(s, { a: "2026-06-18", b: "2026-12-28", PW: 740, lo: 100000, hi: 385000, col: DN, op: .5, ticks: [150000, 200000, 250000, 300000, 350000], xl: [["2026-07-05", "juil."], ["2026-09-01", "sept."], ["2026-11-01", "nov."], ["2026-12-20", "déc."]] });
+          tg = tag(s, DNT); tg.style.textAlign = "right";
+          c.reveal("2026-06-18", "2026-12-28", DN, 5.33, 2.5, function (v, t) { var x = 100 + 740 * ez(i++ / N); tl.set(tk, { textContent: fr(Math.round(v / 100) * 100) + " wons" }, t);
+            tl.set(tg, { textContent: "−" + Math.round((1 - v / 362500) * 100) + " %", x: x - 225, y: 1112 }, t); }, 1);
+          tl.to(tg, { opacity: 1, duration: .3, ease: "sine.out" }, 6.35);
+          div(s, "005930.KS · Clôtures 18/06 – 28/12/2026 · Yahoo Finance", "top:1310px", "src"); })();
 
         // ===== 9,55 → 11,75 : la pire chute depuis 2000 =====
         (function () { var s = sc(9.55, 11.75), c; div(s, "<img src='assets/img/samsung.png'>", "", "head"); div(s, "Baisse de l'action par rapport à son record", "left:100px; top:392px; font-size:34px; font-weight:500; color:" + SOFT);
@@ -192,7 +196,7 @@
         // ===== 31,9 → 35,44 : presque 9 fois plus =====
         (function () { var s = sc(31.9, 35.44); div(s, "<img src='assets/img/samsung.png'>", "", "head"); div(s, "Bénéfice opérationnel par trimestre,<br>en milliers de milliards de wons", "left:100px; top:392px; font-size:34px; font-weight:500; line-height:1.3; color:" + SOFT);
           bars(s, [["T3 2025", 12.2, GRIS, 32.0, "12,2"], ["T3 2026", 107.4, UP, 33.1, "107,4", UPT]], { max: 107.4, fs: 76, d: .9, w: .56, h: 540 });
-          pop(div(s, "×8,8", "left:100px; width:440px; text-align:center; top:800px; font-size:170px; font-weight:800; letter-spacing:-.06em; line-height:1"), 33.98);
+          pop(div(s, "×8,8", "left:100px; width:440px; text-align:center; top:850px; font-size:110px; font-weight:600; letter-spacing:-.05em; line-height:1"), 33.98);
           div(s, "Source : Samsung Electronics", "top:1310px", "src"); })();
 
         // ===== 35,44 → 42,19 : le cycle, étape par étape =====
@@ -241,7 +245,7 @@
           var bl = el(g, "text", { x: XR + W / 2, y: B0 + 48, "font-size": 31, fill: SOFT, "font-weight": 600, "text-anchor": "middle" }, "Années de bénéfices"); fade(bl, 59.5, .2);
           // blocs d'une année, puis les mêmes divisés par deux
           for (var i = 0; i < 5; i++) { (function (i) { var gap = 6, h1 = Math.min(U, H - U * i), u2 = U / 2, h2 = Math.min(u2, H - u2 * i), y2 = B0 - u2 * i - h2, r = el(g, "rect", { x: XR, width: W, fill: UP, y: B0 - U * i, height: 0 });
-            var L = div(s, (i + 1) + (i ? "" : ""), "left:" + XR + "px; width:" + W + "px; text-align:center; font-size:50px; font-weight:800; color:#fff; line-height:1; top:0");
+            var L = div(s, (i + 1) + (i ? "" : ""), "left:" + XR + "px; width:" + W + "px; text-align:center; font-size:50px; font-weight:800; color:" + (i < 2 ? INK : "#fff") + "; line-height:1; top:0"); if (i < 2) tl.to(L, { color: "#ffffff", duration: .3 }, 62.5);
             if (i < 3) { var y1 = B0 - U * i - h1, t = 59.75 + i * .22; tl.fromTo(r, { attr: { y: B0 - U * i, height: 0 } }, { attr: { y: y1 + gap, height: h1 - gap }, duration: .3, ease: "power2.out", immediateRender: false }, t);
               L.style.opacity = 0; tl.set(L, { y: y1 + h1 / 2 - 24 }, 59); if (i < 2) tl.to(L, { opacity: 1, duration: .2 }, t + .15); else { tl.set(L, { opacity: 0 }, 59); }
               tl.to(r, { attr: { y: y2 + gap, height: h2 - gap }, fill: DN, duration: .55, ease: "power3.inOut" }, 62.4); tl.to(L, { y: y2 + h2 / 2 - 24, opacity: 1, duration: .55, ease: "power3.inOut" }, 62.4); }
