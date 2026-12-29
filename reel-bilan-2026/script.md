@@ -1,8 +1,8 @@
-# Reel bilan 2026 des marchés (v2)
+# Reel bilan 2026 des marchés (v3, nouveau hook)
 
 ## Voix off
 
-Voici le bilan de 2026 sur les marchés, et cette année vient de piéger beaucoup d'investisseurs. En janvier, les grandes stars, c'étaient l'or et l'argent. Ensuite, ce sont les actions de l'intelligence artificielle qui ont explosé. Et à chaque fois, la chute a été brutale.
+L'or vient de vivre sa pire année depuis 2013. Nvidia a perdu la moitié de sa valeur en seulement dix semaines. Et pourtant, aujourd'hui, la Bourse américaine termine l'année en hausse. Voici ce qui s'est vraiment passé sur les marchés en 2026, et surtout, le piège dans lequel beaucoup d'investisseurs sont tombés.
 
 Bienvenue dans le guide de la culture financière, épisode 28.
 
@@ -10,7 +10,7 @@ Tout commence par l'euphorie sur les métaux. En moins d'un mois, l'argent bondi
 
 Ensuite, la guerre en Iran fait flamber le pétrole, qui termine à plus 45 %.
 
-Mais aux États-Unis, l'intelligence artificielle porte la Bourse de record en record, jusqu'en octobre. Et puis, c'est elle qui la plombe. Nvidia perd la moitié de sa valeur en dix semaines. À cause des doutes sur l'IA, mais surtout d'une crise en interne. Visé par une enquête, son patron démissionne, avant de revenir moins de deux semaines plus tard. Résultat, le S&P 500 ne gagne plus que 8 % sur l'année.
+Mais aux États-Unis, l'intelligence artificielle porte la Bourse de record en record, jusqu'en octobre. Et puis, c'est elle qui la plombe. Nvidia s'effondre, à cause des doutes sur l'IA, mais surtout d'une crise en interne. Visé par une enquête, son patron démissionne, avant de revenir moins de deux semaines plus tard. Résultat, le S&P 500 ne gagne plus que 8 % sur l'année.
 
 En Asie, c'est encore plus violent. La Bourse coréenne a plus que doublé en six mois, avant de perdre près de la moitié de sa valeur. Elle finit quand même à plus 24 %, et le Japon à plus 21 %.
 
@@ -41,6 +41,13 @@ Donc si vous voulez éviter ces pièges à l'avenir, abonnez-vous.
 | France +3 % | CAC 40 : 8 149,50 → 8 411,85 = +3,2 % ; LVMH −41,6 %, Hermès −42,9 % |
 | Newsletter, métaux | 03/02/2026 : « Avec l'euphorie des dernières semaines sur les métaux, cette purge est logique à court terme » (après le krach du 30/01) |
 | Newsletter, IA | 02/06/2026, « L'euphorie de Wall Street inquiète » : « une respiration à court terme serait très probable » ; sommet des puces (SOX) et du KOSPI le 22/06 |
+| Or, pire année depuis 2013 | 2013 : −25 % (calcul mensuel Yahoo) ; 2014 : −5 % ; 2015 : −10 % ; 2026 : −16 % (à confirmer au 31/12) |
+
+## Autres hooks
+
+B. 2026 a puni tous ceux qui ont suivi la mode. En janvier, tout le monde s'arrachait l'or, et il a perdu plus de 30 % depuis son record. En octobre, tout le monde s'arrachait Nvidia, et l'action vient de perdre 40 %. Et maintenant, l'année se termine, alors voici ce qui s'est vraiment passé sur les marchés.
+
+C. En juin, la Bourse coréenne avait plus que doublé en six mois. Mais depuis, elle a perdu plus de 40 %. L'or, lui, vient de vivre sa pire année depuis 2013. Et ces deux chutes ont exactement le même point commun, l'euphorie. Voici le bilan de 2026 sur les marchés.
 
 ## Vigilance
 
