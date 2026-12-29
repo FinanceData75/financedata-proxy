@@ -112,7 +112,7 @@ Au moins un post par jour doit viser hors du cercle des investisseurs (marques, 
   - une liste de 2 ou 3 lignes courtes quand il y a plusieurs repères ;
   - une dernière information lâchée comme en passant (« Ah, et… ») : elle peut servir de payoff ;
   - ni morale, ni explication scolaire, ni phrase d'annonce (« Résultat : », « Le plus fort : »).
-  Varier les tournures : « Ah, et… » une fois par jour au plus. S'inspirer du ton, ne jamais recopier le tweet d'un autre, et revérifier ses chiffres. « Acheter X, c'est payer… » décrit un prix, ce n'est jamais un conseil d'achat.
+  Varier les tournures : « Ah, et… » est la signature de ce tweet-là, on trouve la nôtre. **S'inspirer du ton seulement** (l'utilisateur a refusé une version « trop copiée », 29/12/2026) : jamais le même angle, ni les mêmes repères, ni la même construction, ni la même chute que le tweet d'origine. Trouver notre propre constat dans les données, puis le dire avec ce naturel. Revérifier les chiffres. « Acheter X, c'est payer… » décrit un prix, ce n'est jamais un conseil d'achat.
 - **La dernière ligne est un payoff puissant** (demande de l'utilisateur, 28/12/2026 : « à la place de toujours une question »). Seule sur sa ligne, 10 mots environ, elle doit pouvoir être citée sans le reste. En écrire 5, garder la meilleure, mettre les deux suivantes, de formes différentes, dans `fins`. Les formes :
   - **avis tranché** : « À ce prix-là, on passe notre tour. »
   - **conclusion forte** : « Le lendemain, on recommence. »
