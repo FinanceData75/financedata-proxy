@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Action et bénéfices, deux lignes épurées</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #card { position: relative; overflow: hidden; width: 1600px; height: 1200px; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; -webkit-font-smoothing: antialiased; }
+  #card > * { position: absolute; } svg text { font-family: "Display"; }
+  h1 { left: 110px; top: 92px; font-size: 68px; font-weight: 700; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+  h2 { left: 110px; top: 180px; font-size: 30px; font-weight: 400; color: #7b8598; letter-spacing: -.01em; }
+  #src { left: 110px; bottom: 72px; font-size: 19px; color: #b3bac7; } #fd { right: 110px; bottom: 66px; display: flex; gap: 12px; align-items: center; font-size: 32px; font-weight: 700; letter-spacing: -.03em; } #fd img { height: 36px; }
+</style></head><body><div id="card"></div>
+<script>
+// type "duo" : action et bénéfices en deux lignes lissées, en multiples depuis le même point, sans grille ni échelle
+// style 1 = lignes seules · 2 = grands chiffres à gauche · 3 = valeurs réelles au départ et à l'arrivée
+// titre, sousTitre, logo, logoH, source, bornes [debut, fin], axe [[date, texte]], series [{nom, mult, debut, fin, couleur, w, data}]
+function dessine(V) {
+  var k = document.getElementById("card"), add = function (h) { k.insertAdjacentHTML("beforeend", h); }, st = V.style;
+  add("<h1>" + V.titre + "</h1><h2>" + V.sousTitre + "</h2><div id='src'>" + V.source + "</div><div id='fd'><img src='assets/logo-financedata-bleu.png'>FinanceData</div>");
+  add("<img src='assets/logos/" + V.logo + "' style='height:" + (V.logoH || 96) + "px;" + (st === 2 ? "left:110px;top:310px'>" : "left:50%;transform:translateX(-50%);top:262px'>"));
+  var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"); s.setAttribute("width", 1600); s.setAttribute("height", 1200); k.appendChild(s);
+  function el(n, a, t) { var e = document.createElementNS(NS, n); for (var i in a) e.setAttribute(i, a[i]); if (t != null) e.textContent = t; s.appendChild(e); return e; }
+  function T(x, y, t, z, c, w, a) { return el("text", { x: x, y: y, "font-size": z, fill: c, "font-weight": w, "text-anchor": a || "start", "letter-spacing": z > 40 ? "-.015em" : "-.02em" }, t); }
+  var x0 = st === 2 ? 620 : st === 3 ? 290 : 110, x1 = st === 2 ? 1478 : st === 3 ? 1270 : 1230, y0 = st === 2 ? 340 : 430, y1 = 980, d0 = +new Date(V.bornes[0]), d1 = +new Date(V.bornes[1]);
+  var hi = Math.max.apply(0, V.series.map(function (q) { return Math.max.apply(0, q.data.map(function (d) { return d[1] / q.data[0][1]; })); }));
+  var X = function (d) { return x0 + (+new Date(d) - d0) / (d1 - d0) * (x1 - x0); }, Y = function (v) { return y1 - 30 - (v - 1) / (hi - 1) * (y1 - 30 - y0); };
+  // courbe monotone : passe par tous les points, sans dépassement
+  function lisse(P) { var n = P.length, m = [], D = [], i; for (i = 0; i < n - 1; i++) D.push((P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]));
+    m.push(D[0]); for (i = 1; i < n - 1; i++) m.push(D[i - 1] * D[i] <= 0 ? 0 : 2 * D[i - 1] * D[i] / (D[i - 1] + D[i])); m.push(D[n - 2]);
+    return P.map(function (p, i) { if (!i) return "M" + p; var q = P[i - 1], h = (p[0] - q[0]) / 3; return "C" + [q[0] + h, q[1] + m[i - 1] * h, p[0] - h, p[1] - m[i] * h, p[0], p[1]].map(function (v) { return v.toFixed(1); }); }).join(""); }
+  el("line", { x1: x0, x2: x1, y1: y1, y2: y1, stroke: "#e6e9ef", "stroke-width": 2 });
+  V.axe.forEach(function (a, i) { T(X(a[0]), y1 + 44, a[1], 24, "#9aa3b5", 500, i ? i === V.axe.length - 1 ? "end" : "middle" : "start"); });
+  V.series.slice().reverse().forEach(function (q) { var P = q.data.map(function (d) { return [X(d[0]), Y(d[1] / q.data[0][1])]; });
+    el("path", { d: lisse(P), fill: "none", stroke: q.couleur, "stroke-width": q.w || 6, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    el("circle", { cx: P[P.length - 1][0], cy: P[P.length - 1][1], r: 11, fill: q.couleur, stroke: "#fff", "stroke-width": 4 });
+    q.y = P[P.length - 1][1]; });
+  V.series.forEach(function (q, i) { var c = q.texte || q.couleur;
+    if (st === 1) { T(x1 + 40, q.y + 6 + i * 24, q.mult, 62, c, 700); T(x1 + 42, q.y + 42 + i * 24, q.nom, 26, "#7b8598", 500); }
+    else if (st === 2) { var y = 590 + i * 230; T(106, y, q.mult, 132, c, 700); T(112, y + 50, q.nom, 30, "#7b8598", 500); }
+    else { var ya = Y(1) + (i ? 34 : -26); T(x0 - 28, ya + 8, q.debut, 32, c, 700, "end"); T(x1 + 34, q.y + 4 + i * 30, q.fin, 44, c, 700); T(x1 + 36, q.y + 40 + i * 30, q.nom, 25, "#7b8598", 500); } });
+  if (st === 3) el("circle", { cx: x0, cy: Y(1), r: 11, fill: "#0b1f44", stroke: "#fff", "stroke-width": 4 });
+}
+</script></body></html>
