@@ -1,6 +1,6 @@
 # Les 5 posts du jour (X et Facebook)
 
-**La livraison et le choix des sujets sont décrits dans `ATELIER.md`, qui prime** (depuis le 28/12/2026) : pas de brouillon Buffer créé par la routine, heures 8h, 12h, 15h, 18h, 21h.
+**La livraison et le choix des sujets sont décrits dans `ATELIER.md`, qui prime** (depuis le 28/12/2026) : pas de brouillon Buffer créé par la routine, heures 8h, 9h, 15h, 16h, 18h.
 
 Suivie chaque matin par la tâche planifiée. But : 5 posts prêts dans Buffer **en brouillon**, que l'utilisateur relit et valide.
 **Ne jamais publier ni programmer directement** (`saveToDraft: true` partout), sauf si l'utilisateur change cette ligne.

@@ -19,7 +19,7 @@ Chaque post a **un rôle principal**. Le dosage prime sur la grille : elle propo
 - Une information de moins de 24 h, sur une entreprise ou un sujet que beaucoup de lecteurs détiennent ou vivent (action connue, taux, épargne, impôts, pétrole, or, crypto).
 - On ne répète pas la dépêche : le fait en une phrase, puis **ce que ça change pour votre argent**, avec un chiffre que les autres ne donnent pas.
 - Fait confirmé par la source d'origine (communiqué, institution, cours) ou par deux médias sérieux. Pas de rumeur, pas de « selon des sources ». Date de l'information dans `verif`.
-- Si l'utilisateur a déjà placé une idée à 8h dans le calendrier, elle garde sa place et l'actu passe à 12h.
+- Si l'utilisateur a déjà placé une idée à 8h dans le calendrier, elle garde sa place, elle remplace un post de valeur et l'actu passe à 9h.
 - Rien de fort ce matin-là : le type « Niveau à surveiller » reprend la place. On ne gonfle jamais une petite nouvelle.
 
 Crédibilité et humanité ne sont pas des posts en plus : elles passent dans les autres.
@@ -68,15 +68,17 @@ Crédibilité et humanité ne sont pas des posts en plus : elles passent dans le
 
 ## X et Facebook
 
-| Jour | 8h | 12h | 15h | 18h | 21h |
+Heures choisies par l'utilisateur le 29/12/2026 : l'actu à 8h, la valeur à 9h et 16h, la question à 15h, le reach à 18h.
+
+| Jour | 8h, actu | 9h, valeur | 15h, communauté | 16h, valeur | 18h, reach |
 |---|---|---|---|---|---|
-| Lundi | Actu | Opportunité ou piège | Question | Classement | Macro |
-| Mardi | Actu | Filtre | Question | Grande chute | Citation |
-| Mercredi | Actu | Opportunité ou piège | Question | Fois d'avant | Macro |
-| Jeudi | Actu | Initiés | Question | Grande chute | Méthode |
+| Lundi | Actu | Opportunité ou piège | Question | Macro | Classement |
+| Mardi | Actu | Filtre | Question | Citation | Grande chute |
+| Mercredi | Actu | Opportunité ou piège | Question | Macro | Fois d'avant |
+| Jeudi | Actu | Initiés | Question | Méthode | Grande chute |
 | Vendredi | Actu | Opportunité ou piège | Question | Fois d'avant | Classement de la semaine |
-| Samedi | Actu | Méthode ou filtre | Question | Classement | Citation ou histoire |
-| Dimanche | Actu | Macro ou méthode | Question | Fois d'avant | Agenda de la semaine |
+| Samedi | Actu | Méthode ou filtre | Question | Citation ou histoire | Classement |
+| Dimanche | Actu | Macro ou méthode | Question | Agenda de la semaine | Fois d'avant |
 
 - La question de 15h se poste sans visuel. Les autres : data-viz quand la preuve est dans la courbe, belle photo pour 1 à 2 posts sur 5.
 - Facebook : même texte et même image que X, sans $TICKER.
@@ -107,7 +109,7 @@ Crédibilité et humanité ne sont pas des posts en plus : elles passent dans le
 
 ## Organisation
 - **Dimanche** : 2 ou 3 sujets proposés par type, choix des sujets, bilan de la semaine.
-- **Chaque jour, 45 min** : répondre aux commentaires après les posts de 12h et 18h, puis 5 commentaires utiles chez d'autres comptes finance.
+- **Chaque jour, 45 min** : répondre aux commentaires après les posts de 9h et 16h, puis 5 commentaires utiles chez d'autres comptes finance.
 - **Validation** : rien n'est publié sans accord.
 
 ## Mesurer (point de départ au 26/12/2026, sur 30 jours)

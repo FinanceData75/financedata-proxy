@@ -246,12 +246,12 @@ const etatsD=d=>Object.values(d.demandes||{}).map(x=>x.etat),maint=()=>new Date(
 async function creer(id,f){try{await db.doc('idees/'+id).update({statut:'retenue',aFaire:true,demandes:{...(I.get(id).demandes||{}),[f]:{etat:'attente',le:maint()}}});dit('Claude prépare '+NF[f]+'. Compte quelques minutes.');await lancer('Créer '+f+' depuis idees/'+id)}catch{dit('Pas enregistré. Réessaie.',1)}}
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),plusJ=(j,n)=>{const d=dt(j);d.setDate(d.getDate()+n);return iso(d)};
 const ecart=j=>Math.round((dt(j)-dt(ajd()))/864e5),jn=j=>{const n=ecart(j);return n?'J'+(n>0?'+':'-')+Math.abs(n):'J'};
-const HF={tweet:'08:00',carrousel:'12:00',video:'18:00',story:'09:00'},HX=['08:00','12:00','15:00','18:00','21:00'];
+const HF={tweet:'08:00',carrousel:'12:00',video:'18:00',story:'09:00'},HX=['09:00','16:00','18:00'];
 const pot=(d,f)=>d.potentiel?.[f]??Math.max(0,(d.score||50)-({0:0,1:6,2:12}[(d.formats||[]).indexOf(f)]??25)),note1=d=>Math.max(...Object.keys(FO).map(f=>pot(d,f))),mieux=d=>Object.keys(FO).sort((a,b)=>pot(d,b)-pot(d,a));
 // une idée prévue reste une case du calendrier tant que son contenu n'existe pas
 const prevues=j=>{const L=[];I.forEach((d,id)=>{if(['nouvelle','retenue'].includes(d.statut))for(const f in d.plans||{}){const p=d.plans[f];if(p&&(!j||p.date===j)&&!P.has(d.demandes?.[f]?.post))L.push({id,f,...p,d})}});return L};
 const pris=(j,f)=>[...ids(d=>d.date===j&&d.statut!=='refuse'&&fo(d)===f).map(i=>P.get(i).heure),...prevues(j).filter(x=>x.f===f).map(x=>x.heure)];
-const libre=f=>{for(let n=1;n<60;n++){const j=plusJ(ajd(),n),T=pris(j,f);if(T.length>=but(f))continue;if(f!=='tweet')return{date:j,heure:HF[f]};const h=HX.find(h=>h!=='15:00'&&!T.includes(h));if(h)return{date:j,heure:h}}return{date:plusJ(ajd(),60),heure:HF[f]}};
+const libre=f=>{for(let n=1;n<60;n++){const j=plusJ(ajd(),n),T=pris(j,f);if(T.length>=but(f))continue;if(f!=='tweet')return{date:j,heure:HF[f]};const h=HX.find(h=>!T.includes(h));if(h)return{date:j,heure:h}}return{date:plusJ(ajd(),60),heure:HF[f]}};
 const placer=(id,v)=>{const p={...(I.get(id).plans||{}),...v};for(const k in p)if(!p[k])delete p[k];return db.doc('idees/'+id).update({plans:p,statut:'retenue'})};
 const hh=h=>h?String(h).replace(/^0/,'').replace(':00','h').replace(':','h'):'',ligne1=d=>fo(d)==='video'?d.type||'Script vidéo':(d.texte||'').trim().split('\n')[0]||d.type||'Sans texte';
 const att=d=>d.demande?.etat==='attente',ids=f=>[...P.keys()].filter(i=>f(P.get(i))),parHeure=(a,b)=>{const x=P.get(a),y=P.get(b);return String(x.date).localeCompare(String(y.date))||String(x.heure||'99').localeCompare(String(y.heure||'99'))};
@@ -279,7 +279,7 @@ const formats=d=>[...new Set([...(d.formats||[]).filter(f=>FO[f]),'tweet','carro
 const lienS=(d,t)=>/^https:\/\//.test(d.lien||'')?el('a',{href:d.lien,target:'_blank',rel:'noopener',className:'lien'},t):'';
 const puces=(L,v,go)=>el('div',{className:'puces'},...L.map(([k,n])=>{const b=el('button',{className:'puce',on:()=>go(k)},n);b.setAttribute('aria-pressed',k===v);return b}));
 
-const ROUTINE=[['reponses','Poster la réponse sous tes tweets','Le texte est prêt plus bas, tu copies et tu colles.'],['commentaires','Répondre aux commentaires','Dans l\'heure qui suit tes posts de 12h et 18h, là où ça compte le plus.'],['autres','Laisser 5 commentaires utiles ailleurs','Un chiffre ou une nuance chez d\'autres comptes finance.'],['idee','Noter une question d\'abonné','Elle devient une idée de contenu.']];
+const ROUTINE=[['reponses','Poster la réponse sous tes tweets','Le texte est prêt plus bas, tu copies et tu colles.'],['commentaires','Répondre aux commentaires','Dans l\'heure qui suit tes posts de 9h et 16h, là où ça compte le plus.'],['autres','Laisser 5 commentaires utiles ailleurs','Un chiffre ou une nuance chez d\'autres comptes finance.'],['idee','Noter une question d\'abonné','Elle devient une idée de contenu.']];
 const faits=()=>com[ajd()]?.faits||{};
 const cocher=(k,v)=>{const j=ajd(),n={...faits(),[k]:v};com[j]={faits:n};db.doc('communaute/'+j).set({faits:n,le:maint()}).catch(()=>dit('Pas enregistré. Réessaie.',1));vue()};
 

@@ -94,7 +94,7 @@ Ce fichier prime sur `ROUTINE.md` (données, visuels, exactitude) et sur `.claud
   Repère au 28/12/2026 : Ferrari « 117 000 € par voiture » 149 000 vues et 97 reposts, contre 1 400 pour un post type. Ce qui l'explique : marques connues de tous, chiffre par unité, écart énorme entre elles, sujet qui dépasse la Bourse.
 
 ## 2. Chercher large, garder peu
-Trouver **15 idées** (radar, actualité de moins de 48 h, sujets proposés), écrire l'accroche de chacune, puis garder les 5 meilleures pour les heures 08:00, 12:00, 15:00, 18:00, 21:00 selon la grille. L'actualité forte peut remplacer le type prévu.
+Trouver **15 idées** (radar, actualité de moins de 48 h, sujets proposés), écrire l'accroche de chacune, puis garder les 5 meilleures pour les heures 08:00 (actu), 09:00 (valeur), 15:00 (question), 16:00 (valeur), 18:00 (reach) selon la grille. L'actualité forte peut remplacer le type prévu.
 
 Une idée n'est gardée que si elle répond oui à ces quatre questions :
 1. **Quelqu'un qui n'investit pas comprend-il l'accroche ?** Nom ou objet connu de tous.
