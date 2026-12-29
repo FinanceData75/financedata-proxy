@@ -12,7 +12,7 @@
 // type "cycle" · logo, logoLarge: largeur max pour un logo en toutes lettres, logoCentre: 1 = centré entre le sous-titre et le graphique · formes :
 // forme "colonnes" : lignes [{nom, valeur, prevu}] (prevu: 1 = barre claire en pointillés, chute: texte rouge au-dessus), unite, note {i, texte: [..]}
 // forme "chutes"   : data [[date, cours]], reperes [{date, valeur, nom, cle}] : distance au dernier record, en %
-// forme "double"   : haut = cours [[date, cours]] en aire bleue, bas = trimestres [[date de fin, valeur]] en barres · haut/bas: {nom, note, echelle, unite, decimales, diviseur} · marques: [{date, texte: [..], a, dy}] · bornes: [debut, fin]
+// forme "double"   : haut = cours [[date, cours]] en aire bleue, bas = trimestres [[date de fin, valeur]] en barres (bas.jours: 365 pour des années) · haut/bas: {nom, note, echelle, unite, decimales, diviseur} · marques: [{date, texte: [..], a, dy}] · bornes: [debut, fin]
 // forme "sommets"    : series [{nom, data [[mois, %]], couleur, cle}] : cours depuis le sommet, mois 0 = sommet · notes [{x, y, texte, couleur, a}]
 var RG = "#ff1f3d";
 function dessine(V) {
@@ -33,7 +33,7 @@ function dessine(V) {
     var dd = H.data.filter(function (d) { return +new Date(d[0]) >= d0 && +new Date(d[0]) <= d1; }), q = dd.map(function (d, i) { return (i ? "L" : "M") + X(d[0]).toFixed(1) + " " + Y1(d[1] / H.diviseur).toFixed(1); }).join("");
     el(g, "path", { d: q + "L" + X(dd[dd.length - 1][0]) + " " + b1 + "L" + X(dd[0][0]) + " " + b1 + "Z", fill: "url(#b)" }); el(g, "path", { d: q, fill: "none", stroke: "#1f5eff", "stroke-width": 5, "stroke-linejoin": "round" });
     el(g, "line", { x1: lx, x2: R, y1: b1, y2: b1, stroke: INK, "stroke-opacity": .3, "stroke-width": 2 });
-    var m = 91.3 * 864e5, bw = (R - lx) * m / (d1 - d0) * .72, im = BA.data.reduce(function (a, d, i) { return d[1] > BA.data[a][1] ? i : a; }, 0);
+    var m = (BA.jours || 91.3) * 864e5, bw = (R - lx) * m / (d1 - d0) * .72, im = BA.data.reduce(function (a, d, i) { return d[1] > BA.data[a][1] ? i : a; }, 0);
     BA.data.forEach(function (d, i) { var x = X(+new Date(d[0]) - m / 2), n = d[1] < 0, y = Y2(d[1]), h = Math.max(Math.abs(y - Y2(0)), 3); el(g, "rect", { x: x - bw / 2, y: n ? Y2(0) : Y2(0) - h, width: bw, height: h, fill: n ? "url(#r)" : "url(#v)" });
       if ((BA.montre || [im]).indexOf(i) > -1) t(x, n ? y + 28 : y - 12, fr(d[1]), i === im ? 36 : 26, n ? RG : VERTT, M, 800); });
     el(g, "line", { x1: lx, x2: R, y1: Y2(0), y2: Y2(0), stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
