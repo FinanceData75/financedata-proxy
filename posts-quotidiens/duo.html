@@ -40,11 +40,9 @@ function dessine(V) {
     var bb = t(x0 + 74, ys + 47, A[1].nom, 29, GA, 500).getBBox(); t(x0 + 74 + bb.width + 12, ys + 47, A[1].debut, 33, N, 800);
     el("circle", { cx: x0, cy: ys, r: 9, fill: N, stroke: "#fff", "stroke-width": 4 });
     A.forEach(function (q, i) { var x = X(q.data[q.data.length - 1][0]), y = q.y + (i ? 46 : -16); 
-      // fin : petit point et fine flèche grise de la valeur vers le bout de la ligne ; fin: "halo" = halo pâle sans flèche
-      t(R, y, q.nom, 29, q.couleur, 700, "end"); var w = t(R, y + 42, q.fin, 42, N, 800, "end").getBBox().width;
-      if (V.fin === "halo") el("circle", { cx: x, cy: q.y, r: 25, fill: q.couleur, opacity: .17 });
-      else { var ax = R - w - 16, ay = y + (i ? 16 : 24), an = Math.atan2(q.y - ay, x - ax), bx = x - 19 * Math.cos(an), by = q.y - 19 * Math.sin(an), c = function (d) { return (bx - 13 * Math.cos(an + d)).toFixed(1) + " " + (by - 13 * Math.sin(an + d)).toFixed(1); };
-        el("path", { d: "M" + ax + " " + ay + "L" + bx + " " + by + "M" + c(.6) + "L" + bx + " " + by + "L" + c(-.6), fill: "none", stroke: "#8f98a8", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
+      // fin : mêmes tailles de texte qu'au départ, simple trait gris vers le bout de la ligne (ni flèche, ni halo)
+      t(R, y, q.nom, 29, q.couleur, 500, "end"); var w = t(R, y + 38, q.fin, 33, N, 800, "end").getBBox().width, ax = R - w - 14, ay = y + (i ? 18 : 26), an = Math.atan2(q.y - ay, x - ax);
+      trait(ax, ay, x - 17 * Math.cos(an), q.y - 17 * Math.sin(an));
       el("circle", { cx: x, cy: q.y, r: 10, fill: q.couleur, stroke: "#fff", "stroke-width": 3 }); });
   }
   var x0 = st === 2 ? 620 : st === 3 ? 290 : st === 4 ? 200 : 110, x1 = st === 2 ? 1478 : st === 3 ? 1270 : 1250, y0 = st === 2 ? 340 : st === 4 ? 400 : 430, y1 = 980, d0 = +new Date(V.bornes[0]), d1 = +new Date(V.bornes[1]);
