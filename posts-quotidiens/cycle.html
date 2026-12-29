@@ -10,7 +10,7 @@
 <script src="assets/common.js"></script>
 <script>
 // type "cycle", trois formes :
-// forme "colonnes" : lignes [{nom, valeur, prevu}] (prevu: 1 = barre hachurée claire), unite, note {i, texte: [..]}
+// forme "colonnes" : lignes [{nom, valeur, prevu}] (prevu: 1 = barre claire en pointillés, chute: texte rouge au-dessus), unite, note {i, texte: [..]}
 // forme "chutes"   : data [[date, cours]], reperes [{date, valeur, nom, cle}] : distance au dernier record, en %
 // forme "double"   : haut = cours [[date, cours]] en aire bleue, bas = trimestres [[date de fin, valeur]] en barres · haut/bas: {nom, note, echelle, unite, decimales, diviseur} · marques: [{date, texte: [..], a, dy}] · bornes: [debut, fin]
 // forme "sommets"    : series [{nom, data [[mois, %]], couleur, cle}] : cours depuis le sommet, mois 0 = sommet · notes [{x, y, texte, couleur, a}]
@@ -46,6 +46,7 @@ function dessine(V) {
       el(g, "rect", { x: x, y: n ? z : z - h, width: w * .72, height: h, fill: n ? "url(#r)" : "url(#v)", "fill-opacity": r.prevu ? .42 : 1 });
       if (r.prevu) el(g, "rect", { x: x + 1.5, y: z - h, width: w * .72 - 3, height: h, fill: "none", stroke: "#12b76a", "stroke-width": 3, "stroke-dasharray": "10 8" });
       t(x + w * .36, n ? z + h + 36 : z - h - 16, fr(r.valeur, V.decimales || 0) + (V.unite || ""), r.prevu ? 44 : 30, n ? RG : VERTT, M, 800);
+      if (r.chute) t(x + w * .36, z - h - 58, r.chute, 38, RG, M, 800);
       t(x + w * .36, 1072, r.nom, 25, r.prevu ? INK : SOFT, M, r.prevu ? 700 : 600); });
     el(g, "line", { x1: L, x2: R, y1: z, y2: z, stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
     (V.notes || []).forEach(function (n) { n.texte.forEach(function (s, j) { t(L + n.i * w, z - n.h + j * 42, s, j ? 28 : 34, j ? SOFT : INK, n.a || "start", j ? 500 : 800); }); });
