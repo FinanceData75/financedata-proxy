@@ -18,14 +18,14 @@
 function dessine(V) {
   var k = document.getElementById("card"), add = function (h) { k.insertAdjacentHTML("beforeend", h); }, st = V.style;
   add("<h1>" + V.titre + "</h1><h2>" + V.sousTitre + "</h2><div id='src'>" + V.source + "</div><div id='fd'><img src='assets/logo-financedata-bleu.png'>FinanceData</div>");
-  add("<img src='assets/logos/" + V.logo + "' style='height:" + (V.logoH || 96) + "px;" + (st === 2 ? "left:110px;top:310px'>" : "left:50%;transform:translateX(-50%);top:" + (st === 5 ? 236 : 262) + "px'>"));
+  add("<img src='assets/logos/" + V.logo + "' style='height:" + (V.logoH || 96) + "px;" + (st === 2 ? "left:110px;top:310px'>" : "left:50%;transform:translateX(-50%);top:" + (st === 5 ? 240 : 262) + "px'>"));
   var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"); s.setAttribute("width", 1600); s.setAttribute("height", 1200); k.appendChild(s);
   function el(n, a, t) { var e = document.createElementNS(NS, n); for (var i in a) e.setAttribute(i, a[i]); if (t != null) e.textContent = t; s.appendChild(e); return e; }
   function T(x, y, t, z, c, w, a) { return el("text", { x: x, y: y, "font-size": z, fill: c, "font-weight": w, "text-anchor": a || "start", "letter-spacing": z > 40 ? "-.015em" : "-.02em" }, t); }
   if (st === 5) { presse(); return; }
   function presse() {
-    var INK = "#16233a", G = "#6d778a", L = 110, R = 1490, x0 = 252, x1 = 1318, y0 = 455, y1 = 990, E = V.echelle, hm = E[E.length - 1], A = V.series, p0 = A[0].data[0][1];
-    k.querySelector("h1").style.cssText = "font-size:60px;font-weight:650;letter-spacing:-.03em;color:" + INK; k.querySelector("h2").style.cssText = "top:172px;font-size:31px;color:" + G;
+    var INK = "#16233a", G = "#6d778a", L = 110, R = 1490, x0 = 252, x1 = 1318, y0 = 408, y1 = 1034, E = V.echelle, hm = E[E.length - 1], A = V.series, p0 = A[0].data[0][1];
+    k.querySelector("h1").style.cssText = "font-size:60px;font-weight:650;letter-spacing:-.03em;color:" + INK; k.querySelector("h2").style.cssText = "top:172px;font-size:31px;color:" + G; k.querySelector("#src").style.bottom = "34px"; k.querySelector("#fd").style.bottom = "38px";
     var d0 = +new Date(V.bornes[0]), d1 = +new Date(V.bornes[1]), X = function (d) { return x0 + (+new Date(d) - d0) / (d1 - d0) * (x1 - x0); }, Y = function (e) { return y1 - e / hm * (y1 - y0); };
     function t(x, y, c, z, f, w, a) { return el("text", { x: x, y: y, "font-size": z, fill: f, "font-weight": w, "text-anchor": a || "start", "letter-spacing": "-.01em", stroke: "#fff", "stroke-width": 7, "stroke-linejoin": "round", "paint-order": "stroke" }, c); }
     E.forEach(function (e) { el("line", { x1: L, x2: R, y1: Y(e), y2: Y(e), stroke: e ? "#dfe3ea" : INK, "stroke-width": e ? 1.5 : 2 }); t(L, Y(e) - 11, e + (e === hm ? "\u00a0€" : "").replace("\u00a0", ""), 25, G, 400); });
@@ -39,8 +39,13 @@ function dessine(V) {
     t(x0 + 44, ys - 138, A[0].nom, 29, GA, 500, "middle"); t(x0 + 44, ys - 100, A[0].debut, 33, N, 800, "middle");
     var bb = t(x0 + 74, ys + 47, A[1].nom, 29, GA, 500).getBBox(); t(x0 + 74 + bb.width + 12, ys + 47, A[1].debut, 33, N, 800);
     el("circle", { cx: x0, cy: ys, r: 9, fill: N, stroke: "#fff", "stroke-width": 4 });
-    A.forEach(function (q, i) { var x = X(q.data[q.data.length - 1][0]), y = q.y + (i ? 46 : -16); el("circle", { cx: x, cy: q.y, r: 25, fill: q.couleur, opacity: .17 }); el("circle", { cx: x, cy: q.y, r: 11, fill: q.couleur, stroke: "#fff", "stroke-width": 3 });
-      t(R, y, q.nom, 29, q.couleur, 600, "end"); t(R, y + 42, q.fin, 42, N, 800, "end"); });
+    A.forEach(function (q, i) { var x = X(q.data[q.data.length - 1][0]), y = q.y + (i ? 46 : -16); 
+      // fin : petit point et fine flèche grise de la valeur vers le bout de la ligne ; fin: "halo" = halo pâle sans flèche
+      t(R, y, q.nom, 29, q.couleur, 700, "end"); var w = t(R, y + 42, q.fin, 42, N, 800, "end").getBBox().width;
+      if (V.fin === "halo") el("circle", { cx: x, cy: q.y, r: 25, fill: q.couleur, opacity: .17 });
+      else { var ax = R - w - 16, ay = y + (i ? 16 : 24), an = Math.atan2(q.y - ay, x - ax), bx = x - 19 * Math.cos(an), by = q.y - 19 * Math.sin(an), c = function (d) { return (bx - 13 * Math.cos(an + d)).toFixed(1) + " " + (by - 13 * Math.sin(an + d)).toFixed(1); };
+        el("path", { d: "M" + ax + " " + ay + "L" + bx + " " + by + "M" + c(.6) + "L" + bx + " " + by + "L" + c(-.6), fill: "none", stroke: "#8f98a8", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }); }
+      el("circle", { cx: x, cy: q.y, r: 10, fill: q.couleur, stroke: "#fff", "stroke-width": 3 }); });
   }
   var x0 = st === 2 ? 620 : st === 3 ? 290 : st === 4 ? 200 : 110, x1 = st === 2 ? 1478 : st === 3 ? 1270 : 1250, y0 = st === 2 ? 340 : st === 4 ? 400 : 430, y1 = 980, d0 = +new Date(V.bornes[0]), d1 = +new Date(V.bornes[1]);
   var hi = Math.max.apply(0, V.series.map(function (q) { return Math.max.apply(0, q.data.map(function (d) { return d[1] / q.data[0][1]; })); }));
