@@ -1,8 +1,8 @@
-# Reel bilan 2026 des marchés (v3, nouveau hook)
+# Reel bilan 2026 des marchés (v4, hook A validé)
 
 ## Voix off
 
-L'or vient de vivre sa pire année depuis 2013. Nvidia a perdu la moitié de sa valeur en seulement dix semaines. Et pourtant, aujourd'hui, la Bourse américaine termine l'année en hausse. Voici ce qui s'est vraiment passé sur les marchés en 2026, et surtout, le piège dans lequel beaucoup d'investisseurs sont tombés.
+L'or vient de vivre sa pire année depuis 2013. Nvidia a perdu la moitié de sa valeur en seulement dix semaines. Et pourtant, aujourd'hui, la Bourse américaine termine l'année en hausse. Voici ce qui s'est vraiment passé sur les marchés en 2026, et surtout, le piège que vous devez absolument éviter en 2027.
 
 Bienvenue dans le guide de la culture financière, épisode 28.
 
@@ -20,7 +20,7 @@ Alors si vous ne devez retenir qu'une chose, c'est de ne jamais courir après le
 
 D'ailleurs, début février, on parlait déjà d'euphorie sur les métaux à nos lecteurs. Et début juin, on les prévenait pour l'IA.
 
-Donc si vous voulez éviter ces pièges à l'avenir, abonnez-vous.
+Donc si vous voulez éviter le prochain piège, abonnez-vous.
 
 ## Vérification (Yahoo Finance, clôtures, fin 2025 au 28 ou 29/12/2026, hors dividendes, en monnaie locale)
 
