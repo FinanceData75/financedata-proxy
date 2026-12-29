@@ -1,0 +1,112 @@
+{
+ "duration": 100.9,
+ "base_audio": [
+  "assets/voix.mp3"
+ ],
+ "cues": [
+  {
+   "t": 0.6,
+   "label": "or bascule",
+   "file": "sounds/picked/01-or-bascule-grave-doux.wav",
+   "role": "hit",
+   "gain_db": -13,
+   "anchor": "peak"
+  },
+  {
+   "t": 5.47,
+   "label": "nvidia -50",
+   "file": "sounds/picked/02-nvidia-choc-mat.wav",
+   "role": "hit",
+   "gain_db": -12,
+   "anchor": "peak"
+  },
+  {
+   "t": 8.0,
+   "label": "europe barre",
+   "file": "sounds/picked/03-europe-bois.wav",
+   "role": "foley",
+   "gain_db": -4,
+   "anchor": "peak"
+  },
+  {
+   "t": 16.8,
+   "label": "crayon",
+   "file": "sounds/picked/04-crayon.wav",
+   "role": "paper",
+   "gain_db": -8,
+   "anchor": "start"
+  },
+  {
+   "t": 20.0,
+   "label": "lingots",
+   "file": "sounds/picked/05-lingot-metal.wav",
+   "role": "foley",
+   "gain_db": -6,
+   "anchor": "peak"
+  },
+  {
+   "t": 29.07,
+   "label": "argent -31",
+   "file": "sounds/picked/06-argent-fissure.wav",
+   "role": "glass",
+   "gain_db": -9,
+   "anchor": "peak"
+  },
+  {
+   "t": 34.2,
+   "label": "flamme",
+   "file": "sounds/picked/07-flamme.wav",
+   "role": "foley",
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 64.1,
+   "label": "kospi -48",
+   "file": "sounds/picked/09-kospi-choc-mat.wav",
+   "role": "hit",
+   "gain_db": -12,
+   "anchor": "peak"
+  },
+  {
+   "t": 90.05,
+   "label": "ia -42",
+   "file": "sounds/picked/14-ia-choc-mat.wav",
+   "role": "hit",
+   "gain_db": -11,
+   "anchor": "peak"
+  },
+  {
+   "t": 93.25,
+   "label": "11a-surligneur-fevrier",
+   "file": "sounds/picked/11a-surligneur-fevrier.wav",
+   "role": "paper",
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 93.65,
+   "label": "11b-surligneur-fevrier",
+   "file": "sounds/picked/11b-surligneur-fevrier.wav",
+   "role": "paper",
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 95.25,
+   "label": "12-surligneur-juin",
+   "file": "sounds/picked/12-surligneur-juin.wav",
+   "role": "paper",
+   "gain_db": -6,
+   "anchor": "start"
+  },
+  {
+   "t": 99.93,
+   "label": "bouton",
+   "file": "sounds/picked/13-bouton-clic.wav",
+   "role": "click",
+   "gain_db": 4,
+   "anchor": "peak"
+  }
+ ]
+}

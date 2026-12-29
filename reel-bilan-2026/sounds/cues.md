@@ -1,4 +1,4 @@
-# Bruitages du reel bilan 2026 : liste des moments (à valider)
+# Bruitages du reel bilan 2026 : liste des moments (première version ; la liste posée est dans liste-des-sons.md)
 
 | # | Temps | À l'écran | Son voulu (requête Earshot) |
 |---|---|---|---|
