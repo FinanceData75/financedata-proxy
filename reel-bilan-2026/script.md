@@ -1,8 +1,8 @@
-# Reel bilan 2026 des marchés (v4, hook A validé)
+# Reel bilan 2026 des marchés (v5, texte final de l'utilisateur)
 
 ## Voix off
 
-L'or vient de vivre sa pire année depuis 2013. Nvidia a perdu la moitié de sa valeur en seulement dix semaines. Et pourtant, aujourd'hui, la Bourse américaine termine l'année en hausse. Voici ce qui s'est vraiment passé sur les marchés en 2026, et surtout, le piège que vous devez absolument éviter en 2027.
+L'or vient de vivre sa pire année depuis 2013. Nvidia a perdu la moitié de sa valeur en seulement dix semaines. Et surprise, l'Europe a battu les États-Unis. Voici ce qui s'est vraiment passé sur les marchés en 2026, et surtout, le piège que vous devez absolument éviter en 2027.
 
 Bienvenue dans le guide de la culture financière, épisode 28.
 
@@ -16,11 +16,11 @@ En Asie, c'est encore plus violent. La Bourse coréenne a plus que doublé en si
 
 Et la surprise vient de l'Europe. Elle gagne près de 12 %, donc plus que les États-Unis. Sauf que la France reste à la traîne, avec seulement 3 %, plombée par le luxe.
 
-Alors si vous ne devez retenir qu'une chose, c'est de ne jamais courir après le dernier placement à la mode. Cette année vous a donné deux belles leçons, l'or et l'argent, puis les actions de l'IA.
+Alors si vous ne devez retenir qu'une chose de 2026, c'est de ne jamais courir après le dernier placement à la mode. Cette année vous a donné deux belles leçons, l'or et l'argent, puis les actions de l'IA qui ont connu l'euphorie avant de chuter violemment.
 
-D'ailleurs, début février, on parlait déjà d'euphorie sur les métaux à nos lecteurs. Et début juin, on les prévenait pour l'IA.
+D'ailleurs, début février, on alertait déjà nos abonnés de l'euphorie sur les métaux. Et début juin, on les prévenait pour l'IA.
 
-Donc si vous voulez éviter le prochain piège, abonnez-vous.
+Donc si vous voulez éviter le prochain piège en 2027, abonnez-vous.
 
 ## Vérification (Yahoo Finance, clôtures, fin 2025 au 28 ou 29/12/2026, hors dividendes, en monnaie locale)
 
@@ -51,7 +51,25 @@ C. En juin, la Bourse coréenne avait plus que doublé en six mois. Mais depuis,
 
 ## Vigilance
 
+- « L'Europe a battu les États-Unis » : vrai pour les indices en monnaie locale (+11,8 % contre +8,4 %). Converti en euros, le S&P 500 fait mieux, car le dollar a monté d'environ 10 % face à l'euro. Afficher « en monnaie locale » à l'écran.
+
 - Ne pas dire « on avait prévenu avant la chute de l'or » : l'édition du 20/01 était positive sur l'or, celle du 03/02 suit le krach.
 - Recalculer après la clôture du 31 décembre.
 - L'enquête sur le patron de Nvidia est en cours : rester factuel, ne rien affirmer sur le fond.
 - Épisode 28 : numéro supposé.
+
+## Montage (100,9 s)
+
+| Temps | Image |
+|---|---|
+| 0 – 9,5 | or −16 %, Nvidia −50 %, Europe +11,8 % contre États-Unis +8,4 % |
+| 9,5 – 20 | écran de Bourse, trader, générique épisode 28 |
+| 20 – 34,2 | lingots 4K, argent +64 %, or à 5 318 $, argent −31 % le 30 janvier, année −16,2 % et −38,5 % |
+| 34,2 – 46 | raffinerie 4K, Brent +45 %, Nasdaq, serveurs, S&P 500 +14 % puis −11 % depuis le record |
+| 46 – 58,1 | Nvidia, siège, Jensen Huang, S&P 500 +8 % |
+| 58,1 – 77,8 | Séoul, KOSPI, Shibuya, Francfort, Europe contre États-Unis, Paris, CAC 40, Louis Vuitton |
+| 77,8 – 90,5 | leçon (avis de la rédaction), argent −38 %, indice des puces +106 % puis −42 % |
+| 90,5 – 96,8 | extraits réels des newsletters des 3 février et 2 juin |
+| 96,8 – 100,9 | bouton « S'abonner » |
+
+Images : Pixabay (vidéos 4K) et photos déjà utilisées dans nos reels (droits Pinterest non vérifiés).
