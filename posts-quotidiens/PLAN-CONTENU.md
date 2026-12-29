@@ -3,6 +3,34 @@
 **But** : créer une audience engagée d'investisseurs actifs, en les aidant à gagner de l'argent ou à éviter d'en perdre.
 **Principe** : la grille fixe les types de posts. Le sujet exact se choisit chaque semaine, selon l'actualité.
 
+## L'équilibre (choix de l'utilisateur, 29/12/2026)
+
+**La promesse** : repérer des opportunités et éviter les erreurs. Chaque semaine, le lecteur doit pouvoir dire ce qu'il a gagné à nous suivre.
+
+Chaque post a **un rôle principal**. Le dosage prime sur la grille : elle propose un type, le rôle décide de l'angle.
+
+| Rôle | Sur 5 posts par jour | Ce qu'il doit laisser |
+|---|---|---|
+| Valeur | 3 | Une opportunité à étudier, un piège à éviter ou un repère à réutiliser. Au moins une opportunité et un piège par jour |
+| Reach | 1 | Une marque connue de tous et un écart qui surprend, avec une leçon d'investisseur dedans |
+| Communauté | 1 (15h) | Une question à laquelle chacun peut répondre avec son vécu, sans être expert |
+
+Crédibilité et humanité ne sont pas des posts en plus : elles passent dans les autres.
+
+**Test de valeur** : compléter « Après ce post, le lecteur sait… ». Si la phrase ne contient ni décision, ni piège, ni repère qu'il peut réutiliser sur une autre action, le post n'est pas un post de valeur.
+
+**Crédibilité : un avis tranché, puis suivi**
+- 3 avis par semaine au plus, sur des dossiers vraiment étudiés. Un avis = notre lecture (chère, pas chère, piège, à étudier), la raison en un chiffre, et **ce qui nous ferait changer d'avis**.
+- Jamais un ordre d'achat ou de vente, jamais d'objectif de cours présenté comme certain.
+- Chaque avis est noté dans le post, champ `avis` : `{"these", "cours", "date", "changeSi", "revoirLe"}` (3 mois plus tard, ou aux prochains résultats).
+- **On y revient toujours**, surtout quand on s'est trompé : un post « On avait dit… » par semaine dès qu'un avis arrive à échéance. On ne supprime jamais un avis raté et on ne choisit pas les seuls réussis.
+
+**Humanité : la rédaction se livre, 1 ou 2 fois par semaine**
+- Toujours la marque et « on » : un doute, une erreur, un chiffre qui nous a fait changer d'avis, les coulisses d'une analyse.
+- **Seulement du vrai.** Ne jamais inventer une anecdote, une position, une perte ou un souvenir. La matière vient des avis suivis, des vérifications réellement faites, ou de ce que l'utilisateur raconte. Sans matière vraie, pas de post humain cette semaine-là.
+
+**Ce qu'on regarde chaque semaine** : reach = vues ; valeur = enregistrements et partages pour 1 000 vues sur Instagram, reposts sur X ; communauté = commentaires hors « GO » ; crédibilité = avis suivis à l'heure. Un post de valeur peu vu n'est pas un échec s'il est très enregistré.
+
 ## Le rythme
 
 | Réseau | Cadence |

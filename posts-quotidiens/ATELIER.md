@@ -102,6 +102,7 @@ Une idée n'est gardée que si elle répond oui à ces quatre questions :
 3. **Une personne précise aurait-elle envie de l'envoyer à quelqu'un, ou de répondre pour défendre son avis ?** Dire laquelle.
 4. **Le lecteur repart-il avec quelque chose d'utile** : une opportunité, un piège, un niveau, une règle ?
 Au moins un post par jour doit viser hors du cercle des investisseurs (marques, vie quotidienne, dette, épargne).
+**Dosage de la série (choix de l'utilisateur, 29/12/2026)** : 3 posts de valeur, dont au moins une opportunité et un piège, 1 post à fort reach, 1 question à 15h. Noter le rôle dans `role` (`valeur`, `reach`, `communaute`) et, dans `ressort`, commencer par « Après ce post, le lecteur sait… ». Règles complètes (avis suivis dans `avis`, humanité seulement vraie) : `PLAN-CONTENU.md`, « L'équilibre ». Chaque matin, chercher les posts dont `avis.revoirLe` est passé : ils donnent le post « On avait dit… ».
 
 ## 3. Écrire
 - **Accroche de 5 à 7 mots**, seule sur sa ligne, verbe fort ou contraste. En écrire 8, garder la meilleure, mettre les deux suivantes dans `accroches` (elles doivent aller avec le même corps).
