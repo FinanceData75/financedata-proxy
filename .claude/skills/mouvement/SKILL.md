@@ -1,0 +1,27 @@
+---
+name: mouvement
+description: Règles de mouvement des reels FinanceData (vitesses, caméra, coupes, images figées), tirées de mesures sur de vrais montages professionnels et adaptées à la charte minimaliste. À lire avant d'animer ou de corriger un reel, un graphique animé ou un générique, ou quand l'utilisateur dit que l'animation est plate, molle, figée ou « fait IA ».
+---
+
+# Mouvement FinanceData
+
+Source : [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) (Tejash Makwana, Apache-2.0), 53 moments pros mesurés image par image. On prend les vitesses et les règles de coupe, **pas** le style : la charte FinanceData et les retours de l'utilisateur passent toujours avant.
+
+Code prêt à copier : `reel-bilan-2026/assets/mouvement.js` (`window.MVT`) et les fonctions `cam`, `photo`, `pop` de `reel-bilan-2026/index.html`.
+
+## Les règles
+1. **Arriver en freinant, partir en accélérant.** Entrée 0,4 s avec `pose` ; élément fort de la scène avec `claque` ; sortie 0,2 s avec `fuit`. Pas de rebond.
+2. **On arrive en bougeant, pas en fondu.** L'opacité n'est qu'une aide de 0,14 s ; le décalage (44 px) ou l'échelle porte l'arrivée.
+3. **Couper dans le mouvement.** La caméra accélère un peu (×1,05) juste avant la coupe, et la scène suivante arrive de ×1,07 à ×1. Pas sur la toute première image (la miniature).
+4. **Jamais d'image figée.** Une avance lente et linéaire (≤ 4 %) vers le point qui compte. Les photos dérivent à vitesse constante, jamais en `sine.inOut`.
+5. **Les courbes partent vite et se posent** (`glisse`) ; la fin tombe toujours sur le mot dit.
+6. **Une seule emphase par scène** : le chiffre clé grossit de 7 % quand la courbe s'arrête, pas plus.
+
+## Garde-fous
+- Les sous-titres ne bougent pas avec la caméra. Les sources et mentions AMF restent, même si l'outil les signale comme « habillage ».
+- Garder les chiffres à 40 px du bord au moins, caméra comprise.
+- Ne pas décaler un instant sur lequel un son est calé (générique : bloc « financière » à +1,67 s).
+- Pas d'image IA, pas de texture ni d'effet ajouté pour « remplir ».
+
+## Vérifier
+`python3 scripts/look.py video.mp4 --out dossier --expect <durée>` (dans une copie du dépôt) : noter « mean frame-to-frame luma change » et la liste `still`. Repère humain 6,8 (4,4 à 9,8) : c'est une question, pas un but, car nos graphiques sur fond clair sont plus calmes par nature.
