@@ -26,18 +26,22 @@ def put(t,k,db,anchor='peak',pitch=1.0,length=None,lp=None):
     x[:f]*=np.linspace(0,1,f)[:,None]**(2 if anchor=='end' else 1);x[-g:]*=np.linspace(1,0,g)[:,None]
     p={'peak':(e.argmax()+.5)*480,'start':0,'end':len(x)}[anchor];a=int(t*SR-p);s=max(0,-a);b=min(N,a+len(x))
     fx[a+s:b]+=x[s:s+b-a-s];log.append((t,k,db))
-# un son seulement quand l'histoire bascule
-put(.66,'drop',-18)                                               # l'or bascule
-put(5.42,'chute',-19,'start')                                     # Nvidia, -50 %
-put(16.7,'rwhoosh',-23,'end',length=1.6);put(16.74,'impact',-20)  # générique
-put(20.0,'zoom',-23)                                              # début du récit
-put(28.6,'clean',-26,'end',length=1.0);put(28.95,'drop',-17)      # tout s'effondre
+def ticks(a,b,db=-31):
+    """compteur : petits ticks qui ralentissent à l'arrivée du chiffre"""
+    t,n=a,0
+    while t<b: put(t,'bulle',db-(n%2)*3,pitch=2.4,length=.09);n+=1;u=(t-a)/(b-a);t+=.07+.09*u**3
+# aucun impact ni chute grave (retour utilisateur) ; seul le générique garde son impact doux
+put(.6,'clean',-23,'end',length=.6);ticks(.75,2.3)                # l'or
+put(2.95,'swish',-23);ticks(3.0,5.4)                              # Nvidia
+put(16.7,'rwhoosh',-23,'end',length=1.6);put(16.74,'impact',-20)  # générique : adoré, ne pas toucher
+put(20.0,'zoom',-23)                                              # début du récit : adoré, ne pas toucher
+ticks(22.3,24.4)                                                  # l'argent, +64 %
+put(28.75,'zoom',-24,pitch=.94)                                   # tout s'effondre : whoosh, puis silence de la pulsation
 put(34.2,'zoom',-25,pitch=.88,lp=5000)                            # la guerre en Iran
-put(45.5,'drop',-19)                                              # l'IA plombe la Bourse
 put(58.14,'zoom',-24)                                             # en Asie
-put(64.1,'chute',-19,'start')                                     # la Corée, -48 %
+ticks(62.5,64.05)                                                 # la Corée, -48 %
 put(68.62,'air',-26)                                              # la surprise vient de l'Europe
-put(80.77,'rwhoosh',-25,'end',length=1.4);put(80.8,'impact',-19)  # la leçon
+put(80.77,'air',-24)                                              # la leçon
 put(96.75,'zoom',-25,pitch=.94)                                   # abonnement
 put(99.93,'confirm',-21)                                          # clic
 # --- pulsation : 100 bpm, coupée avant les moments forts
@@ -54,7 +58,7 @@ if pk>.89:                          # on ne baisse que les effets, jamais la voi
     from scipy.ndimage import minimum_filter1d,uniform_filter1d
     lim=uniform_filter1d(minimum_filter1d(lim,960),480);sfx*=lim[:,None];m=v+sfx;print('apres limiteur',round(abs(m).max(),3))
 def save(x,f): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f],input=x.astype(np.float32).tobytes(),check=True)
-save(m,OUT+'/bilan-2026-audio-complet-v4.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v4.wav')
+save(m,OUT+'/bilan-2026-audio-complet-v5.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v5.wav')
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 for t,k,_ in log:
     if k in('clean','rwhoosh') or _<-30:continue
