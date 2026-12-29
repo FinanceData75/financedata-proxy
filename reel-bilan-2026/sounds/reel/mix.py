@@ -7,13 +7,12 @@ def load(f,ch=2):
     return x.reshape(-1,ch).astype(float)
 def filt(x,f,k): return sosfilt(butter(2,f,k,fs=SR,output='sos'),x,axis=0)
 def rms(x,n=480): m=len(x)//n*n;return np.sqrt((x[:m].reshape(-1,n,2)**2).mean((1,2)))
-raw={n:load(f'{S}/{n}.mp3') for n in 'swish whoosh-air whoosh-zoom whoosh-hit sub-drop sub-chute impact riser-clean riser-whoosh pop-verre pop-bulle glitch confirm'.split()}
+raw={n:load(f'{S}/{n}.mp3') for n in 'swish whoosh-air whoosh-zoom impact riser-whoosh pop-bulle confirm chute-or chute-or-b'.split()}
 def cut(n,a,b): return raw[n][int(a*SR):int(b*SR)].copy()
-V={'swish':[cut('swish',.15,1.3),cut('swish',3.0,3.75)],'air':[cut('whoosh-air',0,.85),cut('whoosh-air',.95,1.85),cut('whoosh-air',1.9,2.75),cut('whoosh-air',2.8,3.6)],
-'zoom':[cut('whoosh-zoom',.3,1.7)],'hit':[cut('whoosh-hit',.12,1.3)],'drop':[cut('sub-drop',.1,1.0)],'chute':[cut('sub-chute',0,1.05)],'impact':[cut('impact',.05,2.6)],
-'clean':[cut('riser-clean',0,4.2)],'rwhoosh':[cut('riser-whoosh',0,2.95)],'verre':[cut('pop-verre',0,.1)],'bulle':[cut('pop-bulle',0,.2)],'confirm':[cut('confirm',0,.5)],'glitch':[cut('glitch',0,.68),cut('glitch',1.17,1.9)]}
-for k in('drop','chute'):            # harmoniques : l'impact s'entend aussi sur un haut-parleur de téléphone
-    for i,x in enumerate(V[k]): x=x/abs(x).max(); V[k][i]=.6*x+.5*filt(np.tanh(4*x),110,'high')*.5
+V={'swish':[cut('swish',.15,1.3)],'air':[cut('whoosh-air',0,.85)],'zoom':[cut('whoosh-zoom',.3,1.7)],'impact':[cut('impact',.05,2.6)],
+'rwhoosh':[cut('riser-whoosh',0,2.95)],'bulle':[cut('pop-bulle',0,.2)],'confirm':[cut('confirm',0,.5)],
+'or':[filt(cut('chute-or',.12,2.35),220,'high')*np.linspace(.6,2.2,int(2.35*SR)-int(.12*SR))[:,None]],'or-b':[filt(cut('chute-or-b',.3,2.6),220,'high')]}
+OR=sys.argv[3] if len(sys.argv)>3 else 'or'
 fx=np.zeros((N,2));cnt={};log=[]
 def put(t,k,db,anchor='peak',pitch=1.0,length=None,lp=None):
     """place le son : son maximum (ou son début / sa fin) tombe sur t ; db = niveau RMS max"""
@@ -31,6 +30,7 @@ def ticks(a,b,db=-35):
     t,n=a,0
     while t<b: put(t,'bulle',db-(n%2)*2,pitch=2.4,length=.09);n+=1;t+=.11+.10*((t-a)/(b-a))**2
 # retours utilisateur : ni impact, ni chute grave, ni montée, ni fond ; seul le générique (adoré) garde les siens
+put(.55,OR,-25,'start',pitch=1.0 if OR=='or' else 1.2)                                # l'or : le son glisse vers le bas avec la courbe
 put(2.95,'swish',-30)                                             # Nvidia
 put(16.7,'rwhoosh',-23,'end',length=1.6);put(16.74,'impact',-20)  # générique : adoré, ne pas toucher
 put(20.0,'zoom',-23)                                              # début du récit : adoré, ne pas toucher
@@ -50,7 +50,7 @@ if pk>.89:                          # on ne baisse que les effets, jamais la voi
     from scipy.ndimage import minimum_filter1d,uniform_filter1d
     lim=uniform_filter1d(minimum_filter1d(lim,960),480);sfx*=lim[:,None];m=v+sfx;print('apres limiteur',round(abs(m).max(),3))
 def save(x,f): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f],input=x.astype(np.float32).tobytes(),check=True)
-save(m,OUT+'/bilan-2026-audio-complet-v6.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v6.wav')
+save(m,OUT+'/bilan-2026-audio-complet-v7.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v7.wav')
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 for t,k,_ in log:
     if k in('clean','rwhoosh') or _<-30:continue

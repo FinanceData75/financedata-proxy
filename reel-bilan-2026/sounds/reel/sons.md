@@ -1,6 +1,6 @@
-# Sons du sound design v6 (Epidemic Sound, via le compte Higgsfield)
+# Sons du sound design v7 (Epidemic Sound, via le compte Higgsfield)
 
-Un téléchargement vaut pour une seule vidéo : ne pas réutiliser ces fichiers dans un autre reel. Les fichiers d'origine ne sont pas versionnés.
+Un téléchargement vaut pour une seule vidéo et une seule version livrée : ne pas réutiliser ces fichiers dans un autre reel. Les fichiers d'origine ne sont pas versionnés.
 
 | Rôle | Titre Epidemic Sound |
 |---|---|
@@ -11,3 +11,5 @@ Un téléchargement vaut pour une seule vidéo : ne pas réutiliser ces fichiers
 | confirm | User Interface, Click, UI Buttons, Confirm, Menu |
 | swish | User Interface, Motion, Short Swish, Whirl, Fast, Variations |
 | pop-bulle (compteur) | User Interface, Click, UI Buttons, Bubbly, Select |
+| chute-or | Designed, Synthetic, Descending High Pitched Digital Tone |
+| chute-or-b (variante) | Scifi, Machine, Shut Down, Digital Tone, Pitch Down |
