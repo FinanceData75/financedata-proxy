@@ -15,6 +15,12 @@ Chaque post a **un rôle principal**. Le dosage prime sur la grille : elle propo
 | Reach | 1 | Une marque connue de tous et un écart qui surprend, avec une leçon d'investisseur dedans |
 | Communauté | 1 (15h) | Une question à laquelle chacun peut répondre avec son vécu, sans être expert |
 
+**L'actu, une fois par jour, à 8h** (demande de l'utilisateur, 29/12/2026). Elle compte parmi les 3 posts de valeur.
+- Une information de moins de 24 h, sur une entreprise ou un sujet que beaucoup de lecteurs détiennent ou vivent (action connue, taux, épargne, impôts, pétrole, or, crypto).
+- On ne répète pas la dépêche : le fait en une phrase, puis **ce que ça change pour votre argent**, avec un chiffre que les autres ne donnent pas.
+- Fait confirmé par la source d'origine (communiqué, institution, cours) ou par deux médias sérieux. Pas de rumeur, pas de « selon des sources ». Date de l'information dans `verif`.
+- Rien de fort ce matin-là : le type « Niveau à surveiller » reprend la place. On ne gonfle jamais une petite nouvelle.
+
 Crédibilité et humanité ne sont pas des posts en plus : elles passent dans les autres.
 
 **Test de valeur** : compléter « Après ce post, le lecteur sait… ». Si la phrase ne contient ni décision, ni piège, ni repère qu'il peut réutiliser sur une autre action, le post n'est pas un post de valeur.
@@ -56,19 +62,20 @@ Crédibilité et humanité ne sont pas des posts en plus : elles passent dans le
 | 9. La macro simple | L'effet des taux, de la dette ou de l'inflation sur son argent |
 | 10. L'histoire | La leçon d'un grand investisseur ou d'une crise |
 | 11. La citation | Une phrase forte sur la bourse, l'investissement ou l'économie, à la source vérifiée |
+| 12. L'actu utile | Comprendre la nouvelle du jour et ce qu'elle change pour son argent |
 | La question du jour | Donner son avis, faire parler |
 
 ## X et Facebook
 
 | Jour | 8h | 12h | 15h | 18h | 21h |
 |---|---|---|---|---|---|
-| Lundi | Niveau | Opportunité ou piège | Question | Classement | Macro |
-| Mardi | Niveau | Filtre | Question | Grande chute | Citation |
-| Mercredi | Niveau | Opportunité ou piège | Question | Fois d'avant | Macro |
-| Jeudi | Niveau | Initiés | Question | Grande chute | Méthode |
-| Vendredi | Niveau | Opportunité ou piège | Question | Fois d'avant | Classement de la semaine |
-| Samedi | Méthode | Filtre | Question | Classement | Citation ou histoire |
-| Dimanche | Macro | Méthode | Question | Fois d'avant | Agenda de la semaine |
+| Lundi | Actu | Opportunité ou piège | Question | Classement | Macro |
+| Mardi | Actu | Filtre | Question | Grande chute | Citation |
+| Mercredi | Actu | Opportunité ou piège | Question | Fois d'avant | Macro |
+| Jeudi | Actu | Initiés | Question | Grande chute | Méthode |
+| Vendredi | Actu | Opportunité ou piège | Question | Fois d'avant | Classement de la semaine |
+| Samedi | Actu | Méthode ou filtre | Question | Classement | Citation ou histoire |
+| Dimanche | Actu | Macro ou méthode | Question | Fois d'avant | Agenda de la semaine |
 
 - La question de 15h se poste sans visuel. Les autres : data-viz quand la preuve est dans la courbe, belle photo pour 1 à 2 posts sur 5.
 - Facebook : même texte et même image que X, sans $TICKER.
