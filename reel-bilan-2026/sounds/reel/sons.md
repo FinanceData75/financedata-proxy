@@ -13,3 +13,9 @@ Un téléchargement vaut pour une seule vidéo et une seule version livrée : ne
 | pop-bulle (compteur) | User Interface, Click, UI Buttons, Bubbly, Select |
 | chute-or | Designed, Synthetic, Descending High Pitched Digital Tone |
 | chute-or-b (variante) | Scifi, Machine, Shut Down, Digital Tone, Pitch Down |
+
+## Essais pour la chute de l'or (débuts 1 à 3)
+Les deux glissandos (chute-or, chute-or-b) ont été refusés : trop forts, pas dans les codes des reels.
+1. Swooshes, Whoosh, Fast, Close, Airy, Zoom 01
+2. Communications, Phonograph, Vinyl, Record Scratch 07
+3. User Interface, Alert, Notification, Error, Cancel, Short, Negative
