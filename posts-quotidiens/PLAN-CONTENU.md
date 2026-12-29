@@ -19,6 +19,7 @@ Chaque post a **un rôle principal**. Le dosage prime sur la grille : elle propo
 - Une information de moins de 24 h, sur une entreprise ou un sujet que beaucoup de lecteurs détiennent ou vivent (action connue, taux, épargne, impôts, pétrole, or, crypto).
 - On ne répète pas la dépêche : le fait en une phrase, puis **ce que ça change pour votre argent**, avec un chiffre que les autres ne donnent pas.
 - Fait confirmé par la source d'origine (communiqué, institution, cours) ou par deux médias sérieux. Pas de rumeur, pas de « selon des sources ». Date de l'information dans `verif`.
+- Si l'utilisateur a déjà placé une idée à 8h dans le calendrier, elle garde sa place et l'actu passe à 12h.
 - Rien de fort ce matin-là : le type « Niveau à surveiller » reprend la place. On ne gonfle jamais une petite nouvelle.
 
 Crédibilité et humanité ne sont pas des posts en plus : elles passent dans les autres.
