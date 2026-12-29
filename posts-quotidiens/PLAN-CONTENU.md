@@ -57,6 +57,7 @@ Crédibilité et humanité ne sont pas des posts en plus : elles passent dans le
 | 3. Le niveau à surveiller | Savoir où ça peut basculer (indice, or, crypto) |
 | 4. Les fois d'avant | Ce qui s'est passé après le même signal |
 | 5. Le classement | Voir d'un coup d'œil les gagnants et les perdants |
+| 5 bis. La carte | Situer des entreprises connues sur deux axes : chère ou pas, en croissance ou pas |
 | 6. Le radar des initiés | Savoir ce que les dirigeants achètent |
 | 7. Le filtre | Une liste d'actions selon des critères clairs |
 | 8. La méthode | Une règle ou une erreur à éviter |

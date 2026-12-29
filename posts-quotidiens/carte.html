@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Carte des entreprises sur deux axes</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head><body><div id="card"></div>
+<script src="assets/common.js"></script>
+<script>
+function ajuste() { [0, 1].forEach(function (i) { var d = card.children[i], s = parseFloat(d.style.fontSize), max = P.W - 2 * P.m; if (d.offsetWidth > max) d.style.fontSize = s * max / d.offsetWidth + "px"; }); }
+// type "carte" : chaque entreprise est son logo, placé selon deux mesures.
+// x, y: {titre, min, max, pas, unite, decimales, millier} · points: [{nom, logo, x, y, cle: "vert"|"rouge", dx, dy, echelle, sansNom}]
+// zones: [{coin: "hg"|"hd"|"bg"|"bd", texte, couleur}] · croix: {x, y} coupe en quatre · droite: {pente, texte} trace y = pente × x
+function dessine(V) {
+  head(V.titre, V.sousTitre); foot(Q43 ? V.source : V.sourceCourte || V.source); ajuste();
+  var X = V.x, Y = V.y, L = P.m + (Q43 ? 74 : 62), R = P.W - P.m, T = Q43 ? 290 : 258, B = Q43 ? 1016 : 1176, g = svg(), COL = { vert: "#12b76a", rouge: "#ff1f3d" };
+  var px = function (v) { return L + (v - X.min) / (X.max - X.min) * (R - L); }, py = function (v) { return B - (v - Y.min) / (Y.max - Y.min) * (B - T); };
+  var f = function (A, v) { return (A.plus && v > 0 ? "+" : "") + fr(v, A.decimales) + (A.unite || ""); }, ts = Q43 ? 23 : 20;
+  (V.zones || []).forEach(function (z) { var c = V.croix, h = z.coin[0] === "h", d = z.coin[1] === "d", x0 = d ? px(c.x) : L, x1 = d ? R : px(c.x), y0 = h ? T : py(c.y), y1 = h ? py(c.y) : B;
+    el(g, "rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: COL[z.couleur] || GREY, "fill-opacity": COL[z.couleur] ? .07 : 0 });
+    el(g, "text", { x: d ? R - 20 : L + 20, y: h ? T + 38 : B - 22, "text-anchor": d ? "end" : "start", "font-size": Q43 ? 27 : 22, "font-weight": 700, "letter-spacing": "-0.015em", fill: COL[z.couleur] || MUTE }, z.texte); });
+  if (V.croix) { el(g, "line", { x1: px(V.croix.x), x2: px(V.croix.x), y1: T, y2: B, stroke: GR, "stroke-width": 2, "stroke-dasharray": "3 8" }); el(g, "line", { x1: L, x2: R, y1: py(V.croix.y), y2: py(V.croix.y), stroke: GR, "stroke-width": 2, "stroke-dasharray": "3 8" }); }
+  if (V.droite) { var p = V.droite.pente, xe = Math.min(X.max, Y.max / p); el(g, "line", { x1: px(Math.max(0, X.min)), y1: py(Math.max(0, X.min) * p), x2: px(xe), y2: py(xe * p), stroke: GR, "stroke-width": 2.5, "stroke-dasharray": "3 9" });
+    el(g, "text", { x: px(xe) - 48, y: py(xe * p) + 24, "text-anchor": "end", "font-size": ts, "font-weight": 600, fill: MUTE }, V.droite.texte); }
+  el(g, "path", { d: "M" + L + " " + T + "V" + B + "H" + R, fill: "none", stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
+  for (var v = X.debut == null ? X.min : X.debut; v <= X.max + 1e-9; v += X.pas) el(g, "text", { x: px(v), y: B + 34, "text-anchor": "middle", "font-size": ts, "font-weight": 500, fill: SOFT }, f(X, v));
+  for (v = Y.debut == null ? Y.min : Y.debut; v <= Y.max + 1e-9; v += Y.pas) el(g, "text", { x: L - 14, y: py(v) + ts * .36, "text-anchor": "end", "font-size": ts, "font-weight": 500, fill: SOFT }, f(Y, v));
+  el(g, "text", { x: R, y: B + 74, "text-anchor": "end", "font-size": Q43 ? 27 : 22, "font-weight": 700, fill: INK }, X.titre + " →");
+  el(g, "text", { x: P.m, y: T - 20, "font-size": Q43 ? 27 : 22, "font-weight": 700, fill: INK }, "↑ " + Y.titre);
+  V.points.forEach(function (q) { var x0 = px(q.x), y0 = py(q.y), x = x0 + (q.dx || 0), y = y0 + (q.dy || 0), s = (Q43 ? 62 : 52) * (q.echelle || 1), w = s * (q.large || 1);
+    if (q.dx || q.dy) { var n = Math.hypot(x - x0, y - y0), c = Math.max(0, 1 - s * .66 / n); el(g, "line", { x1: x0, y1: y0, x2: x0 + (x - x0) * c, y2: y0 + (y - y0) * c, stroke: GR, "stroke-width": 2 }); el(g, "circle", { cx: x0, cy: y0, r: 6, fill: INK }); }
+    div("<img src='assets/logos/" + q.logo + "' style='max-width:" + w + "px; max-height:" + s + "px; display:block'>", "left:" + (x - w / 2) + "px; top:" + (y - s / 2) + "px; width:" + w + "px; height:" + s + "px; display:flex; align-items:center; justify-content:center");
+    if (!q.sansNom) div(q.nom, "left:" + (x - 130) + "px; width:260px; text-align:center; top:" + (y + s / 2 + 5) + "px; font-size:" + (Q43 ? 22 : 18) + "px; font-weight:" + (q.cle ? 800 : 600) + "; letter-spacing:-.01em; line-height:1.1; white-space:nowrap; color:" + (COL[q.cle] || INK)); });
+}
+</script></body></html>

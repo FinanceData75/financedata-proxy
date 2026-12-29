@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Gain par unité (modèle Ferrari)</title>
+<style>
+  @font-face { font-family: "Display"; src: url("assets/inter-display-latin-var.woff2"); font-weight: 100 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  #card { position: relative; overflow: hidden; background: #fff; font-family: "Display", sans-serif; color: #0b1f44; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+  svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+</style></head><body><div id="card"></div>
+<script src="assets/common.js"></script>
+<script>
+function ajuste() { [0, 1].forEach(function (i) { var d = card.children[i], s = parseFloat(d.style.fontSize), max = P.W - 2 * P.m; if (d.offsetWidth > max) d.style.fontSize = s * max / d.offsetWidth + "px"; }); }
+// type "ferrari" : logo + nom + barre en dégradé par marque, pertes en rouge à gauche de l'axe.
+// lignes: [{nom, logo, valeur, cle, coupe, echelle}] · coupe: 1 = barre hors d'échelle, coupée par une diagonale · unite, decimales
+function dessine(V) {
+  head(V.titre, V.sousTitre); foot(Q43 ? V.source : V.sourceCourte || V.source); ajuste();
+  var R = V.lignes, T = Q43 ? 250 : 236, F = Q43 ? 1096 : 1250, H = (F - T) / R.length, lg = Math.min(H * .6, Q43 ? 64 : 58), nm = Q43 ? 33 : 28, bh = Math.min(H * .44, 54);
+  var val = function (v) { return (v > 0 ? "+" : "") + fr(v, Math.abs(v) < 1 ? 2 : V.decimales || 0) + (V.unite || "€"); };
+  var xa = P.m + (Q43 ? 410 : 330), xb = P.W - P.m - (Q43 ? 200 : 150), ech = R.filter(function (r) { return !r.coupe; }).map(function (r) { return r.valeur; });
+  var mx = Math.max.apply(0, ech.concat(0)), mn = -Math.min.apply(0, ech.concat(0)), cp = R.some(function (r) { return r.coupe; }), k = (xb - xa) * (cp ? .45 : 1) / (mx + mn), z = xa + mn * k;
+  var g = svg(), defs = el(g, "defs", {});
+  [["gp", "#7ee3c8", VERTT], ["gc", VERT, "#007a5e"], ["gn", REDT, "#ff7a90"]].forEach(function (c) { var q = el(defs, "linearGradient", { id: c[0], x1: 0, y1: 0, x2: 1, y2: 0 }); el(q, "stop", { offset: 0, "stop-color": c[1] }); el(q, "stop", { offset: 1, "stop-color": c[2] }); });
+  el(g, "line", { x1: z, x2: z, y1: T - 8, y2: F + 4, stroke: INK, "stroke-opacity": .35, "stroke-width": 2 });
+  R.forEach(function (r, i) { var cy = T + (i + .5) * H, v = r.valeur, h = bh * (r.cle ? 1.22 : 1), w = r.coupe ? xb - z : Math.max(Math.abs(v) * k, 3), vs = (Q43 ? 38 : 32) * (r.cle ? 1.28 : 1), e = r.echelle || 1;
+    div("<img src='assets/logos/" + r.logo + "' style='max-height:" + lg * e + "px; max-width:" + lg * 1.45 * e + "px; display:block'>", "left:" + P.m + "px; top:" + (cy - H / 2) + "px; width:" + lg * 1.5 + "px; height:" + H + "px; display:flex; align-items:center; justify-content:center");
+    div(r.nom, "left:" + (P.m + lg * 1.5 + (Q43 ? 26 : 16)) + "px; top:" + (cy - nm * .55) + "px; font-size:" + nm + "px; font-weight:" + (r.cle ? 800 : 700) + "; letter-spacing:-.02em; line-height:1.1; white-space:nowrap");
+    el(g, "rect", { x: v < 0 ? z - w : z, y: cy - h / 2, width: w, height: h, fill: v < 0 ? "url(#gn)" : r.cle ? "url(#gc)" : "url(#gp)" });
+    if (r.coupe) { var c = z + w * .62; el(g, "path", { d: "M" + (c - 2) + " " + (cy - h / 2 - 4) + "l-14 " + (h + 8) + "h18l14 -" + (h + 8) + "Z", fill: BG }); }
+    el(g, "text", { x: v < 0 ? z + 16 : z + w + 16, y: cy + vs * .36, "font-size": vs, "font-weight": 800, "letter-spacing": "-0.035em", fill: v < 0 ? REDT : VERTT }, val(v)); });
+}
+</script></body></html>
