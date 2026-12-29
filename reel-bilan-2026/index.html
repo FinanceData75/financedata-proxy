@@ -281,7 +281,7 @@
           suivi(s, { R: D.ag, a: "2025-12-31", b: "2026-12-29", PW: 700, lo: 20, hi: 125, op: .7, base: 70.134, ticks: [60, 80, 120], xl: MOIS }, [["2025-12-31", "2026-01-26", UP, 83.9, .8], ["2026-01-26", "2026-12-29", DN, 84.75, 1.6]]);
           srcl(s, "Contrat à terme SI=F · au 29/12/2026 · Yahoo Finance"); })();
         (function () { var s = cam(86.83, 90.46, 780, 1000); ttl(s, "Les actions de l'IA", "Indice américain des puces (SOX) en 2026");
-          suivi(s, { R: D.sox, a: "2025-12-31", b: "2026-11-20", PW: 700, lo: 4000, hi: 16000, op: .7, fort: 1, base: 7083.13, ticks: [6000, 12000, 14000], xl: MOIS }, [["2025-12-31", "2026-06-22", UP, 86.9, 1.75], ["2026-06-22", "2026-11-20", DN, 89.0, 1.05, 14634.72]]);
+          suivi(s, { R: D.sox, a: "2025-12-31", b: "2026-11-20", PW: 700, lo: 4000, hi: 16000, op: .7, fort: 1, base: 7083.13, ticks: [6000, 14000], xl: MOIS }, [["2025-12-31", "2026-06-22", UP, 86.9, 1.75], ["2026-06-22", "2026-11-20", DN, 89.0, 1.05, 14634.72]]);
           srcl(s, "Jusqu'au 20/11/2026, plus bas après le record · Yahoo Finance"); })();
 
         // ===== 90,46 → 96,75 : extraits réels de la newsletter =====
@@ -295,7 +295,7 @@
           carte(94.7, 96.75, "Mardi 2 juin 2026", "<mark>L'euphorie de Wall Street inquiète</mark>", "« Quand on voit le niveau d'euphorie sur les réseaux à propos des actions IA, on ne peut pas s'empêcher de penser qu'une respiration à court terme serait très probable. »", 95.2); })();
 
         // ===== CTA : le bouton « S'abonner » est pressé =====
-        (function () { var t0 = CTA, s = sc(t0, 999, 1);
+        (function () { var t0 = CTA, s = sc(t0, 999, 1); s = div(s, "", "inset:0; transform-origin:540px 880px"); tl.fromTo(s, { scale: 1 }, { scale: 1.06, duration: END - t0, ease: M.file, immediateRender: false }, t0);
           var avt = div(s, "<svg viewBox='0 0 320 320' style='position:absolute; inset:0; width:100%; height:100%'><defs><linearGradient id='gStory' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#feda75'/><stop offset='.3' stop-color='#fa7e1e'/><stop offset='.6' stop-color='#d62976'/><stop offset='1' stop-color='#962fbf'/></linearGradient></defs><circle id='ring' cx='160' cy='160' r='152' fill='none' stroke='url(#gStory)' stroke-width='10' transform='rotate(-90 160 160)'/></svg><div class='pic'><img src='assets/img/logo-fd-story.jpg'></div>", "", "");
           avt.id = "avatar"; fade(avt, t0 + .02, .12); tl.fromTo(avt, { scale: 1.45 }, { scale: 1, duration: .7, ease: M.claque, immediateRender: false }, t0 + .02);
           var ring = document.getElementById("ring"), rl = 2 * Math.PI * 152; ring.style.strokeDasharray = rl + " " + rl; ring.style.strokeDashoffset = rl;
