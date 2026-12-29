@@ -26,38 +26,24 @@ def put(t,k,db,anchor='peak',pitch=1.0,length=None,lp=None):
     x[:f]*=np.linspace(0,1,f)[:,None]**(2 if anchor=='end' else 1);x[-g:]*=np.linspace(1,0,g)[:,None]
     p={'peak':(e.argmax()+.5)*480,'start':0,'end':len(x)}[anchor];a=int(t*SR-p);s=max(0,-a);b=min(N,a+len(x))
     fx[a+s:b]+=x[s:s+b-a-s];log.append((t,k,db))
-def ticks(a,b,db=-31):
-    """compteur : petits ticks réguliers qui ralentissent à l'arrivée du chiffre"""
-    t,n=a,0
-    while t<b: put(t,'bulle',db-(n%2)*3,pitch=2.4,length=.09);n+=1;u=(t-a)/(b-a);t+=.07+.09*u**3
-W,Z,P=-23,-20,-21
-# --- accroche
-put(.6,'clean',-23,'end',length=.6);put(.66,'drop',-16);ticks(.75,2.3)
-put(2.95,'swish',W);ticks(3.0,5.4);put(5.42,'chute',-17,'start')
-put(6.65,'air',W);put(7.35,'bulle',P);put(7.95,'bulle',P+2,pitch=1.26)
-put(9.5,'zoom',Z);put(13.24,'glitch',-26);put(16.7,'rwhoosh',-21,'end');put(16.74,'impact',-17);put(19.42,'verre',P)
-# --- les métaux
-put(20.0,'zoom',Z);put(22.15,'swish',W);ticks(22.3,24.4);put(24.5,'clean',-27,'end',length=1.6);put(24.5,'confirm',-23)
-put(25.42,'air',W);put(26.9,'confirm',-22,pitch=1.12)
-put(28.6,'clean',-23,'end',length=1.05);put(28.95,'drop',-17);put(31.35,'chute',-20,'start');put(33.2,'chute',-18,'start',pitch=.9)
-# --- pétrole, États-Unis, IA
-put(34.2,'zoom',Z-1,lp=5000);put(36.88,'swish',W);put(38.2,'bulle',P);put(38.9,'air',W);put(41.55,'swish',W-1)
-put(44.35,'clean',-25,'end',length=2.0);put(45.5,'drop',-18)
-put(46.02,'hit',-20);put(47.24,'air',W-2);put(50.22,'impact',-20,length=1.6);put(51.95,'glitch',-28);put(52.56,'zoom',Z)
-put(54.62,'swish',W);ticks(54.8,56.9);put(57.05,'bulle',P)
-# --- Asie, Europe, France
-put(58.14,'zoom',Z);put(59.92,'air',W);put(61.95,'clean',-24,'end',length=1.7);put(61.95,'confirm',-23);put(64.1,'drop',-17);put(65.9,'bulle',P)
-put(66.72,'swish',W);put(67.52,'bulle',P,pitch=1.12);put(70.52,'air',W);put(71.92,'bulle',P,pitch=1.26);put(72.72,'bulle',P-2)
-put(73.53,'zoom',Z-1);put(76.15,'bulle',P-1,pitch=.85)
-# --- la leçon
-put(77.84,'chute',-18,'start');put(80.77,'rwhoosh',-24,'end',length=1.9);put(80.8,'impact',-17)
-put(83.87,'swish',W);put(86.3,'chute',-18,'start');put(86.83,'air',W);put(88.65,'clean',-26,'end',length=1.5);put(90.05,'drop',-16)
-# --- newsletters et abonnement
-put(90.46,'air',W-1);put(93.25,'verre',P);put(94.7,'swish',W);put(95.25,'verre',P);put(96.75,'hit',-20);put(98.0,'bulle',P+1);put(99.93,'confirm',-20);put(99.93,'verre',-22)
+# un son seulement quand l'histoire bascule
+put(.66,'drop',-18)                                               # l'or bascule
+put(5.42,'chute',-19,'start')                                     # Nvidia, -50 %
+put(16.7,'rwhoosh',-23,'end',length=1.6);put(16.74,'impact',-20)  # générique
+put(20.0,'zoom',-23)                                              # début du récit
+put(28.6,'clean',-26,'end',length=1.0);put(28.95,'drop',-17)      # tout s'effondre
+put(34.2,'zoom',-25,pitch=.88,lp=5000)                            # la guerre en Iran
+put(45.5,'drop',-19)                                              # l'IA plombe la Bourse
+put(58.14,'zoom',-24)                                             # en Asie
+put(64.1,'chute',-19,'start')                                     # la Corée, -48 %
+put(68.62,'air',-26)                                              # la surprise vient de l'Europe
+put(80.77,'rwhoosh',-25,'end',length=1.4);put(80.8,'impact',-19)  # la leçon
+put(96.75,'zoom',-25,pitch=.94)                                   # abonnement
+put(99.93,'confirm',-21)                                          # clic
 # --- pulsation : 100 bpm, coupée avant les moments forts
-p=raw['pulse'][:int(19.2*SR)];bed=np.tile(p,(6,1))[:N];bed=filt(filt(bed,2200,'low'),70,'high');bed*=10**(-37/20)/np.sqrt((bed**2).mean())
+p=raw['pulse'][:int(19.2*SR)];bed=np.tile(p,(6,1))[:N];bed=filt(filt(bed,2200,'low'),70,'high');bed*=10**(-41/20)/np.sqrt((bed**2).mean())
 g=np.ones(N)
-for a,b in((16.0,16.7),(28.55,29.47),(44.35,45.45),(63.2,64.1),(77.7,80.77),(89.3,90.05)): g[int(a*SR):int(b*SR)]=0
+for a,b in((28.55,29.47),(44.35,45.45),(77.7,80.77)): g[int(a*SR):int(b*SR)]=0
 g=np.convolve(g,np.hanning(int(.12*SR))/np.hanning(int(.12*SR)).sum(),'same');g[:SR//2]*=np.linspace(0,1,SR//2);g[-SR:]*=np.linspace(1,0,SR);bed*=g[:,None]
 # --- la voix reste intacte ; les effets s'effacent un peu dessous
 v=load('assets/voix.mp3');v=np.vstack([v,np.zeros((max(0,N-len(v)),2))])[:N]
@@ -68,7 +54,7 @@ if pk>.89:                          # on ne baisse que les effets, jamais la voi
     from scipy.ndimage import minimum_filter1d,uniform_filter1d
     lim=uniform_filter1d(minimum_filter1d(lim,960),480);sfx*=lim[:,None];m=v+sfx;print('apres limiteur',round(abs(m).max(),3))
 def save(x,f): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f],input=x.astype(np.float32).tobytes(),check=True)
-save(m,OUT+'/bilan-2026-audio-complet-v3.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v3.wav')
+save(m,OUT+'/bilan-2026-audio-complet-v4.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v4.wav')
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 for t,k,_ in log:
     if k in('clean','rwhoosh') or _<-30:continue
