@@ -13,6 +13,7 @@
 // forme "colonnes" : lignes [{nom, valeur, prevu}] (prevu: 1 = barre claire en pointillés, chute: texte rouge au-dessus), unite, note {i, texte: [..]}
 // forme "chutes"   : data [[date, cours]], reperes [{date, valeur, nom, cle}] : distance au dernier record, en %
 // forme "double"   : haut = cours [[date, cours]] en aire bleue, bas = trimestres [[date de fin, valeur]] en barres (bas.jours: 365 pour des années) · haut/bas: {nom, note, echelle, unite, decimales, diviseur} · marques: [{date, texte: [..], a, dy}] · bornes: [debut, fin]
+// forme "lignes"   : series [{nom, detail, data [[date, valeur]], couleur, points: 1, dy}] : multiples depuis le premier point de chaque série (×1), sans aire · bornes, echelle [1, 2, …], axe
 // forme "sommets"    : series [{nom, data [[mois, %]], couleur, cle}] : cours depuis le sommet, mois 0 = sommet · notes [{x, y, texte, couleur, a}]
 var RG = "#ff1f3d";
 function dessine(V) {
@@ -40,6 +41,15 @@ function dessine(V) {
     if (V.pic) { el(g, "line", { x1: X(V.pic), x2: X(V.pic), y1: t1 - 20, y2: b2, stroke: INK, "stroke-opacity": .45, "stroke-width": 2.5, "stroke-dasharray": "3 9" }); }
     (V.axe || []).forEach(function (a) { t(X(a[0]), 1072, a[1], 25, SOFT, M, 600); });
     (V.marques || []).forEach(function (n) { n.texte.forEach(function (s, j) { t(X(n.date) + (n.dx || 0), n.y + j * 34, s, j ? 26 : n.z || 32, j ? SOFT : n.couleur || INK, n.a || "start", j ? 500 : 800); }); });
+  } else if (V.forme === "lignes") {
+    var lx = L + 60, rx = R - 235, d0 = +new Date(V.bornes[0]), d1 = +new Date(V.bornes[1]), T1 = V.logoCentre ? 370 : T, hm = V.echelle[V.echelle.length - 1], X = function (d) { return lx + (+new Date(d) - d0) / (d1 - d0) * (rx - lx); }, Y = function (v) { return B - v / hm * (B - T1); };
+    V.echelle.forEach(function (e) { t(lx - 18, Y(e) + 9, e ? "×" + e : "0", 25, SOFT, "end", 500); });
+    el(g, "line", { x1: lx, x2: rx, y1: B, y2: B, stroke: INK, "stroke-opacity": .3, "stroke-width": 2 });
+    V.series.forEach(function (q) { var P0 = q.data.map(function (d) { return [X(d[0]), Y(d[1] / q.data[0][1])]; }), f = P0[P0.length - 1];
+      el(g, "path", { d: P0.map(function (a, i) { return (i ? "L" : "M") + a[0].toFixed(1) + " " + a[1].toFixed(1); }).join(""), fill: "none", stroke: q.couleur, "stroke-width": q.points ? 7 : 5, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      (q.points ? P0 : [f]).forEach(function (a) { el(g, "circle", { cx: a[0], cy: a[1], r: 10, fill: q.couleur, stroke: "#fff", "stroke-width": 3 }); });
+      var y = f[1] + (q.dy || 0); t(rx + 28, y, q.nom, 31, q.couleur, "start", 800); t(rx + 28, y + 36, q.detail, 26, SOFT, "start", 500); });
+    (V.axe || []).forEach(function (a) { t(X(a[0]), 1056, a[1], 25, SOFT, M, 600); });
   } else if (V.forme === "colonnes") {
     var A = V.lignes, v = A.map(function (r) { return r.valeur; }), hi = Math.max.apply(0, v), lo = Math.min(0, Math.min.apply(0, v)), k = (B - 20 - T) / (hi - lo), z = T + hi * k, w = (R - L) / A.length;
     A.forEach(function (r, i) { var x = L + i * w + w * .14, h = Math.max(Math.abs(r.valeur) * k, 3), n = r.valeur < 0;

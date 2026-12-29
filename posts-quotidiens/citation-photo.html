@@ -12,9 +12,10 @@
   #m { font-size: 34px; font-weight: 800; letter-spacing: -.03em; } #c { position: absolute; right: 24px; top: 20px; font-size: 17px; opacity: .6; text-shadow: 0 0 6px rgba(0,0,0,.6); }
 </style></head><body><div id="card"><div id="bas"><div id="q"></div><div id="l"><div><div id="a"></div><div id="w"></div></div><div id="m">FinanceData</div></div></div><div id="c"></div></div>
 <script>
-// type "citation-photo" : photo (déjà recadrée en 4:3, chemin absolu), citation, taille, auteur, qui, credit
+// type "citation-photo" : photo (déjà recadrée, chemin absolu : 4:5 en vertical avec format "insta" (préféré par l’utilisateur), sinon 4:3), citation, taille, auteur, qui, credit
 function dessine(V) {
-  var k = document.getElementById("card"), $ = function (i) { return document.getElementById(i); }; k.style.cssText = "width:1600px;height:1200px;background-image:url('" + V.photo + "')";
+  var k = document.getElementById("card"), $ = function (i) { return document.getElementById(i); }; Q = /f=q/.test(location.search); k.style.cssText = (Q ? "width:1600px;height:1200px" : "width:1080px;height:1350px") + ";background-image:url('" + V.photo + "')";
+  if (!Q) $("bas").style.cssText = "left:72px;right:72px;bottom:64px";
   $("q").textContent = "«\u00a0" + V.citation + "\u00a0»"; $("q").style.fontSize = (V.taille || 66) + "px"; $("a").textContent = V.auteur; $("w").textContent = V.qui; $("c").textContent = V.credit || "";
 }
 </script></body></html>
