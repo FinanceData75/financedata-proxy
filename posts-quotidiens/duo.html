@@ -31,10 +31,16 @@ function dessine(V) {
     E.forEach(function (e) { el("line", { x1: L, x2: R, y1: Y(e), y2: Y(e), stroke: e ? "#dfe3ea" : INK, "stroke-width": e ? 1.5 : 2 }); t(L, Y(e) - 11, e + (e === hm ? "\u00a0€" : "").replace("\u00a0", ""), 25, G, 400); });
     V.axe.forEach(function (a) { el("line", { x1: X(a[0]), x2: X(a[0]), y1: y1, y2: y1 + 10, stroke: INK, "stroke-width": 2 }); t(X(a[0]), y1 + 44, a[1], 25, G, 400, "middle"); });
     A.slice().reverse().forEach(function (q) { var P = q.data.map(function (d) { return [X(d[0]), Y(d[1] / q.data[0][1] * p0)]; }), f = P[P.length - 1]; q.y = f[1];
-      el("path", { d: "M" + P.join("L"), fill: "none", stroke: q.couleur, "stroke-width": q.w, "stroke-linejoin": "round", "stroke-linecap": "round" }); el("circle", { cx: f[0], cy: f[1], r: 9, fill: q.couleur }); });
-    el("circle", { cx: x0, cy: Y(p0), r: 8, fill: "#fff", stroke: INK, "stroke-width": 4 });
-    A.forEach(function (q, i) { var y = q.y + (i ? 52 : -8); t(R, y, q.nom, 32, q.couleur, 700, "end"); t(R, y + 40, q.fin, 32, INK, 500, "end");
-      t(x0 - 20, Y(p0) + (i ? 26 : -6), q.debut, 27, q.couleur, 600, "end"); });
+      el("path", { d: "M" + P.join("L"), fill: "none", stroke: q.couleur, "stroke-width": q.w, "stroke-linejoin": "round", "stroke-linecap": "round" }); });
+    // annotations (modèle de l'utilisateur) : point bleu nuit, trait gris fin, repère en gris, valeur en gras ; dernier point en couleur avec un halo
+    var N = "#0b1f44", GA = "#737c92", ys = Y(p0);
+    function trait(xa, ya, xb, yb) { el("line", { x1: xa, y1: ya, x2: xb, y2: yb, stroke: "#c5cbd3", "stroke-width": 3 }); }
+    trait(x0 + 3, ys - 14, x0 + 34, ys - 86); trait(x0 + 14, ys + 8, x0 + 62, ys + 34);
+    t(x0 + 44, ys - 138, A[0].nom, 29, GA, 500, "middle"); t(x0 + 44, ys - 100, A[0].debut, 33, N, 800, "middle");
+    var bb = t(x0 + 74, ys + 47, A[1].nom, 29, GA, 500).getBBox(); t(x0 + 74 + bb.width + 12, ys + 47, A[1].debut, 33, N, 800);
+    el("circle", { cx: x0, cy: ys, r: 9, fill: N, stroke: "#fff", "stroke-width": 4 });
+    A.forEach(function (q, i) { var x = X(q.data[q.data.length - 1][0]), y = q.y + (i ? 46 : -16); el("circle", { cx: x, cy: q.y, r: 25, fill: q.couleur, opacity: .17 }); el("circle", { cx: x, cy: q.y, r: 11, fill: q.couleur, stroke: "#fff", "stroke-width": 3 });
+      t(R, y, q.nom, 29, q.couleur, 600, "end"); t(R, y + 42, q.fin, 42, N, 800, "end"); });
   }
   var x0 = st === 2 ? 620 : st === 3 ? 290 : st === 4 ? 200 : 110, x1 = st === 2 ? 1478 : st === 3 ? 1270 : 1250, y0 = st === 2 ? 340 : st === 4 ? 400 : 430, y1 = 980, d0 = +new Date(V.bornes[0]), d1 = +new Date(V.bornes[1]);
   var hi = Math.max.apply(0, V.series.map(function (q) { return Math.max.apply(0, q.data.map(function (d) { return d[1] / q.data[0][1]; })); }));
