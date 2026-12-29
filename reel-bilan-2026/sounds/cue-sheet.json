@@ -15,9 +15,9 @@
   {
    "t": 5.47,
    "label": "nvidia -50",
-   "file": "sounds/picked/02-nvidia-choc-mat.wav",
+   "file": "sounds/picked/02-nvidia-chute-objet.wav",
    "role": "hit",
-   "gain_db": -12,
+   "gain_db": -11,
    "anchor": "peak"
   },
   {
@@ -25,7 +25,7 @@
    "label": "europe barre",
    "file": "sounds/picked/03-europe-bois.wav",
    "role": "foley",
-   "gain_db": -4,
+   "gain_db": -5,
    "anchor": "peak"
   },
   {
@@ -47,9 +47,9 @@
   {
    "t": 29.07,
    "label": "argent -31",
-   "file": "sounds/picked/06-argent-fissure.wav",
-   "role": "glass",
-   "gain_db": -9,
+   "file": "sounds/picked/06-argent-pieces-qui-tombent.wav",
+   "role": "coin",
+   "gain_db": -3,
    "anchor": "peak"
   },
   {
@@ -63,17 +63,25 @@
   {
    "t": 64.1,
    "label": "kospi -48",
-   "file": "sounds/picked/09-kospi-choc-mat.wav",
+   "file": "sounds/picked/09-kospi-choc.wav",
    "role": "hit",
    "gain_db": -12,
    "anchor": "peak"
   },
   {
+   "t": 80.77,
+   "label": "foule confettis",
+   "file": "sounds/picked/10-foule-confettis.wav",
+   "role": "foley",
+   "gain_db": -8,
+   "anchor": "start"
+  },
+  {
    "t": 90.05,
    "label": "ia -42",
-   "file": "sounds/picked/14-ia-choc-mat.wav",
+   "file": "sounds/picked/14-ia-choc.wav",
    "role": "hit",
-   "gain_db": -11,
+   "gain_db": -12,
    "anchor": "peak"
   },
   {
