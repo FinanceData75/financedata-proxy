@@ -1,7 +1,7 @@
 # Le studio FinanceData
 
 L'artefact « Studio FinanceData » (ancien « Atelier de tweets ») réunit la banque d'idées et la production du jour.
-Les écrans suivent la chaîne : Aujourd'hui, Idées, Calendrier, Production, Communauté, Résultats, Réglages. La routine cochée est dans `communaute/<date>` (`faits`) : ne pas y toucher. `reponse` est utile pour chaque tweet : elle s'affiche dans Communauté, prête à copier.
+Trois écrans : Aujourd'hui, Idées, Calendrier. Le reste est sous « Plus » : Tous les contenus, Commentaires, Résultats, Réglages. La routine cochée est dans `communaute/<date>` (`faits`) : ne pas y toucher. `reponse` est utile pour chaque tweet : elle s'affiche dans Commentaires, prête à copier.
 Objectif quotidien : **1 vidéo courte, 5 posts X et Facebook, 1 à 2 posts Instagram (carrousel ou image), 1 story**.
 Dans l'ordre du matin : le radar (A), les tweets (sections 1 à 6), puis Instagram et la vidéo (B). Déposer chaque format dès qu'il est prêt : si le temps manque, les tweets d'abord.
 
@@ -17,7 +17,8 @@ Un document par idée : `{"titre", "angle": "2 phrases", "preuve": "chiffre mesu
 
 **Le tri est fait par l'utilisateur** : `nouvelle` = à trier, `retenue` = gardée, `ecartee` = refusée. En gardant, la page écrit `plans.<format> = {date, heure}` : c'est la place de l'idée dans le calendrier. Ne jamais remplir `plans` à sa place, ne jamais déplacer un plan existant.
 **Le matin, créer d'abord les idées dont `plans.<format>.date` est le jour même** et qui n'ont pas encore de post, à l'heure prévue, puis `demandes.<format> = {etat: "faite", post}`. Compléter ensuite seulement ce qui manque pour atteindre les quantités.
-**Jamais de nom de jour ni de date dans ce qu'on lui montre du planning** : J, J+1, J+2. Les dates restent dans la base.
+**Toujours les vraies dates dans ce qu'on lui montre** (utilisateur, 29/12/2026, remplace l'ancienne règle J, J+1) : « aujourd'hui », « demain », sinon « jeudi 31 décembre », à l'heure de Paris. Vérifier la date avec `TZ=Europe/Paris date` avant d'écrire « aujourd'hui » ou « hier » dans un post.
+**Tout doit rester très simple** : un geste principal par écran, des mots courants, pas de compteur ni d'option en plus sans demande. Messages de fin courts.
 
 1. Traiter d'abord les commandes en attente (section C). Puis lire `idees` : celles en `ecartee` disent ce qu'il n'aime pas : ne pas les reproposer.
 2. Ses propres comptes (Buffer `list_posts` avec métriques, X et Instagram, 30 jours) : la source la plus fiable. Comparer les vues à la médiane du compte.
