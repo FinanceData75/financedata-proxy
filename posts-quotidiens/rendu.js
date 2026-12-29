@@ -18,7 +18,7 @@ async function serif(g, V) {
     for (const s of p.visuel.series || []) if (typeof s.data === "string") s.data = JSON.parse(fs.readFileSync(path.resolve(dir, s.data)));
     const g = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     g.on('pageerror', e => { ko = 1; console.error("❌", p.id, e.message); }); g.on('requestfailed', r => { ko = 1; console.error("❌ fichier manquant", p.id, r.url()); });
-    await g.goto('file://' + path.join(__dirname, ({ annote: 'annote.html', 'cours-pe': 'cours-pe.html', classement: 'classement.html', ferrari: 'ferrari.html', carte: 'carte.html' })[p.visuel.type] || 'visuel.html') + q); await g.evaluate(() => document.fonts.load('800 40px Display'));
+    await g.goto('file://' + path.join(__dirname, ({ annote: 'annote.html', 'cours-pe': 'cours-pe.html', classement: 'classement.html', ferrari: 'ferrari.html', carte: 'carte.html', cycle: 'cycle.html' })[p.visuel.type] || 'visuel.html') + q); await g.evaluate(() => document.fonts.load('800 40px Display'));
     await g.evaluate(v => dessine(v), p.visuel); if (p.visuel.serif) await serif(g, p.visuel); await g.waitForTimeout(300);
     const out = path.join(dir, `${p.id}-${k}.png`); await g.locator('#card').screenshot({ path: out }); console.log(out, Math.round(fs.statSync(out).size / 1024) + " Ko");
   }))); await b.close(); process.exit(ko);
