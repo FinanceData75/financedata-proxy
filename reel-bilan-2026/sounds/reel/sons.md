@@ -1,4 +1,4 @@
-# Sons du sound design v8 (Epidemic Sound, via le compte Higgsfield)
+# Sons du sound design v9 (Epidemic Sound, via le compte Higgsfield)
 
 Un téléchargement vaut pour une seule vidéo et une seule version livrée : ne pas réutiliser ces fichiers dans un autre reel. Les fichiers d'origine ne sont pas versionnés.
 
@@ -10,7 +10,6 @@ Un téléchargement vaut pour une seule vidéo et une seule version livrée : ne
 | riser-whoosh | Designed, Riser, Transition, Whoosh, Fast, Short 02 |
 | confirm | User Interface, Click, UI Buttons, Confirm, Menu |
 | pop-bulle (compteur) | User Interface, Click, UI Buttons, Bubbly, Select |
-| rouleaux (compteur de l'or) | Mechanical, Relay, Long, Slow Stop, Number Counter 01 |
 
 ## Essais pour la chute de l'or
 Les deux glissandos (chute-or, chute-or-b) ont été refusés : trop forts, pas dans les codes des reels.
@@ -22,3 +21,5 @@ Les essais 1 à 3 ont aussi été refusés. Compteurs proposés ensuite :
 
 4. Mechanical, Relay, Long, Slow Stop, Number Counter 01
 5. User Interface, Click, Score, Points, Counting, Mid, Loop
+
+Compteurs 4 et 5 refusés aussi : le reel démarre sur la voix seule.
