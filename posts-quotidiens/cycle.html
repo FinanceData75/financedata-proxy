@@ -9,7 +9,7 @@
 </style></head><body><div id="card"></div>
 <script src="assets/common.js"></script>
 <script>
-// type "cycle", trois formes :
+// type "cycle" · logo, logoLarge: largeur max pour un logo en toutes lettres · formes :
 // forme "colonnes" : lignes [{nom, valeur, prevu}] (prevu: 1 = barre claire en pointillés, chute: texte rouge au-dessus), unite, note {i, texte: [..]}
 // forme "chutes"   : data [[date, cours]], reperes [{date, valeur, nom, cle}] : distance au dernier record, en %
 // forme "double"   : haut = cours [[date, cours]] en aire bleue, bas = trimestres [[date de fin, valeur]] en barres · haut/bas: {nom, note, echelle, unite, decimales, diviseur} · marques: [{date, texte: [..], a, dy}] · bornes: [debut, fin]
@@ -17,8 +17,8 @@
 var RG = "#ff1f3d";
 function dessine(V) {
   head(V.titre, V.sousTitre); foot(V.source);
-  [0, 1].forEach(function (i) { var d = card.children[i], s = parseFloat(d.style.fontSize), max = P.W - 2 * P.m - (i ? 0 : V.logo ? 130 : 0); if (d.offsetWidth > max) d.style.fontSize = s * max / d.offsetWidth + "px"; });
-  if (V.logo) div("<img src='assets/logos/" + V.logo + "' style='max-height:90px; max-width:110px; display:block'>", "right:" + P.m + "px; top:72px");
+  [0, 1].forEach(function (i) { var d = card.children[i], s = parseFloat(d.style.fontSize), max = P.W - 2 * P.m - (i ? 0 : V.logo ? (V.logoLarge || 110) + 20 : 0); if (d.offsetWidth > max) d.style.fontSize = s * max / d.offsetWidth + "px"; });
+  if (V.logo) div("<img src='assets/logos/" + V.logo + "' style='max-height:90px; max-width:" + (V.logoLarge || 110) + "px; display:block'>", "right:" + P.m + "px; top:72px; height:88px; display:flex; align-items:center");
   var g = svg(), df = el(g, "defs", {}), L = P.m, R = P.W - P.m, T = 300, B = 1010, M = "middle";
   [["v", "#12b76a", "#7ee3c8"], ["r", "#ff7a90", RG]].forEach(function (c) { var q = el(df, "linearGradient", { id: c[0], x1: 0, y1: 0, x2: 0, y2: 1 }); el(q, "stop", { offset: 0, "stop-color": c[1] }); el(q, "stop", { offset: 1, "stop-color": c[2] }); });
   function t(x, y, s, z, f, a, w) { return el(g, "text", { x: x, y: y, "font-size": z, fill: f, "text-anchor": a || "start", "font-weight": w || 700, "letter-spacing": "-0.025em", stroke: "#fff", "stroke-width": 8, "stroke-linejoin": "round", "paint-order": "stroke" }, s); }
