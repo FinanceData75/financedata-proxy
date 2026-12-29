@@ -106,6 +106,13 @@ Au moins un post par jour doit viser hors du cercle des investisseurs (marques, 
 ## 3. Écrire
 - **Accroche de 5 à 7 mots**, seule sur sa ligne, verbe fort ou contraste. En écrire 8, garder la meilleure, mettre les deux suivantes dans `accroches` (elles doivent aller avec le même corps).
 - Une idée, 2 ou 3 chiffres, ton parlé, « on ». 280 caractères au plus **avec chaque accroche et chaque fin** (`compte.py`).
+- **Parler directement au lecteur, comme à quelqu'un en face** (demande de l'utilisateur, 29/12/2026, d'après un tweet de TrendSpider). Le modèle : « Acheter Microsoft à ce niveau, c'est payer la même valorisation qu'à : / - la fin de la chute liée au Covid en 2020 / - la fin du marché baissier de 2022/23 / Ah, et Microsoft détient près d'un quart d'OpenAI / $MSFT ». Ce qu'on en garde :
+  - partir du geste du lecteur (acheter, garder, vendre, payer), pas de l'entreprise : « Acheter X aujourd'hui, c'est… » plutôt que « X affiche un P/E de… » ;
+  - des repères qu'il a vécus (le Covid, 2022) à la place d'une définition ou d'un ratio nu ;
+  - une liste de 2 ou 3 lignes courtes quand il y a plusieurs repères ;
+  - une dernière information lâchée comme en passant (« Ah, et… ») : elle peut servir de payoff ;
+  - ni morale, ni explication scolaire, ni phrase d'annonce (« Résultat : », « Le plus fort : »).
+  Varier les tournures : « Ah, et… » une fois par jour au plus. S'inspirer du ton, ne jamais recopier le tweet d'un autre, et revérifier ses chiffres. « Acheter X, c'est payer… » décrit un prix, ce n'est jamais un conseil d'achat.
 - **La dernière ligne est un payoff puissant** (demande de l'utilisateur, 28/12/2026 : « à la place de toujours une question »). Seule sur sa ligne, 10 mots environ, elle doit pouvoir être citée sans le reste. En écrire 5, garder la meilleure, mettre les deux suivantes, de formes différentes, dans `fins`. Les formes :
   - **avis tranché** : « À ce prix-là, on passe notre tour. »
   - **conclusion forte** : « Le lendemain, on recommence. »
