@@ -135,6 +135,8 @@ Au moins un post par jour doit viser hors du cercle des investisseurs (marques, 
 Annotations d'une courbe (choix de l'utilisateur, 28/12/2026) : **typo classique**, `"sobre": 1`, sans `serif`. Chiffre en bleu nuit, date en gris plus petite dessous, sans trait, à côté du point et jamais sur la courbe (`ancre`, `dx`, `dy`) ; seule la courbe est colorée (verte `#12b76a` pour une action qui monte), clôtures hebdomadaires pour une ligne fine. Modèle : AXA. La typo élégante (Instrument Serif, `"serif": "chiffres"`) est réservée à un très gros chiffre seul ou à une citation, rarement ; jamais pour les titres ni les annotations.
 Comme dans `ROUTINE.md` : la question de 15 h sans visuel, 1 ou 2 belles photos, le reste en data-viz. Regarder chaque image avec Read, corriger, puis recalculer chaque chiffre du texte et du visuel.
 
+**Page XTB d'un carrousel** (modèle de l'utilisateur, 29/12/2026) : `slide-xtb.html`, 1080×1350, à capturer en ×2. Minimaliste : une question liée au sujet, une phrase directe, « Le lien est dans notre bio. », le bandeau 0 %, la note. Adapter seulement la question au sujet. Seulement quand l'utilisateur la demande. Garder la note entière et « Collaboration commerciale avec XTB », et ouvrir la légende par l'appel au lien en bio.
+
 ## 6. Déposer
 1. `upload_asset` (claude-artifacts) avec les images : garder chaque `opaque_id` pour `image`.
 2. Buffer `upload_asset` (organisation `6b12c04d11ee235b5fed2ec2`, `file`), puis `curl --fail-with-body -X PUT --data-binary @image "<url>"` : garder l'id pour `bufferImage`. Si Buffer refuse, mettre `null`, continuer et le dire dans la note.
