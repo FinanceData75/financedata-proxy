@@ -62,15 +62,29 @@ C. En juin, la Bourse coréenne avait plus que doublé en six mois. Mais depuis,
 
 | Temps | Image |
 |---|---|
-| 0 – 9,5 | lingots et compteur or −16,2 % ; courbe Nvidia −50 % (rouge) ; écran partagé Europe +11,8 % / États-Unis +8,4 % |
+| 0 – 9,5 | courbe de l'or sur fond blanc quadrillé ; courbe Nvidia −50 % (rouge, fond bleu) ; écran partagé Europe +11,8 % / États-Unis +8,4 % |
 | 9,5 – 20 | l'année défile sur la frise, trader, générique épisode 28 |
 | 20 – 34,2 | frise janvier : argent +64 % (26/01), or 5 318 $ (29/01), argent −31 % (30/01), puis fin décembre |
 | 34,2 – 38,9 | 28 février : guerre en Iran, pétrole +45 % |
-| 38,9 – 46 | record du S&P 500, 6 octobre |
+| 38,9 – 46 | courbe du S&P 500 jusqu'au record du 6 octobre (verte, fond bleu) |
 | 46 – 58,1 | novembre : Nvidia, enquête (08/11), démission (11/11), retour (fin novembre), S&P 500 +8,4 % |
-| 58,1 – 68,6 | retour en janvier : courbe du KOSPI (blanche), Japon +21 % |
+| 58,1 – 68,6 | retour en janvier : courbe du KOSPI (blanche, fond bleu), Japon +21 % |
 | 68,6 – 77,8 | Europe et États-Unis, CAC 40 +3,2 %, luxe |
 | 77,8 – 90,5 | leçon (avis de la rédaction), frise complète de l'année |
 | 90,5 – 100,9 | extraits des newsletters des 3 février et 2 juin, bouton « S'abonner » |
 
 Plans et sources : `plans.md`. L'argent est à −62 % depuis son sommet (115,08 → 43,12 $), les puces à −42 % du 22/06 au 20/11.
+
+## À mettre à jour avant publication (clôtures du 30/12/2026, Yahoo Finance)
+
+| Valeur | Dit par la voix | Au 30/12 |
+|---|---|---|
+| Or | −16 % | −18,5 % (3 537,00 $) |
+| Argent | −38 % | −42,0 % (40,65 $) |
+| Brent | +45 % | +40,4 % (85,44 $) |
+| S&P 500 | +8 % | +7,1 % (7 331,44) |
+| Stoxx 600 | près de 12 % | +11,9 % |
+| CAC 40 | 3 % | +3,1 % |
+| KOSPI, Nikkei (29/12, dernière clôture disponible) | +24 %, +21 % | +24,3 %, +20,7 % |
+
+Les chiffres du 29/12 pour l'or, l'argent, le Brent et le CAC étaient des cours en séance.

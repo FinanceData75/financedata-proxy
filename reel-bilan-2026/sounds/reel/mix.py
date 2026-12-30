@@ -47,7 +47,7 @@ if pk>.89:                          # on ne baisse que les effets, jamais la voi
     from scipy.ndimage import minimum_filter1d,uniform_filter1d
     lim=uniform_filter1d(minimum_filter1d(lim,960),480);sfx*=lim[:,None];m=v+sfx;print('apres limiteur',round(abs(m).max(),3))
 def save(x,f): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f],input=x.astype(np.float32).tobytes(),check=True)
-save(m,OUT+'/bilan-2026-audio-complet-v10.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v10.wav')
+save(m,OUT+'/bilan-2026-audio-complet-v11.wav');save(sfx,OUT+'/bilan-2026-sound-design-seul-v11.wav')
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 for t,k,_ in log:
     if k in('clean','rwhoosh') or _<-30:continue

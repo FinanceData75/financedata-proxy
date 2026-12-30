@@ -14,7 +14,9 @@ La version « motionmaxxing » du bilan 2026 a été refusée : il préférait l
 - **Un rendu cinématographique** : plans filmés plein écran, étalonnés tous pareil (`reel-bilan-2026/plans.sh`), texte blanc posé dessus.
 - **Une vraie chronologie** : dans un récit daté, une frise qui défile et indique la date (voir « la frise » dans `reel-bilan-2026/index.html`).
 - **Jamais deux couleurs sur une courbe animée.** Une courbe garde sa couleur, même si elle monte puis baisse.
-- **Peu de graphiques animés** : deux au maximum par reel. Sinon, le nom de la valeur et un compteur (`compte`).
+- **Alterner graphiques animés et compteurs**, sans faire que l'un ou que l'autre (4 graphiques sur 100 s pour le bilan 2026). Entre les deux : le nom de la valeur et un compteur sur un plan filmé (`compte`).
+- **Fond des graphiques** (`fond`) : blanc quadrillé pour ouvrir le reel, puis bleu FinanceData assombri et quadrillé. Pas de courbe posée sur un plan filmé.
+- **Écran de fin** : logo, « financedatafr », bouton « S'abonner » arrondi comme sur Instagram. Pas de slogan.
 - Mouvement calme : `pop` (26 px, 0,45 s, `power3.out`), coupes franches, zoom lent sur les photos. Pas de caméra qui accélère dans les coupes, pas de chiffre qui grossit.
 
 Les règles ci-dessous ne servent que si elles ne contredisent pas cette liste.
