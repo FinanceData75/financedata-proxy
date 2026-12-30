@@ -58,18 +58,19 @@ C. En juin, la Bourse coréenne avait plus que doublé en six mois. Mais depuis,
 - L'enquête sur le patron de Nvidia est en cours : rester factuel, ne rien affirmer sur le fond.
 - Épisode 28 : numéro supposé.
 
-## Montage (100,9 s)
+## Montage, version cinéma (100,9 s)
 
 | Temps | Image |
 |---|---|
-| 0 – 9,5 | or −16 %, Nvidia −50 %, Europe +11,8 % contre États-Unis +8,4 % |
-| 9,5 – 20 | écran de Bourse, trader, générique épisode 28 |
-| 20 – 34,2 | lingots 4K, argent +64 %, or à 5 318 $, argent −31 % le 30 janvier, année −16,2 % et −38,5 % |
-| 34,2 – 46 | raffinerie 4K, Brent +45 %, Nasdaq, serveurs, S&P 500 +14 % puis −11 % depuis le record |
-| 46 – 58,1 | Nvidia, siège, Jensen Huang, S&P 500 +8 % |
-| 58,1 – 77,8 | Séoul, KOSPI, Shibuya, Francfort, Europe contre États-Unis, Paris, CAC 40, Louis Vuitton |
-| 77,8 – 90,5 | leçon (avis de la rédaction), argent −38 %, indice des puces +106 % puis −42 % |
-| 90,5 – 96,8 | extraits réels des newsletters des 3 février et 2 juin |
-| 96,8 – 100,9 | bouton « S'abonner » |
+| 0 – 9,5 | lingots et compteur or −16,2 % ; courbe Nvidia −50 % (rouge) ; écran partagé Europe +11,8 % / États-Unis +8,4 % |
+| 9,5 – 20 | l'année défile sur la frise, trader, générique épisode 28 |
+| 20 – 34,2 | frise janvier : argent +64 % (26/01), or 5 318 $ (29/01), argent −31 % (30/01), puis fin décembre |
+| 34,2 – 38,9 | 28 février : guerre en Iran, pétrole +45 % |
+| 38,9 – 46 | record du S&P 500, 6 octobre |
+| 46 – 58,1 | novembre : Nvidia, enquête (08/11), démission (11/11), retour (fin novembre), S&P 500 +8,4 % |
+| 58,1 – 68,6 | retour en janvier : courbe du KOSPI (blanche), Japon +21 % |
+| 68,6 – 77,8 | Europe et États-Unis, CAC 40 +3,2 %, luxe |
+| 77,8 – 90,5 | leçon (avis de la rédaction), frise complète de l'année |
+| 90,5 – 100,9 | extraits des newsletters des 3 février et 2 juin, bouton « S'abonner » |
 
-Images : Pixabay (vidéos 4K) et photos déjà utilisées dans nos reels (droits Pinterest non vérifiés).
+Plans et sources : `plans.md`. L'argent est à −62 % depuis son sommet (115,08 → 43,12 $), les puces à −42 % du 22/06 au 20/11.

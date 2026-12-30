@@ -9,6 +9,16 @@ Source : [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) (Tejash
 
 Code prêt à copier : `reel-bilan-2026/assets/mouvement.js` (`window.MVT`) et les fonctions `cam`, `photo`, `pop` de `reel-bilan-2026/index.html`.
 
+## Ce que l'utilisateur veut (30 décembre 2026, prioritaire sur tout le reste)
+La version « motionmaxxing » du bilan 2026 a été refusée : il préférait le mouvement d'avant, plus calme. Il a demandé :
+- **Un rendu cinématographique** : plans filmés plein écran, étalonnés tous pareil (`reel-bilan-2026/plans.sh`), texte blanc posé dessus.
+- **Une vraie chronologie** : dans un récit daté, une frise qui défile et indique la date (voir « la frise » dans `reel-bilan-2026/index.html`).
+- **Jamais deux couleurs sur une courbe animée.** Une courbe garde sa couleur, même si elle monte puis baisse.
+- **Peu de graphiques animés** : deux au maximum par reel. Sinon, le nom de la valeur et un compteur (`compte`).
+- Mouvement calme : `pop` (26 px, 0,45 s, `power3.out`), coupes franches, zoom lent sur les photos. Pas de caméra qui accélère dans les coupes, pas de chiffre qui grossit.
+
+Les règles ci-dessous ne servent que si elles ne contredisent pas cette liste.
+
 ## Les règles
 1. **Arriver en freinant, partir en accélérant.** Entrée 0,4 s avec `pose` ; élément fort de la scène avec `claque` ; sortie 0,2 s avec `fuit`. Pas de rebond.
 2. **On arrive en bougeant, pas en fondu.** L'opacité n'est qu'une aide de 0,14 s ; le décalage (44 px) ou l'échelle porte l'arrivée.
