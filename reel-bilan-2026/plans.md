@@ -33,3 +33,37 @@ Recréer un plan : `bash plans.sh nom source début durée [cadrage] [vitesse] [
 
 Photo `argent-pieces.jpg` : Pixabay (pièces de monnaie, illustration de l'argent métal).
 Photos Jensen Huang, Nvidia, Nasdaq, taureau, Louis Vuitton : déjà utilisées dans nos reels, droits non vérifiés.
+
+## Plans de la version 3 (Pixabay, aucun généré par IA)
+
+| Plan | Source |
+|---|---|
+| moit-ue (Budapest) | https://pixabay.com/videos/id-110936/ |
+| moit-us, pont (New York) | https://pixabay.com/videos/id-332920/ |
+| drapeau-ue | https://pixabay.com/videos/id-20999/ |
+| drapeau-us | https://pixabay.com/videos/id-221814/ |
+| liberte | https://pixabay.com/videos/id-209251/ |
+| empire2 | https://pixabay.com/videos/id-231405/ |
+| rome | https://pixabay.com/videos/id-272520/ |
+| arc | https://pixabay.com/videos/id-203403/ |
+| etoile | https://pixabay.com/videos/id-203401/ |
+| iran | https://pixabay.com/videos/id-306678/ |
+
+Réglages (nom, début, durée, cadrage, vitesse, luminosité) :
+```
+liberte liberte2.mp4 3 1
+pont brooklyn9.mp4 1 3.7
+budapest bruxelles9.mp4 1 2.1
+rome rome3.mp4 4 1.8
+empire2 manhattan1.mp4 2 1.7
+arc alpes2.mp4 1 1.9
+etoile alpes9.mp4 1 1.6
+iran iranf.mp4 1 1.5 .5 1 -.08
+empire2 manhattan1.mp4 1 3.7
+rome rome3.mp4 4 2.1
+arc alpes2.mp4 1 2.0
+etoile alpes9.mp4 1 1.7
+```
+Les moitiés d'écran (moit-ue, moit-us, drapeau-ue, drapeau-us) sont recadrées en 1080×956.
+
+Drapeaux : flag-icons 7.10.0 (licence MIT). Newsletter : rendu des vraies éditions du 3 février et du 2 juin 2026 (beehiiv), sans leurs images.

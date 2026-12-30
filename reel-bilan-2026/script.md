@@ -62,18 +62,20 @@ C. En juin, la Bourse coréenne avait plus que doublé en six mois. Mais depuis,
 
 | Temps | Image |
 |---|---|
-| 0 – 9,5 | courbe de l'or sur fond blanc quadrillé ; courbe Nvidia −50 % (rouge, fond bleu) ; écran partagé Europe +11,8 % / États-Unis +8,4 % |
+| 0 – 9,5 | courbe de l'or sur fond blanc quadrillé ; courbe Nvidia −50 % (rouge, fond bleu) ; écran partagé Budapest / New York, drapeaux, +12 % / +8 % |
 | 9,5 – 20 | l'année défile sur la frise, trader, générique épisode 28 |
 | 20 – 34,2 | frise janvier : argent +64 % (26/01), or 5 318 $ (29/01), argent −31 % (30/01), puis fin décembre |
-| 34,2 – 38,9 | 28 février : guerre en Iran, pétrole +45 % |
+| 34,2 – 38,9 | drapeau iranien, pétrolier, pétrole +45 % |
 | 38,9 – 46 | courbe du S&P 500 jusqu'au record du 6 octobre (verte, fond bleu) |
-| 46 – 58,1 | novembre : Nvidia, enquête (08/11), démission (11/11), retour (fin novembre), S&P 500 +8,4 % |
+| 46 – 58,1 | novembre : Nvidia, enquête (08/11), démission (11/11), retour (fin novembre), S&P 500 +8 % |
 | 58,1 – 68,6 | retour en janvier : courbe du KOSPI (blanche, fond bleu), Japon +21 % |
-| 68,6 – 77,8 | Europe et États-Unis, CAC 40 +3,2 %, luxe |
-| 77,8 – 90,5 | leçon (avis de la rédaction), frise complète de l'année |
-| 90,5 – 100,9 | extraits des newsletters des 3 février et 2 juin, bouton « S'abonner » |
+| 68,6 – 77,8 | Colisée, drapeaux européen et américain +12 % / +8 %, Arc de Triomphe, France +3 %, luxe |
+| 77,8 – 90,5 | leçon (avis de la rédaction), argent −62 % depuis son sommet de janvier, puces (SOX) −42 % du 22/06 au 20/11 |
+| 90,5 – 100,9 | vraies newsletters des 3 février et 2 juin dans un téléphone, phrase surlignée, bouton « S'abonner » |
 
 Plans et sources : `plans.md`. L'argent est à −62 % depuis son sommet (115,08 → 43,12 $), les puces à −42 % du 22/06 au 20/11.
+
+Aucune source n'est affichée à l'écran : les mettre dans la description (Yahoo Finance ; Stoxx 600 et S&P 500 en monnaie locale, hors dividendes ; contrats à terme pour l'or, l'argent et le Brent).
 
 ## À mettre à jour avant publication (clôtures du 30/12/2026, Yahoo Finance)
 

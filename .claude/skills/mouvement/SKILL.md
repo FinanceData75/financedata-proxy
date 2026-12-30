@@ -15,7 +15,10 @@ La version « motionmaxxing » du bilan 2026 a été refusée : il préférait l
 - **Une vraie chronologie** : dans un récit daté, une frise qui défile et indique la date (voir « la frise » dans `reel-bilan-2026/index.html`).
 - **Jamais deux couleurs sur une courbe animée.** Une courbe garde sa couleur, même si elle monte puis baisse.
 - **Alterner graphiques animés et compteurs**, sans faire que l'un ou que l'autre (4 graphiques sur 100 s pour le bilan 2026). Entre les deux : le nom de la valeur et un compteur sur un plan filmé (`compte`).
-- **Fond des graphiques** (`fond`) : blanc quadrillé pour ouvrir le reel, puis bleu FinanceData assombri et quadrillé. Pas de courbe posée sur un plan filmé.
+- **Fond des graphiques** (`fond`) : blanc pour ouvrir, puis bleu FinanceData. Le quadrillage se devine à peine (opacité 4 à 5 %, carreaux de 90 px). Le bleu a de la profondeur : lumière au centre qui dérive lentement, bords presque noirs. Sous une courbe, l'aire est posée sur une base sombre pour que le rouge ne vire pas au violet.
+- **Aucun texte superflu à l'écran** : pas de source, de sous-titre, d'échelle ni de légende. Le nom de la valeur, le chiffre, et c'est tout. Les sources vont dans la description. Seule mention gardée : « Ceci n'est pas un conseil en investissement. »
+- **Pays et zones** : le drapeau remplace le nom (`assets/drapeaux/`). Plans filmés soignés (monuments, coucher de soleil), jamais des immeubles de bureaux la nuit.
+- **Newsletter** : la vraie édition dans un téléphone, on défile jusqu'à la phrase, elle se surligne et le reste s'estompe. Jamais une carte blanche avec une citation.
 - **Écran de fin** : logo, « financedatafr », bouton « S'abonner » arrondi comme sur Instagram. Pas de slogan.
 - Mouvement calme : `pop` (26 px, 0,45 s, `power3.out`), coupes franches, zoom lent sur les photos. Pas de caméra qui accélère dans les coupes, pas de chiffre qui grossit.
 
