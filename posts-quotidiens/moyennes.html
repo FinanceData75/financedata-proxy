@@ -7,25 +7,27 @@
 svg text { font-family: "Display"; }
 </style></head><body><div id="card"></div><script>
 // Type « moyennes » : cours en gris, deux moyennes mobiles en couleur, croisements annotés (point bleu nuit, trait gris, libellé gris, texte en gras)
-// data [[date, cours, courte, longue]] · noms [cours, courte, longue] · pas (échelle) · notes [{date, haut, bas, dx, dy, ancre}]
+// data [[date, cours, courte, longue]] · noms [cours, courte, longue] · pas (échelle) · notes [{date, haut, bas, dx, dy, ancre, rouge: 1 = rond et léger halo rouges}]
 function dessine(V) {
   var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), card = document.getElementById("card"), N = "#0b1f44", G = "#66718a", C = ["#b4bfd1", "#ff7a00", "#0a4dff"], m = 110, R = 1490;
   s.setAttribute("width", 1600); s.setAttribute("height", 1200); card.appendChild(s);
   function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; s.appendChild(e); return e; }
   function t(x, y, u, z, c, w, a) { return el("text", { x: x, y: y, "font-size": z, fill: c, "font-weight": w, "text-anchor": a || "start", "letter-spacing": "-0.02em" }, u); }
   t(m, 148, V.titre, 66, N, 800); t(m, 202, V.sousTitre, 31, G, 500);
-  var x = m; V.noms.forEach(function (n, i) { el("line", { x1: x, x2: x + 44, y1: 277, y2: 277, stroke: C[i], "stroke-width": i ? 8 : 5, "stroke-linecap": "round" }); x += 62; x += t(x, 287, n, 29, i ? C[i] : G, i ? 700 : 500).getBBox().width + 54; });
-  var A = V.data, d = A.map(function (a) { return Date.parse(a[0]); }), v = [].concat.apply([], A.map(function (a) { return a.slice(1); })), p = V.pas, lo = V.min || Math.floor(Math.min.apply(0, v) / p) * p, hi = Math.ceil(Math.max.apply(0, v) / p) * p, y0 = 372, y1 = 1030, x0 = m + 95, x1 = R - 24;
+  var x = m; V.noms.forEach(function (n, i) { el("line", { x1: x, x2: x + 44, y1: 277, y2: 277, stroke: C[i], "stroke-width": i ? 5 : 4, "stroke-linecap": "round" }); x += 62; x += t(x, 287, n, 29, i ? C[i] : G, i ? 700 : 500).getBBox().width + 54; });
+  var A = V.data, d = A.map(function (a) { return Date.parse(a[0]); }), v = [].concat.apply([], A.map(function (a) { return a.slice(1); })), p = V.pas, lo = V.min || Math.floor(Math.min.apply(0, v) / p) * p, hi = Math.ceil(Math.max.apply(0, v) / p) * p, y0 = 372, y1 = 1030, x0 = m + 95, x1 = R - 36;
   var X = function (u) { return x0 + (u - d[0]) / (d[d.length - 1] - d[0]) * (x1 - x0); }, Y = function (u) { return y1 - (u - lo) / (hi - lo) * (y1 - y0); };
   el("line", { x1: m, x2: R, y1: y1, y2: y1, stroke: N, "stroke-width": 2.5 });
   for (var q = Math.ceil(lo / p) * p; q <= hi; q += p) { if (q > lo) el("line", { x1: m, x2: R, y1: Y(q), y2: Y(q), stroke: "#dfe3ea", "stroke-width": 1.5 }); t(m, Y(q) - 12, q.toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0"), 25, G, 500); }
   V.reperes.forEach(function (r) { t(X(Date.parse(r[0])), y1 + 44, r[1], 25, G, 500, "middle"); });
-  [1, 3, 2].forEach(function (k) { el("path", { d: A.map(function (a, i) { return (i ? "L" : "M") + X(d[i]).toFixed(1) + " " + Y(a[k]).toFixed(1); }).join(""), fill: "none", stroke: C[k - 1], "stroke-width": k === 1 ? 3 : 7, "stroke-linejoin": "round", "stroke-linecap": "round" }); });
+  [1, 3, 2].forEach(function (k) { el("path", { d: A.map(function (a, i) { return (i ? "L" : "M") + X(d[i]).toFixed(1) + " " + Y(a[k]).toFixed(1); }).join(""), fill: "none", stroke: C[k - 1], "stroke-width": k === 1 ? 2.5 : 4, "stroke-linejoin": "round", "stroke-linecap": "round" }); });
   var F = "paint-order:stroke;stroke:#fff;stroke-width:12px;stroke-linejoin:round";
   V.notes.forEach(function (n) { var a = A.find(function (a) { return a[0] >= n.date; }), px = X(Date.parse(a[0])), py = Y((a[2] + a[3]) / 2), tx = px + n.dx, ty = py + n.dy, bas = n.dy > 0, an = Math.atan2(ty - py, (n.tx == null ? n.dx : n.tx)), fx = px + (n.tx == null ? n.dx : n.tx);
-    el("line", { x1: px + 20 * Math.cos(an), y1: py + 20 * Math.sin(an), x2: fx, y2: ty, stroke: "#aab3c2", "stroke-width": 3, "stroke-linecap": "round" });
+    var r = n.rouge ? 44 : 20;
+    el("line", { x1: px + r * Math.cos(an), y1: py + r * Math.sin(an), x2: fx, y2: ty, stroke: "#aab3c2", "stroke-width": 3, "stroke-linecap": "round" });
     t(tx, bas ? ty + 36 : ty - 52, n.haut, 29, G, 500, n.ancre || "middle").setAttribute("style", F); t(tx, bas ? ty + 74 : ty - 14, n.bas, 33, N, 800, n.ancre || "middle").setAttribute("style", F);
-    el("circle", { cx: px, cy: py, r: 11, fill: N, stroke: "#fff", "stroke-width": 4 }); });
+    if (n.rouge) { [[36, .07], [28, .09], [20, .1]].forEach(function (h) { el("circle", { cx: px, cy: py, r: h[0], fill: "#ff1f3d", "fill-opacity": h[1] }); }); el("circle", { cx: px, cy: py, r: 19, fill: "none", stroke: "#ff1f3d", "stroke-width": 4 }); }
+    else el("circle", { cx: px, cy: py, r: 11, fill: N, stroke: "#fff", "stroke-width": 4 }); });
   t(m, 1148, V.source, 21, "#aab2c1", 500); t(R, 1148, "FinanceData", 36, N, 800, "end");
   var im = document.createElement("img"); im.src = "assets/logo-financedata-bleu.png"; im.style.cssText = "position:absolute;right:322px;bottom:48px;height:44px"; card.appendChild(im);
 }
