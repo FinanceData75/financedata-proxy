@@ -32,12 +32,12 @@ function dessine(V) {
     var p = document.createElement("div"); if (f < 0) p.textContent = V.citation; else { var b = document.createElement("span"); b.textContent = V.fort; b.style.color = AC; p.append(V.citation.slice(0, f), b, V.citation.slice(f + V.fort.length)); } d.appendChild(p);
     [[V.auteur, INK, Q ? 46 : 42, 800, 50], [V.qui, "#66718a", Q ? 32 : 29, 500, 10]].forEach(function (a) { var e = document.createElement("div"); e.textContent = a[0]; e.style.cssText = "color:" + a[1] + ";font-size:" + a[2] + "px;font-weight:" + a[3] + ";margin-top:" + a[4] + "px;letter-spacing:-.02em"; d.appendChild(e); });
     card.appendChild(d); do { p.style.fontSize = z + "px"; z -= 2; } while (d.offsetHeight > H - 2 * m - 90 && z > 40); }
-  // « annees » [["2000", -10.1], …] : une barre verticale par année, bleue si hausse, rouge si baisse, chiffre au bout
-  function annees() { var A = V.annees, n = A.length, p = (W - 2 * m) / n, y0 = m + (hl ? 200 + hl : 190), y1 = H - m - 130, v = A.map(function (a) { return a[1]; }), hi = Math.max.apply(0, v), lo = Math.min(0, Math.min.apply(0, v)), k = (y1 - y0) / (hi - lo), yz = y0 + hi * k, f = Math.min(26, p * .44);
+  // « annees » [["2000", -10.1], …] : une barre verticale par année, bleue si hausse, rouge si baisse, chiffre au bout · noms: 1 = étiquettes entières et unité (2 à 4 barres)
+  function annees() { var A = V.annees, n = A.length, p = (W - 2 * m) / n, y0 = m + (hl ? 200 + hl : V.noms ? 235 : 190), y1 = H - m - (V.noms ? 215 : 130), v = A.map(function (a) { return a[1]; }), hi = Math.max.apply(0, v), lo = Math.min(0, Math.min.apply(0, v)), k = (y1 - y0) / (hi - lo), yz = y0 + hi * k, f = V.noms ? 46 : Math.min(26, p * .44), lb = V.noms ? .5 : .82;
     A.forEach(function (a, i) { var x = m + i * p, up = a[1] > 0, q = Math.pow(10, V.decimales || 0), r = Math.round(a[1] * q) / q, h = Math.max(3, Math.abs(a[1]) * k), c = r ? up ? "#12b76a" : "#ff1f3d" : GR, xc = x + p / 2;
-      el("rect", { x: x + p * .09, y: up ? yz - h : yz, width: p * .82, height: h, fill: c });
-      T(xc, up ? yz - h - 12 : yz + h + f + 6, (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString("fr-FR", { minimumFractionDigits: V.decimales || 0 }), f, c === GR ? "#66718a" : c, "middle", 800);
-      T(xc, y1 + 74, "\u2019" + a[0].slice(2), f - 1, GR, "middle", 600).setAttribute("stroke-width", 0); }); }
+      el("rect", { x: x + p * (1 - lb) / 2, y: up ? yz - h : yz, width: p * lb, height: h, fill: c });
+      T(xc, up ? yz - h - 12 : yz + h + f + 6, (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString("fr-FR", { minimumFractionDigits: V.decimales || 0 }) + (V.unite && V.noms ? V.unite : ""), f, c === GR ? "#66718a" : c, "middle", 800);
+      T(xc, y1 + (V.noms ? 130 : 74), V.noms ? a[0] : "\u2019" + a[0].slice(2), V.noms ? 32 : f - 1, V.noms ? INK : GR, "middle", 600).setAttribute("stroke-width", 0); }); }
   // dégradé sous une courbe : vif en haut, transparent en bas
   function degrade(d, co, y0, y1, o) { var id = "g" + s.querySelectorAll("linearGradient").length, g = el("linearGradient", { id: id, gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: y0, y2: y1 });
     [[0, o || .3], [1, 0]].forEach(function (p) { var e = document.createElementNS(NS, "stop"); e.setAttribute("offset", p[0]); e.setAttribute("stop-color", co); e.setAttribute("stop-opacity", p[1]); g.appendChild(e); });
