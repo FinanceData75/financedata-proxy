@@ -71,7 +71,7 @@ C. En juin, la Bourse coréenne avait plus que doublé en six mois. Mais depuis,
 | 58,1 – 68,6 | retour en janvier : courbe du KOSPI (blanche, fond bleu), Japon +21 % |
 | 68,6 – 77,8 | Colisée, drapeaux européen et américain +12 % / +8 %, Arc de Triomphe, France +3 %, luxe |
 | 77,8 – 90,5 | leçon (avis de la rédaction), argent −62 % depuis son sommet de janvier, puces (SOX) −42 % du 22/06 au 20/11 |
-| 90,5 – 100,9 | vraies newsletters des 3 février et 2 juin dans un téléphone, phrase surlignée, bouton « S'abonner » |
+| 90,5 – 100,9 | vraies newsletters des 3 février et 2 juin sur une page, phrase surlignée, bouton « S'abonner » |
 
 Plans et sources : `plans.md`. L'argent est à −62 % depuis son sommet (115,08 → 43,12 $), les puces à −42 % du 22/06 au 20/11.
 
@@ -87,6 +87,9 @@ Aucune source n'est affichée à l'écran : les mettre dans la description (Yaho
 | S&P 500 | +8 % | +7,1 % (7 331,44) |
 | Stoxx 600 | près de 12 % | +11,9 % |
 | CAC 40 | 3 % | +3,1 % |
-| KOSPI, Nikkei (29/12, dernière clôture disponible) | +24 %, +21 % | +24,3 %, +20,7 % |
+| KOSPI (année terminée) | +24 % | **+22,9 %** (5 177,80) |
+| Nikkei (année terminée) | +21 % | +21,3 % (61 060,46) |
 
 Les chiffres du 29/12 pour l'or, l'argent, le Brent et le CAC étaient des cours en séance.
+
+Refaire la voix : `node audio/tts.mjs IbbR6Av0dWuQJS0b8JVT texte.txt sortie` (voix Hugo), seulement les phrases dont le chiffre change ; écrire « S and P 500 ». Reprendre ensuite `voix.mp3`, `vo-words.js`, `data.js`, les compteurs et les segments de courbe d'`index.html`.

@@ -16,9 +16,12 @@ La version « motionmaxxing » du bilan 2026 a été refusée : il préférait l
 - **Jamais deux couleurs sur une courbe animée.** Une courbe garde sa couleur, même si elle monte puis baisse.
 - **Alterner graphiques animés et compteurs**, sans faire que l'un ou que l'autre (4 graphiques sur 100 s pour le bilan 2026). Entre les deux : le nom de la valeur et un compteur sur un plan filmé (`compte`).
 - **Fond des graphiques** (`fond`) : blanc pour ouvrir, puis bleu FinanceData. Le quadrillage se devine à peine (opacité 4 à 5 %, carreaux de 90 px). Le bleu a de la profondeur : lumière au centre qui dérive lentement, bords presque noirs. Sous une courbe, l'aire est posée sur une base sombre pour que le rouge ne vire pas au violet.
-- **Aucun texte superflu à l'écran** : pas de source, de sous-titre, d'échelle ni de légende. Le nom de la valeur, le chiffre, et c'est tout. Les sources vont dans la description. Seule mention gardée : « Ceci n'est pas un conseil en investissement. »
+- **Aucun texte superflu à l'écran** : pas de source, de sous-titre ni de légende. Le nom de la valeur, le chiffre, et c'est tout. Les sources vont dans la description. Seule mention gardée : « Ceci n'est pas un conseil en investissement. »
+- **Graphiques** : titre (ou logo) aligné à gauche, échelle de prix à gauche avec lignes fines, mois en bas.
+- **Pas d'angles arrondis** : drapeaux, sous-titres, cartes et surlignage à angles droits. Seule exception : le bouton « S'abonner » et l'avatar Instagram.
+- **Pourcentages collés** à l'écran et dans les sous-titres : « 24% », sans espace.
 - **Pays et zones** : le drapeau remplace le nom (`assets/drapeaux/`). Plans filmés soignés (monuments, coucher de soleil), jamais des immeubles de bureaux la nuit.
-- **Newsletter** : la vraie édition dans un téléphone, on défile jusqu'à la phrase, elle se surligne et le reste s'estompe. Jamais une carte blanche avec une citation.
+- **Newsletter** : la vraie édition sur une page blanche à angles droits (pas de téléphone arrondi), on défile jusqu'à la phrase, elle se surligne et le reste s'estompe. Jamais une carte blanche avec une citation.
 - **Écran de fin** : logo, « financedatafr », bouton « S'abonner » arrondi comme sur Instagram. Pas de slogan.
 - Mouvement calme : `pop` (26 px, 0,45 s, `power3.out`), coupes franches, zoom lent sur les photos. Pas de caméra qui accélère dans les coupes, pas de chiffre qui grossit.
 
