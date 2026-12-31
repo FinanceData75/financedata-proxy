@@ -73,7 +73,7 @@ function dessine(V) {
   var tout = B.map(function (b) { return b[4]; }).concat(V.mm ? M.filter(function (v) { return v; }) : []), f = V.log ? Math.log : function (v) { return v; }, a = f(Math.min.apply(0, tout)), c = f(Math.max.apply(0, tout)), Y = function (v) { return y1 - (f(v) - a) / (c - a) * (y1 - y0); };
   var fr = function (v) { return Math.round(v).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0"); };
   function ligne(L, F, co, w, da) { var d = "", on = 0; L.forEach(function (v, i) { if (v == null) { on = 0; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + F(v).toFixed(1); on = 1; }); el("path", { d: d, fill: "none", stroke: co, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": da || "none" }); }
-  var an = B[0][0].slice(0, V.mois ? 7 : 4), der = -999; B.forEach(function (b, i) { var k = b[0].slice(0, V.mois ? 7 : 4); if (k !== an && X(i) - der > (Q ? 125 : 100)) { T(X(i), yb + 48, V.mois ? ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][k.slice(5) - 1] : k, z - 5, GR, "middle", 500); der = X(i); } an = k; });
+  var an = B[0][0].slice(0, V.mois ? 7 : 4), der = -999; B.forEach(function (b, i) { var k = b[0].slice(0, V.mois ? 7 : 4); if (k !== an && X(i) - der > (Q && !V.mois ? 125 : 100)) { T(Math.max(X(i), x0 + (V.mois ? 26 : 0)), yb + 48, V.mois ? ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][k.slice(5) - 1] : k, z - 5, GR, "middle", 500); der = X(i); } an = k; });
   
   if (V.mm && !V.aire && !V.colorie) ligne(M, Y, CL, 4);
   // « aire » : couleur vive de la courbe et de son dégradé
