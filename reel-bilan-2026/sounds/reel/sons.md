@@ -1,4 +1,4 @@
-# Sons du sound design v13 (même mixage que la v9, sons retéléchargés pour cette version) (Epidemic Sound, via le compte Higgsfield)
+# Sons du sound design v14 (même mixage que la v9, sons retéléchargés pour cette version) (Epidemic Sound, via le compte Higgsfield)
 
 Un téléchargement vaut pour une seule vidéo et une seule version livrée : ne pas réutiliser ces fichiers dans un autre reel. Les fichiers d'origine ne sont pas versionnés.
 
