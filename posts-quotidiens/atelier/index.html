@@ -124,7 +124,8 @@ async function lancer(t){const a=$('alerte');try{if(!mcp)throw{};await mcp.callT
 // tweet en image (début) : dessine un tweet publié en visuel Instagram 3:4. Sert aussi à tweet-insta.js
 const XL='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z';
 const propre=t=>String(t||'').replace(/&(amp|lt|gt|quot|#39);/g,(m,k)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"})[k]).replace(/\s*https:\/\/t\.co\/\w+/g,'').trim();
-async function tweetImage({texte,image,date,logo}){
+// fond : « clair » (celui des posts et des reels) ou « nuit » (celui de la photo de profil)
+async function tweetImage({texte,image,date,logo,fond='nuit'}){const nuit=fond==='nuit',N='#0b1f44',G='#66718a';
   await Promise.all(['400 40px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'é€').catch(()=>{})));
   const W=1080,H=1440,E=2,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W*E;cv.height=H*E;c.scale(E,E);c.imageSmoothingQuality='high';
   const mx=60,p=48,w=W-2*mx,L=w-2*p,tete=96,r=image?image.naturalWidth/image.naturalHeight:0,place=H-112-2*p-tete-32-(image?32:0)-62;
@@ -134,17 +135,18 @@ async function tweetImage({texte,image,date,logo}){
   let b=null;for(let f=image?38:50;f>=18;f--){const m=mesure(f);if(!image){b=m;if(m.h<=place)break;continue}
     m.ih=Math.min(L/r,place-m.h);m.iw=m.ih*r;if(!b||m.ih>b.ih)b=m;if(m.iw>=L*(f>25?.99:.85)||(r<1&&m.ih>=place*.6)){b=m;break}}
   const h=2*p+tete+32+b.h+(image?32+b.ih:0)+62,y0=(H-h)/2;
-  let g=c.createLinearGradient(0,0,W*.75,H);g.addColorStop(0,'#000053');g.addColorStop(.45,'#032a8f');g.addColorStop(1,'#0669de');c.fillStyle=g;c.fillRect(0,0,W,H);
+  let g;if(nuit){g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0a1a4d');g.addColorStop(.5,'#060d24');g.addColorStop(1,'#03060f');c.fillStyle=g;c.fillRect(0,0,W,H);g=c.createRadialGradient(W,H,0,W,H,900);g.addColorStop(0,'rgba(31,94,255,.42)');g.addColorStop(1,'rgba(31,94,255,0)')}
+  else{g=c.createRadialGradient(W/2,H*.4,200,W/2,H/2,1050);g.addColorStop(0,'#f5f7fc');g.addColorStop(1,'#dfe4ef')}c.fillStyle=g;c.fillRect(0,0,W,H);
   const boite=(x,y,l,k,a)=>{c.beginPath();c.moveTo(x+a,y);c.arcTo(x+l,y,x+l,y+k,a);c.arcTo(x+l,y+k,x,y+k,a);c.arcTo(x,y+k,x,y,a);c.arcTo(x,y,x+l,y,a);c.closePath()};
-  c.save();c.shadowColor='rgba(0,4,30,.55)';c.shadowBlur=70*E;c.shadowOffsetY=24*E;g=c.createLinearGradient(mx,y0,mx+w,y0+h);g.addColorStop(0,'#e7e7ef');g.addColorStop(1,'#e7f1fe');c.fillStyle=g;boite(mx,y0,w,h,44);c.fill();c.restore();
+  c.save();c.shadowColor=nuit?'rgba(0,0,0,.5)':'rgba(11,31,68,.16)';c.shadowBlur=60*E;c.shadowOffsetY=20*E;c.fillStyle='#fff';boite(mx,y0,w,h,44);c.fill();c.restore();
   const x=mx+p;let y=y0+p;c.textBaseline='alphabetic';
   g=c.createLinearGradient(x,y,x+tete,y+tete);g.addColorStop(0,'#0c1d5c');g.addColorStop(.6,'#050a1c');g.addColorStop(1,'#03060f');c.fillStyle=g;c.beginPath();c.arc(x+tete/2,y+tete/2,tete/2,0,7);c.fill();
   if(logo){const lw=52,lh=lw*logo.naturalHeight/logo.naturalWidth;c.drawImage(logo,x+(tete-lw)/2,y+(tete-lh)/2,lw,lh)}
-  c.fillStyle='#22252e';c.font='600 33px Inter, sans-serif';c.fillText('FinanceData',x+tete+26,y+42);c.fillStyle='#6d7280';c.font='400 30px Inter, sans-serif';c.fillText('@_Finance_Data',x+tete+26,y+82);
-  c.save();c.translate(mx+w-p-60,y+16);c.scale(2.6,2.6);c.fillStyle='#22252e';c.fill(new Path2D(XL));c.restore();
-  y+=tete+32;c.fillStyle='#22252e';c.font='400 '+b.f+'px Inter, sans-serif';for(const[t,k]of b.O)c.fillText(t,x,y+k+b.f);y+=b.h;
-  if(image){y+=32;const ix=x+(L-b.iw)/2;c.save();boite(ix,y,b.iw,b.ih,26);c.fillStyle='#fff';c.fill();c.clip();c.drawImage(image,ix,y,b.iw,b.ih);c.restore();c.strokeStyle='#c3c9d6';c.lineWidth=1.5;boite(ix,y,b.iw,b.ih,26);c.stroke();y+=b.ih}
-  const d=new Date(date),o={timeZone:'Europe/Paris'};c.fillStyle='#6d7280';c.font='400 27px Inter, sans-serif';c.fillText(d.toLocaleDateString('fr-FR',{...o,day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ')+' à '+d.toLocaleTimeString('fr-FR',{...o,hour:'2-digit',minute:'2-digit'}).replace(':','h'),x,y+54);
+  c.fillStyle=N;c.font='600 33px Inter, sans-serif';c.fillText('FinanceData',x+tete+26,y+42);c.fillStyle=G;c.font='400 30px Inter, sans-serif';c.fillText('@_Finance_Data',x+tete+26,y+82);
+  c.save();c.translate(mx+w-p-60,y+16);c.scale(2.6,2.6);c.fillStyle=N;c.fill(new Path2D(XL));c.restore();
+  y+=tete+32;c.fillStyle=N;c.font='400 '+b.f+'px Inter, sans-serif';for(const[t,k]of b.O)c.fillText(t,x,y+k+b.f);y+=b.h;
+  if(image){y+=32;const ix=x+(L-b.iw)/2;c.save();boite(ix,y,b.iw,b.ih,26);c.fillStyle='#fff';c.fill();c.clip();c.drawImage(image,ix,y,b.iw,b.ih);c.restore();c.strokeStyle='#dfe4ed';c.lineWidth=1.5;boite(ix,y,b.iw,b.ih,26);c.stroke();y+=b.ih}
+  const d=new Date(date),o={timeZone:'Europe/Paris'};c.fillStyle=G;c.font='400 27px Inter, sans-serif';c.fillText(d.toLocaleDateString('fr-FR',{...o,day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ')+' à '+d.toLocaleTimeString('fr-FR',{...o,hour:'2-digit',minute:'2-digit'}).replace(':','h'),x,y+54);
   return new Promise((ok,ko)=>cv.toBlob(z=>z?ok(z):ko(new Error('image vide')),'image/jpeg',.95))}
 // tweet en image (fin)
 // chaque tweet mis en ligne (vu par Buffer, même posté directement sur X) devient un visuel Instagram à valider
