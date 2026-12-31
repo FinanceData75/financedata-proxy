@@ -121,14 +121,14 @@ const ecrire=(id,v)=>file[id]=(file[id]||Promise.resolve()).catch(()=>{}).then((
 const TACHE='trig_01FssZyMLUtUGwoLiVKEfGT9',CONV='https://claude.ai/code/session_01YZEtZphK8gxrXAtchrr2yg';
 async function lancer(t){const a=$('alerte');try{if(!mcp)throw{};await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:TACHE,text:t});a.hidden=true;return true}
   catch(x){a.replaceChildren("La demande est enregistrée, mais Claude n'a pas démarré tout seul"+(x.code==='not_granted'?" : autorise « Claude Code Remote » quand la page le demande, puis relance.":'.')+' Tu peux aussi ',el('a',{href:CONV,target:'_blank',rel:'noopener'},'ouvrir la conversation'),' et écrire « lance les commandes ». Sinon, elle sera traitée demain matin. ',el('button',{style:'margin-top:8px;display:flex',on:()=>a.hidden=true},'Compris'));a.hidden=false;return false}}
-// tweet en image (début) : dessine un tweet publié en visuel Instagram 3:4. Sert aussi à tweet-insta.js
+// tweet en image (début) : dessine un tweet publié en story Instagram 9:16 (ou post 3:4 avec story:false). Sert aussi à tweet-insta.js
 const XL='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z';
 const propre=t=>String(t||'').replace(/&(amp|lt|gt|quot|#39);/g,(m,k)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"})[k]).replace(/\s*https:\/\/t\.co\/\w+/g,'').trim();
 // fond : « clair » (celui des posts et des reels) ou « nuit » (celui de la photo de profil)
-async function tweetImage({texte,image,date,logo,fond='nuit'}){const nuit=fond==='nuit',N='#0b1f44',G='#66718a';
+async function tweetImage({texte,image,date,logo,fond='nuit',story=true}){const nuit=fond==='nuit',N='#0b1f44',G='#66718a';
   await Promise.all(['400 40px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'é€').catch(()=>{})));
-  const W=1080,H=1440,E=2,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W*E;cv.height=H*E;c.scale(E,E);c.imageSmoothingQuality='high';
-  const mx=60,p=48,w=W-2*mx,L=w-2*p,tete=96,r=image?image.naturalWidth/image.naturalHeight:0,place=H-112-2*p-tete-32-(image?32:0)-62;
+  const W=1080,H=story?1920:1440,mv=story?250:56,E=2,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W*E;cv.height=H*E;c.scale(E,E);c.imageSmoothingQuality='high';
+  const mx=60,p=48,w=W-2*mx,L=w-2*p,tete=96,r=image?image.naturalWidth/image.naturalHeight:0,place=H-2*mv-2*p-tete-32-(image?32:0)-62;
   const T=propre(texte).replace(/ ([%:?!;»€$])/g,'\u00a0$1').replace(/« /g,'«\u00a0').split('\n').map(x=>x.trim());
   const mesure=f=>{c.font='400 '+f+'px Inter, sans-serif';const O=[];let y=0;for(const x of T){if(!x){y+=f*.72;continue}let l='';for(const m of x.split(/ +/)){const n=l?l+' '+m:m;if(l&&c.measureText(n).width>L){O.push([l,y]);y+=f*1.36;l=m}else l=n}O.push([l,y]);y+=f*1.36}return{f,O,h:y}};
   // la plus grande police qui laisse au visuel presque toute la largeur
@@ -164,14 +164,14 @@ async function tweetsEnImage(force){
     for(const{node:n}of o.edges.slice().reverse()){const t=propre(n.text),le=n.sentAt||n.dueAt,id='insta-'+n.id,A=n.assets||[];
       if(!t||/^(RT )?@/.test(t)||le<DEBUT||Date.now()-Date.parse(le)>2*864e5||A.some(a=>a.type==='video')||P.has(id))continue;
       try{if((await db.doc('posts/'+id).get()).exists)continue;
-        const l=t.split('\n')[0].replace(/^[^\p{L}\d]+/u,''),d={date:ajd(),format:'carrousel',type:'Tweet en image : '+(l.length>48?l.slice(0,47).trim()+'…':l),statut:'propose',tweet:{id:n.id,texte:t,date:le},texte:t+'\n\nCeci n’est pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.',alt:'Tweet de FinanceData : '+t.replace(/\s+/g,' ')};
+        const l=t.split('\n')[0].replace(/^[^\p{L}\d]+/u,''),d={date:ajd(),format:'story',type:'Tweet en image : '+(l.length>48?l.slice(0,47).trim()+'…':l),statut:'propose',tweet:{id:n.id,texte:t,date:le},texte:t,alt:'Tweet de FinanceData : '+t.replace(/\s+/g,' ')};
         const veut=A.find(a=>a.type==='image');let im=null,manque=false;
         if(veut){const s=origine(n,t);try{im=await lireBlob(s?'/_blob/'+s:veut.source)}catch{manque=true}}
         // visuel introuvable ici : Claude le récupère sur X et dessine le post
-        if(manque){Object.assign(d,{images:[],tweet:{...d.tweet,image:String(veut.source||'')},aFaire:true,demande:{texte:'Fabrique la version Instagram de ce tweet avec son visuel.',cible:'tweet en image',le:new Date().toISOString(),etat:'attente'}});await db.doc('posts/'+id).set(d);await lancer('Refaire posts/'+id+' (tweet en image)')}
+        if(manque){Object.assign(d,{images:[],tweet:{...d.tweet,image:String(veut.source||'')},aFaire:true,demande:{texte:'Fabrique la story de ce tweet avec son visuel.',cible:'tweet en image',le:new Date().toISOString(),etat:'attente'}});await db.doc('posts/'+id).set(d);await lancer('Refaire posts/'+id+' (tweet en image)')}
         else{const z=await tweetImage({texte:t,image:im,date:le,logo:await lireBlob('logo.png').catch(()=>null)}),u=await assets.upload(z);await db.doc('posts/'+id).set({...d,images:[u.id]})}
         faits++}catch(x){rates++}}
-    TW.etat=rates?"Un tweet n'a pas pu être transformé. Réessaie.":faits?(faits>1?faits+' visuels prêts à valider.':'1 visuel prêt à valider.'):'Rien de nouveau. Dernière vérification à '+new Date().toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':','h')+'.';if(faits)dit(faits>1?faits+' tweets prêts pour Instagram.':'Ton tweet est prêt pour Instagram.')}
+    TW.etat=rates?"Un tweet n'a pas pu être transformé. Réessaie.":faits?(faits>1?faits+' visuels prêts à valider.':'1 visuel prêt à valider.'):'Rien de nouveau. Dernière vérification à '+new Date().toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':','h')+'.';if(faits)dit(faits>1?faits+' tweets prêts en story.':'Ton tweet est prêt en story.')}
   catch(x){TW.etat=x.code==='not_granted'?'Autorise Buffer quand la page le demande, puis vérifie à nouveau.':'Buffer ne répond pas. Réessaie dans quelques minutes.';if(x.code==='not_granted')TW.vu=Infinity}
   TW.cours=false;vue()}
 const ST={propose:'À valider',valide:'Validé',refuse:'Refusé',poste:'Posté'};
@@ -355,7 +355,7 @@ V.jour={t:()=>maj1(jd(ajd())),s:()=>'',corps(){
   return[el('div',{className:'suite'},el('div',{},el('h2',{},S[0]),el('p',{},S[1])),S[2]?el('button',{on:S[3]},S[2]):''),
    el('section',{},L.length||PV.length?el('ul',{className:'liste'},...L.map(i=>rang(i,L)),...PV.map(x=>{const w=x.d.demandes?.[x.f]?.etat==='attente'&&!vieux(x.d.demandes[x.f].le);return el('li',{className:'post'},el('span',{className:'hr'},hh(x.heure)),el('span',{className:'vig'},ico('idees')),el('div',{},el('div',{className:'t'},x.d.titre),el('div',{className:'d'},NC[x.f]+' · Idée prévue')),el('button',{disabled:w,on:()=>creer(x.id,x.f)},w?'En création…':'Créer'))})):'',note?el('details',{},el('summary',{},'Note de Claude ce matin'),el('p',{},note)):''),
    vx.length?el('details',{className:'reste'},el('summary',{},'Pas encore postés, des jours passés ('+vx.length+')'),el('ul',{className:'liste'},...vx.map(i=>rang(i,vx,1)))):'',
-   mcp&&assets?el('div',{className:'ligne',style:'margin-top:22px'},el('p',{},el('b',{},'Tes tweets pour Instagram'),el('br'),TW.etat||'Chaque tweet mis en ligne arrive ici en image, à valider.'),el('button',{disabled:TW.cours,on:()=>tweetsEnImage(true)},'Vérifier maintenant')):'',
+   mcp&&assets?el('div',{className:'ligne',style:'margin-top:22px'},el('p',{},el('b',{},'Tes tweets en story'),el('br'),TW.etat||'Chaque tweet mis en ligne arrive ici en image, à valider.'),el('button',{disabled:TW.cours,on:()=>tweetsEnImage(true)},'Vérifier maintenant')):'',
    el('div',{className:'ligne',style:'margin-top:22px'},el('p',{},el('b',{},'Demain, '+jd(de)+' : '),nd?nd+(nd>1?' contenus prévus':' contenu prévu'):'rien de prévu, Claude choisira'),el('button',{on:()=>va('cal')},'Voir le calendrier'))]}};
 
 async function plus(){try{await db.doc('commandes/idees').set({aFaire:true,etat:'attente',le:maint()});dit('Claude cherche de nouvelles idées.');await lancer('Chercher 15 nouvelles idées')}catch{dit('Pas enregistré. Réessaie.',1)}}

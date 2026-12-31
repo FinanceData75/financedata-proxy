@@ -1,4 +1,4 @@
-// Tweet publié → visuel Instagram 1080×1440 (×2) : node posts-quotidiens/tweet-insta.js tweets.json
+// Tweet publié → story Instagram 1080×1920 (×2 ; `"story": false` = post 1080×1440) : node posts-quotidiens/tweet-insta.js tweets.json
 // tweets.json = [{"id", "texte", "image": "/chemin.png" ou null, "date": "2026-12-31T10:27:35Z"}]. Écrit <id>-tweet.jpg à côté.
 // Le dessin est celui du studio (atelier/index.html, « tweet en image ») : une seule version à modifier.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs');
