@@ -8,7 +8,7 @@ Bienvenue dans le guide de la culture financière, épisode 29.
 
 Chez Ferrari, il y a une règle qui vient du fondateur, Enzo Ferrari, et que son patron répète encore. « Ferrari livrera toujours une voiture de moins que ce que le marché demande. »
 
-Résultat, elle vend moins de 14 000 voitures par an, quand Volkswagen en vend 9 millions. Mais sur chacune, elle gagne 117 000 euros. Volkswagen, moins de 800 euros.
+Résultat, elle vend moins de 14 000 voitures par an, quand Volkswagen en vend 9 millions. Mais sur chaque voiture, Ferrari gagne 117 000 euros. Volkswagen, moins de 800 euros.
 
 Et l'an dernier, elle est allée encore plus loin. 3 % de voitures livrées en moins, et 7 % de bénéfices en plus. Parce que ses clients paient de plus en plus cher pour personnaliser leur Ferrari.
 
