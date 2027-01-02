@@ -1,25 +1,30 @@
 """Fabrique index.html (à lancer depuis reel-ferrari/). Reprend les fonctions du bilan 2026. FIN = durée rendue."""
 import sys
-FIN=float(sys.argv[1]) if len(sys.argv)>1 else 79.9
+FIN=float(sys.argv[1]) if len(sys.argv)>1 else 80.5
 # police des chiffres (2e argument) : fichier, graisse, taille, interlettrage, largeur, taille sur la courbe
 POL={'inter':('inter-display-latin-var.woff2',600,168,'-.055em','100%',76),
 'barlow':('barlow-condensed-latin-600-normal.woff2',600,232,'-.02em','100%',100),
-'archivo':('archivo-latin-wdth-normal.woff2',400,164,'-.045em','125%',70),
+'archivo':('archivo-latin-wdth-normal.woff2',700,156,'-.05em','125%',68),
 'saira':('saira-latin-500-italic.woff2',500,186,'-.035em','100%',80),
 'serif':('instrument-serif-latin-400-normal.woff2',400,232,'-.03em','100%',100),
 }
-pol=sys.argv[2] if len(sys.argv)>2 else 'saira';PF,PG,PT,PL,PW,PC=POL[pol]
+pol=sys.argv[2] if len(sys.argv)>2 else 'archivo';PF,PG,PT,PL,PW,PC=POL[pol]
 old=open('../reel-bilan-2026/index.html').read()
 def entre(a,b): i=old.index(a);return old[i:old.index(b,i)]
 style=entre('<style>','</style>').replace('Reel épisode 28 · Bilan 2026, version cinéma : plans plein écran, frise chronologique, drapeau ou nom + compteur, courbes d\'une seule couleur.','Reel épisode 29 · Ferrari')
 import re
-style='\n'.join(l for l in style.split('\n') if 'Plex' not in l and 'Lora' not in l)
+# générique et écran de fin du bilan 2026, recalés
+def rem(t,*P):
+    for a,b in P: assert t.count(a)>=1,a;t=t.replace(a,b)
+    return t
+gen=rem(entre('        // ===== 16,7 → 20,0 : générique','        // ===== 20 → 77,84'),('16,7 → 20,0','12,15 → 15,48'),('var t0 = 16.7, s = sc(t0, 20.0)','var t0 = 12.15, s = sc(t0, 15.48)'),('épisode 28','épisode 29'),('}, 18.9);','}, 14.4);'))
+cta=rem(entre('        // ===== CTA','        // ===== sous-titres'),('98.0','77.95'),('99.82','79.4'),('99.92','79.5'),('99.93','79.51'))
 fn=entre('        function div(p, html','        // ===== 0 → 16,7 : accroche')
 fd=entre('        // fonds des graphiques','        // 0 → 2,95')
 fd=fd.replace('o.clair ? ".14"','o.clair ? ".14"')
 # étiquette du point : chaque segment peut avoir son propre format
 n=fd.count('sg((v / q[4] - 1) * 100, 0)');assert n==2;fd=fd.replace('sg((v / q[4] - 1) * 100, 0)','(q[6] || function (r) { return sg((r - 1) * 100, 0); })(v / q[4])')
-cap=entre('        // ===== sous-titres','        tl.set({}, {}, END);').replace('if (t0 >= 16.7 && t0 < 19.95) return;','if (t0 >= 12.2 && t0 < 15.5) return;').replace('t0 < 16.7 ? 16.68 : 999','t0 < 12.2 ? 12.18 : 999')
+cap=entre('        // ===== sous-titres','        tl.set({}, {}, END);').replace('if (t0 >= 16.7 && t0 < 19.95) return;','if ((t0 >= 12.15 && t0 < 15.5) || (t0 >= 20.8 && t0 < 25)) return;').replace('t0 < 16.7 ? 16.68 : 999','t0 < 12.15 ? 12.13 : t0 < 20.8 && t0 > 15 ? 20.85 : 999')
 style+='''  @font-face { font-family: "Chiffres"; src: url("assets/fonts/%s"); font-weight: 100 900; font-stretch: 62%% 125%%; }
       .val { font-family: "Chiffres"; font-weight: %s; font-size: %spx; letter-spacing: %s; font-stretch: %s; text-shadow: none; filter: drop-shadow(0 4px 22px rgba(0,0,0,.45)); }
       .val .c { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%%, #000 80%%, transparent 100%%); mask-image: linear-gradient(180deg, transparent 0, #000 20%%, #000 80%%, transparent 100%%); display: inline-block; position: relative; overflow: hidden; height: 1.12em; line-height: 1.12; vertical-align: top; }
@@ -36,17 +41,18 @@ html='''<!doctype html>
     <script src="assets/gsap.min.js"></script>
     <script src="assets/vo-words.js"></script>
     <script src="assets/data.js"></script>
+    <script src="assets/series.js"></script>
     '''+style+'''</style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="@FIN" data-width="1080" data-height="1920">
-      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="@FIN" data-track-index="1"></audio>
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="79.69" data-track-index="1"></audio>
       <div id="stage" class="clip" data-start="0" data-duration="@FIN" data-track-index="3" style="position:absolute; inset:0"></div>
       <div id="top" class="clip" data-start="0" data-duration="@FIN" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
     </div>
     <script>
       (function () {
-        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = @FIN;
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = @FIN, CTA = 76.68;
         var st = document.getElementById("stage"), top = document.getElementById("top");
         var D = window.D, NBSP = "\\u00a0";
 '''+fn+fd+'''
@@ -82,9 +88,71 @@ html='''<!doctype html>
         // 8,85 → 12,2 : « l'action bondit de nouveau », +42 % depuis mars
         plan(8.85, 11.05, "ferrari-sf90.jpg", { z0: 1.0, z1: 1.08, pos: "62% 50%", org: "55% 45%" });
         (function () { var s = voile(8.85, 11.05, .04); roule(s, 480, "L'action Ferrari", "+42%", 9.72, .8, 9.0); })();
-        plan(11.05, 12.2, "cheval-noir.jpg", { z0: 1.0, z1: 1.06, f: "contrast(1.1) brightness(.85)" });
+        plan(11.05, 12.15, "cheval-noir.jpg", { z0: 1.0, z1: 1.06, f: "contrast(1.1) brightness(.85)" });
 
-'''+cap+'''        tl.set({}, {}, END);
+'''+gen+'''
+        // ===== 15,48 → 25,07 : la règle d'Enzo Ferrari =====
+        function ombre(s, k) { div(s, "", "left:0; right:0; top:0; height:1150px; background:linear-gradient(180deg, rgba(3,8,20," + k + ") 0, rgba(3,8,20," + k + ") 62%, rgba(3,8,20,0) 100%)"); }
+        var NB = "grayscale(1) contrast(1.08) brightness(.9)";
+        plan(15.48, 17.05, "siege.jpg", { z0: 1.0, z1: 1.07, pos: "55% 50%" }); voile(15.48, 17.05, .05);
+        plan(17.05, 18.34, "enzo-cheval.jpg", { z0: 1.0, z1: 1.05, f: NB }); voile(17.05, 18.34, .02);
+        plan(18.34, 19.3, "enzo-nb.jpg", { z0: 1.0, z1: 1.04, f: NB }); (function () { var s = voile(18.34, 19.3, .05); pop(div(s, "Enzo Ferrari", "top:1130px; font-size:88px", "nom"), 18.38); })();
+        plan(19.3, 20.85, "vigna.jpg", { z0: 1.0, z1: 1.05, pos: "44% 50%", f: "contrast(1.05) saturate(.9) brightness(.8)" }); (function () { var s = voile(19.3, 20.85, .05); pop(div(s, "Benedetto Vigna", "top:1130px; font-size:88px", "nom"), 19.5); })();
+        // la citation s'écrit au rythme de la voix (pas de sous-titres pendant ce temps)
+        plan(20.85, 25.05, "f40-noir.jpg", { z0: 1.0, z1: 1.08, org: "50% 70%", x0: 0, x1: 0 });
+        (function () { var s = voile(20.85, 25.05, .05); ombre(s, .5); var q = div(s, "", "left:90px; right:90px; top:400px; font-size:86px; font-weight:650; letter-spacing:-.045em; line-height:1.12; text-shadow:0 2px 30px rgba(0,0,0,.6)");
+          var W = window.VO.words.filter(function (w) { return w.s >= 20.8 && w.s < 25; }); W.forEach(function (w, i) { var sp = document.createElement("span"); sp.textContent = (i ? "" : "«" + NBSP) + w.w + (i === W.length - 1 ? NBSP + "»" : ""); sp.style.opacity = 0; q.appendChild(sp); q.appendChild(document.createTextNode(" ")); tl.fromTo(sp, { opacity: 0 }, { opacity: 1, duration: .16, ease: "power1.out", immediateRender: false }, Math.max(20.88, w.s - .04)); }); })();
+
+        // ===== 25,05 → 35,08 : Ferrari face à Volkswagen =====
+        plan(25.05, 27.86, "atelier.jpg", { z0: 1.0, z1: 1.08, pos: "28% 50%" });
+        (function () { var s = voile(25.05, 27.86, .05); ombre(s, .55); roule(s, 480, "Ferrari", "13" + NBSP + "640", 25.8, .45, 25.2); })();
+        plan(27.86, 29.82, "vw-usine.jpg", { z0: 1.0, z1: 1.06, pos: "55% 50%" });
+        (function () { var s = voile(27.86, 29.82, .1); ombre(s, .3); roule(s, 480, "Volkswagen", "9" + NBSP + "millions", 28.85, .5, 28.0).style.fontSize = "132px"; })();
+        plan(29.82, 31.35, "studio-rouge.jpg", { z0: 1.0, z1: 1.07, org: "50% 60%" }); voile(29.82, 31.35, .02);
+        // barres : même échelle pour les deux, la différence se voit toute seule
+        function barres(t0, t1, titre, B, max, f, L) { var s = fond(t0, t1), Y0 = 1240; div(s, titre, "left:90px; top:480px; font-size:76px; font-weight:700; letter-spacing:-.045em; line-height:1; white-space:nowrap");
+          div(s, "", "left:90px; top:" + Y0 + "px; width:900px; height:3px; background:rgba(255,255,255,.5)");
+          B.forEach(function (b, i) { var x = 120 + i * 440, H = b.v / max * 500, r = div(s, "", "left:" + (x + 75) + "px; top:" + (Y0 - H) + "px; width:250px; height:" + Math.max(5, H) + "px; transform-origin:50% 100%; background:" + b.c), n = div(s, b.n, "left:" + x + "px; width:400px; top:" + (Y0 + 24) + "px; text-align:center; font-size:46px; font-weight:600; letter-spacing:-.03em"), v = div(s, "", "left:" + (x - 60) + "px; width:520px; top:" + (Y0 - 100) + "px; text-align:center; font-family:Chiffres; font-weight:700; font-stretch:125%; font-size:72px; letter-spacing:-.05em; line-height:1; white-space:nowrap");
+            r.style.transform = "scaleY(0)"; tl.fromTo(r, { scaleY: 0 }, { scaleY: 1, duration: b.d, ease: "power3.out", immediateRender: false }, b.t); pop(n, b.tn); fade(v, b.t, .12);
+            for (var k = 0, N = Math.round(b.d * 30); k <= N; k++) tl.set(v, { textContent: f(b.v * out3(k / N)), y: -H * out3(k / N) }, b.t + b.d * k / N); }); }
+        barres(31.35, 35.08, "Bénéfice par voiture", [{ n: "Ferrari", v: 117000, c: "#ffd21f", t: 31.5, d: 1.2, tn: 31.4 }, { n: "Volkswagen", v: 770, c: "#ffffff", t: 33.9, d: .5, tn: 33.13 }], 117000, function (v) { return fr(v >= 1000 ? Math.round(v / 1000) * 1000 : Math.round(v / 10) * 10) + NBSP + "€"; });
+
+        // ===== 35,08 → 45,1 : moins de voitures, plus de bénéfices =====
+        plan(35.08, 37.36, "jaune.jpg", { z0: 1.0, z1: 1.1, org: "50% 65%" }); voile(35.08, 37.36, .02);
+        plan(37.36, 39.36, "studio-gris.jpg", { z0: 1.0, z1: 1.06, org: "50% 60%" });
+        (function () { var s = voile(37.36, 39.36, .05); roule(s, 440, "Voitures livrées", "−3%", 37.42, .6, 37.38); fade(div(s, "9 premiers mois de 2026", "top:706px", "sous"), 37.7, .3); })();
+        plan(39.36, 41.45, "face-noire.jpg", { z0: 1.0, z1: 1.07, org: "50% 60%" });
+        (function () { var s = voile(39.36, 41.45, .05); roule(s, 440, "Bénéfices", "+7%", 39.55, .6, 39.4); fade(div(s, "9 premiers mois de 2026", "top:706px", "sous"), 39.8, .3); })();
+        plan(41.45, 42.7, "cuir1.jpg", { z0: 1.0, z1: 1.05 }); plan(42.7, 43.88, "cuir2.jpg", { z0: 1.0, z1: 1.05, pos: "45% 50%" }); plan(43.88, 45.08, "cuir3.jpg", { z0: 1.0, z1: 1.05 }); voile(41.45, 45.08, .03);
+
+        // ===== 45,1 → 55,93 : pourquoi l'action a chuté =====
+        plan(45.08, 46.83, "pluie.jpg", { z0: 1.0, z1: 1.06 }); voile(45.08, 46.83, .05);
+        plan(46.83, 49.18, "vigna-bureau.jpg", { z0: 1.0, z1: 1.06, pos: "75% 50%", f: "contrast(1.07) saturate(.9) brightness(.82)" }); voile(46.83, 49.18, .05);
+        plan(49.18, 51.95, "roue.jpg", { z0: 1.0, z1: 1.07, org: "60% 45%" });
+        (function () { var s = voile(49.18, 51.95, .1); ombre(s, .68); roule(s, 440, "Croissance des ventes d'ici 2030", "+5%", 49.75, .6, 49.24); fade(div(s, "par an", "top:706px; font-size:44px", "sous"), 50.1, .3); })();
+        var LOGO = "<img src='assets/img/ferrari-nv.svg' style='@LOGO'>", LT = "left:90px; top:@LTOP";
+        (function () { var s = fond(51.95, 55.93); div(s, LOGO, LT);
+          courbe(s, { id: "ch", R: D.race, a: "2025-08-18", b: "2025-10-09", lo: 320, hi: 440, u: NBSP + "€", ticks: [325, 350, 375, 400, 425], col: "#ffd21f", xl: [["2025-08-25", "août"], ["2025-09-15", "sept."], ["2025-10-05", "oct."]],
+            segs: [["2025-08-18", "2025-10-08", 52.0, 1.3, 418.5, null, function () { return ""; }], ["2025-10-08", "2025-10-09", 53.6, .4, 418.5]] }); })();
+
+        // ===== 55,93 → 63,9 : le rebond =====
+        plan(55.93, 58.3, "ville.jpg", { z0: 1.04, z1: 1.1, x0: 24, x1: -24, pos: "50% 50%" }); voile(55.93, 58.3, .05);
+        plan(58.3, 61.18, "nuit.jpg", { z0: 1.1, z1: 1.17, org: "55% 75%" });
+        (function () { var s = voile(58.3, 61.18, .06); ombre(s, .7); var v = compte(s, 440, "Bénéfice prévu par action", 9.45, 9.45, 58.5, .1, function (x) { return fr(x, 2) + NBSP + "€"; }, "", 58.35);
+          [[59.6, 9.45, 9.68], [60.62, 9.68, 9.85]].forEach(function (q) { for (var i = 0; i <= 12; i++) tl.set(v, { textContent: fr(q[1] + (q[2] - q[1]) * out3(i / 12), 2) + NBSP + "€" }, q[0] + .4 * i / 12); }); })();
+        (function () { var s = fond(61.18, 63.9); div(s, LOGO, LT);
+          courbe(s, { id: "re", R: D.race, a: "2026-03-20", b: "2026-12-30", lo: 245, hi: 405, u: NBSP + "€", ticks: [250, 300, 350, 400], col: "#ffd21f", xl: [["2026-04-15", "avr."], ["2026-07-15", "juil."], ["2026-10-15", "oct."]], segs: [["2026-03-20", "2026-12-30", 61.22, 1.35, 273.8]] }); })();
+
+        // ===== 63,9 → 71,28 : le prix =====
+        plan(63.9, 67.14, "ferrari-sf90.jpg", { z0: 1.12, z1: 1.2, pos: "62% 50%", org: "55% 45%" });
+        (function () { var s = voile(63.9, 67.14, .06); ombre(s, .4); roule(s, 440, "Prix de l'action", "40" + NBSP + "années", 65.1, .6, 64.0).style.fontSize = "140px"; fade(div(s, "de bénéfices", "top:690px; font-size:52px; font-weight:600; color:#fff", "sous"), 66.35, .25); })();
+        barres(67.14, 71.28, "Années de bénéfices", [{ n: "Aujourd'hui", v: 40, c: "#ffd21f", t: 67.25, d: .8, tn: 67.2 }, { n: "Normale sur 10 ans", v: 42, c: "#ffffff", t: 69.3, d: .8, tn: 69.2 }], 42, function (v) { return fr(Math.round(v)); });
+
+        // ===== 71,28 → 76,68 : l'avis =====
+        plan(71.28, 74.0, "ferrari-route.jpg", { z0: 1.24, z1: 1.3, x0: 30, x1: -40, org: "50% 58%" }); div(voile(71.28, 74.0, .05), AVIS, "top:1560px; line-height:1.35; color:rgba(255,255,255,.9)", "src");
+        plan(74.0, 76.68, "vitrine.jpg", { z0: 1.0, z1: 1.07, pos: "50% 50%" }); div(voile(74.0, 76.68, .05), AVIS, "top:1560px; line-height:1.35; color:rgba(255,255,255,.9)", "src");
+
+'''+cta+cap+'''        tl.set({}, {}, END);
         window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
       })();
     </script>

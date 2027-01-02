@@ -1,0 +1,54 @@
+"""Sound design « reel » du reel Ferrari. python3 mix.py DOSSIER_SONS SORTIE  (sons Epidemic Sound, non versionnés)"""
+import subprocess,sys,numpy as np
+from scipy.signal import butter,sosfilt,sosfiltfilt
+SR=48000;T=80.5;N=int(T*SR);S,OUT=sys.argv[1],sys.argv[2]
+def load(f,ch=2):
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-f','f32le','-ac',str(ch)]+(['-af','pan=stereo|c0=c0|c1=c0'] if 'voix' in f else [])+['-'],capture_output=True,check=True).stdout,np.float32)
+    return x.reshape(-1,ch).astype(float)
+def filt(x,f,k): return sosfilt(butter(2,f,k,fs=SR,output='sos'),x,axis=0)
+def rms(x,n=480): m=len(x)//n*n;return np.sqrt((x[:m].reshape(-1,n,2)**2).mean((1,2)))
+raw={n:load(f'{S}/{n}.mp3') for n in 'whoosh-air whoosh-zoom impact riser-whoosh pop-bulle confirm'.split()}
+def cut(n,a,b): return raw[n][int(a*SR):int(b*SR)].copy()
+V={'air':[cut('whoosh-air',0,.85)],'zoom':[cut('whoosh-zoom',.3,1.7)],'impact':[cut('impact',.05,2.6)],
+'rwhoosh':[cut('riser-whoosh',0,2.95)],'bulle':[cut('pop-bulle',0,.2)],'confirm':[cut('confirm',0,.5)]}
+V['impact'][0]=V['impact'][0][:int(1.85*SR)];V['impact'][0][-int(.9*SR):]*=np.linspace(1,0,int(.9*SR))[:,None]   # s'éteint avant la coupe de 20 s
+fx=np.zeros((N,2));cnt={};log=[]
+def put(t,k,db,anchor='peak',pitch=1.0,length=None,lp=None):
+    """place le son : son maximum (ou son début / sa fin) tombe sur t ; db = niveau RMS max"""
+    i=cnt.get(k,0);cnt[k]=i+1;x=V[k][i%len(V[k])]
+    if length: x=x[-int(length*SR):] if anchor=='end' else x[:int(length*SR)]
+    if pitch!=1: j=np.arange(0,len(x)-1,pitch);x=np.stack([np.interp(j,np.arange(len(x)),x[:,c]) for c in(0,1)],1)
+    x=x.copy()
+    if lp: x=filt(x,lp,'low')
+    e=rms(x);x*=10**(db/20)/e.max();f=min(int(.004*SR) if anchor!='end' else int(.35*len(x)),len(x)//2);g=min(int(.12*SR) if anchor!='end' else int(.02*SR),len(x)//2)
+    x[:f]*=np.linspace(0,1,f)[:,None]**(2 if anchor=='end' else 1);x[-g:]*=np.linspace(1,0,g)[:,None]
+    p={'peak':(e.argmax()+.5)*480,'start':0,'end':len(x)}[anchor];a=int(t*SR-p);s=max(0,-a);b=min(N,a+len(x))
+    fx[a+s:b]+=x[s:s+b-a-s];log.append((t,k,db))
+def ticks(a,b,db=-35):
+    """compteur : quelques ticks discrets, de plus en plus espacés"""
+    t,n=a,0
+    while t<b: put(t,'bulle',db-(n%2)*2,pitch=2.4,length=.09);n+=1;t+=.11+.10*((t-a)/(b-a))**2
+# retours utilisateur : ni impact, ni chute grave, ni montée, ni fond ; seul le générique (adoré) garde les siens
+put(13.80,'rwhoosh',-23,'end',length=1.6);put(13.83,'impact',-20)   # générique
+put(15.46,'zoom',-23)                                             # début du récit
+ticks(31.5,32.6)                                                  # 117 000 € : seul compteur sonorisé
+put(45.1,'zoom',-27,pitch=.94)                                    # pourquoi la chute
+put(55.93,'zoom',-28)                                             # le rebond
+put(71.3,'air',-32)                                               # l'avis
+put(76.68,'zoom',-28,pitch=.94)                                   # abonnement
+put(79.51,'confirm',-21)                                          # clic
+# --- la voix reste intacte ; les effets s'effacent un peu dessous
+v=load('assets/voix.mp3');v=np.vstack([v,np.zeros((max(0,N-len(v)),2))])[:N]
+env=np.sqrt(sosfiltfilt(butter(2,6,'low',fs=SR,output='sos'),(v**2).mean(1)).clip(0));duck=1-.32*np.clip(env/10**(-22/20),0,1)
+sfx=fx*duck[:,None];m=v+sfx;pk=abs(m).max();print('crete',round(pk,3),'evenements',len(log))
+if pk>.89:                          # on ne baisse que les effets, jamais la voix
+    lim=np.minimum(1,((.89-abs(v))/np.maximum(abs(sfx),1e-9)).min(1).clip(0));lim=-np.convolve(-lim,np.ones(1)/1,'same')
+    from scipy.ndimage import minimum_filter1d,uniform_filter1d
+    lim=uniform_filter1d(minimum_filter1d(lim,960),480);sfx*=lim[:,None];m=v+sfx;print('apres limiteur',round(abs(m).max(),3))
+def save(x,f): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f],input=x.astype(np.float32).tobytes(),check=True)
+save(m,OUT+'/renders/audio-complet.wav');save(sfx,OUT+'/renders/sons-seuls.wav')
+db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
+for t,k,_ in log:
+    if k in('clean','rwhoosh') or _<-30:continue
+    a=max(0,int((t-.05)*SR));b=a+int(.25*SR);print(f'{t:6.2f} {k:8} fx {db(sfx[a:b]):.0f} voix {db(v[a:b]):.0f}',end=' | ')
+print()
