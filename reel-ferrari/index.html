@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/vo-words.js"></script>
+    <script src="assets/data.js"></script>
+    <style>
+      /* Reel épisode 29 · Ferrari */
+      @font-face { font-family: "Helv"; src: local("Helvetica Bold"), local("Helvetica-Bold"), url("assets/fonts/NimbusSans-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Display"; src: url("assets/fonts/inter-display-latin-var.woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05080f; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; font-family: "Display", sans-serif; color: #fff; background: #05080f; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+      .blue { background: #030b1d; color: #fff; }
+      .a { position: absolute; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      svg { position: absolute; overflow: visible; }
+      svg text { font-family: "Display"; font-feature-settings: "tnum" 1; }
+      .src { position: absolute; left: 90px; right: 90px; top: 1345px; text-align: center; font-size: 24px; font-weight: 500; color: rgba(255,255,255,.62); text-shadow: 0 0 12px rgba(0,0,0,.7); }
+      .cap-line { position: absolute; left: 80px; right: 80px; top: 1440px; text-align: center; opacity: 0; }
+      .cap-box { display: inline-block; padding: 8px 22px 13px; background: rgba(12,15,22,.62); font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+      .nom { position: absolute; left: 0; right: 0; text-align: center; font-size: 60px; font-weight: 600; letter-spacing: -.035em; line-height: 1.1; text-shadow: 0 2px 30px rgba(0,0,0,.55); }
+      .dr img { display: inline-block; width: 164px; height: 123px; box-shadow: 0 14px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.14); }
+      .val { position: absolute; left: 0; right: 0; text-align: center; font-size: 168px; font-weight: 600; letter-spacing: -.055em; line-height: 1; white-space: nowrap; text-shadow: 0 4px 50px rgba(0,0,0,.55); }
+      .sous { position: absolute; left: 0; right: 0; text-align: center; font-size: 36px; font-weight: 500; letter-spacing: -.02em; color: rgba(255,255,255,.82); text-shadow: 0 0 20px rgba(0,0,0,.7); }
+      .moitie { position: absolute; left: 0; width: 1080px; height: 956px; overflow: hidden; }
+      #avatar { position: absolute; left: 380px; top: 520px; width: 320px; height: 320px; opacity: 0; }
+      #avatar .pic { position: absolute; left: 20px; top: 20px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 8px solid #030b1d; background: #030b1d; }
+      #avatar .pic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .quad { position: absolute; inset: 0; background-size: 90px 90px; background-position: 0 15px; -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 48%, #000 35%, transparent 90%); mask-image: radial-gradient(ellipse 75% 55% at 50% 48%, #000 35%, transparent 90%); }
+      .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.2" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/voix.mp3" data-start="0" data-duration="12.2" data-track-index="1"></audio>
+      <div id="stage" class="clip" data-start="0" data-duration="12.2" data-track-index="3" style="position:absolute; inset:0"></div>
+      <div id="top" class="clip" data-start="0" data-duration="12.2" data-track-index="4" style="position:absolute; inset:0; pointer-events:none"></div>
+    </div>
+    <script>
+      (function () {
+        var NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true }), END = 12.2;
+        var st = document.getElementById("stage"), top = document.getElementById("top");
+        var D = window.D, NBSP = "\u00a0";
+        function div(p, html, style, cls) { var d = document.createElement("div"); d.className = cls || "a"; d.innerHTML = html; d.setAttribute("style", style || ""); p.appendChild(d); return d; }
+        function el(s, tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; s.appendChild(e); return e; }
+        function svg(p) { var g = document.createElementNS(NS, "svg"); g.setAttribute("width", 1080); g.setAttribute("height", 1920); g.style.left = "0px"; g.style.top = "0px"; p.appendChild(g); return g; }
+        function fade(n, t, d) { n.style.opacity = 0; tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: d || .25, ease: "sine.out", immediateRender: false }, t); return n; }
+        function pop(n, t) { n.style.opacity = 0; tl.fromTo(n, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out", immediateRender: false }, t); return n; }
+        function sc(t0, t1, blue, host) { var s = div(host || st, "", "", "scene" + (blue ? " blue" : "")); if (blue) div(s, "", "left:-160px; top:130px; width:1400px; height:1200px; background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(40,90,190,.55) 0%, rgba(13,42,99,.35) 40%, rgba(3,11,29,0) 75%)"); if (t0 <= 0) s.style.opacity = 1; else tl.set(s, { opacity: 1 }, t0); tl.set(s, { opacity: 0 }, t1); return s; }
+        function draw(p, t, d, ease) { var L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: ease || "power2.inOut", immediateRender: false }, t); return p; }
+        function ms(d) { return Date.parse(d + "T00:00:00Z"); }
+        function fr(v, dec) { var s = Math.abs(v).toFixed(dec || 0).split("."); return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + (s[1] ? "," + s[1] : ""); }
+        function sg(v, dec) { return (v < 0 ? "−" : "+") + fr(v, dec) + "%"; }
+        function out3(x) { return 1 - Math.pow(1 - x, 3); }
+        function io(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+        // photo étalonnée comme les plans filmés, zoom très lent
+        function photo(t0, t1, src, z0, z1, f, org, dy) { var s = sc(t0, t1); s.style.background = "#000"; var ph = div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; display:block; filter:" + (f || "contrast(1.07) saturate(.8) brightness(.88)") + "'>", "inset:0" + (org ? "; transform-origin:" + org : "") + (dy ? "; top:" + dy + "px; -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 160px); mask-image:linear-gradient(180deg, transparent 0, #000 160px)" : ""));
+          tl.fromTo(ph, { scale: z0 }, { scale: z1, duration: t1 - t0, ease: "none", immediateRender: false }, t0); div(s, "", "inset:0; background:radial-gradient(ellipse 78% 68% at 50% 50%, rgba(3,8,20,0) 45%, rgba(3,8,20,.62) 100%)"); return s; }
+        // calque de texte posé sur le plan : ombre douce derrière le chiffre et en haut pour la frise
+        function voile(t0, t1, k) { var s = sc(t0, t1, 0, top); div(s, "", "inset:0; background:linear-gradient(180deg, rgba(3,8,20,.72) 0, rgba(3,8,20,.30) 22%, rgba(3,8,20," + (k == null ? .30 : k) + ") 50%, rgba(3,8,20,.42) 72%, rgba(3,8,20,.55) 100%)"); return s; }
+        var DR = { "Europe": "eu", "États-Unis": "us", "Japon": "jp", "France": "fr", "Corée": "kr" };
+        // nom de la valeur + compteur : la forme de base de toute la vidéo
+        function compte(s, y, nom, a, b, t, d, f, sous, tv) { var n = div(s, DR[nom] ? "<img src='assets/drapeaux/" + DR[nom] + ".svg'>" : nom, "top:" + (DR[nom] ? y - 62 : y) + "px", DR[nom] ? "nom dr" : "nom"), v = div(s, f(a), "top:" + (y + 78) + "px", "val"); if (tv !== 0) pop(n, tv == null ? t - .12 : tv); if (t > 0) fade(v, t, .18);
+          if (t <= 0) v.textContent = f(b); // la première image, qui sert de miniature, montre le vrai chiffre
+          for (var i = t > 0 ? 0 : 1, N = Math.round(d * 30); i <= N; i++) tl.set(v, { textContent: f(a + (b - a) * out3(i / N)) }, t + d * i / N);
+          if (sous) fade(div(s, sous, "top:" + (y + 262) + "px", "sous"), t + .25, .35); return v; }
+        function srcl(s, t) { return div(s, t, "", "src"); }
+        var AVIS = "Ceci n'est pas un conseil en investissement.";
+        function p1(v) { return sg(v, 1); } function p0(v) { return sg(v, 0); }
+
+        // fonds des graphiques : blanc quadrillé (charte) ou bleu FinanceData assombri, quadrillé
+        function fond(t0, t1, clair) { var s = sc(t0, t1), c = clair ? "rgba(0,25,75,.045)" : "rgba(150,190,255,.05)";
+          s.style.background = clair ? "radial-gradient(ellipse 100% 70% at 50% 42%, #ffffff 0%, #fbfcfe 45%, #e9eef6 100%)" : "#00061a";
+          if (!clair) { var h = div(s, "", "left:-260px; top:120px; width:1600px; height:1500px; background:radial-gradient(ellipse 50% 50% at 50% 50%, #0b3a94 0%, #062a73 28%, #021a50 52%, rgba(0,10,38,.6) 78%, rgba(0,6,26,0) 100%)"); tl.fromTo(h, { x: -70, y: 50, scale: 1 }, { x: 70, y: -40, scale: 1.08, duration: t1 - t0, ease: "none", immediateRender: false }, t0); }
+          var qd = div(s, "", "background-image:linear-gradient(" + c + " 1px, transparent 1px), linear-gradient(90deg, " + c + " 1px, transparent 1px)", "quad"); tl.fromTo(qd, { scale: 1 }, { scale: 1.05, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
+          if (!clair) { div(s, "", "inset:0; background:radial-gradient(ellipse 72% 60% at 50% 48%, rgba(0,3,14,0) 45%, rgba(0,3,14,.8) 100%)"); div(s, "", "inset:0; background:url(assets/img/grain.png)"); }
+          return sc(t0, t1, 0, top); }
+        var MOIS = [["2026-02-01", "févr."], ["2026-05-01", "mai"], ["2026-08-01", "août"], ["2026-11-01", "nov."]];
+        // courbe : une seule couleur, sans remplissage bicolore ; le chiffre suit le point
+        function courbe(s, o) { var R = o.R.filter(function (r) { return r[0] >= o.a && r[0] <= o.b; }), PX = 214, PW = o.PW || 578, PY = 700, PH = 520, a = ms(o.a), z = ms(o.b), X = function (d) { return PX + (ms(d) - a) / (z - a) * PW; }, Y = function (v) { return PY + PH - (v - o.lo) / (o.hi - o.lo) * PH; };
+          var TX = o.clair ? "#00194b" : "#fff", BAS = PY + PH + 60, g = svg(s), defs = el(g, "defs", {}), lg = el(defs, "linearGradient", { id: o.id, gradientUnits: "userSpaceOnUse", x1: 0, y1: PY, x2: 0, y2: PY + PH + 60 }); el(lg, "stop", { offset: 0, "stop-color": o.col, "stop-opacity": o.clair ? .55 : .5 }); el(lg, "stop", { offset: 1, "stop-color": o.col, "stop-opacity": .06 });
+          var cr = el(el(defs, "clipPath", { id: o.id + "c" }), "rect", { x: PX - 10, y: 0, width: 0, height: 1920 }), d = R.map(function (r, i) { return (i ? "L" : "M") + X(r[0]).toFixed(1) + " " + Y(r[1]).toFixed(1); }).join("");
+          el(g, "line", { x1: PX, x2: 990, y1: PY + PH + 60, y2: PY + PH + 60, stroke: TX, "stroke-opacity": o.clair ? 1 : .55, "stroke-width": 2.5 });
+          (o.ticks || []).forEach(function (v) { el(g, "line", { x1: PX, x2: 990, y1: Y(v), y2: Y(v), stroke: TX, "stroke-opacity": o.clair ? .14 : .2, "stroke-width": 1.5 }); el(g, "text", { x: 90, y: Y(v) + 10, "font-size": 29, "font-weight": 600, fill: TX, "fill-opacity": .72 }, fr(v) + (o.u || "")); });
+          (o.xl || []).forEach(function (q) { el(g, "text", { x: X(q[0]), y: BAS + 46, "font-size": 29, "font-weight": 600, "text-anchor": "middle", fill: TX, "fill-opacity": .72 }, q[1]); });
+          if (!o.clair) el(g, "path", { d: d + "L" + (PX + PW) + " " + (PY + PH + 60) + "L" + PX + " " + (PY + PH + 60) + "Z", fill: "#050a18", "fill-opacity": .82, "clip-path": "url(#" + o.id + "c)" });
+          el(g, "path", { d: d + "L" + (PX + PW) + " " + (PY + PH + 60) + "L" + PX + " " + (PY + PH + 60) + "Z", fill: "url(#" + o.id + ")", "clip-path": "url(#" + o.id + "c)" });
+          if (!o.clair) el(g, "path", { d: d, fill: "none", stroke: o.col, "stroke-width": 16, "stroke-opacity": .4, "stroke-linejoin": "round", "clip-path": "url(#" + o.id + "c)", style: "filter:blur(18px)" });
+          el(g, "path", { d: d, fill: "none", stroke: o.col, "stroke-width": 7, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#" + o.id + "c)" });
+          var hd = el(g, "circle", { r: 13, fill: o.clair ? o.col : "#fff", stroke: "#fff", "stroke-width": o.clair ? 4 : 0, cx: PX, cy: Y(R[0][1]) }), tg = div(s, "", "left:0; top:0; font-size:76px; font-weight:600; letter-spacing:-.045em; line-height:1; white-space:nowrap; " + (o.clair ? "color:" + o.txt : "text-shadow:0 0 30px rgba(0,15,48,.9)"));
+          o.segs.forEach(function (q) { var x0 = X(q[0]), x1 = X(q[1]), N = Math.round(q[3] * 30);
+            for (var i = 0; i <= N; i++) { var x = x0 + (x1 - x0) * (q[5] || function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(2 - 2 * u, 2) / 2; })(i / N), k = 0; while (k < R.length - 2 && X(R[k + 1][0]) < x) k++; var xa = X(R[k][0]), xb = X(R[k + 1][0]), v = R[k][1] + (R[k + 1][1] - R[k][1]) * Math.min(1, Math.max(0, (x - xa) / (xb - xa))), t = q[2] + q[3] * i / N;
+              if (t <= 0) { cr.setAttribute("width", x - PX + 10); hd.setAttribute("cx", x); hd.setAttribute("cy", Y(v)); gsap.set(tg, { textContent: (q[6] || function (r) { return sg((r - 1) * 100, 0); })(v / q[4]), x: x + 26, y: Y(v) - 92 }); }
+              tl.set(cr, { attr: { width: x - PX + 10 } }, t); tl.set(hd, { attr: { cx: x, cy: Y(v) } }, t);
+              tl.set(tg, { textContent: (q[6] || function (r) { return sg((r - 1) * 100, 0); })(v / q[4]), x: Math.min(x + 26, 815), y: Y(v) - 92 }, t); if (o.suivi) o.suivi(new Date(a + (x - PX) / PW * (z - a)), t); } });
+          return { X: X, Y: Y }; }
+
+
+        // photo large recadrée, avec un léger travelling (x0 → x1, en px) en plus du zoom
+        function plan(t0, t1, src, o) { var s = sc(t0, t1); s.style.background = "#000"; var ph = div(s, "<img src='assets/img/" + src + "' style='width:1080px; height:1920px; object-fit:cover; object-position:" + (o.pos || "50% 50%") + "; display:block; filter:" + (o.f || "contrast(1.07) saturate(.98) brightness(.98)") + "'>", "inset:0; transform-origin:" + (o.org || "50% 50%"));
+          gsap.set(ph, { scale: o.z0, x: o.x0 || 0 }); tl.fromTo(ph, { scale: o.z0, x: o.x0 || 0 }, { scale: o.z1, x: o.x1 || 0, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
+          div(s, "", "inset:0; background:radial-gradient(ellipse 78% 68% at 50% 50%, rgba(3,8,20,0) 45%, rgba(3,8,20,.62) 100%)"); return s; }
+
+        // ===== 0 → 12,2 : accroche =====
+        // « vend moins de voitures » : −3 % de voitures ; « gagne plus d'argent » : +7 % de bénéfices (9 mois 2026)
+        plan(0, 1.66, "ferrari-route.jpg", { z0: 1.1, z1: 1.16, x0: -34, x1: 40, org: "50% 58%" });
+        (function () { var s = voile(0, 1.66, .08); compte(s, 480, "Voitures vendues", 0, -3, 0, .1, p0, "", 0); })();
+        plan(1.66, 3.6, "ferrari-chaine.jpg", { z0: 1.0, z1: 1.07, pos: "24% 50%", org: "45% 60%" });
+        (function () { var s = voile(1.66, 3.6, .1); div(s, "", "left:0; right:0; top:0; height:1100px; background:linear-gradient(180deg, rgba(3,8,20,.72) 0, rgba(3,8,20,.66) 60%, rgba(3,8,20,0) 100%)"); compte(s, 480, "Bénéfices", 0, 7, 2.5, .7, p0, "", 1.72); })();
+
+        // 3,6 → 8,85 : onze ans de Bourse, une seule couleur (le jaune de Modène)
+        (function () { var s = fond(3.6, 8.85); div(s, "<img src='assets/img/ferrari-nv.svg' style='height:300px; display:block; filter:brightness(0) invert(1)'>", "left:90px; top:350px");
+          courbe(s, { id: "fe", R: D.race, a: "2016-01-04", b: "2026-03-20", lo: 0, hi: 510, u: NBSP + "€", ticks: [100, 200, 300, 400, 500], col: "#ffd21f", xl: [["2018-01-01", "2018"], ["2020-01-01", "2020"], ["2022-01-01", "2022"], ["2024-01-01", "2024"]],
+            segs: [["2016-01-04", "2025-02-17", 3.68, 2.35, 43.67, null, function (r) { return "×" + Math.round(r); }], ["2025-02-17", "2026-03-20", 7.1, 1.2, 487.9]] }); })();
+
+        // 8,85 → 12,2 : « l'action bondit de nouveau », +42 % depuis mars
+        plan(8.85, 12.2, "ferrari-sf90.jpg", { z0: 1.0, z1: 1.09, pos: "62% 50%", org: "55% 45%" });
+        (function () { var s = voile(8.85, 12.2, .04); compte(s, 480, "L'action Ferrari", 0, 42, 9.95, 1.0, p0, "", 9.0); })();
+
+        // ===== sous-titres : 3 mots max, pas pendant le générique =====
+        var PCT = {};
+        var Wd = [], src = window.VO.words;
+        for (var i = 0; i < src.length; i++) { var w = src[i];
+          Wd.push(w); }
+        var groups = [], cur = [];
+        Wd.forEach(function (t, k) { cur.push(t); if (/[,.?:!…]$/.test(t.w) || PCT[t.w] || cur.length >= 3 || !Wd[k + 1] || /^[A-ZÉ]/.test(Wd[k + 1].w)) { groups.push(cur); cur = []; } });
+        groups.forEach(function (gp, k) {
+          var t0 = gp[0].s, t1 = k + 1 < groups.length ? groups[k + 1][0].s : END;
+          if (t0 >= 12.2 && t0 < 15.5) return;
+          var txt = gp.map(function (t) { return PCT[t.w] ? t.w + " %" : t.w; }).join(" ");
+          var d = div(top, "<span class='cap-box'>" + txt.replace(/\s+%/g, "%") + "</span>", "", "cap-line");
+          tl.fromTo(d, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .1, ease: "power2.out", immediateRender: false }, Math.max(0, t0 - .06));
+          tl.set(d, { opacity: 0 }, Math.min(t1 - .07, gp[gp.length - 1].e + .6, t0 < 12.2 ? 12.18 : 999));
+        });
+
+        tl.set({}, {}, END);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
