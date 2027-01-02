@@ -35,6 +35,7 @@ ticks(31.5,32.6)                                                  # 117 000 € 
 put(45.1,'zoom',-27,pitch=.94)                                    # pourquoi la chute
 put(55.93,'zoom',-28)                                             # le rebond
 put(71.3,'air',-32)                                               # l'avis
+put(74.9,'bulle',-30,pitch=1.5,length=.12)                       # curseur sur « Prix juste »
 put(76.68,'zoom',-28,pitch=.94)                                   # abonnement
 put(79.51,'confirm',-21)                                          # clic
 # --- la voix reste intacte ; les effets s'effacent un peu dessous

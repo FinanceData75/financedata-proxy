@@ -150,7 +150,21 @@ html='''<!doctype html>
 
         // ===== 71,28 → 76,68 : l'avis =====
         plan(71.28, 74.0, "ferrari-route.jpg", { z0: 1.24, z1: 1.3, x0: 30, x1: -40, org: "50% 58%" }); div(voile(71.28, 74.0, .05), AVIS, "top:1560px; line-height:1.35; color:rgba(255,255,255,.9)", "src");
-        plan(74.0, 76.68, "vitrine.jpg", { z0: 1.0, z1: 1.07, pos: "50% 50%" }); div(voile(74.0, 76.68, .05), AVIS, "top:1560px; line-height:1.35; color:rgba(255,255,255,.9)", "src");
+// échelle de prix : le curseur s'arrête sur « Prix juste », puis l'écart avec « Bradé » s'affiche
+        (function () { var s = fond(74.0, 76.68), X = 90, W = 172, G = 10, Y = 960, N = ["Bradé", "Bon prix", "Prix juste", "Cher", "Très cher"], st = W + G, mid = X + 2 * st + W / 2, t1 = 74.3, d = .75;
+          div(s, "Prix de l'action Ferrari", "left:90px; top:480px; font-size:76px; font-weight:700; letter-spacing:-.045em; line-height:1; white-space:nowrap");
+          var gros = div(s, N[0], "left:84px; top:610px; font-family:Chiffres; font-weight:700; font-stretch:125%; font-size:120px; letter-spacing:-.05em; line-height:1; white-space:nowrap; color:#fff"); fade(gros, 74.02, .15);
+          var B = N.map(function (n, k) { var b = div(s, "", "left:" + (X + k * st) + "px; top:" + Y + "px; width:" + W + "px; height:64px; background:rgba(255,255,255,.2)"), l = div(s, n, "left:" + (X + k * st - 20) + "px; top:" + (Y + 92) + "px; width:" + (W + 40) + "px; text-align:center; font-size:38px; font-weight:600; letter-spacing:-.03em; color:rgba(255,255,255,.6); white-space:nowrap"); return [b, l]; });
+          var c = div(s, "<svg width='56' height='44' style='position:absolute; left:-28px; top:-58px'><path d='M0 0H56L28 44Z' fill='#fff'/></svg>", "left:" + (X + W / 2) + "px; top:" + Y + "px; width:0; height:0"); fade(c, 74.05, .15);
+          tl.fromTo(c, { x: 0 }, { x: 2 * st, duration: d, ease: "power2.inOut", immediateRender: false }, t1);
+          // power2.inOut : passage des frontières de cases à 1/4 et 3/4 du trajet
+          var q1 = t1 + d * Math.cbrt(.25 / 4), q2 = t1 + d * (1 - Math.cbrt(.25 / 4));
+          [[74.05, 0], [q1, 1], [q2, 2]].forEach(function (e) { tl.set(gros, { textContent: N[e[1]], color: e[1] === 2 ? "#ffd21f" : "#fff" }, e[0]); B.forEach(function (b, k) { tl.set(b[0], { backgroundColor: k === e[1] ? (k === 2 ? "#ffd21f" : "rgba(255,255,255,.75)") : "rgba(255,255,255,.2)" }, e[0]); tl.set(b[1], { color: k === e[1] ? "#fff" : "rgba(255,255,255,.6)" }, e[0]); }); });
+          // « loin d'être bradé » : trait du curseur vers « Bradé »
+          var gg = svg(s), p = el(gg, "path", { d: "M" + mid + " " + (Y + 176) + "H" + (X + W / 2), fill: "none", stroke: "#fff", "stroke-width": 4 }); draw(p, 75.65, .5, "power2.inOut");
+          [[mid, 75.6], [X + W / 2, 76.1]].forEach(function (e) { var r = el(gg, "path", { d: "M" + e[0] + " " + (Y + 160) + "V" + (Y + 192), fill: "none", stroke: "#fff", "stroke-width": 4 }); r.style.opacity = 0; tl.set(r, { opacity: 1 }, e[1]); });
+          tl.to(B[0][0], { backgroundColor: "rgba(255,255,255,.95)", duration: .2 }, 76.1); tl.to(B[0][1], { color: "#fff", duration: .2 }, 76.1);
+          div(s, AVIS, "top:1560px; line-height:1.35; color:rgba(255,255,255,.9)", "src"); })();
 
 '''+cta+cap+'''        tl.set({}, {}, END);
         window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
