@@ -33,3 +33,6 @@
 | studio-gris.jpg | https://i.pinimg.com/originals/d3/36/4b/d3364b5d3010f9daedec8ccb7f998fab.jpg |
 | studio-rouge.jpg | https://i.pinimg.com/originals/6e/76/77/6e767794c0459d19faf9d6db34f6681a.jpg |
 | face-noire.jpg | https://i.pinimg.com/originals/75/54/56/7554563a1694d19ac5dc3499dd37f1a3.jpg |
+| vw-coccinelles.jpg | https://i.pinimg.com/originals/83/4f/bd/834fbd91a3611d4369ca5e70aa5b9626.jpg |
+| vw-rampe.jpg | https://i.pinimg.com/originals/16/ed/39/16ed391468cac88f9bb864c70e4518f5.jpg |
+| borsa.jpg | https://i.pinimg.com/originals/ce/d6/af/ced6af81c25aec10d484bf7b8e4b9b37.jpg |

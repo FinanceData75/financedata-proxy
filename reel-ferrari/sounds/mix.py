@@ -1,7 +1,7 @@
 """Sound design « reel » du reel Ferrari. python3 mix.py DOSSIER_SONS SORTIE  (sons Epidemic Sound, non versionnés)"""
 import subprocess,sys,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt
-SR=48000;T=80.5;N=int(T*SR);S,OUT=sys.argv[1],sys.argv[2]
+SR=48000;T=77.9;N=int(T*SR);S,OUT=sys.argv[1],sys.argv[2]
 def load(f,ch=2):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(SR),'-f','f32le','-ac',str(ch)]+(['-af','pan=stereo|c0=c0|c1=c0'] if 'voix' in f else [])+['-'],capture_output=True,check=True).stdout,np.float32)
     return x.reshape(-1,ch).astype(float)
@@ -29,15 +29,15 @@ def ticks(a,b,db=-35):
     t,n=a,0
     while t<b: put(t,'bulle',db-(n%2)*2,pitch=2.4,length=.09);n+=1;t+=.11+.10*((t-a)/(b-a))**2
 # retours utilisateur : ni impact, ni chute grave, ni montée, ni fond ; seul le générique (adoré) garde les siens
-put(13.80,'rwhoosh',-23,'end',length=1.6);put(13.83,'impact',-20)   # générique
-put(15.46,'zoom',-23)                                             # début du récit
-ticks(31.5,32.6)                                                  # 117 000 € : seul compteur sonorisé
-put(45.1,'zoom',-27,pitch=.94)                                    # pourquoi la chute
-put(55.93,'zoom',-28)                                             # le rebond
-put(71.3,'air',-32)                                               # l'avis
-put(74.9,'bulle',-30,pitch=1.5,length=.12)                       # curseur sur « Prix juste »
-put(76.68,'zoom',-28,pitch=.94)                                   # abonnement
-put(79.51,'confirm',-21)                                          # clic
+put(12.37,'rwhoosh',-23,'end',length=1.6);put(12.40,'impact',-20)   # générique
+put(13.98,'zoom',-23)                                             # début du récit
+ticks(24.85,25.95)                                                  # 117 000 € : seul compteur sonorisé
+put(43.4,'zoom',-27,pitch=.94)                                    # pourquoi la chute
+put(53.8,'zoom',-28)                                             # le rebond
+put(68.65,'air',-32)                                               # l'avis
+put(72.15,'bulle',-30,pitch=1.5,length=.12)                       # curseur sur « Prix juste »
+put(73.9,'zoom',-28,pitch=.94)                                   # abonnement
+put(76.84,'confirm',-21)                                          # clic
 # --- la voix reste intacte ; les effets s'effacent un peu dessous
 v=load('assets/voix.mp3');v=np.vstack([v,np.zeros((max(0,N-len(v)),2))])[:N]
 env=np.sqrt(sosfiltfilt(butter(2,6,'low',fs=SR,output='sos'),(v**2).mean(1)).clip(0));duck=1-.32*np.clip(env/10**(-22/20),0,1)

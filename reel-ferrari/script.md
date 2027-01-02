@@ -60,3 +60,30 @@ Et si vous ne voulez pas louper nos prochaines analyses d'actions, abonnez-vous.
 | Chute | courbe, séance du 9 octobre 2025, −15 % |
 | Rebond et prix | deux dates, 30 juillet et 3 novembre, « prévisions relevées » ; courbe depuis mars, +42 % ; puis « 40 années de bénéfices » en grand |
 | Avis et abonnement | Ferrari de nuit, mention AMF, bouton S'abonner |
+
+
+## Version 3 (accroche « Volkswagen »), voix de la vidéo livrée
+
+Volkswagen vend 9 millions de voitures par an. Ferrari, moins de 14 000. Et pourtant, en Bourse, Ferrari vaut presque deux fois plus que Volkswagen. Et tout part d'une règle très étrange.
+
+Bienvenue dans le guide de la culture financière, épisode 29.
+
+Cette règle vient du fondateur, Enzo Ferrari, et le patron actuel la répète encore. « Ferrari livrera toujours une voiture de moins que ce que le marché demande. »
+
+Résultat, sur chaque voiture, Ferrari gagne 117 000 euros. Volkswagen, moins de 800 euros.
+
+Et l'an dernier, elle est allée encore plus loin. 3 % de voitures livrées en moins, et 7 % de bénéfices en plus. Parce que ses clients paient de plus en plus cher pour personnaliser leur Ferrari.
+
+En Bourse, l'action a été multipliée par 11 en neuf ans, avant de perdre plus de 40 %. Alors pourquoi cette chute ? En octobre 2025, Ferrari annonce une croissance plus lente que prévu jusqu'en 2030. En une seule journée, l'action perd 15 %, la pire de son histoire.
+
+Sauf que depuis, Ferrari fait mieux que prévu. En 2026, elle a relevé ses prévisions deux fois. Et l'action a repris 42 % depuis mars.
+
+Aujourd'hui, son prix représente 40 années de bénéfices. C'est énorme, mais pour Ferrari, c'est proche de la normale des dix dernières années.
+
+Pour nous, Ferrari est une entreprise exceptionnelle, et son prix semble juste, mais loin d'être bradé.
+
+Et si vous ne voulez pas louper nos prochaines analyses d'actions, abonnez-vous.
+
+| Phrase | Valeur exacte | Source |
+|---|---|---|
+| Presque deux fois plus que Volkswagen | Ferrari 388,75 € × environ 175,8 M d'actions en circulation = 68 Md€ ; Volkswagen 69,15 € × 295,1 M (ordinaires) + 69,74 € × 206,2 M (préférence) = 35 Md€ ; ×1,96 au 30/12/2026 | calcul, cours Yahoo ; écart proche dans Italpassion au 05/11/2026 (66,5 contre 36,2 Md€). **À revérifier le jour de la publication** |
